@@ -107,9 +107,12 @@ def normalize_scene(s: dict, idx: int) -> dict:
         name = _prop_name(p.get("name"))
         if not name:
             continue
-        props.append({"name": name, "slot": _pick(p.get("slot"), SLOTS, "back_right"),
-                      "count": max(1, min(12, int(p.get("count") or 1))) if str(p.get("count") or "1").isdigit() else 1,
-                      "anim": _pick(p.get("anim"), ANIMS, "pop")})
+        item = {"name": name, "slot": _pick(p.get("slot"), SLOTS, "back_right"),
+                "count": max(1, min(12, int(p.get("count") or 1))) if str(p.get("count") or "1").isdigit() else 1,
+                "anim": _pick(p.get("anim"), ANIMS, "pop")}
+        if _text(p.get("label"), 26):
+            item["label"] = _text(p.get("label"), 26)
+        props.append(item)
 
     ch = s.get("character") or {}
     eff = s.get("effect")
@@ -143,8 +146,18 @@ def normalize_scene(s: dict, idx: int) -> dict:
     }
 
 
+VISUAL_KEYS = ("background", "mood", "label", "card", "props", "effect")
+
+
 def normalize_script(script: dict) -> dict:
-    scenes = [normalize_scene(s, i) for i, s in enumerate(script.get("scenes") or []) if isinstance(s, dict)]
+    raw = [s for s in (script.get("scenes") or []) if isinstance(s, dict)]
+    scenes = []
+    for i, s in enumerate(raw):
+        sc = normalize_scene(s, i)
+        if s.get("continue") and scenes:  # keep the previous visual on screen; only the line + reaction change
+            for k in VISUAL_KEYS:
+                sc[k] = scenes[-1][k]
+        scenes.append(sc)
     scenes = [s for s in scenes if s["narration"]]
     script["scenes"] = scenes
     script["costume"] = _pick(script.get("costume"), COSTUMES, "none")

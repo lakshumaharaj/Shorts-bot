@@ -17,13 +17,14 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
   "costume": "one costume from the list that fits the topic (or none)",
   "scenes": [
     {
-      "narration": "1-2 short spoken sentences (6-22 words)",
+      "continue": false,
+      "narration": "1 short spoken sentence or half-sentence (4-16 words)",
       "emotion": "voice delivery for this line",
       "background": "one background from the list",
       "mood": "day | dusk | night",
       "label": "2-3 word section tag, e.g. THE PROBLEM",
       "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
-      "props": [{"name": "library prop or ONE emoji", "slot": "back_right", "count": 1, "anim": "pop"}],
+      "props": [{"name": "library prop or ONE emoji", "slot": "back_right", "count": 1, "anim": "pop", "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
       "character": {"expression": "...", "pose": "...", "position": "center"},
       "popup": {"text": "1-3 WORDS", "color": "red"},
       "effect": null,
@@ -48,16 +49,30 @@ Category for this video: {category}
 Do NOT repeat or closely resemble any of these previous videos:
 {previous}
 
-Story rules:
-- 8 to 11 scenes, total narration 120-155 words (about 45-55 seconds spoken). Fast, punchy, storyteller tone.
-- Scene 1 is the hook: a date/place or a vivid "what happens if" question that makes people stop scrolling.
-- Explain the real story or mechanism step by step; every scene escalates curiosity; include at least one
-  surprising number. The last scene lands a twist or punchline. No "follow for more", no emojis in narration.
+Story rules (match this proven format exactly):
+- 14 to 22 lines (scenes), total narration 130-160 words (about 50-55 seconds). Fast, punchy storyteller tone,
+  mostly short past-tense sentences (present tense for science), often split mid-sentence across scenes.
+- Scene 1 = the hook. For a real event: label = "PLACE, YEAR", headline card = the exact date, subtitle = place
+  (e.g. label "LONDON, 1814", title "17 OCTOBER 1814", subtitle "London"), narration sets the scene.
+  For a science topic: label = the topic, headline = the key question or a striking number.
+- Then build the story step by step with section labels like "THE BREWERY", "THE PROBLEM", "THE BURST",
+  "THE ARMY", "BATTLE", "THE RESULT", "THE QUOTE", "FACT CHECK". Each headline card carries a concrete
+  fact: a date, a number with unit ("1,000,000+ PINTS"), a name, or a punchy phrase ("IT DID NOT GO WELL").
+  Put the detail in the subtitle ("22 feet tall, bound with iron hoops").
+- Include a "stat" card with the final numbers when the story has them, and a "FACT CHECK" scene that
+  separates legend from fact when a popular claim is exaggerated.
+- The LAST scene recaps: headline card = the full name of the event/topic, subtitle = the date or one-line
+  takeaway; narration lands a twist, irony or lingering image. No "follow for more", no emojis in narration.
 - Only use facts that are well established and widely documented. No myths, no invented numbers or quotes.
   If a number is uncertain, say "about" / "reportedly" or leave it out.
-- Family-friendly: mention deaths or injuries plainly and respectfully, never graphically.
+- Family-friendly: mention deaths or injuries plainly and respectfully, never graphically (use a "big_text"
+  card on the "dark" background with a "spotlight" effect and props like candles for sombre moments).
 
 Visual rules (use ONLY values from the catalog below):
+- Scenes are spoken LINES. The picture changes only about every 2-3 lines (8-10 different visuals per video):
+  set "continue": true on a line to keep the previous line's background, label, card, props and effect on
+  screen (you may then omit those fields) and only change the narration and SYNAPTIC's reaction.
+- Give named places a sign: e.g. {"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}.
 - Pick backgrounds that match the place; keep the same background for consecutive scenes in one location.
 - Most scenes get a "headline" card with the key date / number / name. Use "stat" for 2-3 numbers,
   "quote" only for real quotes, "big_text" for sombre or huge moments (use the "dark" background), "pair" for comparisons.
@@ -188,7 +203,7 @@ def _parse_json(text: str) -> dict:
 
 def _validate(s: dict) -> dict:
     s = normalize_script(s)
-    if not (5 <= len(s["scenes"]) <= 14):
+    if not (5 <= len(s["scenes"]) <= 26):
         raise ScriptError(f"Bad scene count: {len(s['scenes'])}")
     s["title"] = (s.get("title") or s["scenes"][0]["narration"])[:90]
     s.setdefault("description", "")

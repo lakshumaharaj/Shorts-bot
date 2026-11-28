@@ -34,6 +34,14 @@
     return (scene?.highlight || []).some((h) => String(h).toLowerCase().split(/\s+/).includes(clean));
   }
 
+  const visKey = (sc) => JSON.stringify([sc.background, sc.mood, sc.label, sc.card, sc.props, sc.effect]);
+  let runStart = [];
+  function computeRuns() {
+    runStart = spec.scenes.map(() => 0);
+    for (let i = 1; i < spec.scenes.length; i++)
+      runStart[i] = visKey(spec.scenes[i]) === visKey(spec.scenes[i - 1]) ? runStart[i - 1] : i;
+  }
+
   function sceneAt(t) {
     const sc = spec.scenes;
     for (let i = 0; i < sc.length; i++) if (t < sc[i].end || i === sc.length - 1) return i;
@@ -61,7 +69,9 @@
     if (type === "headline") {
       card.className = "headline";
       card.innerHTML = `<div class="title">${esc(c.title)}</div>${c.subtitle ? `<div class="sub">${esc(c.subtitle)}</div>` : ""}`;
-      fitText(card.querySelector(".title"), 900, 210, 96, 44);
+      const tt = card.querySelector(".title");
+      fitText(tt, 880, 120, 92, 56);
+      if (tt.scrollWidth > tt.clientWidth + 1) { tt.classList.add("wrap"); fitText(tt, 880, 200, 80, 44); }
     } else if (type === "stat") {
       card.className = "stat";
       card.innerHTML = (c.title ? `<div class="stitle">${esc(c.title)}</div>` : "") +
@@ -85,6 +95,7 @@
 
   function enterScene(i) {
     const s = spec.scenes[i];
+    if (curScene >= 0 && runStart[i] === runStart[curScene]) { curScene = i; return; }
     $("bg").innerHTML = drawBackground(s.background, s.mood, hash(s.background + i) + 3);
     buildCard(s);
     curScene = i;
@@ -92,7 +103,9 @@
 
   function propSvg(p, i, local, sceneDur, charX) {
     let [x, y, sc] = SLOTS[p.slot] || SLOTS.back_right;
-    sc *= p.scale || 1;
+    const bigBuilding = p.label && p.name === "building";
+    sc *= (p.scale || 1) * (bigBuilding ? 2.0 : 1);
+    if (bigBuilding && charX != null && Math.abs(x - charX) < 300) x = charX <= 540 ? Math.max(x, charX + 330) : Math.min(x, charX - 330);
     // keep front props from sitting on top of the character
     if ((p.slot === "front_left" || p.slot === "front_right") && charX != null && Math.abs(x - charX) < 260) x = charX < 540 ? x + 120 : x - 120;
     const count = Math.max(1, Math.min(14, p.count || 1));
@@ -118,7 +131,12 @@
         case "flash": op = Math.sin(local * 12) > 0 ? 1 : 0.25; break;
       }
       if (s <= 0.01) continue;
-      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${drawProp(p.name)}</g>`;
+      let sign = "";
+      if (p.label && k === 0) {
+        const L = esc(String(p.label).toUpperCase().slice(0, 26)), w = Math.max(160, L.length * 24 + 50);
+        sign = `<g transform="translate(0,${p.label_y ?? (p.name === "building" ? -330 : -250)})"><rect x="${-w / 2}" y="-34" width="${w}" height="56" rx="8" fill="#2B2420" opacity=".92"/><text x="0" y="5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#FFCD3C">${L}</text></g>`;
+      }
+      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${drawProp(p.name)}${sign}</g>`;
     }
     return out;
   }
@@ -174,6 +192,7 @@
     spec = s;
     words = s.words || [];
     buildChunks();
+    computeRuns();
     curScene = -1;
     document.fonts && document.fonts.load('900 40px Inter');
   };
@@ -182,7 +201,10 @@
     const i = sceneAt(t);
     if (i !== curScene) enterScene(i);
     const s = spec.scenes[i];
-    const local = t - s.start, dur = s.end - s.start;
+    const r0 = spec.scenes[runStart[i]];
+    let rEnd = i; while (rEnd + 1 < spec.scenes.length && runStart[rEnd + 1] === runStart[i]) rEnd++;
+    const local = t - r0.start, dur = spec.scenes[rEnd].end - r0.start;   // visual run time
+    const lineLocal = t - s.start;                                        // this line's time
     const ch = s.character || {};
     let cpos = ch.position || "center";
     if (["stat", "quote", "big_text"].includes(s.card?.type) && cpos !== "hidden" && !cpos.startsWith("corner")) cpos = cpos === "left" ? "corner_left" : "corner";
@@ -205,11 +227,13 @@
     $("propsFront").innerHTML = front;
     $("fxFront").innerHTML = effects(s, local, dur, true);
 
+    let walk = 0, cx = charX;
+    if (pos && i === 0 && t < 1.0) { const k = easeOut(clamp(t / 1.0)); cx = -160 + (charX + 160) * k; walk = (1 - k) > 0.02 ? Math.sin(t * 16) * 11 : 0; }
     if (pos) {
       const blink = ((t + 0.7) % 3.7) < 0.12 ? 1 : 0;
-      const enter = clamp(local / 0.25);
+      const enter = clamp(lineLocal / 0.25);
       const hop = i > 0 && (spec.scenes[i - 1].character?.position || "center") !== (ch.position || "center") ? (1 - easeOut(enter)) * 40 : 0;
-      $("char").innerHTML = `<g transform="translate(${charX},${FEET - hop}) scale(${pos[1]})">${drawSynaptic({ pose: ch.pose || "idle", expr: ch.expression || "neutral", costume: spec.costume, talk: talkAt(t), blink, t })}</g>`;
+      $("char").innerHTML = `<g transform="translate(${cx},${FEET - hop}) scale(${pos[1]})">${drawSynaptic({ pose: walk ? "idle" : (ch.pose || "idle"), expr: ch.expression || "neutral", costume: spec.costume, talk: talkAt(t), blink, t, walk })}</g>`;
     } else $("char").innerHTML = "";
 
     // overlays
@@ -220,8 +244,8 @@
     $("label").style.opacity = clamp(local / 0.2).toFixed(2);
 
     const pop = $("popup");
-    if (s.popup && s.popup.text && local > (s.popup.delay ?? 0.5)) {
-      const pl = local - (s.popup.delay ?? 0.5);
+    if (s.popup && s.popup.text && lineLocal > (s.popup.delay ?? 0.5)) {
+      const pl = lineLocal - (s.popup.delay ?? 0.5);
       pop.style.display = "block";
       pop.textContent = s.popup.text.toUpperCase();
       pop.className = "popup " + (s.popup.color || "red");

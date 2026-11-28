@@ -275,6 +275,9 @@
     const bob = Math.sin(t * 2.2) * 4;
     const armsSvg = arm(-1, L, pose.elbow, { point: pose.pointL, palmUp: pose.palmsUp }, sleeve) +
                     arm(1, R, pose.elbow, { point: pose.pointR, palmUp: pose.palmsUp }, sleeve);
-    return `<g>${shadow}${legs}<g transform="translate(0,${bob.toFixed(1)})">${torso}${head}${armsSvg}${prop(pose.prop)}</g></g>`;
+    const legsSvg = o.walk
+      ? legs.replace(/(<path d="M-58[^>]*>)/, `<g transform="rotate(${o.walk} -30 -330)">$1</g>`).replace(/(<path d="M4,-330[^>]*>)/, `<g transform="rotate(${-o.walk} 30 -330)">$1</g>`)
+      : legs;
+    return `<g>${shadow}${legsSvg}<g transform="translate(0,${bob.toFixed(1)})">${torso}${head}${armsSvg}${prop(pose.prop)}</g></g>`;
   };
 })();

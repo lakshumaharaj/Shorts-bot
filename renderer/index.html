@@ -14,10 +14,11 @@
   #progress { height: 100%; width: 0; background: #FFCD3C; border-radius: 5px; }
   #label { position: absolute; top: 112px; left: 50%; transform: translateX(-50%); background: rgba(30,30,40,.82); color: #FFCD3C;
            font-weight: 800; font-size: 28px; letter-spacing: 1px; padding: 8px 22px; border-radius: 22px; white-space: nowrap; }
-  #card { position: absolute; left: 50%; transform-origin: 50% 0; text-align: center; }
+  #card { position: absolute; left: 50%; width: max-content; max-width: 980px; transform-origin: 50% 0; text-align: center; }
   #card.headline { top: 182px; background: rgba(30,30,40,.86); border-radius: 22px; padding: 18px 34px 20px; max-width: 940px; }
-  #card.headline .title { color: #FFCD3C; font-weight: 900; line-height: 1.02; letter-spacing: -1px; white-space: normal; max-width: 900px; }
-  #card.headline .sub { color: #fff; font-weight: 600; font-size: 34px; margin-top: 6px; }
+  #card.headline .title { color: #FFCD3C; font-weight: 900; line-height: 1.04; letter-spacing: -1px; white-space: nowrap; }
+  #card.headline .title.wrap { white-space: normal; }
+  #card.headline .sub { color: #fff; font-weight: 600; font-size: 32px; margin-top: 4px; max-width: 880px; }
   #card.stat { top: 300px; width: 820px; background: rgba(22,24,38,.92); border-radius: 26px; padding: 34px 50px; text-align: left; box-sizing: border-box; }
   #card.stat .stitle { color: #FFCD3C; font-weight: 900; font-size: 64px; text-align: center; margin-bottom: 18px; }
   #card.stat .item { margin: 10px 0 18px; }
