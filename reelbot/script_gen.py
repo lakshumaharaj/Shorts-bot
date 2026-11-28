@@ -77,6 +77,8 @@ Visual rules (use ONLY values from the catalog below):
 - Most scenes get a "headline" card with the key date / number / name. Use "stat" for 2-3 numbers,
   "quote" only for real quotes, "big_text" for sombre or huge moments (use the "dark" background), "pair" for comparisons.
 - Props show what the narration talks about (0-3 per scene). Use count for groups (crowds, animals, soldiers).
+  Prefer the library when something similar exists (big_bird for emus/ostriches, soldier for troops,
+  person for crowds, building with a label for named places, barrel/vat for containers).
   For things not in the prop library, use ONE emoji character as the name.
 - SYNAPTIC reacts to every line: vary expression AND pose a lot (use at least 6 different expressions
   and 6 different poses across the video). Shocked/scared for surprises, laugh/smug for funny bits,
