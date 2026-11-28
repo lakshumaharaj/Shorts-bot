@@ -253,6 +253,32 @@ def _split_points(scene_texts: list[str], words: list[dict], total: float) -> li
     return cuts
 
 
+def _fit_length(pieces: list[np.ndarray], words: list[dict], durations: list[float]):
+    """Keep the video inside MIN..MAX seconds by a gentle, natural-sounding tempo change (max ±12%)."""
+    total = sum(durations)
+    target = None
+    if total > config.MAX_SECONDS:
+        target = config.MAX_SECONDS - 2
+    elif total < config.MIN_SECONDS:
+        target = config.MIN_SECONDS + 2
+    if not target:
+        return pieces, words, durations
+    tempo = max(0.92, min(1.12, total / target))
+    print(f"[tts] length {total:.1f}s outside {config.MIN_SECONDS:.0f}-{config.MAX_SECONDS:.0f}s: tempo x{tempo:.3f}")
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / "a.wav", Path(d) / "b.wav"
+        _write_wav(a, np.concatenate(pieces))
+        af = f"rubberband=tempo={tempo:.4f}" if (_rubberband or _rubberband is None) else f"atempo={tempo:.4f}"
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", af, "-ar", str(SR), "-ac", "1", str(b)])
+        if r.returncode != 0:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", f"atempo={tempo:.4f}",
+                            "-ar", str(SR), "-ac", "1", str(b)], check=True)
+        y = _read_wav(b)
+    words = [{**w, "start": w["start"] / tempo, "end": w["end"] / tempo} for w in words]
+    durations = [d / tempo for d in durations]
+    return [y], words, durations
+
+
 def _finish(pieces: list[np.ndarray], workdir: Path) -> Path:
     raw = workdir / "voice_raw.wav"
     _write_wav(raw, np.concatenate(pieces))
@@ -317,6 +343,7 @@ def _narrate_gemini(scenes: list[dict], workdir: Path):
         s1 = inside[-1]["end"] if inside else cuts[k + 1] - 0.1
         all_words += _spread(txt.split(), s0, max(0.2, s1 - s0))
         durations.append(cuts[k + 1] - cuts[k])
+    pieces, all_words, durations = _fit_length(pieces, all_words, durations)
     return _finish(pieces, workdir), all_words, durations
 
 
@@ -360,4 +387,6 @@ def narrate(scenes: list[dict], workdir: Path, offline: bool = False):
             d = (len(seg) / SR) + pause
             durations.append(d)
             t += d
+    if not offline:
+        pieces, all_words, durations = _fit_length(pieces, all_words, durations)
     return _finish(pieces, workdir), all_words, durations

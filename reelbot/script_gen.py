@@ -61,7 +61,8 @@ Audience & depth (very important):
 - Not childish either: no baby talk, no talking down. Interesting, a bit witty, and confident.
 
 Story rules (match this proven format exactly):
-- HARD LIMIT: total narration 120-150 words (about 45-50 seconds). Count them. Never more than 150.
+- LENGTH: the video must run 50-70 seconds when spoken (about 150-200 words at a lively pace).
+  Aim for about 60 seconds. Every line must earn its place: cut filler, keep the story moving.
 - 7 to 9 visuals, each with 1-3 lines (14-20 lines total). Fast, punchy storyteller tone,
   mostly short past-tense sentences (present tense for science), sometimes split mid-sentence across lines.
 - Line 1 = THE HOOK, spoken in the first 2 seconds (max 12 words). It must stop the scroll with a bold
@@ -255,8 +256,8 @@ def write_script(previous_titles: list[str], category: str | None = None) -> dic
         draft = _validate(_gemini(WRITER_PROMPT.format(
             category=category, previous=previous, catalog=prompt_catalog(), schema=SCHEMA_HINT), 1.0))
         n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
-        if n_words > 165 and attempt < 2:
-            print(f"[script] draft {attempt + 1} too long ({n_words} words), rewriting")
+        if not (125 <= n_words <= 230) and attempt < 2:
+            print(f"[script] draft {attempt + 1} is {n_words} words (target 150-200), rewriting")
             continue
         def _screen(sc):
             bits = [sc["card"].get("title") or sc["card"].get("text") or "", (sc.get("popup") or {}).get("text", "")]
