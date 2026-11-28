@@ -15,7 +15,8 @@ def main() -> None:
         config.KOKORO_VOICE = v
         wav = out / f"{v}.wav"
         try:
-            tts._kokoro_speak(TEXT, wav, "excited")
+            audio, _ = tts._kokoro_raw(TEXT, "excited")
+            tts._write_wav(wav, audio)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "128k",
                             str(out / f"voice-{v}.mp3")], check=True)
             wav.unlink()

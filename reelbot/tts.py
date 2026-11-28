@@ -1,28 +1,36 @@
-"""Free voiceover via edge-tts with word-level timings for captions."""
-import asyncio
+"""Expressive voiceover.
+
+How it works:
+1. Lines that belong to one sentence are spoken in ONE take (so a half-sentence never
+   ends with a "finished" falling tone), then cut into scenes at the right words.
+2. Each scene is pitch-shifted / louder / softer to match its emotion
+   (excited and shocked go up, sad and dramatic go down), keeping the voice natural.
+3. Pauses depend on punctuation and mood, with short fades so there are no clicks,
+   then the whole track is compressed and loudness-normalised.
+
+Engines: Kokoro (free neural voice, default) -> Piper (backup) -> offline test tone.
+"""
 import os
 import re
 import subprocess
+import tempfile
 import wave
 from pathlib import Path
 
-import edge_tts
+import numpy as np
 
 from . import config
 
+SR = 24000
 
-async def _speak(text: str, mp3: Path) -> list[dict]:
-    comm = edge_tts.Communicate(text, config.TTS_VOICE, rate=config.TTS_RATE, boundary="WordBoundary")
-    words = []
-    with open(mp3, "wb") as f:
-        async for chunk in comm.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                words.append({"word": chunk["text"],
-                              "start": chunk["offset"] / 1e7,
-                              "end": (chunk["offset"] + chunk["duration"]) / 1e7})
-    return words
+EMOTION_SPEED = {"calm": 1.0, "excited": 1.08, "funny": 1.05, "shocked": 1.03,
+                 "dramatic": 0.94, "mysterious": 0.93, "sad": 0.9}
+EMOTION_PITCH = {"calm": 0.0, "excited": 1.5, "funny": 1.0, "shocked": 2.0,
+                 "dramatic": -1.2, "mysterious": -1.5, "sad": -2.0}   # semitones
+EMOTION_GAIN = {"calm": 0.0, "excited": 1.5, "funny": 0.8, "shocked": 2.0,
+                "dramatic": 0.5, "mysterious": -1.5, "sad": -2.0}     # dB
+END_PAUSE = {".": 0.30, "!": 0.28, "?": 0.38, "…": 0.55, ",": 0.12, ":": 0.2, ";": 0.2}
+MOOD_PAUSE = {"dramatic": 0.18, "sad": 0.18, "mysterious": 0.2, "shocked": 0.1}
 
 
 def duration(path: Path) -> float:
@@ -31,64 +39,88 @@ def duration(path: Path) -> float:
     return float(out.stdout.strip())
 
 
-_piper_voice = None
-PIPER_DIR = Path(os.environ.get("PIPER_DIR", Path.home() / ".cache" / "piper-voices"))
-
-
-def _piper(text: str, wav: Path) -> list[dict]:
-    """Free open-source voice that runs inside the bot, so no service can block it.
-    Word timings are estimated per sentence (good enough for captions)."""
-    global _piper_voice
-    import numpy as np
-    from piper import PiperVoice, SynthesisConfig
-    from piper.download_voices import download_voice
-
-    if _piper_voice is None:
-        name = config.PIPER_VOICE
-        model = PIPER_DIR / f"{name}.onnx"
-        if not model.exists():
-            PIPER_DIR.mkdir(parents=True, exist_ok=True)
-            print(f"[tts] downloading piper voice {name}")
-            download_voice(name, PIPER_DIR)
-        _piper_voice = PiperVoice.load(str(model))
-    syn = SynthesisConfig(length_scale=config.PIPER_LENGTH_SCALE)
-
-    sentences = [x for x in re.split(r"(?<=[.!?])\s+", text.strip()) if x]
-    rate, pcm, words, t = None, [], [], 0.0
-    for sent in sentences:
-        audio = np.concatenate([c.audio_float_array for c in _piper_voice.synthesize(sent, syn)])
-        rate = rate or _piper_voice.config.sample_rate
-        dur = len(audio) / rate
-        toks = sent.split()
-        weights = [len(re.sub(r"\W", "", w)) + 2 for w in toks]
-        total, acc = sum(weights), 0.0
-        lead, speak = min(0.08, dur * 0.05), dur * 0.92
-        for w, wt in zip(toks, weights):
-            start = t + lead + speak * acc / total
-            acc += wt
-            words.append({"word": w, "start": start, "end": t + lead + speak * acc / total})
-        pcm.append(audio)
-        gap = np.zeros(int(rate * 0.12), dtype=audio.dtype)
-        pcm.append(gap)
-        t += dur + len(gap) / rate
-    data = (np.clip(np.concatenate(pcm), -1, 1) * 32767).astype("<i2").tobytes()
-    with wave.open(str(wav), "wb") as wf:
+# ---------------------------------------------------------------- wav helpers
+def _write_wav(path: Path, audio: np.ndarray, sr: int = SR) -> None:
+    data = (np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes()
+    with wave.open(str(path), "wb") as wf:
         wf.setnchannels(1)
         wf.setsampwidth(2)
-        wf.setframerate(rate)
+        wf.setframerate(sr)
         wf.writeframes(data)
-    return words
 
 
+def _read_wav(path: Path) -> np.ndarray:
+    with wave.open(str(path), "rb") as wf:
+        x = np.frombuffer(wf.readframes(wf.getnframes()), dtype="<i2").astype(np.float32) / 32768
+        if wf.getnchannels() == 2:
+            x = x.reshape(-1, 2).mean(axis=1)
+    return x
+
+
+def _resample(x: np.ndarray, sr_in: int) -> np.ndarray:
+    if sr_in == SR or len(x) == 0:
+        return x.astype(np.float32)
+    n = int(round(len(x) * SR / sr_in))
+    return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+
+
+def _fade(x: np.ndarray, fin: float = 0.012, fout: float = 0.03) -> np.ndarray:
+    x = x.copy()
+    a, b = min(len(x), int(SR * fin)), min(len(x), int(SR * fout))
+    if a:
+        x[:a] *= np.linspace(0, 1, a)
+    if b:
+        x[-b:] *= np.linspace(1, 0, b)
+    return x
+
+
+def _trim(x: np.ndarray, words: list[dict], thr: float = 0.012) -> tuple[np.ndarray, list[dict]]:
+    """Cut leading/trailing silence (keeping a few ms of breath) and shift word times."""
+    env = np.convolve(np.abs(x), np.ones(240) / 240, mode="same")
+    idx = np.where(env > thr)[0]
+    if len(idx) == 0:
+        return x, words
+    s = max(0, idx[0] - int(SR * 0.02))
+    e = min(len(x), idx[-1] + int(SR * 0.06))
+    off = s / SR
+    words = [{**w, "start": max(0.0, w["start"] - off), "end": max(0.0, w["end"] - off)} for w in words]
+    return x[s:e], words
+
+
+_rubberband: bool | None = None
+
+
+def _shift(x: np.ndarray, semitones: float, gain_db: float) -> np.ndarray:
+    """Pitch shift without changing length (formants preserved so it still sounds like the same man)."""
+    global _rubberband
+    if abs(semitones) < 0.05 and abs(gain_db) < 0.05:
+        return x
+    if _rubberband is None:
+        out = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+        _rubberband = " rubberband " in out
+        print(f"[tts] pitch engine: {'rubberband' if _rubberband else 'resample'}")
+    ratio = 2 ** (semitones / 12)
+    if _rubberband:
+        af = f"rubberband=pitch={ratio:.4f}:formant=preserved:pitchq=quality,volume={gain_db:.1f}dB"
+    else:
+        af = f"asetrate={int(SR * ratio)},aresample={SR},atempo={1 / ratio:.4f},volume={gain_db:.1f}dB"
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / "a.wav", Path(d) / "b.wav"
+        _write_wav(a, x)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(a), "-af", af, "-ar", str(SR), "-ac", "1", str(b)],
+                       check=True)
+        y = _read_wav(b)
+    if len(y) >= len(x):
+        return y[:len(x)]
+    return np.pad(y, (0, len(x) - len(y)))
+
+
+# ---------------------------------------------------------------- engines
 _kokoro = {}
-EMOTION_SPEED = {"calm": 1.0, "excited": 1.1, "funny": 1.06, "shocked": 1.05,
-                 "dramatic": 0.93, "mysterious": 0.92, "sad": 0.88}
-EMOTION_PAUSE = {"dramatic": 0.35, "sad": 0.3, "mysterious": 0.3, "shocked": 0.2}
 
 
-def _kokoro_speak(text: str, wav: Path, emotion: str = "calm") -> list[dict]:
+def _kokoro_raw(text: str, emotion: str) -> tuple[np.ndarray, list[dict]]:
     """Kokoro: free open-source neural voice with word timestamps (runs on the GitHub machine)."""
-    import numpy as np
     from kokoro import KPipeline
 
     voice = config.KOKORO_VOICE
@@ -96,73 +128,87 @@ def _kokoro_speak(text: str, wav: Path, emotion: str = "calm") -> list[dict]:
     if lang not in _kokoro:
         print(f"[tts] loading kokoro ({voice})")
         _kokoro[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
-    pipe = _kokoro[lang]
     speed = config.KOKORO_SPEED * EMOTION_SPEED.get(emotion, 1.0)
-    rate, pcm, words, t = 24000, [], [], 0.0
-    for res in pipe(text, voice=voice, speed=speed, split_pattern=r"\n+"):
+    pcm, words, t = [], [], 0.0
+    for res in _kokoro[lang](text, voice=voice, speed=speed, split_pattern=r"\n+"):
         audio = getattr(res, "audio", None)
         if audio is None:
             continue
         audio = audio.detach().cpu().numpy() if hasattr(audio, "detach") else np.asarray(audio)
-        dur = len(audio) / rate
-        toks = getattr(res, "tokens", None) or []
-        chunk_words = []
-        for tok in toks:
+        dur = len(audio) / SR
+        chunk = []
+        for tok in getattr(res, "tokens", None) or []:
             txt = (getattr(tok, "text", "") or "").strip()
-            st, en = getattr(tok, "start_ts", None), getattr(tok, "end_ts", None)
             if not txt:
                 continue
-            if chunk_words and re.fullmatch(r"[^\w]+", txt):  # punctuation joins previous word
-                chunk_words[-1]["word"] += txt
+            if chunk and re.fullmatch(r"[^\w]+", txt):  # punctuation joins the previous word
+                chunk[-1]["word"] += txt
                 continue
-            chunk_words.append({"word": txt, "start": st, "end": en})
-        if chunk_words and all(w["start"] is not None and w["end"] is not None for w in chunk_words):
-            for w in chunk_words:
-                words.append({"word": w["word"], "start": t + float(w["start"]), "end": t + float(w["end"])})
-        else:  # no timestamps: spread words over the audio by length
-            toks2 = (getattr(res, "graphemes", None) or text).split()
-            weights = [len(x) + 2 for x in toks2]
-            total, acc = sum(weights) or 1, 0.0
-            for x, wt in zip(toks2, weights):
-                st = t + dur * acc / total
-                acc += wt
-                words.append({"word": x, "start": st, "end": t + dur * acc / total})
-        pcm.append(audio)
+            chunk.append({"word": txt, "start": getattr(tok, "start_ts", None), "end": getattr(tok, "end_ts", None)})
+        if chunk and all(w["start"] is not None and w["end"] is not None for w in chunk):
+            words += [{"word": w["word"], "start": t + float(w["start"]), "end": t + float(w["end"])} for w in chunk]
+        else:
+            words += _spread((getattr(res, "graphemes", None) or text).split(), t, dur)
+        pcm.append(audio.astype(np.float32))
         t += dur
     if not pcm:
         raise RuntimeError("kokoro produced no audio")
-    pause = np.zeros(int(rate * (0.12 + EMOTION_PAUSE.get(emotion, 0))), dtype=pcm[0].dtype)
-    data = (np.clip(np.concatenate(pcm + [pause]), -1, 1) * 32767).astype("<i2").tobytes()
-    with wave.open(str(wav), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(rate)
-        wf.writeframes(data)
-    return words
+    return np.concatenate(pcm), words
 
 
+_piper_voice = None
+PIPER_DIR = Path(os.environ.get("PIPER_DIR", Path.home() / ".cache" / "piper-voices"))
+
+
+def _piper_raw(text: str, emotion: str) -> tuple[np.ndarray, list[dict]]:
+    global _piper_voice
+    from piper import PiperVoice, SynthesisConfig
+    from piper.download_voices import download_voice
+
+    if _piper_voice is None:
+        model = PIPER_DIR / f"{config.PIPER_VOICE}.onnx"
+        if not model.exists():
+            PIPER_DIR.mkdir(parents=True, exist_ok=True)
+            download_voice(config.PIPER_VOICE, PIPER_DIR)
+        _piper_voice = PiperVoice.load(str(model))
+    syn = SynthesisConfig(length_scale=config.PIPER_LENGTH_SCALE / EMOTION_SPEED.get(emotion, 1.0))
+    audio = np.concatenate([c.audio_float_array for c in _piper_voice.synthesize(text, syn)])
+    audio = _resample(audio, _piper_voice.config.sample_rate)
+    return audio, _spread(text.split(), 0.0, len(audio) / SR)
+
+
+def _offline_raw(text: str, emotion: str) -> tuple[np.ndarray, list[dict]]:
+    """No network: a quiet tone with fake timings, just to test the pipeline."""
+    toks = text.split()
+    dur = max(1.0, 0.3 * len(toks))
+    tt = np.arange(int(SR * dur)) / SR
+    audio = (0.05 * np.sin(2 * np.pi * 180 * tt)).astype(np.float32)
+    return audio, _spread(toks, 0.0, dur)
+
+
+def _spread(toks: list[str], t0: float, dur: float) -> list[dict]:
+    weights = [len(re.sub(r"\W", "", w)) + 2 for w in toks]
+    total, acc, out = sum(weights) or 1, 0.0, []
+    for w, wt in zip(toks, weights):
+        st = t0 + dur * acc / total
+        acc += wt
+        out.append({"word": w, "start": st, "end": t0 + dur * acc / total - 0.02})
+    return out
 
 
 _failed: set[str] = set()
 
 
-def _voice_scene(text: str, base: Path, emotion: str = "calm") -> tuple[Path, list[dict]]:
-    """Tries the configured engine, then falls back (kokoro -> piper; edge -> piper)."""
+def _speak(text: str, emotion: str, offline: bool) -> tuple[np.ndarray, list[dict]]:
+    if offline:
+        return _offline_raw(text, emotion)
     order = [config.VOICE_ENGINE] + [e for e in ("kokoro", "piper") if e != config.VOICE_ENGINE]
     last = None
     for eng in order:
-        if eng in _failed:
+        if eng in _failed or eng not in ("kokoro", "piper"):
             continue
         try:
-            if eng == "kokoro":
-                wav = base.with_suffix(".wav")
-                return wav, _kokoro_speak(text, wav, emotion)
-            if eng == "edge":
-                mp3 = base.with_suffix(".mp3")
-                return mp3, asyncio.run(asyncio.wait_for(_speak(text, mp3), timeout=60))
-            if eng == "piper":
-                wav = base.with_suffix(".wav")
-                return wav, _piper(text, wav)
+            return (_kokoro_raw if eng == "kokoro" else _piper_raw)(text, emotion)
         except Exception as e:  # noqa: BLE001
             last = e
             _failed.add(eng)
@@ -170,37 +216,80 @@ def _voice_scene(text: str, base: Path, emotion: str = "calm") -> tuple[Path, li
     raise RuntimeError(f"all voice engines failed: {last}")
 
 
-def _offline(text: str, wav: Path) -> list[dict]:
-    """No network: a quiet tone with fake timings, just to test the video pipeline."""
-    words = text.split()
-    dur = max(1.5, 0.33 * len(words))
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-                    f"sine=frequency=220:duration={dur}", "-af", "volume=0.05", str(wav)], check=True)
-    step = dur / len(words)
-    return [{"word": w, "start": i * step, "end": (i + 1) * step - 0.03} for i, w in enumerate(words)]
+# ---------------------------------------------------------------- main entry
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
-def narrate(scenes: list[dict], workdir: Path, offline: bool = False, gap: float = 0.05):
-    """Voices each scene separately, so scene cuts line up exactly with the narration.
-    Returns (audio_path, all_words, scene_durations)."""
-    parts, all_words, durations, t = [], [], [], 0.0
+def _group(scenes: list[dict]) -> list[list[int]]:
+    """Consecutive lines that form one sentence are spoken together (max 4 lines)."""
+    groups, cur = [], []
     for i, sc in enumerate(scenes):
-        if offline:
-            clip = workdir / f"voice_{i}.wav"
-            words = _offline(sc["narration"], clip)
+        cur.append(i)
+        if re.search(r"[.!?…]['\"”’)]*\s*$", sc["narration"].strip()) or len(cur) >= 4:
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    return groups
+
+
+def _split_points(scene_texts: list[str], words: list[dict], total: float) -> list[float]:
+    """Where to cut a take between scenes: in the gap before the first word of each next scene."""
+    targets, acc = [], 0
+    for txt in scene_texts[:-1]:
+        acc += len(_norm(txt))
+        targets.append(acc)
+    cuts, cum, wi = [], 0, 0
+    lens = [len(_norm(w["word"])) for w in words]
+    for tgt in targets:
+        while wi < len(words) and cum + lens[wi] <= tgt + 1:
+            cum += lens[wi]
+            wi += 1
+        if 0 < wi < len(words):
+            cuts.append((words[wi - 1]["end"] + words[wi]["start"]) / 2)
         else:
-            clip, words = _voice_scene(sc["narration"], workdir / f"voice_{i}", sc.get("emotion", "calm"))
-        d = duration(clip) + gap
-        all_words += [{**w, "start": w["start"] + t, "end": w["end"] + t} for w in words]
-        parts.append(clip)
-        durations.append(d)
-        t += d
+            cuts.append(total * tgt / max(1, targets[-1] if targets else 1))
+    return cuts
+
+
+def narrate(scenes: list[dict], workdir: Path, offline: bool = False):
+    """Returns (audio_path, all_words, scene_durations)."""
+    pieces, all_words, durations, t = [], [], [], 0.0
+    for g in _group(scenes):
+        texts = [scenes[i]["narration"].strip() for i in g]
+        lead = scenes[g[0]].get("emotion", "calm")
+        audio, words = _speak(" ".join(texts), lead, offline)
+        audio, words = _trim(audio, words)
+        total = len(audio) / SR
+        cuts = [0.0] + _split_points(texts, words, total) + [total]
+        for k, i in enumerate(g):
+            a, b = int(cuts[k] * SR), int(cuts[k + 1] * SR)
+            seg = audio[a:b]
+            emo = scenes[i].get("emotion", "calm")
+            pitch, gain = EMOTION_PITCH.get(emo, 0.0), EMOTION_GAIN.get(emo, 0.0)
+            if len(g) > 1:  # inside one sentence, glide between moods instead of jumping
+                pitch = 0.5 * (pitch + EMOTION_PITCH.get(lead, 0.0))
+                gain = 0.5 * (gain + EMOTION_GAIN.get(lead, 0.0))
+            seg = _shift(seg, pitch, gain)
+            last = k == len(g) - 1
+            seg = _fade(seg, fin=0.006 if k else 0.012, fout=0.03 if last else 0.006)
+            end = texts[k][-1:] if texts[k] else "."
+            if texts[k].endswith("..."):
+                end = "…"
+            pause = (END_PAUSE.get(end, 0.25) + MOOD_PAUSE.get(emo, 0.0)) if last else 0.0
+            seg_words = [w for w in words if cuts[k] - 0.01 <= w["start"] < cuts[k + 1]]
+            all_words += [{**w, "start": w["start"] - cuts[k] + t, "end": min(w["end"], cuts[k + 1]) - cuts[k] + t}
+                          for w in seg_words]
+            pieces += [seg, np.zeros(int(SR * pause), dtype=np.float32)]
+            d = (len(seg) / SR) + pause
+            durations.append(d)
+            t += d
+    raw = workdir / "voice_raw.wav"
+    _write_wav(raw, np.concatenate(pieces))
     out = workdir / "voice.wav"
-    inputs, filt = [], ""
-    for i, p in enumerate(parts):
-        inputs += ["-i", str(p)]
-        filt += f"[{i}:a]aresample=44100,apad=pad_dur={gap}[a{i}];"
-    filt += "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", filt,
-                    "-map", "[out]", "-ac", "2", str(out)], check=True)
+    # gentle clean-up: rumble filter, light compression, broadcast loudness for Shorts
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
+                    "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
+                    "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "44100", "-ac", "2", str(out)], check=True)
     return out, all_words, durations

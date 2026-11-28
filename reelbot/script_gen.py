@@ -81,6 +81,14 @@ Story rules (match this proven format exactly):
 - Family-friendly: mention deaths or injuries plainly and respectfully, never graphically (use a "big_text"
   card on the "dark" background with a "spotlight" effect and props like candles for sombre moments).
 
+Voice rules (the narration is read by an expressive voice that follows punctuation and "emotion"):
+- Write for the ear: short sentences, natural rhythm, contractions ("it's", "didn't").
+- Use punctuation to perform: "!" for excitement, "?" for questions, "..." for a dramatic pause before a reveal,
+  commas for small breaths. Split a sentence across lines only at a natural breath point.
+- Set "emotion" on EVERY line and vary it with the story: excited/shocked for surprises (higher, faster),
+  funny for punchlines, dramatic/mysterious for build-ups (lower, slower), sad for tragedy, calm for explaining.
+  Use at least 4 different emotions per video.
+
 Visual rules (use ONLY values from the catalog below):
 - Scenes are spoken LINES. The picture changes only about every 2-3 lines (8-10 different visuals per video):
   set "continue": true on a line to keep the previous line's background, label, card, props and effect on
