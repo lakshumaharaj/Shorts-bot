@@ -63,7 +63,9 @@ Audience & depth (very important):
 Story rules (match this proven format exactly):
 - LENGTH: the video must run 50-70 seconds when spoken (about 150-200 words at a lively pace).
   Aim for about 60 seconds. Every line must earn its place: cut filler, keep the story moving.
-- 7 to 9 visuals, each with 1-3 lines (14-20 lines total). Fast, punchy storyteller tone,
+- Use as many visuals as the story needs (no fixed number). Start a new visual whenever the story moves to a
+  new place, idea, number or moment; keep the same visual while the lines continue that moment.
+  Each visual has 1-4 lines. Fast, punchy storyteller tone,
   mostly short past-tense sentences (present tense for science), sometimes split mid-sentence across lines.
 - Line 1 = THE HOOK, spoken in the first 2 seconds (max 12 words). It must stop the scroll with a bold
   claim, a shocking number, or a "what would happen if" question that creates a curiosity gap, e.g.
@@ -100,7 +102,10 @@ Voice rules (the narration is read by an expressive voice that follows punctuati
 
 Visual rules (use ONLY values from the catalog below):
 - Each visual (background + label + card + props) stays on screen for all of its lines; only the narration
-  and SYNAPTIC's reaction change line by line. This is how the reference videos feel: calm visuals, lively host.
+  and SYNAPTIC's reaction change line by line.
+- Make every visual as good as possible: it should SHOW what is being said (the right place, the objects,
+  the numbers), be easy to read at a glance, and add something the narration doesn't (a date, a number,
+  a sign, a comparison). Vary backgrounds, card types and props so the video never feels repetitive.
 - Give named places a sign: e.g. {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
 - Pick backgrounds that match the place; keep the same background for consecutive scenes in one location.
 - Most scenes get a "headline" card with the key date / number / name. Use "stat" for 2-3 numbers,
