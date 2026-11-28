@@ -29,11 +29,11 @@ IMAGE_STYLE = env(
 
 # --- Voice ---
 # kokoro = free open-source neural voice (default), piper = lighter backup, edge = Microsoft (often blocked on GitHub)
-VOICE_ENGINE = env("VOICE_ENGINE", "kokoro")
+VOICE_ENGINE = env("VOICE_ENGINE", "gemini")
 KOKORO_VOICE = env("KOKORO_VOICE", "am_fenrir")
 KOKORO_SPEED = float(env("KOKORO_SPEED", "1.1"))
 PITCH_SHIFT = env("PITCH_SHIFT", "0") == "1"
-GEMINI_VOICE = env("GEMINI_VOICE", "Puck")  # used when VOICE_ENGINE=gemini
+GEMINI_VOICE = env("GEMINI_VOICE", "Charon")  # used when VOICE_ENGINE=gemini
 TTS_VOICE = env("TTS_VOICE", "en-US-AndrewMultilingualNeural")
 TTS_RATE = env("TTS_RATE", "+8%")
 # Backup voice that runs inside the bot (https://rhasspy.github.io/piper-samples/)
