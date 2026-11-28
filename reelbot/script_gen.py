@@ -62,11 +62,48 @@ class ScriptError(RuntimeError):
     pass
 
 
+_SKIP = ("lite", "image", "tts", "live", "audio", "embedding", "thinking-exp", "learnlm", "gemma")
+
+
+def _version_key(name: str):
+    nums = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", name.split("-flash")[0])] or [0.0]
+    return (nums[0], "preview" not in name and "exp" not in name, name)
+
+
+def _discover_models() -> list[str]:
+    """Ask Google which models this key can use; newest 'flash' first (free tier friendly)."""
+    try:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                         headers={"x-goog-api-key": config.GEMINI_API_KEY}, timeout=60)
+        r.raise_for_status()
+        models = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+                  if "generateContent" in m.get("supportedGenerationMethods", [])]
+    except Exception as e:  # noqa: BLE001
+        print(f"[script] couldn't list models: {e}")
+        return []
+    flash = [m for m in models if "flash" in m and not any(s in m for s in _SKIP)]
+    flash.sort(key=_version_key, reverse=True)
+    lite = sorted((m for m in models if "flash-lite" in m), key=_version_key, reverse=True)
+    print(f"[script] available flash models: {flash[:5]}")
+    return flash + lite
+
+
+_models_cache: list[str] | None = None
+
+
+def _models() -> list[str]:
+    global _models_cache
+    if _models_cache is None:
+        found = _discover_models()
+        _models_cache = list(dict.fromkeys(found + config.GEMINI_MODELS))
+    return _models_cache
+
+
 def _gemini(prompt: str, temperature: float) -> dict:
     if not config.GEMINI_API_KEY:
         raise ScriptError("GEMINI_API_KEY is not set (get a free key at aistudio.google.com).")
     last_err = None
-    for model in config.GEMINI_MODELS:
+    for model in _models()[:6]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -80,8 +117,16 @@ def _gemini(prompt: str, temperature: float) -> dict:
                 last_err = e
                 time.sleep(5 * (attempt + 1))
                 continue
-            if r.status_code == 404:  # model retired -> try the next one
-                last_err = ScriptError(f"{model}: not found")
+            if r.status_code in (403, 404) or (r.status_code == 400 and "not supported" in r.text):
+                # model retired / not on free tier -> try the next one
+                last_err = ScriptError(f"{model}: HTTP {r.status_code} {r.text[:200]}")
+                print(f"[script] skipping {last_err}")
+                break
+            if r.status_code == 400 and "API key" in r.text:
+                raise ScriptError(f"Gemini rejected the API key: {r.text[:300]}")
+            if r.status_code == 429 and "limit: 0" in r.text:  # not available on free tier
+                last_err = ScriptError(f"{model}: no free quota")
+                print(f"[script] skipping {last_err}")
                 break
             if r.status_code in (429, 500, 502, 503, 504):
                 last_err = ScriptError(f"{model}: HTTP {r.status_code} {r.text[:200]}")
