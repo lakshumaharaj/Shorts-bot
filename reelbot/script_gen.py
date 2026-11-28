@@ -11,7 +11,7 @@ from .spec import normalize_script, prompt_catalog
 
 SCHEMA_HINT = """Return ONLY JSON in this exact shape:
 {
-  "title": "YouTube title, max 70 chars, curiosity-driven, no clickbait lies",
+  "title": "YouTube Shorts title, 40-65 chars, curiosity gap + the key subject, true (no clickbait lies), e.g. 'Australia Lost a War to Emus' or 'What Happens If You Never Sleep?'",
   "topic": "short topic label",
   "category": "the category you used",
   "costume": "one costume from the list that fits the topic (or none)",
@@ -31,7 +31,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
       "highlight": ["1-2 key words from the narration to colour yellow"]
     }
   ],
-  "description": "2-3 sentence YouTube description explaining the facts",
+  "description": "2-3 sentences: the hook as a question, then the key facts in plain words",
   "tags": ["8-12 lowercase tags"],
   "claims": ["each factual claim made in the narration, one per item"]
 }
@@ -59,9 +59,15 @@ Audience & depth (very important):
 Story rules (match this proven format exactly):
 - 14 to 22 lines (scenes), total narration 130-160 words (about 50-55 seconds). Fast, punchy storyteller tone,
   mostly short past-tense sentences (present tense for science), often split mid-sentence across scenes.
-- Scene 1 = the hook. For a real event: label = "PLACE, YEAR", headline card = the exact date, subtitle = place
-  (e.g. label "LONDON, 1814", title "17 OCTOBER 1814", subtitle "London"), narration sets the scene.
-  For a science topic: label = the topic, headline = the key question or a striking number.
+- Line 1 = THE HOOK, spoken in the first 2 seconds (max 12 words). It must stop the scroll with a bold
+  claim, a shocking number, or a "what would happen if" question that creates a curiosity gap, e.g.
+  "In 1814, London was hit by a tidal wave... of beer." / "Australia once lost a war. To birds."
+  Never open with "Did you know", "Today we", "Hey guys" or slow background.
+  Visual for line 1: label = "PLACE, YEAR" (or the topic), headline card = the exact date or the striking
+  number, subtitle = place or short detail; SYNAPTIC looks shocked or excited, with a popup if it fits.
+- Keep viewers watching: open a question early and only answer it near the end ("but that's not the
+  weirdest part..."), escalate every 2-3 lines, and add a "wait, what?" turn around the middle.
+- The final line should land a twist and, if possible, link back to the hook so the video loops nicely.
 - Then build the story step by step with section labels like "THE BREWERY", "THE PROBLEM", "THE BURST",
   "THE ARMY", "BATTLE", "THE RESULT", "THE QUOTE", "FACT CHECK". Each headline card carries a concrete
   fact: a date, a number with unit ("1,000,000+ PINTS"), a name, or a punchy phrase ("IT DID NOT GO WELL").
