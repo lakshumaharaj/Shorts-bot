@@ -5,7 +5,7 @@ Six times a day (every 4 hours), GitHub's servers wake this bot up. Each run:
 1. **Picks a topic** from a rotating mix (history, body, space, animals, physics…) and avoids anything already in `data/history.json`.
 2. **Writes a 45–55 second script** with Google Gemini (free tier) and plans every scene: background, props, info cards, pop-up words, and how Synaptic reacts.
 3. **Fact-checks it** with a second Gemini pass, which fixes or rejects inaccurate claims.
-4. **Records the voice** with Kokoro, a free open-source neural voice running on GitHub's machine, with pacing changed per scene emotion.
+4. **Records the voice** with Gemini's free text-to-speech (voice **Charon**), directed to act every line's emotion, then tightens pauses, removes background noise and sets YouTube loudness. If Gemini's free voice quota is used up, it falls back to Kokoro (free, open-source) so posting never stops.
 5. **Animates it in flat 2D**: Synaptic (yellow hoodie, glasses, name tag) with 13 expressions, 15 poses and 17 costumes, plus 23 backgrounds, 50+ props (and any emoji), headline/stat/quote cards, pop-up words, effects (flood, rain, snow, explosions…) and word-by-word captions.
 6. **Uploads it to YouTube Shorts**, marked as AI-generated (altered/synthetic content).
 
@@ -62,7 +62,9 @@ From then on it runs by itself 6 times a day at **06:07, 10:07, 14:07, 18:07, 22
 ## Customising (GitHub → Settings → Secrets and variables → Actions → Variables)
 | Variable | Default | What it does |
 |---|---|---|
-| `YT_PRIVACY` | `public` | `public`, `unlisted` or `private` |
+| `YT_PRIVACY` | `private` | `public`, `unlisted` or `private` (missing/invalid = private) |
+| `GEMINI_VOICE` | `Charon` | Gemini voice (e.g. `Orus`, `Algenib`, `Sadaltager`) |
+| `VOICE_ENGINE` | `gemini` | `gemini` or `kokoro` |
 | `KOKORO_VOICE` | `am_fenrir` | Kokoro voice, e.g. `am_puck`, `am_fenrir`, `bm_george` (run the workflow with mode `voice_samples` to hear them) |
 
 To change the topics, edit `CATEGORIES` in `reelbot/config.py`. 

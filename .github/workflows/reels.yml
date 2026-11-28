@@ -79,12 +79,14 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_fenrir' }}
           VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'gemini' }}
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Charon' }}
+          EVENT: ${{ github.event_name }}
+          DO_UPLOAD: ${{ inputs.upload }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; then
             python -m reelbot.main --no-upload
           else
             python -m reelbot.main
@@ -124,8 +126,10 @@ jobs:
           mkdir -p /tmp/demo && cp output/*.mp4 output/voice-samples/*.mp3 /tmp/demo/ 2>/dev/null || true
           cp output/*/script.json /tmp/demo/ 2>/dev/null || true
           cd /tmp/demo && git init -q -b demos && git add -A
-          git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -qm "demo ${{ github.run_id }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" demos
+          git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -qm "demo $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" demos
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Save history
         if: success() && (github.event_name == 'schedule' || inputs.mode == 'reel')

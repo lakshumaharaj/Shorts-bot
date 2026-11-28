@@ -29,7 +29,7 @@ EMOTION_PITCH = {"calm": 0.0, "excited": 1.5, "funny": 1.0, "shocked": 2.0,
                  "dramatic": -1.2, "mysterious": -1.5, "sad": -2.0}   # semitones
 EMOTION_GAIN = {"calm": 0.0, "excited": 1.5, "funny": 0.8, "shocked": 2.0,
                 "dramatic": 0.5, "mysterious": -1.5, "sad": -2.0}     # dB
-END_PAUSE = {".": 0.30, "!": 0.28, "?": 0.38, "…": 0.55, ",": 0.12, ":": 0.2, ";": 0.2}
+END_PAUSE = {".": 0.28, "!": 0.26, "?": 0.34, "…": 0.42, ",": 0.12, ":": 0.2, ";": 0.2}
 MOOD_PAUSE = {"dramatic": 0.18, "sad": 0.18, "mysterious": 0.2, "shocked": 0.1}
 
 
@@ -259,9 +259,32 @@ def _finish(pieces: list[np.ndarray], workdir: Path) -> Path:
     out = workdir / "voice.wav"
     # gentle clean-up: rumble filter, light compression, broadcast loudness for Shorts
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
-                    "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
+                    "highpass=f=70,afftdn=nr=10:nf=-50:tn=1,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
                     "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "44100", "-ac", "2", str(out)], check=True)
     return out
+
+
+def _cap_pauses(x: np.ndarray, max_gap: float = 0.42, keep: float = 0.36, thr_db: float = -42) -> np.ndarray:
+    """Shortens any silence longer than max_gap to `keep` seconds (Shorts need tight pacing)."""
+    fr = int(SR * 0.01)
+    n = len(x) // fr
+    if n == 0:
+        return x
+    rms = np.sqrt((x[: n * fr].reshape(n, fr) ** 2).mean(axis=1))
+    silent = 20 * np.log10(rms + 1e-9) < thr_db
+    out, i = [], 0
+    while i < n:
+        j = i
+        while j < n and silent[j] == silent[i]:
+            j += 1
+        seg = x[i * fr: j * fr]
+        if silent[i] and (j - i) * 0.01 > max_gap:
+            k = int(SR * keep / 2)
+            seg = np.concatenate([seg[:k], seg[-k:]])
+        out.append(seg)
+        i = j
+    out.append(x[n * fr:])
+    return np.concatenate(out)
 
 
 def _narrate_gemini(scenes: list[dict], workdir: Path):
@@ -272,6 +295,9 @@ def _narrate_gemini(scenes: list[dict], workdir: Path):
     audio, rate = gemini_tts.speak(gemini_tts.tagged_script([(t, sc.get("emotion", "calm")) for t, sc in zip(texts, scenes)]))
     audio = _resample(audio, rate)
     audio, _ = _trim(audio, [])
+    before = len(audio) / SR
+    audio = _cap_pauses(audio)
+    print(f"[tts] tightened pauses: {before:.1f}s -> {len(audio) / SR:.1f}s")
     a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / SR)), np.arange(len(audio)), audio)
     heard = align.words(a16.astype(np.float32))
     n_script = sum(len(t.split()) for t in texts)

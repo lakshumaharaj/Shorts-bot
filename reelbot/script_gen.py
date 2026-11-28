@@ -15,20 +15,24 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
   "topic": "short topic label",
   "category": "the category you used",
   "costume": "one costume from the list that fits the topic (or none)",
-  "scenes": [
+  "hooks_considered": ["3 different hook lines you considered; line 1 below must be the strongest"],
+  "visuals": [
     {
-      "continue": false,
-      "narration": "1 short spoken sentence or half-sentence (4-16 words)",
-      "emotion": "voice delivery for this line",
       "background": "one background from the list",
       "mood": "day | dusk | night",
       "label": "2-3 word section tag, e.g. THE PROBLEM",
       "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
       "props": [{"name": "library prop or ONE emoji", "slot": "back_right", "count": 1, "anim": "pop", "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
-      "character": {"expression": "...", "pose": "...", "position": "center"},
-      "popup": {"text": "1-3 WORDS", "color": "red"},
       "effect": null,
-      "highlight": ["1-2 key words from the narration to colour yellow"]
+      "lines": [
+        {
+          "narration": "1 short spoken sentence or half-sentence (4-14 words)",
+          "emotion": "voice delivery for this line",
+          "character": {"expression": "...", "pose": "...", "position": "center"},
+          "popup": {"text": "1-3 WORDS", "color": "red"},
+          "highlight": ["1-2 key words from this line to colour yellow"]
+        }
+      ]
     }
   ],
   "description": "2-3 sentences: the hook as a question, then the key facts in plain words",
@@ -57,12 +61,16 @@ Audience & depth (very important):
 - Not childish either: no baby talk, no talking down. Interesting, a bit witty, and confident.
 
 Story rules (match this proven format exactly):
-- 14 to 22 lines (scenes), total narration 130-160 words (about 50-55 seconds). Fast, punchy storyteller tone,
-  mostly short past-tense sentences (present tense for science), often split mid-sentence across scenes.
+- HARD LIMIT: total narration 120-150 words (about 45-50 seconds). Count them. Never more than 150.
+- 7 to 9 visuals, each with 1-3 lines (14-20 lines total). Fast, punchy storyteller tone,
+  mostly short past-tense sentences (present tense for science), sometimes split mid-sentence across lines.
 - Line 1 = THE HOOK, spoken in the first 2 seconds (max 12 words). It must stop the scroll with a bold
   claim, a shocking number, or a "what would happen if" question that creates a curiosity gap, e.g.
   "In 1814, London was hit by a tidal wave... of beer." / "Australia once lost a war. To birds."
-  Never open with "Did you know", "Today we", "Hey guys" or slow background.
+  Never open with "Did you know", "Today we", "Hey guys", "Have you ever", "X can actually...", or slow background.
+  Weak: "Walking through a doorway can actually disrupt your short-term memory."
+  Strong: "Walking through a door makes your brain delete things. On purpose."
+  Write 3 different hooks in "hooks_considered" and use the most surprising, most concrete one as line 1.
   Visual for line 1: label = "PLACE, YEAR" (or the topic), headline card = the exact date or the striking
   number, subtitle = place or short detail; SYNAPTIC looks shocked or excited, with a popup if it fits.
 - Keep viewers watching: open a question early and only answer it near the end ("but that's not the
@@ -87,12 +95,11 @@ Voice rules (the narration is read by an expressive voice that follows punctuati
   commas for small breaths. Split a sentence across lines only at a natural breath point.
 - Set "emotion" on EVERY line and vary it with the story: excited/shocked for surprises (higher, faster),
   funny for punchlines, dramatic/mysterious for build-ups (lower, slower), sad for tragedy, calm for explaining.
-  Use at least 4 different emotions per video.
+  Use at least 4 different emotions per video, and "calm" on at most 1 in 4 lines.
 
 Visual rules (use ONLY values from the catalog below):
-- Scenes are spoken LINES. The picture changes only about every 2-3 lines (8-10 different visuals per video):
-  set "continue": true on a line to keep the previous line's background, label, card, props and effect on
-  screen (you may then omit those fields) and only change the narration and SYNAPTIC's reaction.
+- Each visual (background + label + card + props) stays on screen for all of its lines; only the narration
+  and SYNAPTIC's reaction change line by line. This is how the reference videos feel: calm visuals, lively host.
 - Give named places a sign: e.g. {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
 - Pick backgrounds that match the place; keep the same background for consecutive scenes in one location.
 - Most scenes get a "headline" card with the key date / number / name. Use "stat" for 2-3 numbers,
@@ -104,7 +111,8 @@ Visual rules (use ONLY values from the catalog below):
 - SYNAPTIC reacts to every line: vary expression AND pose a lot (use at least 6 different expressions
   and 6 different poses across the video). Shocked/scared for surprises, laugh/smug for funny bits,
   sad/worried for tragedy, thinking/confused for mysteries, notepad/present/point when explaining.
-- Popups: big 1-3 word reactions on the most surprising 3-5 scenes ("WAIT, WHAT?!", "JAMMED", "BOOM", "NOPE").
+- Popups: big 1-3 word reactions on the most surprising 3-5 lines. Popups and cards must be TRUE too:
+  never put a number or claim in a popup/card that the narration and sources don't support ("WAIT, WHAT?!", "JAMMED", "BOOM", "NOPE").
 - Effects only when they fit (flood for floods, rain, snow, explosion, fire_glow, spotlight, sparkles, shake).
 - Use position "left"/"right" when big props share the scene; "hidden" only if a card must fill the screen.
 
@@ -116,7 +124,9 @@ Catalog:
 CHECK_PROMPT = """You are a strict fact-checker. Review this short-video script's narration.
 For each claim decide if it is accurate and well established.
 
-Narration by scene index:
+Title: {title}
+
+Narration by scene index (with the on-screen card and popup text for that scene):
 {narration}
 
 Claims listed by the writer:
@@ -127,9 +137,12 @@ Return ONLY JSON:
   "verdicts": [{{"claim": "...", "ok": true, "note": "why / correction"}}],
   "pass": true,
   "fixes": [{{"scene": 0, "narration": "corrected sentence(s), same length and style"}}],
-  "card_fixes": [{{"scene": 0, "title": "corrected card title if its number/date was wrong"}}]
+  "card_fixes": [{{"scene": 0, "title": "corrected card title if its number/date was wrong"}}],
+  "popup_fixes": [{{"scene": 0, "text": "corrected popup (1-3 words) or empty string to remove it"}}],
+  "title_fix": "corrected title, or empty string if it is fine"
 }}
-Only include fixes for scenes that contain an inaccurate or exaggerated statement.
+Check narration, card text, popups AND the title. Only include fixes for inaccurate or exaggerated items
+(e.g. a made-up multiplier like "3X FASTER" that the research doesn't state).
 Set "pass" to false only if the core premise of the video is false or misleading."""
 
 
@@ -241,8 +254,16 @@ def write_script(previous_titles: list[str], category: str | None = None) -> dic
     for attempt in range(3):
         draft = _validate(_gemini(WRITER_PROMPT.format(
             category=category, previous=previous, catalog=prompt_catalog(), schema=SCHEMA_HINT), 1.0))
-        narration = "\n".join(f"{i}: {sc['narration']}" for i, sc in enumerate(draft["scenes"]))
-        review = _gemini(CHECK_PROMPT.format(narration=narration,
+        n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
+        if n_words > 165 and attempt < 2:
+            print(f"[script] draft {attempt + 1} too long ({n_words} words), rewriting")
+            continue
+        def _screen(sc):
+            bits = [sc["card"].get("title") or sc["card"].get("text") or "", (sc.get("popup") or {}).get("text", "")]
+            items = " / ".join(f"{i['label']}: {i['value']}" for i in sc["card"].get("items", []))
+            return " | ".join(b for b in bits + [items] if b)
+        narration = "\n".join(f"{i}: {sc['narration']}   [on screen: {_screen(sc)}]" for i, sc in enumerate(draft["scenes"]))
+        review = _gemini(CHECK_PROMPT.format(title=draft["title"], narration=narration,
                                              claims=json.dumps(draft.get("claims", []), ensure_ascii=False)), 0.1)
         if not review.get("pass", False):
             print(f"[script] fact-check rejected draft {attempt + 1}: {draft['title']}")
@@ -263,7 +284,19 @@ def write_script(previous_titles: list[str], category: str | None = None) -> dic
                     card["title"] = str(fx["title"]).upper()[:40]
             except (KeyError, ValueError, TypeError, IndexError):
                 pass
+        for fx in review.get("popup_fixes") or []:
+            try:
+                i = int(fx["scene"])
+                txt = str(fx.get("text") or "").strip()[:24]
+                draft["scenes"][i]["popup"] = {**(draft["scenes"][i].get("popup") or {}), "text": txt} if txt else None
+                print(f"[script] popup-fix scene {i}: {txt or '(removed)'}")
+            except (KeyError, ValueError, TypeError, IndexError):
+                pass
+        if str(review.get("title_fix") or "").strip():
+            draft["title"] = str(review["title_fix"]).strip()[:90]
+            print(f"[script] title-fix: {draft['title']}")
         draft["category"] = category
         draft["fact_check"] = review.get("verdicts", [])
+        print(f"[script] hook: {draft['scenes'][0]['narration']} | {n_words} words")
         return draft
     raise ScriptError("Three drafts in a row failed fact-checking; skipping this run.")

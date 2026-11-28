@@ -149,7 +149,24 @@ def normalize_scene(s: dict, idx: int) -> dict:
 VISUAL_KEYS = ("background", "mood", "label", "card", "props", "effect")
 
 
+def _flatten_visuals(visuals: list) -> list[dict]:
+    """visuals[{background, card, ..., lines:[{narration, emotion, character, popup}]}] -> one scene per line."""
+    out = []
+    for v in visuals:
+        if not isinstance(v, dict):
+            continue
+        lines = [ln for ln in (v.get("lines") or []) if isinstance(ln, dict)] or [{"narration": v.get("narration", "")}]
+        for k, ln in enumerate(lines):
+            sc = {key: v.get(key) for key in VISUAL_KEYS}
+            sc.update({key: ln.get(key) for key in ("narration", "emotion", "character", "popup", "highlight")})
+            sc["continue"] = k > 0
+            out.append(sc)
+    return out
+
+
 def normalize_script(script: dict) -> dict:
+    if script.get("visuals"):
+        script["scenes"] = _flatten_visuals(script["visuals"])
     raw = [s for s in (script.get("scenes") or []) if isinstance(s, dict)]
     scenes = []
     for i, s in enumerate(raw):

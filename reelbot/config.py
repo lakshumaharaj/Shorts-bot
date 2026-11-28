@@ -44,7 +44,9 @@ PIPER_LENGTH_SCALE = float(env("PIPER_LENGTH_SCALE", "0.9"))  # <1 = faster spee
 YT_CLIENT_ID = env("YT_CLIENT_ID")
 YT_CLIENT_SECRET = env("YT_CLIENT_SECRET")
 YT_REFRESH_TOKEN = env("YT_REFRESH_TOKEN")
-YT_PRIVACY = env("YT_PRIVACY", "public")  # public | unlisted | private
+YT_PRIVACY = env("YT_PRIVACY", "private").lower()  # public | unlisted | private
+if YT_PRIVACY not in ("public", "unlisted", "private"):
+    YT_PRIVACY = "private"  # safe default: never publish by accident
 YT_CATEGORY_ID = env("YT_CATEGORY_ID", "27")  # 27 = Education
 
 # --- Video ---
