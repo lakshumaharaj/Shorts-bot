@@ -88,7 +88,7 @@
     } else if (type === "pair") {
       card.className = "pair";
       card.innerHTML = `<div class="ptitle">${esc(c.title || "")}</div><div class="prow"><div class="pcell">${esc(c.left)}</div><div class="pvs">VS</div><div class="pcell">${esc(c.right)}</div></div>`;
-      card.querySelectorAll(".pcell").forEach((e) => fitText(e, 400, 200, 64, 30));
+      card.querySelectorAll(".pcell").forEach((e) => fitText(e, 360, 200, 60, 28));
       if (!c.title) card.querySelector(".ptitle").remove();
     }
   }
@@ -250,7 +250,8 @@
       pop.textContent = s.popup.text.toUpperCase();
       pop.className = "popup " + (s.popup.color || "red");
       const side = s.popup.position || (charX != null && charX > 540 ? "left" : charX != null && charX < 540 ? "right" : "center");
-      pop.style.left = side === "left" ? "28%" : side === "right" ? "72%" : "50%";
+      pop.style.left = side === "left" ? "30%" : side === "right" ? "70%" : "50%";
+      pop.style.top = (side === "center" ? 640 : 1020) + "px";
       pop.style.transform = `translate(-50%,-50%) rotate(${s.popup.rotate ?? -7}deg) scale(${(pl < 0.3 ? easeOutBack(pl / 0.3) * 1.1 : 1).toFixed(3)})`;
     } else pop.style.display = "none";
 
