@@ -9,7 +9,7 @@ LINES = [("In 1932, Australia sent its army to fight... birds.", "excited"),
          ("The soldiers had machine guns. Ten thousand bullets.", "dramatic"),
          ("And the emus? They won.", "funny")]
 TEXT = " ".join(t for t, _ in LINES)
-GEMINI_VOICES = ["Puck", "Fenrir", "Charon", "Orus", "Algenib", "Sadaltager"]
+GEMINI_VOICES = ["Puck", "Fenrir", "Charon", "Orus", "Algenib", "Sadaltager", "Zubenelgenubi", "Iapetus"]
 
 
 def _mp3(audio, sr, name, out):
@@ -26,8 +26,12 @@ def main() -> None:
     for v in GEMINI_VOICES:
         try:
             audio, sr = gemini_tts.speak(gemini_tts.tagged_script(LINES), voice=v)
+            from . import align
+            a16 = tts._resample(audio, sr)
+            a16 = tts.np.interp(tts.np.linspace(0, len(a16) - 1, int(len(a16) * 16000 / tts.SR)), tts.np.arange(len(a16)), a16)
+            heard = " ".join(w["word"] for w in align.words(a16.astype(tts.np.float32)))
+            print(f"[samples] gemini {v} said: {heard[:300]}")
             _mp3(audio, sr, f"gemini-{v}", out)
-            print(f"[samples] gemini {v} ok")
         except Exception as e:  # noqa: BLE001
             print(f"[samples] gemini {v} failed: {str(e)[:300]}")
     for v in ["am_fenrir", "am_puck"]:

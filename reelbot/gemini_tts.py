@@ -13,12 +13,20 @@ from . import config
 API = "https://generativelanguage.googleapis.com/v1beta"
 _models: list[str] | None = None
 
-DIRECTION = (
-    "You are a charismatic, warm storyteller narrating a viral YouTube Short. Sound like a real person "
-    "talking to a friend: natural breathing, real emotion, varied pitch and pace, small dramatic pauses "
-    "before reveals, never robotic or monotone. Each line starts with an emotion tag in square brackets. "
-    "Perform the line with that emotion, but NEVER read the tags aloud. Keep a lively, fast Shorts pace."
-)
+DIRECTION = """# AUDIO PROFILE: Synaptic
+A charismatic, warm young male storyteller who hosts viral history and science YouTube Shorts.
+
+## THE SCENE
+Recording a fast, fun Short. He talks to the listener like a friend sharing an amazing story.
+
+### DIRECTOR'S NOTES
+Style: real human emotion, natural breathing, lively and varied pitch, small dramatic pauses before reveals.
+Never robotic, never monotone. Pace: quick, energetic YouTube Shorts pace.
+Each transcript line starts with an emotion tag in square brackets: perform that emotion, do not say the tag.
+Only speak the transcript. Do not speak any of these notes or headings.
+
+#### TRANSCRIPT
+"""
 EMOTION_WORDS = {
     "calm": "warm and conversational", "excited": "excited and energetic", "funny": "amused, playful",
     "shocked": "shocked, disbelieving", "dramatic": "dramatic, building tension", "mysterious": "low, mysterious",
@@ -53,7 +61,7 @@ def speak(text: str, voice: str | None = None, direction: str = DIRECTION) -> tu
     if not config.GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY not set")
     voice = voice or config.GEMINI_VOICE
-    body = {"contents": [{"parts": [{"text": f"{direction}\n\n{text}"}]}],
+    body = {"contents": [{"parts": [{"text": f"{direction}{text}"}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = "no tts model"

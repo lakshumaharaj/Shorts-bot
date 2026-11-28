@@ -274,8 +274,9 @@ def _narrate_gemini(scenes: list[dict], workdir: Path):
     audio, _ = _trim(audio, [])
     a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / SR)), np.arange(len(audio)), audio)
     heard = align.words(a16.astype(np.float32))
-    if len(heard) < 0.6 * sum(len(t.split()) for t in texts):
-        raise RuntimeError(f"alignment too weak ({len(heard)} words heard)")
+    n_script = sum(len(t.split()) for t in texts)
+    if not (0.6 * n_script <= len(heard) <= 1.35 * n_script):
+        raise RuntimeError(f"voice didn't match the script ({len(heard)} words heard vs {n_script} written)")
     total = len(audio) / SR
     cuts = [0.0] + _split_points(texts, heard, total) + [total + 0.45]
     audio = np.concatenate([audio, np.zeros(int(SR * 0.45), dtype=np.float32)])

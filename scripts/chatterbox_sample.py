@@ -3,8 +3,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import perth
 import torchaudio as ta
-from chatterbox.tts import ChatterboxTTS
+
+if getattr(perth, "PerthImplicitWatermarker", None) is None:  # optional native add-on missing on CI
+    perth.PerthImplicitWatermarker = perth.DummyWatermarker
+from chatterbox.tts import ChatterboxTTS  # noqa: E402
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else "output/voice-samples")
 out.mkdir(parents=True, exist_ok=True)
