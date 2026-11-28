@@ -81,6 +81,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
           KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_fenrir' }}
+          VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'kokoro' }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Puck' }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             python -m reelbot.main --no-upload
@@ -92,7 +94,17 @@ jobs:
         if: inputs.mode == 'voice_samples'
         env:
           PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m reelbot.voice_samples
+
+      - name: Make Chatterbox samples (separate environment)
+        if: inputs.mode == 'voice_samples'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          python -m venv /tmp/cb
+          /tmp/cb/bin/pip install -q chatterbox-tts
+          /tmp/cb/bin/python scripts/chatterbox_sample.py output/voice-samples
 
       - name: Keep the video for 7 days (download from the run page)
         if: always()

@@ -1,0 +1,79 @@
+"""Gemini text-to-speech: very human, follows acting directions. Uses the same free GEMINI_API_KEY
+(if Google gives this key TTS quota). The whole script is read in ONE request so it sounds like one
+continuous, natural performance."""
+import base64
+import re
+import time
+
+import numpy as np
+import requests
+
+from . import config
+
+API = "https://generativelanguage.googleapis.com/v1beta"
+_models: list[str] | None = None
+
+DIRECTION = (
+    "You are a charismatic, warm storyteller narrating a viral YouTube Short. Sound like a real person "
+    "talking to a friend: natural breathing, real emotion, varied pitch and pace, small dramatic pauses "
+    "before reveals, never robotic or monotone. Each line starts with an emotion tag in square brackets. "
+    "Perform the line with that emotion, but NEVER read the tags aloud. Keep a lively, fast Shorts pace."
+)
+EMOTION_WORDS = {
+    "calm": "warm and conversational", "excited": "excited and energetic", "funny": "amused, playful",
+    "shocked": "shocked, disbelieving", "dramatic": "dramatic, building tension", "mysterious": "low, mysterious",
+    "sad": "softly, with sadness",
+}
+
+
+def _hdr():
+    return {"x-goog-api-key": config.GEMINI_API_KEY}
+
+
+def models() -> list[str]:
+    global _models
+    if _models is None:
+        r = requests.get(f"{API}/models?pageSize=200", headers=_hdr(), timeout=60)
+        r.raise_for_status()
+        found = [m["name"].removeprefix("models/") for m in r.json().get("models", [])
+                 if "tts" in m["name"] and "generateContent" in m.get("supportedGenerationMethods", [])]
+        ver = lambda n: float((re.findall(r"\d+(?:\.\d+)?", n) or ["0"])[0])  # noqa: E731
+        # prefer flash (bigger free quota), newest first
+        _models = sorted(found, key=lambda n: ("flash" not in n, -ver(n)))
+        print(f"[gemini-tts] models: {_models}")
+    return _models
+
+
+def tagged_script(lines: list[tuple[str, str]]) -> str:
+    return "\n".join(f"[{EMOTION_WORDS.get(e, e)}] {t}" for t, e in lines)
+
+
+def speak(text: str, voice: str | None = None, direction: str = DIRECTION) -> tuple[np.ndarray, int]:
+    """Returns (float32 mono audio, sample_rate)."""
+    if not config.GEMINI_API_KEY:
+        raise RuntimeError("GEMINI_API_KEY not set")
+    voice = voice or config.GEMINI_VOICE
+    body = {"contents": [{"parts": [{"text": f"{direction}\n\n{text}"}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    last = "no tts model"
+    for model in models()[:4]:
+        for attempt in range(3):
+            r = requests.post(f"{API}/models/{model}:generateContent", json=body, headers=_hdr(), timeout=240)
+            if r.status_code == 200:
+                try:
+                    part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
+                except (KeyError, IndexError) as e:
+                    last = f"{model}: bad response {e}"
+                    break
+                rate = int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [None, 24000])[1])
+                pcm = np.frombuffer(base64.b64decode(part["data"]), dtype="<i2").astype(np.float32) / 32768
+                print(f"[gemini-tts] {model} / {voice}: {len(pcm) / rate:.1f}s")
+                return pcm, rate
+            last = f"{model}: HTTP {r.status_code} {r.text[:200]}"
+            if r.status_code == 429 and "limit: 0" not in r.text and attempt < 2:
+                time.sleep(25 * (attempt + 1))
+                continue
+            break
+        print(f"[gemini-tts] {last}")
+    raise RuntimeError(last)

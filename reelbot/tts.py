@@ -202,7 +202,7 @@ _failed: set[str] = set()
 def _speak(text: str, emotion: str, offline: bool) -> tuple[np.ndarray, list[dict]]:
     if offline:
         return _offline_raw(text, emotion)
-    order = [config.VOICE_ENGINE] + [e for e in ("kokoro", "piper") if e != config.VOICE_ENGINE]
+    order = ["kokoro", "piper"]
     last = None
     for eng in order:
         if eng in _failed or eng not in ("kokoro", "piper"):
@@ -253,8 +253,52 @@ def _split_points(scene_texts: list[str], words: list[dict], total: float) -> li
     return cuts
 
 
+def _finish(pieces: list[np.ndarray], workdir: Path) -> Path:
+    raw = workdir / "voice_raw.wav"
+    _write_wav(raw, np.concatenate(pieces))
+    out = workdir / "voice.wav"
+    # gentle clean-up: rumble filter, light compression, broadcast loudness for Shorts
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
+                    "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
+                    "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "44100", "-ac", "2", str(out)], check=True)
+    return out
+
+
+def _narrate_gemini(scenes: list[dict], workdir: Path):
+    """One continuous, directed performance by Gemini TTS, cut into scenes using Whisper word timings."""
+    from . import align, gemini_tts
+
+    texts = [sc["narration"].strip() for sc in scenes]
+    audio, rate = gemini_tts.speak(gemini_tts.tagged_script([(t, sc.get("emotion", "calm")) for t, sc in zip(texts, scenes)]))
+    audio = _resample(audio, rate)
+    audio, _ = _trim(audio, [])
+    a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / SR)), np.arange(len(audio)), audio)
+    heard = align.words(a16.astype(np.float32))
+    if len(heard) < 0.6 * sum(len(t.split()) for t in texts):
+        raise RuntimeError(f"alignment too weak ({len(heard)} words heard)")
+    total = len(audio) / SR
+    cuts = [0.0] + _split_points(texts, heard, total) + [total + 0.45]
+    audio = np.concatenate([audio, np.zeros(int(SR * 0.45), dtype=np.float32)])
+    pieces, all_words, durations = [], [], []
+    for k, txt in enumerate(texts):
+        a, b = int(cuts[k] * SR), int(cuts[k + 1] * SR)
+        pieces.append(_fade(audio[a:b], fin=0.004, fout=0.004))
+        inside = [w for w in heard if cuts[k] <= w["start"] < cuts[k + 1]]
+        s0 = inside[0]["start"] if inside else cuts[k]
+        s1 = inside[-1]["end"] if inside else cuts[k + 1] - 0.1
+        all_words += _spread(txt.split(), s0, max(0.2, s1 - s0))
+        durations.append(cuts[k + 1] - cuts[k])
+    return _finish(pieces, workdir), all_words, durations
+
+
 def narrate(scenes: list[dict], workdir: Path, offline: bool = False):
     """Returns (audio_path, all_words, scene_durations)."""
+    if not offline and config.VOICE_ENGINE == "gemini" and "gemini" not in _failed:
+        try:
+            return _narrate_gemini(scenes, workdir)
+        except Exception as e:  # noqa: BLE001
+            _failed.add("gemini")
+            print(f"[tts] gemini voice failed ({type(e).__name__}: {str(e)[:200]}); using kokoro")
     pieces, all_words, durations, t = [], [], [], 0.0
     for g in _group(scenes):
         texts = [scenes[i]["narration"].strip() for i in g]
@@ -287,11 +331,4 @@ def narrate(scenes: list[dict], workdir: Path, offline: bool = False):
             d = (len(seg) / SR) + pause
             durations.append(d)
             t += d
-    raw = workdir / "voice_raw.wav"
-    _write_wav(raw, np.concatenate(pieces))
-    out = workdir / "voice.wav"
-    # gentle clean-up: rumble filter, light compression, broadcast loudness for Shorts
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-af",
-                    "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
-                    "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "44100", "-ac", "2", str(out)], check=True)
-    return out, all_words, durations
+    return _finish(pieces, workdir), all_words, durations
