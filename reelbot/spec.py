@@ -139,7 +139,9 @@ def normalize_scene(s: dict, idx: int) -> dict:
         "props": props,
         "character": {"expression": _pick(ch.get("expression"), EXPRESSIONS, "neutral"),
                       "pose": _pick(ch.get("pose"), POSES, "idle"),
-                      "position": _pick(ch.get("position"), POSITIONS, "center")},
+                      # Synaptic is always on screen: "hidden" becomes the small corner position
+                      "position": {"hidden": "corner"}.get(_pick(ch.get("position"), POSITIONS, "center"),
+                                                           _pick(ch.get("position"), POSITIONS, "center"))},
         "popup": popup,
         "effect": effect,
         "highlight": [_text(h, 20) for h in (s.get("highlight") or [])][:4],

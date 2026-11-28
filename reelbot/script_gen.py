@@ -61,8 +61,9 @@ Audience & depth (very important):
 - Not childish either: no baby talk, no talking down. Interesting, a bit witty, and confident.
 
 Story rules (match this proven format exactly):
-- LENGTH: the video must run 50-70 seconds when spoken (about 150-200 words at a lively pace).
+- LENGTH: the video must run 50-70 seconds when spoken (about 150-190 words at a lively pace).
   Aim for about 60 seconds. Every line must earn its place: cut filler, keep the story moving.
+  Balance: not too wordy and not too busy. Usually 6-12 visuals; never a new visual for every line.
 - Use as many visuals as the story needs (no fixed number). Start a new visual whenever the story moves to a
   new place, idea, number or moment; keep the same visual while the lines continue that moment.
   Each visual has 1-4 lines. Fast, punchy storyteller tone,
@@ -120,7 +121,10 @@ Visual rules (use ONLY values from the catalog below):
 - Popups: big 1-3 word reactions on the most surprising 3-5 lines. Popups and cards must be TRUE too:
   never put a number or claim in a popup/card that the narration and sources don't support ("WAIT, WHAT?!", "JAMMED", "BOOM", "NOPE").
 - Effects only when they fit (flood for floods, rain, snow, explosion, fire_glow, spotlight, sparkles, shake).
-- Use position "left"/"right" when big props share the scene; "hidden" only if a card must fill the screen.
+- SYNAPTIC is the one constant host and appears in EVERY scene (never "hidden"). Other people in the story
+  (scientists, kings, soldiers, crowds) appear as supporting characters via props: person, soldier, child,
+  or a person emoji (e.g. 👨‍🔬 👑 🧑‍🚀 👮). They can change from story to story; SYNAPTIC never does.
+- Use position "left"/"right" when big props or supporting characters share the scene.
 
 Catalog:
 {catalog}
