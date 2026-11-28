@@ -72,7 +72,7 @@ Visual rules (use ONLY values from the catalog below):
 - Scenes are spoken LINES. The picture changes only about every 2-3 lines (8-10 different visuals per video):
   set "continue": true on a line to keep the previous line's background, label, card, props and effect on
   screen (you may then omit those fields) and only change the narration and SYNAPTIC's reaction.
-- Give named places a sign: e.g. {"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}.
+- Give named places a sign: e.g. {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
 - Pick backgrounds that match the place; keep the same background for consecutive scenes in one location.
 - Most scenes get a "headline" card with the key date / number / name. Use "stat" for 2-3 numbers,
   "quote" only for real quotes, "big_text" for sombre or huge moments (use the "dark" background), "pair" for comparisons.
