@@ -1,6 +1,6 @@
 # Reel Bot: automatic 2D educational YouTube Shorts with **Synaptic**, $0/month
 
-Three times a day, GitHub's servers wake this bot up. Each run:
+Six times a day (every 4 hours), GitHub's servers wake this bot up. Each run:
 
 1. **Picks a topic** from a rotating mix (history, body, space, animals, physics…) and avoids anything already in `data/history.json`.
 2. **Writes a 45–55 second script** with Google Gemini (free tier) and plans every scene: background, props, info cards, pop-up words, and how Synaptic reacts.
@@ -55,7 +55,7 @@ YouTube makes **every video uploaded through the API from a new, unaudited proje
 Repo → **Actions** tab → *Make & post reel* → **Run workflow** → untick "Upload" for a dry run → Run.
 After about 5 minutes, open the finished run and download the video from **Artifacts**. If you like it, run again with Upload ticked.
 
-From then on it runs by itself at **08:07, 15:07 and 21:07 India time** (edit the `cron` lines in `.github/workflows/reels.yml` to change the times; they're in UTC).
+From then on it runs by itself 6 times a day at **06:07, 10:07, 14:07, 18:07, 22:07 and 02:07 India time** (edit the `cron` lines in `.github/workflows/reels.yml` to change the times; they're in UTC).
 
 ---
 
@@ -75,5 +75,5 @@ Run locally: `pip install -r requirements.txt`, install ffmpeg, then `python -m 
 - **Monetisation**: YouTube's *inauthentic content* policy can block monetisation for mass-produced, template-style videos. Growth usually comes from your own touch: better topics, your own voice, editing the best ones. Treat this as a content engine, not a guaranteed money machine.
 - **Accuracy**: there's an AI fact-check step, but AI can still be wrong. Skim the scripts (saved with each run's artifact) every now and then.
 - **Free services can change**: Gemini's free tier limits may change without notice. If a run fails, the Actions tab shows the error, and GitHub emails you.
-- **Quota**: YouTube allows about 6 uploads/day on the default free quota, so 3/day is safe.
+- **Quota**: YouTube allows about 6 uploads/day on the default free quota, and the bot uses all 6. If one fails, there's no spare quota to retry that day.
 - GitHub pauses scheduled workflows in repos with no activity for 60 days; the bot's own history commits count as activity.

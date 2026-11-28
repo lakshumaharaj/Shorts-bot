@@ -3,10 +3,14 @@ name: Make & post reel
 on:
   schedule:
     # Times are UTC. GitHub may start scheduled runs a few minutes late.
-    # 02:37, 09:37, 15:37 UTC  (= 08:07, 15:07, 21:07 IST). Edit to suit your audience.
-    - cron: "37 2 * * *"
-    - cron: "37 9 * * *"
-    - cron: "37 15 * * *"
+    # 6 reels/day, every 4 hours: 00:37, 04:37, 08:37, 12:37, 16:37, 20:37 UTC
+    # (= 06:07, 10:07, 14:07, 18:07, 22:07, 02:07 IST). 6/day is YouTube's free upload quota limit.
+    - cron: "37 0 * * *"
+    - cron: "37 4 * * *"
+    - cron: "37 8 * * *"
+    - cron: "37 12 * * *"
+    - cron: "37 16 * * *"
+    - cron: "37 20 * * *"
   workflow_dispatch:
     inputs:
       upload:
