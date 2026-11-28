@@ -139,9 +139,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
         "props": props,
         "character": {"expression": _pick(ch.get("expression"), EXPRESSIONS, "neutral"),
                       "pose": _pick(ch.get("pose"), POSES, "idle"),
-                      # Synaptic is always on screen: "hidden" becomes the small corner position
-                      "position": {"hidden": "corner"}.get(_pick(ch.get("position"), POSITIONS, "center"),
-                                                           _pick(ch.get("position"), POSITIONS, "center"))},
+                      "position": _pick(ch.get("position"), POSITIONS, "center")},
         "popup": popup,
         "effect": effect,
         "highlight": [_text(h, 20) for h in (s.get("highlight") or [])][:4],
@@ -178,6 +176,11 @@ def normalize_script(script: dict) -> dict:
                 sc[k] = scenes[-1][k]
         scenes.append(sc)
     scenes = [s for s in scenes if s["narration"]]
+    # Synaptic is in every video: he always opens and closes it, and is never missing from the whole video
+    if scenes:
+        for sc in (scenes[0], scenes[-1]):
+            if sc["character"]["position"] == "hidden":
+                sc["character"]["position"] = "corner"
     script["scenes"] = scenes
     script["costume"] = _pick(script.get("costume"), COSTUMES, "none")
     return script

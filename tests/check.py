@@ -16,9 +16,12 @@ s = normalize_script({"title": "T", "visuals": [
 assert len(s["scenes"]) == 2 and s["scenes"][1]["background"] == "desert", s
 assert s["scenes"][1]["card"]["title"] == "1932"
 
-# Synaptic is never hidden
-h = normalize_script({"scenes": [{"narration": "Hi there.", "character": {"position": "hidden"}}]})
-assert h["scenes"][0]["character"]["position"] == "corner", h
+# Synaptic opens and closes every video, but may be hidden in middle scenes
+h = normalize_script({"scenes": [{"narration": "Hi.", "character": {"position": "hidden"}},
+                                 {"narration": "Mid.", "character": {"position": "hidden"}},
+                                 {"narration": "Bye.", "character": {"position": "hidden"}}]})
+pos = [x["character"]["position"] for x in h["scenes"]]
+assert pos == ["corner", "hidden", "corner"], pos
 
 # safe defaults
 assert config.YT_PRIVACY in ("private", "unlisted", "public")

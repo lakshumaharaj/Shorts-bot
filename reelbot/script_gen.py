@@ -121,7 +121,9 @@ Visual rules (use ONLY values from the catalog below):
 - Popups: big 1-3 word reactions on the most surprising 3-5 lines. Popups and cards must be TRUE too:
   never put a number or claim in a popup/card that the narration and sources don't support ("WAIT, WHAT?!", "JAMMED", "BOOM", "NOPE").
 - Effects only when they fit (flood for floods, rain, snow, explosion, fire_glow, spotlight, sparkles, shake).
-- SYNAPTIC is the one constant host and appears in EVERY scene (never "hidden"). Other people in the story
+- SYNAPTIC is the one constant host of every video: he opens it (the hook), reacts at the key moments and
+  closes it. He does NOT need to be in every scene: use position "hidden" for scenes where the visual
+  (a big object, a place, supporting characters, a big card) works better on its own. Other people in the story
   (scientists, kings, soldiers, crowds) appear as supporting characters via props: person, soldier, child,
   or a person emoji (e.g. 👨‍🔬 👑 🧑‍🚀 👮). They can change from story to story; SYNAPTIC never does.
 - Use position "left"/"right" when big props or supporting characters share the scene.
