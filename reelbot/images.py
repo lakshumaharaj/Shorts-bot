@@ -66,21 +66,27 @@ def _gemini_image(prompt: str) -> bytes | None:
 
 _last_pollinations = 0.0
 POLLINATIONS_GAP = 47  # free tier: 1 image per 45 s
+POLLINATIONS_BUDGET = 9 * 60  # never spend more than ~9 minutes on this service per video
+_pollinations_started: float | None = None
 
 
 def _pollinations(prompt: str, seed: int) -> bytes | None:
     """Free, no key, but only 1 image every 45 s, so we politely wait our turn."""
-    global _last_pollinations
+    global _last_pollinations, _pollinations_started
+    _pollinations_started = _pollinations_started or time.time()
     q = urllib.parse.quote(prompt[:900])
     url = (f"https://image.pollinations.ai/prompt/{q}"
            f"?width={config.W}&height={config.H}&seed={seed}&nologo=true&model=flux")
     last = "no attempt"
-    for attempt in range(4):
+    for attempt in range(3):
+        if time.time() - _pollinations_started > POLLINATIONS_BUDGET:
+            _failures["pollinations"] = 99
+            raise RuntimeError("time budget used up for this video")
         wait = _last_pollinations + POLLINATIONS_GAP - time.time()
         if wait > 0:
             time.sleep(wait)
         _last_pollinations = time.time()
-        r = requests.get(url, timeout=(15, 120))
+        r = requests.get(url, timeout=(15, 90))
         if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
             return r.content
         last = f"HTTP {r.status_code} {r.text[:120]}"
