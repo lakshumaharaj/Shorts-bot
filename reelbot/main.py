@@ -1,29 +1,35 @@
 """Make one reel end-to-end:  python -m reelbot.main [--no-upload] [--offline]"""
 import argparse
 import json
+import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 
-from . import config, images, tts, video
+from . import config, tts
+from .spec import build_render_spec, normalize_script
 
 SAMPLE_SCRIPT = {
-    "title": "What happens if you stop blinking?",
-    "topic": "blinking",
-    "category": "human body & biology",
+    "title": "Australia Lost a War to Emus",
+    "topic": "The Great Emu War", "category": "strange history", "costume": "bush_hat",
     "scenes": [
-        {"narration": "What happens if you just stop blinking?",
-         "image_prompt": "close-up of a man's wide open eye"},
-        {"narration": "Within seconds, the thin film of tears on your eye starts to evaporate.",
-         "image_prompt": "microscopic view of a tear film drying"},
-        {"narration": "Your cornea has no blood vessels, so it depends on that film for moisture.",
-         "image_prompt": "cross-section of a human eye"},
-        {"narration": "Nerves fire a burning sting, and your brain screams at you to blink.",
-         "image_prompt": "glowing nerves around the eye"},
-        {"narration": "That's why you blink around fifteen times a minute without noticing.",
-         "image_prompt": "a man blinking calmly in a park"},
+        {"narration": "In 1932, Australia sent its army to fight birds.", "emotion": "excited", "background": "desert",
+         "label": "The Great Emu War", "card": {"type": "headline", "title": "NOVEMBER 1932", "subtitle": "Western Australia"},
+         "props": [{"name": "soldier", "slot": "back_left", "count": 3, "anim": "march"}],
+         "character": {"expression": "excited", "pose": "present"}, "highlight": ["army"]},
+        {"narration": "About twenty thousand emus were eating the wheat.", "emotion": "shocked", "background": "farm",
+         "label": "The Problem", "card": {"type": "headline", "title": "≈ 20,000 EMUS"},
+         "props": [{"name": "big_bird", "slot": "back_center", "count": 8, "anim": "pop"}],
+         "character": {"expression": "shocked", "pose": "arms_up", "position": "right"},
+         "popup": {"text": "Wait, what?!", "color": "yellow"}},
+        {"narration": "Then one machine gun jammed.", "emotion": "funny", "background": "desert",
+         "label": "Battle", "card": {"type": "headline", "title": "IT DID NOT GO WELL"},
+         "character": {"expression": "sad", "pose": "facepalm"}, "popup": {"text": "Jammed", "color": "red"}},
+        {"narration": "The emus basically won.", "emotion": "funny", "background": "dark",
+         "label": "The Result", "card": {"type": "stat", "title": "THE RESULT", "items": [{"label": "Winner", "value": "EMUS"}]},
+         "character": {"expression": "laugh", "pose": "shrug"}},
     ],
-    "description": "Your eyes rely on a constant tear film. Here's what blinking actually does.",
-    "tags": ["science", "human body", "eyes", "facts", "education"],
+    "description": "The Great Emu War of 1932.", "tags": ["history", "australia", "emu war"],
 }
 
 
@@ -39,36 +45,39 @@ def save_history(items: list[dict]) -> None:
     config.HISTORY_FILE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
 
 
+def render(spec_path, out_path) -> None:
+    t0 = time.time()
+    subprocess.run(["node", str(config.ROOT / "renderer" / "render.mjs"), str(spec_path), str(out_path)], check=True)
+    print(f"[main] rendered in {time.time() - t0:.0f}s")
+
+
 def run(upload: bool, offline: bool) -> int:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     work = config.OUT_DIR / stamp
     work.mkdir(parents=True, exist_ok=True)
     history = load_history()
 
+    t0 = time.time()
     if offline:
-        script = SAMPLE_SCRIPT
+        script = normalize_script(json.loads(json.dumps(SAMPLE_SCRIPT)))
     else:
         from .script_gen import write_script
         script = write_script([h["title"] for h in history])
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
-    print(f"[main] script: {script['title']} ({len(script['scenes'])} scenes)")
+    print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} scenes, costume={script.get('costume')})")
 
-    imgs = []
-    for i, sc in enumerate(script["scenes"]):
-        p = work / f"img_{i}.jpg"
-        src = images.make_image(sc["image_prompt"], p, i, offline=offline)
-        print(f"[main] image {i + 1}: {src}")
-        imgs.append(p)
-
+    t0 = time.time()
     voice, words, durations = tts.narrate(script["scenes"], work, offline=offline)
-    print(f"[main] voice: {sum(durations):.1f}s, {len(words)} words")
+    print(f"[main] voice ({time.time() - t0:.0f}s): {sum(durations):.1f}s, {len(words)} words")
 
+    spec = build_render_spec(script, words, durations, str(voice))
+    spec_path = work / "render_spec.json"
+    spec_path.write_text(json.dumps(spec, ensure_ascii=False))
     final = config.OUT_DIR / f"reel-{stamp}.mp4"
-    video.assemble(imgs, durations, voice, words, work, final)
+    render(spec_path, final)
     print(f"[main] video: {final}")
 
-    entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""),
-             "video_id": None}
+    entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""), "video_id": None}
     if upload and not offline:
         from .youtube import upload as yt_upload
         entry["video_id"] = yt_upload(final, script)
@@ -81,7 +90,7 @@ def run(upload: bool, offline: bool) -> int:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-upload", action="store_true", help="make the video but don't post it")
-    ap.add_argument("--offline", action="store_true", help="test the video pipeline without any network")
+    ap.add_argument("--offline", action="store_true", help="test the pipeline without any network")
     a = ap.parse_args()
     sys.exit(run(upload=not a.no_upload, offline=a.offline))
 

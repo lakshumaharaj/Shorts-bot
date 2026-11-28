@@ -80,23 +80,94 @@ def _piper(text: str, wav: Path) -> list[dict]:
     return words
 
 
-_edge_ok = True
+_kokoro = {}
+EMOTION_SPEED = {"calm": 1.0, "excited": 1.1, "funny": 1.06, "shocked": 1.05,
+                 "dramatic": 0.93, "mysterious": 0.92, "sad": 0.88}
+EMOTION_PAUSE = {"dramatic": 0.35, "sad": 0.3, "mysterious": 0.3, "shocked": 0.2}
 
 
-def _voice_scene(text: str, base: Path) -> tuple[Path, list[dict]]:
-    """Edge voices first (best quality + exact timings); Piper if Edge is blocked."""
-    global _edge_ok
-    if _edge_ok:
-        mp3 = base.with_suffix(".mp3")
-        for attempt in range(2):
-            try:
+def _kokoro_speak(text: str, wav: Path, emotion: str = "calm") -> list[dict]:
+    """Kokoro: free open-source neural voice with word timestamps (runs on the GitHub machine)."""
+    import numpy as np
+    from kokoro import KPipeline
+
+    voice = config.KOKORO_VOICE
+    lang = voice[0] if voice[0] in "ab" else "a"
+    if lang not in _kokoro:
+        print(f"[tts] loading kokoro ({voice})")
+        _kokoro[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+    pipe = _kokoro[lang]
+    speed = config.KOKORO_SPEED * EMOTION_SPEED.get(emotion, 1.0)
+    rate, pcm, words, t = 24000, [], [], 0.0
+    for res in pipe(text, voice=voice, speed=speed, split_pattern=r"\n+"):
+        audio = getattr(res, "audio", None)
+        if audio is None:
+            continue
+        audio = audio.detach().cpu().numpy() if hasattr(audio, "detach") else np.asarray(audio)
+        dur = len(audio) / rate
+        toks = getattr(res, "tokens", None) or []
+        chunk_words = []
+        for tok in toks:
+            txt = (getattr(tok, "text", "") or "").strip()
+            st, en = getattr(tok, "start_ts", None), getattr(tok, "end_ts", None)
+            if not txt:
+                continue
+            if chunk_words and re.fullmatch(r"[^\w]+", txt):  # punctuation joins previous word
+                chunk_words[-1]["word"] += txt
+                continue
+            chunk_words.append({"word": txt, "start": st, "end": en})
+        if chunk_words and all(w["start"] is not None and w["end"] is not None for w in chunk_words):
+            for w in chunk_words:
+                words.append({"word": w["word"], "start": t + float(w["start"]), "end": t + float(w["end"])})
+        else:  # no timestamps: spread words over the audio by length
+            toks2 = (getattr(res, "graphemes", None) or text).split()
+            weights = [len(x) + 2 for x in toks2]
+            total, acc = sum(weights) or 1, 0.0
+            for x, wt in zip(toks2, weights):
+                st = t + dur * acc / total
+                acc += wt
+                words.append({"word": x, "start": st, "end": t + dur * acc / total})
+        pcm.append(audio)
+        t += dur
+    if not pcm:
+        raise RuntimeError("kokoro produced no audio")
+    pause = np.zeros(int(rate * (0.12 + EMOTION_PAUSE.get(emotion, 0))), dtype=pcm[0].dtype)
+    data = (np.clip(np.concatenate(pcm + [pause]), -1, 1) * 32767).astype("<i2").tobytes()
+    with wave.open(str(wav), "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(rate)
+        wf.writeframes(data)
+    return words
+
+
+
+
+_failed: set[str] = set()
+
+
+def _voice_scene(text: str, base: Path, emotion: str = "calm") -> tuple[Path, list[dict]]:
+    """Tries the configured engine, then falls back (kokoro -> piper; edge -> piper)."""
+    order = [config.VOICE_ENGINE] + [e for e in ("kokoro", "piper") if e != config.VOICE_ENGINE]
+    last = None
+    for eng in order:
+        if eng in _failed:
+            continue
+        try:
+            if eng == "kokoro":
+                wav = base.with_suffix(".wav")
+                return wav, _kokoro_speak(text, wav, emotion)
+            if eng == "edge":
+                mp3 = base.with_suffix(".mp3")
                 return mp3, asyncio.run(asyncio.wait_for(_speak(text, mp3), timeout=60))
-            except Exception as e:  # noqa: BLE001
-                print(f"[tts] edge attempt {attempt + 1} failed: {type(e).__name__}: {str(e)[:150]}")
-        _edge_ok = False
-        print("[tts] switching to Piper voice for the rest of this video")
-    wav = base.with_suffix(".wav")
-    return wav, _piper(text, wav)
+            if eng == "piper":
+                wav = base.with_suffix(".wav")
+                return wav, _piper(text, wav)
+        except Exception as e:  # noqa: BLE001
+            last = e
+            _failed.add(eng)
+            print(f"[tts] {eng} failed ({type(e).__name__}: {str(e)[:200]}); trying next engine")
+    raise RuntimeError(f"all voice engines failed: {last}")
 
 
 def _offline(text: str, wav: Path) -> list[dict]:
@@ -109,7 +180,7 @@ def _offline(text: str, wav: Path) -> list[dict]:
     return [{"word": w, "start": i * step, "end": (i + 1) * step - 0.03} for i, w in enumerate(words)]
 
 
-def narrate(scenes: list[dict], workdir: Path, offline: bool = False, gap: float = 0.15):
+def narrate(scenes: list[dict], workdir: Path, offline: bool = False, gap: float = 0.05):
     """Voices each scene separately, so scene cuts line up exactly with the narration.
     Returns (audio_path, all_words, scene_durations)."""
     parts, all_words, durations, t = [], [], [], 0.0
@@ -118,7 +189,7 @@ def narrate(scenes: list[dict], workdir: Path, offline: bool = False, gap: float
             clip = workdir / f"voice_{i}.wav"
             words = _offline(sc["narration"], clip)
         else:
-            clip, words = _voice_scene(sc["narration"], workdir / f"voice_{i}")
+            clip, words = _voice_scene(sc["narration"], workdir / f"voice_{i}", sc.get("emotion", "calm"))
         d = duration(clip) + gap
         all_words += [{**w, "start": w["start"] + t, "end": w["end"] + t} for w in words]
         parts.append(clip)

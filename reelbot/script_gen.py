@@ -7,54 +7,91 @@ import time
 import requests
 
 from . import config
+from .spec import normalize_script, prompt_catalog
 
 SCHEMA_HINT = """Return ONLY JSON in this exact shape:
 {
   "title": "YouTube title, max 70 chars, curiosity-driven, no clickbait lies",
   "topic": "short topic label",
   "category": "the category you used",
+  "costume": "one costume from the list that fits the topic (or none)",
   "scenes": [
-    {"narration": "1-2 short spoken sentences", "image_prompt": "visual description of this exact moment"}
+    {
+      "narration": "1-2 short spoken sentences (6-22 words)",
+      "emotion": "voice delivery for this line",
+      "background": "one background from the list",
+      "mood": "day | dusk | night",
+      "label": "2-3 word section tag, e.g. THE PROBLEM",
+      "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
+      "props": [{"name": "library prop or ONE emoji", "slot": "back_right", "count": 1, "anim": "pop"}],
+      "character": {"expression": "...", "pose": "...", "position": "center"},
+      "popup": {"text": "1-3 WORDS", "color": "red"},
+      "effect": null,
+      "highlight": ["1-2 key words from the narration to colour yellow"]
+    }
   ],
   "description": "2-3 sentence YouTube description explaining the facts",
   "tags": ["8-12 lowercase tags"],
   "claims": ["each factual claim made in the narration, one per item"]
-}"""
+}
+Other card shapes you may use instead of headline:
+  {"type": "stat", "title": "THE FINAL TALLY", "items": [{"label": "Emus down", "value": "986", "color": "yellow"}, {"label": "Bullets used", "value": "9,860", "color": "orange"}]}
+  {"type": "quote", "text": "a real, well-documented quote", "author": "who said it"}
+  {"type": "big_text", "title": "8 LIVES LOST", "lines": ["short line", "short line"]}
+  {"type": "pair", "title": "THE ARMY", "left": "3 SOLDIERS", "right": "2 GUNS"}
+  {"type": "none"}"""
 
-WRITER_PROMPT = """You write viral, genuinely educational vertical short videos in the style of
-"what happens if..." / "this is what happens to your body when..." explainer animations.
+WRITER_PROMPT = """You write viral, genuinely educational vertical short videos hosted by SYNAPTIC, a friendly
+cartoon guy in a yellow hoodie and glasses. The visuals are flat 2D animation built from a fixed library.
 
 Category for this video: {category}
 Do NOT repeat or closely resemble any of these previous videos:
 {previous}
 
-Rules:
-- 6 to 8 scenes, total narration 100-140 words (about 35-50 seconds spoken).
-- Scene 1 is the hook: a vivid second-person question or scenario that makes people stop scrolling.
-- Explain the real mechanism step by step; every scene escalates curiosity.
-- Last scene lands a surprising final fact or twist. No "follow for more", no emojis.
-- Only use facts that are well established and widely documented. No myths, no invented numbers.
-  If a number is uncertain, leave it out.
-- Keep it family-friendly: describe injuries or medical events without gore.
-- Narration is plain spoken English: no headings, no hashtags, no stage directions.
-- image_prompt: describe ONE clear, centered subject for a vertical frame, consistent characters
-  across scenes (e.g. "a man in a grey t-shirt"). Never ask for text or letters in the image.
+Story rules:
+- 8 to 11 scenes, total narration 120-155 words (about 45-55 seconds spoken). Fast, punchy, storyteller tone.
+- Scene 1 is the hook: a date/place or a vivid "what happens if" question that makes people stop scrolling.
+- Explain the real story or mechanism step by step; every scene escalates curiosity; include at least one
+  surprising number. The last scene lands a twist or punchline. No "follow for more", no emojis in narration.
+- Only use facts that are well established and widely documented. No myths, no invented numbers or quotes.
+  If a number is uncertain, say "about" / "reportedly" or leave it out.
+- Family-friendly: mention deaths or injuries plainly and respectfully, never graphically.
+
+Visual rules (use ONLY values from the catalog below):
+- Pick backgrounds that match the place; keep the same background for consecutive scenes in one location.
+- Most scenes get a "headline" card with the key date / number / name. Use "stat" for 2-3 numbers,
+  "quote" only for real quotes, "big_text" for sombre or huge moments (use the "dark" background), "pair" for comparisons.
+- Props show what the narration talks about (0-3 per scene). Use count for groups (crowds, animals, soldiers).
+  For things not in the prop library, use ONE emoji character as the name.
+- SYNAPTIC reacts to every line: vary expression AND pose a lot (use at least 6 different expressions
+  and 6 different poses across the video). Shocked/scared for surprises, laugh/smug for funny bits,
+  sad/worried for tragedy, thinking/confused for mysteries, notepad/present/point when explaining.
+- Popups: big 1-3 word reactions on the most surprising 3-5 scenes ("WAIT, WHAT?!", "JAMMED", "BOOM", "NOPE").
+- Effects only when they fit (flood for floods, rain, snow, explosion, fire_glow, spotlight, sparkles, shake).
+- Use position "left"/"right" when big props share the scene; "hidden" only if a card must fill the screen.
+
+Catalog:
+{catalog}
 
 {schema}"""
 
-CHECK_PROMPT = """You are a strict science fact-checker. Review this short-video script.
+CHECK_PROMPT = """You are a strict fact-checker. Review this short-video script's narration.
 For each claim decide if it is accurate and well established.
 
-Script JSON:
-{script}
+Narration by scene index:
+{narration}
+
+Claims listed by the writer:
+{claims}
 
 Return ONLY JSON:
 {{
   "verdicts": [{{"claim": "...", "ok": true, "note": "why / correction"}}],
   "pass": true,
-  "fixed_script": <the same script JSON with any inaccurate or exaggerated sentence rewritten to be
-                   accurate (keep length and style), or null if nothing needed fixing>
+  "fixes": [{{"scene": 0, "narration": "corrected sentence(s), same length and style"}}],
+  "card_fixes": [{{"scene": 0, "title": "corrected card title if its number/date was wrong"}}]
 }}
+Only include fixes for scenes that contain an inaccurate or exaggerated statement.
 Set "pass" to false only if the core premise of the video is false or misleading."""
 
 
@@ -150,11 +187,10 @@ def _parse_json(text: str) -> dict:
 
 
 def _validate(s: dict) -> dict:
-    scenes = [sc for sc in s.get("scenes", []) if sc.get("narration") and sc.get("image_prompt")]
-    if not (4 <= len(scenes) <= 10):
-        raise ScriptError(f"Bad scene count: {len(scenes)}")
-    s["scenes"] = scenes
-    s["title"] = (s.get("title") or scenes[0]["narration"])[:90]
+    s = normalize_script(s)
+    if not (5 <= len(s["scenes"]) <= 14):
+        raise ScriptError(f"Bad scene count: {len(s['scenes'])}")
+    s["title"] = (s.get("title") or s["scenes"][0]["narration"])[:90]
     s.setdefault("description", "")
     s.setdefault("tags", [])
     s.setdefault("topic", s["title"])
@@ -165,15 +201,31 @@ def write_script(previous_titles: list[str], category: str | None = None) -> dic
     category = category or random.choice(config.CATEGORIES)
     previous = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
     for attempt in range(3):
-        draft = _validate(_gemini(
-            WRITER_PROMPT.format(category=category, previous=previous, schema=SCHEMA_HINT), 1.0))
-        review = _gemini(CHECK_PROMPT.format(script=json.dumps(draft, ensure_ascii=False)), 0.1)
+        draft = _validate(_gemini(WRITER_PROMPT.format(
+            category=category, previous=previous, catalog=prompt_catalog(), schema=SCHEMA_HINT), 1.0))
+        narration = "\n".join(f"{i}: {sc['narration']}" for i, sc in enumerate(draft["scenes"]))
+        review = _gemini(CHECK_PROMPT.format(narration=narration,
+                                             claims=json.dumps(draft.get("claims", []), ensure_ascii=False)), 0.1)
         if not review.get("pass", False):
             print(f"[script] fact-check rejected draft {attempt + 1}: {draft['title']}")
             continue
-        final = review.get("fixed_script") or draft
-        final = _validate(final)
-        final["category"] = category
-        final["fact_check"] = review.get("verdicts", [])
-        return final
+        for fx in review.get("fixes") or []:
+            try:
+                i = int(fx["scene"])
+                if 0 <= i < len(draft["scenes"]) and fx.get("narration"):
+                    print(f"[script] fact-fix scene {i}: {fx['narration'][:80]}")
+                    draft["scenes"][i]["narration"] = str(fx["narration"]).strip()[:400]
+            except (KeyError, ValueError, TypeError):
+                pass
+        for fx in review.get("card_fixes") or []:
+            try:
+                i = int(fx["scene"])
+                card = draft["scenes"][i]["card"]
+                if fx.get("title") and "title" in card:
+                    card["title"] = str(fx["title"]).upper()[:40]
+            except (KeyError, ValueError, TypeError, IndexError):
+                pass
+        draft["category"] = category
+        draft["fact_check"] = review.get("verdicts", [])
+        return draft
     raise ScriptError("Three drafts in a row failed fact-checking; skipping this run.")

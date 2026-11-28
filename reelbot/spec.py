@@ -1,0 +1,175 @@
+"""Bridges the script (from Gemini) and the 2D renderer.
+
+The allowed backgrounds / props / poses / expressions / costumes are read from
+the renderer's JS files, so there is one source of truth.
+"""
+import re
+import unicodedata
+
+from . import config
+
+R = config.ROOT / "renderer"
+
+
+def _keys(file: str, pattern: str) -> list[str]:
+    return re.findall(pattern, (R / file).read_text(encoding="utf-8"), flags=re.M)
+
+
+def _array(file: str, var: str) -> list[str]:
+    src = (R / file).read_text(encoding="utf-8")
+    m = re.search(rf"{var}\s*=\s*\[([^\]]*)\]", src)
+    return re.findall(r'"([^"]+)"', m.group(1)) if m else []
+
+
+BACKGROUNDS = _keys("backgrounds.js", r"^    (\w+)\(r\) \{")
+PROPS = _keys("props.js", r"^    (\w+): \(\) =>")
+POSES = _keys("character.js", r"^    (\w+):\s*\{ L:")
+EXPRESSIONS = _array("character.js", "SYNAPTIC_EXPRESSIONS")
+COSTUMES = _array("character.js", "SYNAPTIC_COSTUMES")
+SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
+         "sky_left", "sky_center", "sky_right"]
+ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "none"]
+EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake"]
+CARDS = ["headline", "stat", "quote", "big_text", "pair", "none"]
+POSITIONS = ["center", "left", "right", "corner", "hidden"]
+MOODS = ["day", "dusk", "night"]
+POPUP_COLORS = ["red", "yellow", "white", "dark"]
+EMOTIONS = ["calm", "excited", "dramatic", "sad", "funny", "mysterious", "shocked"]
+
+SYNONYMS = {
+    "man": "person", "woman": "person", "people": "person", "crowd": "person", "kid": "child",
+    "army": "soldier", "troops": "soldier", "emu": "big_bird", "ostrich": "big_bird",
+    "money": "coins", "cash": "coins", "dollar": "coins", "flame": "fire", "boom": "explosion",
+    "beer": "barrel", "drink": "cup", "coffee": "cup", "medicine": "pill", "cell": "bacteria",
+    "germ": "bacteria", "bug": "virus", "earth": "planet", "boat": "ship", "storm": "lightning",
+    "water": "water_drop", "ice": "snowflake", "computer_screen": "computer", "laptop": "computer",
+}
+
+
+def _is_emoji(s: str) -> bool:
+    s = s.strip()
+    return 0 < len(s) <= 8 and not re.search(r"[A-Za-z0-9]", s) and any(
+        unicodedata.category(c) in ("So", "Sk") for c in s)
+
+
+def _pick(value, allowed, default):
+    v = str(value or "").strip().lower().replace(" ", "_").replace("-", "_")
+    return v if v in allowed else default
+
+
+def _prop_name(name) -> str | None:
+    raw = str(name or "").strip()
+    if _is_emoji(raw):
+        return raw
+    key = raw.lower().replace(" ", "_").replace("-", "_")
+    if key in PROPS:
+        return key
+    if key in SYNONYMS:
+        return SYNONYMS[key]
+    for p in PROPS:  # "old_barrel" -> barrel
+        if p in key:
+            return p
+    return None
+
+
+def _text(v, n=80) -> str:
+    return re.sub(r"\s+", " ", str(v or "")).strip()[:n]
+
+
+def normalize_scene(s: dict, idx: int) -> dict:
+    card = s.get("card") or {}
+    ctype = _pick(card.get("type"), CARDS, "headline" if card.get("title") else "none")
+    clean_card = {"type": ctype}
+    if ctype == "headline":
+        clean_card.update(title=_text(card.get("title"), 40).upper(), subtitle=_text(card.get("subtitle"), 50))
+        if not clean_card["title"]:
+            clean_card = {"type": "none"}
+    elif ctype == "stat":
+        items = [{"label": _text(i.get("label"), 30), "value": _text(i.get("value"), 14),
+                  "color": _pick(i.get("color"), ["yellow", "orange", "red"], "yellow")}
+                 for i in (card.get("items") or []) if isinstance(i, dict) and i.get("value")][:3]
+        clean_card.update(title=_text(card.get("title"), 30).upper(), items=items)
+        if not items:
+            clean_card = {"type": "none"}
+    elif ctype == "quote":
+        clean_card.update(text=_text(card.get("text") or card.get("title"), 160), author=_text(card.get("author"), 50))
+    elif ctype == "big_text":
+        clean_card.update(title=_text(card.get("title"), 40).upper(),
+                          lines=[_text(x, 40) for x in (card.get("lines") or [])][:3])
+    elif ctype == "pair":
+        clean_card.update(title=_text(card.get("title"), 30).upper(),
+                          left=_text(card.get("left"), 24).upper(), right=_text(card.get("right"), 24).upper())
+
+    props = []
+    for p in (s.get("props") or [])[:3]:
+        if not isinstance(p, dict):
+            continue
+        name = _prop_name(p.get("name"))
+        if not name:
+            continue
+        props.append({"name": name, "slot": _pick(p.get("slot"), SLOTS, "back_right"),
+                      "count": max(1, min(12, int(p.get("count") or 1))) if str(p.get("count") or "1").isdigit() else 1,
+                      "anim": _pick(p.get("anim"), ANIMS, "pop")})
+
+    ch = s.get("character") or {}
+    eff = s.get("effect")
+    effect = None
+    if isinstance(eff, dict) and _pick(eff.get("type"), EFFECTS, None):
+        effect = {"type": _pick(eff.get("type"), EFFECTS, None)}
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", str(eff.get("color", ""))):
+            effect["color"] = eff["color"]
+    elif _pick(eff, EFFECTS, None):
+        effect = _pick(eff, EFFECTS, None)
+
+    pop = s.get("popup") or {}
+    popup = None
+    if isinstance(pop, dict) and _text(pop.get("text"), 24):
+        popup = {"text": _text(pop.get("text"), 24), "color": _pick(pop.get("color"), POPUP_COLORS, "red")}
+
+    return {
+        "narration": _text(s.get("narration"), 400),
+        "emotion": _pick(s.get("emotion"), EMOTIONS, "calm"),
+        "background": _pick(s.get("background"), BACKGROUNDS, "city"),
+        "mood": _pick(s.get("mood"), MOODS, "day"),
+        "label": _text(s.get("label"), 24).upper(),
+        "card": clean_card,
+        "props": props,
+        "character": {"expression": _pick(ch.get("expression"), EXPRESSIONS, "neutral"),
+                      "pose": _pick(ch.get("pose"), POSES, "idle"),
+                      "position": _pick(ch.get("position"), POSITIONS, "center")},
+        "popup": popup,
+        "effect": effect,
+        "highlight": [_text(h, 20) for h in (s.get("highlight") or [])][:4],
+    }
+
+
+def normalize_script(script: dict) -> dict:
+    scenes = [normalize_scene(s, i) for i, s in enumerate(script.get("scenes") or []) if isinstance(s, dict)]
+    scenes = [s for s in scenes if s["narration"]]
+    script["scenes"] = scenes
+    script["costume"] = _pick(script.get("costume"), COSTUMES, "none")
+    return script
+
+
+def build_render_spec(script: dict, words: list[dict], durations: list[float], audio: str) -> dict:
+    t, scenes = 0.0, []
+    for sc, d in zip(script["scenes"], durations):
+        scenes.append({**sc, "start": round(t, 3), "end": round(t + d, 3)})
+        t += d
+    return {"fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
+            "scenes": scenes, "words": words, "audio": audio}
+
+
+def prompt_catalog() -> str:
+    return (f"backgrounds: {', '.join(BACKGROUNDS)}\n"
+            f"props (library): {', '.join(PROPS)} (or ANY single emoji character for other objects/animals, e.g. 🐘 🍕 🦠)\n"
+            f"prop slots: {', '.join(SLOTS)}\n"
+            f"prop anims: {', '.join(ANIMS)}\n"
+            f"character expressions: {', '.join(EXPRESSIONS)}\n"
+            f"character poses: {', '.join(POSES)}\n"
+            f"character positions: {', '.join(POSITIONS)}\n"
+            f"costumes (one per video): {', '.join(COSTUMES)}\n"
+            f"effects: {', '.join(EFFECTS)}\n"
+            f"moods: {', '.join(MOODS)}\n"
+            f"popup colors: {', '.join(POPUP_COLORS)}\n"
+            f"emotions (voice delivery): {', '.join(EMOTIONS)}")

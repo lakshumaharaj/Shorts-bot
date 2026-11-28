@@ -27,7 +27,11 @@ IMAGE_STYLE = env(
     "soft depth of field, vibrant colors, clean background, no text, no watermark",
 )
 
-# --- Voice (free: Microsoft Edge neural voices) ---
+# --- Voice ---
+# kokoro = free open-source neural voice (default), piper = lighter backup, edge = Microsoft (often blocked on GitHub)
+VOICE_ENGINE = env("VOICE_ENGINE", "kokoro")
+KOKORO_VOICE = env("KOKORO_VOICE", "am_michael")
+KOKORO_SPEED = float(env("KOKORO_SPEED", "1.1"))
 TTS_VOICE = env("TTS_VOICE", "en-US-AndrewMultilingualNeural")
 TTS_RATE = env("TTS_RATE", "+8%")
 # Backup voice that runs inside the bot (https://rhasspy.github.io/piper-samples/)

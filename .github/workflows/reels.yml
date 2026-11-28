@@ -13,6 +13,15 @@ on:
         description: "Upload to YouTube?"
         type: boolean
         default: true
+      mode:
+        description: "What to make"
+        type: choice
+        options: [reel, voice_samples]
+        default: reel
+      publish_demo:
+        description: "Also copy the result to the 'demos' branch (for previewing)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to save data/history.json so topics don't repeat
@@ -24,7 +33,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -33,35 +42,53 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Install ffmpeg + fonts
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
-      - run: pip install -r requirements.txt
+      - name: Install ffmpeg, fonts, espeak
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji espeak-ng
 
-      - name: Cache backup voice
+      - name: Install Python packages (CPU-only torch keeps it small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Cache browser + voice models
         uses: actions/cache@v4
         with:
-          path: ~/.cache/piper-voices
-          key: piper-voices-v1
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/huggingface
+            ~/.cache/piper-voices
+          key: models-v2-${{ hashFiles('package.json') }}
+
+      - name: Install renderer (headless Chromium)
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
 
       - name: Make reel
-        timeout-minutes: 20
+        if: github.event_name == 'schedule' || inputs.mode == 'reel'
+        timeout-minutes: 30
         env:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
-          TTS_VOICE: ${{ vars.TTS_VOICE || 'en-US-AndrewMultilingualNeural' }}
+          KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_michael' }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
             python -m reelbot.main --no-upload
           else
             python -m reelbot.main
           fi
+
+      - name: Make voice samples
+        if: inputs.mode == 'voice_samples'
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -m reelbot.voice_samples
 
       - name: Keep the video for 7 days (download from the run page)
         if: always()
@@ -71,11 +98,21 @@ jobs:
           path: |
             output/*.mp4
             output/*/script.json
+            output/voice-samples/*.mp3
           retention-days: 7
           if-no-files-found: ignore
 
+      - name: Publish preview to 'demos' branch
+        if: success() && inputs.publish_demo
+        run: |
+          mkdir -p /tmp/demo && cp output/*.mp4 output/voice-samples/*.mp3 /tmp/demo/ 2>/dev/null || true
+          cp output/*/script.json /tmp/demo/ 2>/dev/null || true
+          cd /tmp/demo && git init -q -b demos && git add -A
+          git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -qm "demo ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" demos
+
       - name: Save history
-        if: success()
+        if: success() && (github.event_name == 'schedule' || inputs.mode == 'reel')
         run: |
           git config user.name "reel-bot"
           git config user.email "reel-bot@users.noreply.github.com"
