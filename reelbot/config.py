@@ -32,6 +32,7 @@ IMAGE_STYLE = env(
 VOICE_ENGINE = env("VOICE_ENGINE", "kokoro")
 KOKORO_VOICE = env("KOKORO_VOICE", "am_fenrir")
 KOKORO_SPEED = float(env("KOKORO_SPEED", "1.1"))
+PITCH_SHIFT = env("PITCH_SHIFT", "0") == "1"
 TTS_VOICE = env("TTS_VOICE", "en-US-AndrewMultilingualNeural")
 TTS_RATE = env("TTS_RATE", "+8%")
 # Backup voice that runs inside the bot (https://rhasspy.github.io/piper-samples/)

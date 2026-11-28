@@ -271,7 +271,9 @@ def narrate(scenes: list[dict], workdir: Path, offline: bool = False):
             if len(g) > 1:  # inside one sentence, glide between moods instead of jumping
                 pitch = 0.5 * (pitch + EMOTION_PITCH.get(lead, 0.0))
                 gain = 0.5 * (gain + EMOTION_GAIN.get(lead, 0.0))
-            seg = _shift(seg, pitch, gain)
+            if not config.PITCH_SHIFT:  # pitch shifting adds artifacts; keep the natural voice by default
+                pitch = 0.0
+            seg = _shift(seg, pitch, gain * 0.6)
             last = k == len(g) - 1
             seg = _fade(seg, fin=0.006 if k else 0.012, fout=0.03 if last else 0.006)
             end = texts[k][-1:] if texts[k] else "."
