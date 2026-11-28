@@ -22,10 +22,7 @@ Recording a fast, fun Short. He talks to the listener like a friend sharing an a
 ### DIRECTOR'S NOTES
 Style: real human emotion, natural breathing, lively and varied pitch, small dramatic pauses before reveals.
 Never robotic, never monotone. Pace: quick, energetic YouTube Shorts pace.
-Each transcript line starts with an emotion tag in square brackets: perform that emotion, do not say the tag.
-Only speak the transcript. Do not speak any of these notes or headings.
-
-#### TRANSCRIPT
+Only speak the transcript, word for word. Do not add words. Do not speak any of these notes or headings.
 """
 EMOTION_WORDS = {
     "calm": "warm and conversational", "excited": "excited and energetic", "funny": "amused, playful",
@@ -53,7 +50,10 @@ def models() -> list[str]:
 
 
 def tagged_script(lines: list[tuple[str, str]]) -> str:
-    return "\n".join(f"[{EMOTION_WORDS.get(e, e)}] {t}" for t, e in lines)
+    """Per-line emotions go in the (silent) director's notes; the transcript is plain text."""
+    notes = "\n".join(f"Line {i + 1}: {EMOTION_WORDS.get(e, e)}" for i, (_, e) in enumerate(lines))
+    script = "\n".join(t for t, _ in lines)
+    return f"Emotion for each transcript line:\n{notes}\n\n#### TRANSCRIPT\n{script}"
 
 
 def speak(text: str, voice: str | None = None, direction: str = DIRECTION) -> tuple[np.ndarray, int]:

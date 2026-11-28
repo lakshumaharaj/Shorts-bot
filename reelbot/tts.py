@@ -275,8 +275,10 @@ def _narrate_gemini(scenes: list[dict], workdir: Path):
     a16 = np.interp(np.linspace(0, len(audio) - 1, int(len(audio) * 16000 / SR)), np.arange(len(audio)), audio)
     heard = align.words(a16.astype(np.float32))
     n_script = sum(len(t.split()) for t in texts)
-    if not (0.6 * n_script <= len(heard) <= 1.35 * n_script):
-        raise RuntimeError(f"voice didn't match the script ({len(heard)} words heard vs {n_script} written)")
+    vocab = {_norm(w) for t in texts for w in t.split()}
+    extra = [w["word"] for w in heard if _norm(w["word"]) and not _norm(w["word"]).isdigit() and _norm(w["word"]) not in vocab]
+    if not (0.6 * n_script <= len(heard) <= 1.3 * n_script) or len(extra) > max(3, 0.08 * len(heard)):
+        raise RuntimeError(f"voice didn't match the script ({len(heard)} heard / {n_script} written, extra: {extra[:8]})")
     total = len(audio) / SR
     cuts = [0.0] + _split_points(texts, heard, total) + [total + 0.45]
     audio = np.concatenate([audio, np.zeros(int(SR * 0.45), dtype=np.float32)])
