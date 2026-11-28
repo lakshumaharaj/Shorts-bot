@@ -109,9 +109,9 @@ def _gemini(prompt: str, temperature: float) -> dict:
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
         }
-        for attempt in range(4):
+        for attempt in range(3):
             try:
-                r = requests.post(url, json=body, timeout=120,
+                r = requests.post(url, json=body, timeout=90,
                                   headers={"x-goog-api-key": config.GEMINI_API_KEY})
             except requests.RequestException as e:
                 last_err = e
@@ -130,7 +130,7 @@ def _gemini(prompt: str, temperature: float) -> dict:
                 break
             if r.status_code in (429, 500, 502, 503, 504):
                 last_err = ScriptError(f"{model}: HTTP {r.status_code} {r.text[:200]}")
-                time.sleep(15 * (attempt + 1))
+                time.sleep(10 * (attempt + 1))
                 continue
             if r.status_code != 200:
                 raise ScriptError(f"{model}: HTTP {r.status_code} {r.text[:500]}")

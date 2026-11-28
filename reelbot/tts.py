@@ -44,7 +44,8 @@ def narrate(scenes: list[dict], workdir: Path, offline: bool = False, gap: float
     parts, all_words, durations, t = [], [], [], 0.0
     for i, sc in enumerate(scenes):
         clip = workdir / f"voice_{i}.{'wav' if offline else 'mp3'}"
-        words = _offline(sc["narration"], clip) if offline else asyncio.run(_speak(sc["narration"], clip))
+        words = (_offline(sc["narration"], clip) if offline
+                 else asyncio.run(asyncio.wait_for(_speak(sc["narration"], clip), timeout=90)))
         d = duration(clip) + gap
         all_words += [{**w, "start": w["start"] + t, "end": w["end"] + t} for w in words]
         parts.append(clip)

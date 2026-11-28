@@ -25,20 +25,58 @@ def _cloudflare(prompt: str) -> bytes | None:
     return base64.b64decode(r.json()["result"]["image"])
 
 
+_gemini_image_models: list[str] | None = None
+
+
+def _gemini_image(prompt: str) -> bytes | None:
+    """Uses the same free GEMINI_API_KEY, if this key has a free image model."""
+    global _gemini_image_models
+    key = config.GEMINI_API_KEY
+    if not key:
+        return None
+    hdr = {"x-goog-api-key": key}
+    if _gemini_image_models is None:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",
+                         headers=hdr, timeout=60)
+        r.raise_for_status()
+        _gemini_image_models = sorted(
+            (m["name"].removeprefix("models/") for m in r.json().get("models", [])
+             if "image" in m["name"] and "generateContent" in m.get("supportedGenerationMethods", [])),
+            reverse=True)
+        print(f"[images] gemini image models: {_gemini_image_models}")
+    for model in list(_gemini_image_models):
+        body = {"contents": [{"parts": [{"text": f"Generate an image: {prompt}"}]}],
+                "generationConfig": {"responseModalities": ["TEXT", "IMAGE"],
+                                     "imageConfig": {"aspectRatio": "9:16"}}}
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          json=body, headers=hdr, timeout=90)
+        if r.status_code == 400 and "imageConfig" in r.text:  # older model: no aspect ratio option
+            body["generationConfig"].pop("imageConfig")
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              json=body, headers=hdr, timeout=90)
+        if r.status_code != 200:
+            print(f"[images] gemini {model} HTTP {r.status_code}: {r.text[:150]}")
+            _gemini_image_models.remove(model)
+            continue
+        for part in r.json().get("candidates", [{}])[0].get("content", {}).get("parts", []):
+            if "inlineData" in part:
+                return base64.b64decode(part["inlineData"]["data"])
+    raise RuntimeError("no gemini image model worked")
+
+
 def _pollinations(prompt: str, seed: int) -> bytes | None:
     q = urllib.parse.quote(prompt[:900])
     url = (f"https://image.pollinations.ai/prompt/{q}"
            f"?width={config.W}&height={config.H}&seed={seed}&nologo=true&model=flux")
-    for attempt in range(3):
-        try:
-            r = requests.get(url, timeout=180)
-            if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
-                return r.content
-            print(f"[images] pollinations HTTP {r.status_code}")
-        except requests.RequestException as e:
-            print(f"[images] pollinations error: {e}")
-        time.sleep(10 * (attempt + 1))
-    return None
+    r = requests.get(url, timeout=(15, 75))
+    if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
+        return r.content
+    raise RuntimeError(f"HTTP {r.status_code} {r.text[:120]}")
+
+
+# A provider that fails twice is skipped for the rest of the run, so one slow
+# service can't stall the whole video.
+_failures: dict[str, int] = {}
 
 
 def fallback_card(text: str, path: Path, idx: int) -> None:
@@ -69,13 +107,18 @@ def make_image(scene_prompt: str, path: Path, idx: int, offline: bool = False) -
     prompt = f"{scene_prompt}. {config.IMAGE_STYLE}, vertical 9:16 composition"
     if not offline:
         for name, fn in (("cloudflare", lambda: _cloudflare(prompt)),
+                         ("gemini", lambda: _gemini_image(prompt)),
                          ("pollinations", lambda: _pollinations(prompt, random.randint(1, 10**6)))):
+            if _failures.get(name, 0) >= 2:
+                continue
+            t0 = time.time()
             try:
                 data = fn()
                 if data:
                     _to_vertical(data, path)
-                    return name
+                    return f"{name} ({time.time() - t0:.0f}s)"
             except Exception as e:  # noqa: BLE001 - any provider failure falls through
-                print(f"[images] {name} failed: {e}")
+                _failures[name] = _failures.get(name, 0) + 1
+                print(f"[images] {name} failed after {time.time() - t0:.0f}s: {str(e)[:200]}")
     fallback_card(scene_prompt, path, idx)
     return "fallback"
