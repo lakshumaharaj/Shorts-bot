@@ -5,7 +5,7 @@ from . import config, tts
 
 TEXT = ("In 1932, Australia sent its army to fight... birds. "
         "Twenty thousand emus were eating the wheat. And the emus? They won.")
-VOICES = ["am_michael", "am_puck", "am_fenrir", "am_onyx", "am_echo", "bm_george", "bm_fable", "bm_lewis"]
+VOICES = ["am_fenrir", "am_puck", "am_michael", "am_onyx", "am_echo", "bm_george", "bm_fable", "bm_lewis"]
 
 
 def main() -> None:

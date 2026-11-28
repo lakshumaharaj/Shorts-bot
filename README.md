@@ -63,7 +63,7 @@ From then on it runs by itself at **08:07, 15:07 and 21:07 India time** (edit th
 | Variable | Default | What it does |
 |---|---|---|
 | `YT_PRIVACY` | `public` | `public`, `unlisted` or `private` |
-| `KOKORO_VOICE` | `am_michael` | Kokoro voice, e.g. `am_puck`, `am_fenrir`, `bm_george` (run the workflow with mode `voice_samples` to hear them) |
+| `KOKORO_VOICE` | `am_fenrir` | Kokoro voice, e.g. `am_puck`, `am_fenrir`, `bm_george` (run the workflow with mode `voice_samples` to hear them) |
 
 To change the topics, edit `CATEGORIES` in `reelbot/config.py`. 
 Run locally: `pip install -r requirements.txt`, install ffmpeg, then `python -m reelbot.main --no-upload` (or `--offline` to test the video pipeline without any keys).

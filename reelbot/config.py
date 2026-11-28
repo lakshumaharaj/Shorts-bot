@@ -30,7 +30,7 @@ IMAGE_STYLE = env(
 # --- Voice ---
 # kokoro = free open-source neural voice (default), piper = lighter backup, edge = Microsoft (often blocked on GitHub)
 VOICE_ENGINE = env("VOICE_ENGINE", "kokoro")
-KOKORO_VOICE = env("KOKORO_VOICE", "am_michael")
+KOKORO_VOICE = env("KOKORO_VOICE", "am_fenrir")
 KOKORO_SPEED = float(env("KOKORO_SPEED", "1.1"))
 TTS_VOICE = env("TTS_VOICE", "en-US-AndrewMultilingualNeural")
 TTS_RATE = env("TTS_RATE", "+8%")
