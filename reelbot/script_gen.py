@@ -49,6 +49,13 @@ Category for this video: {category}
 Do NOT repeat or closely resemble any of these previous videos:
 {previous}
 
+Audience & depth (very important):
+- Aim at curious teens and adults with normal everyday knowledge, the way a fun friend explains it, not a professor.
+- Use simple everyday words. No jargon or technical units (no "newtons", "g/cm³", "colloidal", "liquefaction").
+  If a science idea is needed, explain it with a familiar comparison ("heavier than a car", "like a sponge").
+- Pick topics people can instantly relate to or find surprising. Keep numbers few and easy to picture.
+- Not childish either: no baby talk, no talking down. Interesting, a bit witty, and confident.
+
 Story rules (match this proven format exactly):
 - 14 to 22 lines (scenes), total narration 130-160 words (about 50-55 seconds). Fast, punchy storyteller tone,
   mostly short past-tense sentences (present tense for science), often split mid-sentence across scenes.
