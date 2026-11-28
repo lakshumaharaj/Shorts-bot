@@ -1,0 +1,75 @@
+name: Make & post reel
+
+on:
+  schedule:
+    # Times are UTC. GitHub may start scheduled runs a few minutes late.
+    # 02:37, 09:37, 15:37 UTC  (= 08:07, 15:07, 21:07 IST). Edit to suit your audience.
+    - cron: "37 2 * * *"
+    - cron: "37 9 * * *"
+    - cron: "37 15 * * *"
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload to YouTube?"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write   # to save data/history.json so topics don't repeat
+
+concurrency:
+  group: reel-bot
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install ffmpeg + fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - run: pip install -r requirements.txt
+
+      - name: Make reel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+          TTS_VOICE: ${{ vars.TTS_VOICE || 'en-US-AndrewMultilingualNeural' }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" != "true" ]; then
+            python -m reelbot.main --no-upload
+          else
+            python -m reelbot.main
+          fi
+
+      - name: Keep the video for 7 days (download from the run page)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.run_id }}
+          path: |
+            output/*.mp4
+            output/*/script.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Save history
+        if: success()
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add data/history.json
+          git diff --cached --quiet || (git commit -m "reel: $(date -u +%F' '%H:%M) [skip ci]" && git pull --rebase && git push)

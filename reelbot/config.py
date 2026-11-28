@@ -1,0 +1,57 @@
+"""All settings come from environment variables (GitHub secrets / vars)."""
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+OUT_DIR = ROOT / "output"
+MUSIC_DIR = ROOT / "assets" / "music"
+HISTORY_FILE = DATA_DIR / "history.json"
+
+
+def env(name: str, default: str = "") -> str:
+    return os.environ.get(name, default).strip()
+
+
+# --- Script writing (free: Google AI Studio key) ---
+GEMINI_API_KEY = env("GEMINI_API_KEY")
+GEMINI_MODELS = [m for m in env("GEMINI_MODELS", "gemini-2.5-flash,gemini-2.0-flash").split(",") if m]
+
+# --- Images (free) ---
+# Optional Cloudflare Workers AI (free daily allowance). Pollinations needs no key.
+CF_ACCOUNT_ID = env("CF_ACCOUNT_ID")
+CF_API_TOKEN = env("CF_API_TOKEN")
+IMAGE_STYLE = env(
+    "IMAGE_STYLE",
+    "hyper-detailed 3D animated render, cinematic lighting, dramatic close-up, "
+    "soft depth of field, vibrant colors, clean background, no text, no watermark",
+)
+
+# --- Voice (free: Microsoft Edge neural voices) ---
+TTS_VOICE = env("TTS_VOICE", "en-US-AndrewMultilingualNeural")
+TTS_RATE = env("TTS_RATE", "+8%")
+
+# --- YouTube ---
+YT_CLIENT_ID = env("YT_CLIENT_ID")
+YT_CLIENT_SECRET = env("YT_CLIENT_SECRET")
+YT_REFRESH_TOKEN = env("YT_REFRESH_TOKEN")
+YT_PRIVACY = env("YT_PRIVACY", "public")  # public | unlisted | private
+YT_CATEGORY_ID = env("YT_CATEGORY_ID", "27")  # 27 = Education
+
+# --- Video ---
+W, H, FPS = 1080, 1920, 30
+CAPTION_FONT = env("CAPTION_FONT", "DejaVu Sans")
+MUSIC_VOLUME = float(env("MUSIC_VOLUME", "0.12"))
+
+CATEGORIES = [
+    "human body & biology",
+    "weird science & physics",
+    "space & astronomy",
+    "strange history",
+    "animals & nature",
+    "engineering & how things work",
+    "food science",
+    "psychology & the brain",
+    "earth, oceans & weather",
+    "survival scenarios ('what would happen if...')",
+]
