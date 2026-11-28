@@ -38,6 +38,12 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Cache backup voice
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/piper-voices
+          key: piper-voices-v1
+
       - name: Make reel
         timeout-minutes: 20
         env:

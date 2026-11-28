@@ -64,14 +64,30 @@ def _gemini_image(prompt: str) -> bytes | None:
     raise RuntimeError("no gemini image model worked")
 
 
+_last_pollinations = 0.0
+POLLINATIONS_GAP = 47  # free tier: 1 image per 45 s
+
+
 def _pollinations(prompt: str, seed: int) -> bytes | None:
+    """Free, no key, but only 1 image every 45 s, so we politely wait our turn."""
+    global _last_pollinations
     q = urllib.parse.quote(prompt[:900])
     url = (f"https://image.pollinations.ai/prompt/{q}"
            f"?width={config.W}&height={config.H}&seed={seed}&nologo=true&model=flux")
-    r = requests.get(url, timeout=(15, 75))
-    if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
-        return r.content
-    raise RuntimeError(f"HTTP {r.status_code} {r.text[:120]}")
+    last = "no attempt"
+    for attempt in range(4):
+        wait = _last_pollinations + POLLINATIONS_GAP - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _last_pollinations = time.time()
+        r = requests.get(url, timeout=(15, 120))
+        if r.status_code == 200 and r.headers.get("content-type", "").startswith("image"):
+            return r.content
+        last = f"HTTP {r.status_code} {r.text[:120]}"
+        print(f"[images] pollinations busy ({last[:60]}), waiting...")
+        if r.status_code not in (402, 429, 500, 502, 503, 504):
+            break
+    raise RuntimeError(last)
 
 
 # A provider that fails twice is skipped for the rest of the run, so one slow

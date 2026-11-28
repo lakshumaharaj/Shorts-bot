@@ -30,6 +30,9 @@ IMAGE_STYLE = env(
 # --- Voice (free: Microsoft Edge neural voices) ---
 TTS_VOICE = env("TTS_VOICE", "en-US-AndrewMultilingualNeural")
 TTS_RATE = env("TTS_RATE", "+8%")
+# Backup voice that runs inside the bot (https://rhasspy.github.io/piper-samples/)
+PIPER_VOICE = env("PIPER_VOICE", "en_US-ryan-high")
+PIPER_LENGTH_SCALE = float(env("PIPER_LENGTH_SCALE", "0.9"))  # <1 = faster speech
 
 # --- YouTube ---
 YT_CLIENT_ID = env("YT_CLIENT_ID")
