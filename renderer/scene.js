@@ -2,9 +2,9 @@
 (function () {
   const W = 1080, H = 1920, FEET = 1560;
   const SLOTS = {
-    back_left: [210, 1300, 0.55], back_center: [540, 1300, 0.55], back_right: [870, 1300, 0.55],
-    front_left: [190, FEET, 0.95], front_right: [890, FEET, 0.95], center: [540, FEET, 1.05],
-    sky_left: [220, 860, 0.8], sky_center: [540, 760, 0.85], sky_right: [860, 860, 0.8],
+    back_left: [220, 1310, 0.85], back_center: [540, 1310, 0.85], back_right: [860, 1310, 0.85],
+    front_left: [200, FEET, 1.25], front_right: [880, FEET, 1.25], center: [540, FEET, 1.45],
+    sky_left: [230, 880, 1.1], sky_center: [540, 780, 1.15], sky_right: [850, 880, 1.1],
   };
   const CHAR_POS = { center: [540, 1], left: [330, 1], right: [750, 1], corner: [860, 0.62], corner_left: [220, 0.62], hidden: null };
   const YELLOW = "#FFCD3C";
@@ -85,6 +85,13 @@
       card.className = "bigtext";
       card.innerHTML = `<div class="btitle">${esc(c.title)}</div>` + (c.lines || []).slice(0, 4).map((l) => `<div class="bline">${esc(l)}</div>`).join("");
       fitText(card.querySelector(".btitle"), 940, 220, 104, 50);
+    } else if (type === "equation") {
+      card.className = "infocard equation";
+      const pic = (n) => `<svg class="eqpic" viewBox="-190 -270 380 290" width="380" height="290">${drawProp(n)}</svg>`;
+      card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") +
+        `<div class="eqrow"><div class="eqcell">${pic(c.left)}<div class="eqlab">${esc(c.left_label || "")}</div></div>` +
+        `<div class="eqop">${esc(c.op || "=")}</div>` +
+        `<div class="eqcell">${pic(c.right)}<div class="eqlab">${esc(c.right_label || "")}</div></div></div>`;
     } else if (type === "pie") {
       card.className = "infocard";
       const v = Math.max(0.5, Math.min(100, parseFloat(c.value) || 1));
@@ -138,9 +145,9 @@
   function propSvg(p, i, local, sceneDur, charX) {
     let [x, y, sc] = SLOTS[p.slot] || SLOTS.back_right;
     if (charX == null) {  // host off screen: give the visual the whole frame
-      if (String(p.slot).startsWith("back")) { sc *= 1.9; y = 1330; x = 540 + (x - 540) * 0.75; }
-      else if (String(p.slot).startsWith("front") || p.slot === "center") { sc *= 1.35; }
-      else if (String(p.slot).startsWith("sky")) { sc *= 1.3; }
+      if (String(p.slot).startsWith("back")) { sc *= 1.5; y = 1340; x = 540 + (x - 540) * 0.8; }
+      else if (String(p.slot).startsWith("front") || p.slot === "center") { sc *= 1.2; }
+      else if (String(p.slot).startsWith("sky")) { sc *= 1.15; }
     }
     const bigBuilding = p.label && p.name === "building";
     sc *= (p.scale || 1) * (bigBuilding ? 2.0 : 1);
@@ -153,7 +160,8 @@
     const lt = local - delay;
     if (lt < 0 && anim !== "none" && anim !== "float") return "";
     let out = "";
-    const spread = count > 1 ? Math.min(150, 760 / count) * (sc / 0.6) : 0;
+    const spread = count > 1 ? Math.min(230, 860 / count) * Math.min(1.4, sc / 0.85) : 0;
+    if (count > 3) sc *= Math.max(0.55, 3.5 / count);
     for (let k = 0; k < count; k++) {
       let px = x + (k - (count - 1) / 2) * spread, py = y, s = sc * (count > 1 ? 0.85 + ((k * 37) % 10) / 40 : 1), rot = 0, op = 1;
       const kt = lt - k * 0.05;
@@ -180,6 +188,27 @@
       }
       out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${drawProp(p.name)}${sign}</g>`;
     }
+    return out;
+  }
+
+  // Related icons that fill empty space (e.g. ⚙️ 📐 🔬 around "physics and engineering")
+  function symbolsSvg(s, local, charX) {
+    const sym = (s.symbols || []).slice(0, 5);
+    if (!sym.length) return "";
+    const busyCard = ["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid", "equation"].includes(s.card?.type);
+    if (busyCard) return "";
+    const n = sym.length, hidden = charX == null;
+    const y0 = hidden ? 760 : 620, size = hidden ? 1.25 : 1.0;
+    let out = "";
+    sym.forEach((name, i) => {
+      const lt = local - 0.25 - i * 0.18;
+      if (lt < 0) return;
+      let x = 140 + (800 * (i + 0.5)) / n;
+      if (!hidden && Math.abs(x - charX) < 150 && n > 1) x += x < charX ? -60 : 60;
+      const y = y0 + (i % 2 ? 70 : -20) + Math.sin(local * 2 + i) * 12;
+      const sc = size * (lt < 0.35 ? easeOutBack(lt / 0.35) : 1);
+      out += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(sc * 0.85).toFixed(3)})">${drawProp(name)}</g>`;
+    });
     return out;
   }
 
@@ -261,7 +290,7 @@
     const lineLocal = t - s.start;                                        // this line's time
     const ch = s.character || {};
     let cpos = ch.position || "center";
-    if (["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid"].includes(s.card?.type) && cpos !== "hidden" && !cpos.startsWith("corner")) cpos = cpos === "left" ? "corner_left" : "corner";
+    if (["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid", "equation"].includes(s.card?.type) && cpos !== "hidden" && !cpos.startsWith("corner")) cpos = cpos === "left" ? "corner_left" : "corner";
     const pos = cpos === "hidden" ? null : (CHAR_POS[cpos] || CHAR_POS.center);
     const charX = pos ? pos[0] : null;
 
@@ -277,7 +306,7 @@
       const svg = propSvg(p, k, local, dur, charX);
       if (String(p.slot || "").startsWith("front") || p.slot === "center") front += svg; else back += svg;
     });
-    $("propsBack").innerHTML = back;
+    $("propsBack").innerHTML = symbolsSvg(s, local, charX) + back;
     $("propsFront").innerHTML = front;
     $("fxFront").innerHTML = effects(s, local, dur, true);
 

@@ -24,6 +24,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
       "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
       "props": [{"name": "library prop or ONE emoji", "slot": "back_right", "count": 1, "anim": "pop", "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
       "effect": null,
+      "symbols": ["2-4 icons (library props or emoji) that fill empty space and match the idea, e.g. ⚙️ 📐 🔬 for engineering"],
       "lines": [
         {
           "narration": "1 short spoken sentence (6-14 words), one idea",
@@ -48,6 +49,7 @@ Other card shapes you may use instead of headline:
   {"type": "calendar", "title": "ABOUT ONCE EVERY", "value": "100M", "unit": "YEARS"}
   {"type": "timeline", "title": "CLOSE CALLS", "items": [{"year": "1908", "label": "Tunguska"}, {"year": "2013", "label": "Chelyabinsk"}]}
   {"type": "bars", "title": "SIZE", "items": [{"label": "Car", "value": "4", "display": "4 m"}, {"label": "Asteroid", "value": "20", "display": "20 m"}]}
+  {"type": "equation", "title": "ONE BLOCK", "left": "stone_block", "left_label": "2.5 TONS", "op": "=", "right": "🚙", "right_label": "AN SUV"}
   {"type": "icon_grid", "title": "OUT OF 100 PEOPLE", "icon": "🧍", "total": 100, "highlight": 3, "subtitle": "would notice"}
   {"type": "none"}"""
 
@@ -113,6 +115,15 @@ Do NOT repeat or closely resemble any of these previous videos:
 - Backgrounds must match the place AND era (ancient Egypt/Rome/Greece -> "ancient" or "desert", medieval ->
   "castle", Victorian streets -> "old_town", modern cities -> "city", space -> "deep_space"/"space").
 - When SYNAPTIC is hidden, the props become large and fill the frame, so give those scenes 1-3 strong props.
+- NO EMPTY SPACE: every visual uses "symbols" (2-4 icons) that fill the empty sky/space with things related to the
+  line, e.g. "physics and engineering" -> ["⚙️", "📐", "🧲", "🏗️"]; "paid workers" -> ["bread", "coins", "🍺"];
+  "slavery myth" -> ["⛓️", "❌"]. Symbols are shown automatically where there is room.
+- BE SPECIFIC AND REALISTIC, never generic: show the actual thing being described. Use specific characters
+  (worker with tools, worker_pull pulling ropes, pharaoh, king, scientist, farmer, soldier) instead of plain
+  "person" silhouettes, and specific objects (stone_block, sledge, rope, hammer, chisel, gear, bread, coins...).
+  E.g. "workers dragged blocks on wooden sledges" -> props: sledge (center) + worker_pull x2 + rope, not a shadow.
+- Show comparisons visually with an "equation" card ("a block weighed as much as an SUV" -> stone_block = 🚙).
+- Objects are drawn BIG; never rely on a tiny far-away object to carry the meaning.
 - Give named places a sign: {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
 - Other people in the story appear as supporting characters via props (person, soldier, child, or a person emoji).
 - Popups (1-3 words) only on 2-4 big reveal moments. Cards, labels and popups must be TRUE (fact-checked too).

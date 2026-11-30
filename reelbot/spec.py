@@ -30,7 +30,7 @@ SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", 
          "sky_left", "sky_center", "sky_right"]
 ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "fly_in", "orbit", "zoom_in", "none"]
 EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake", "shockwave", "impact"]
-CARDS = ["headline", "stat", "quote", "big_text", "pair", "pie", "calendar", "timeline", "bars", "icon_grid", "none"]
+CARDS = ["headline", "stat", "quote", "big_text", "pair", "pie", "calendar", "timeline", "bars", "icon_grid", "equation", "none"]
 POSITIONS = ["center", "left", "right", "corner", "hidden"]
 MOODS = ["day", "dusk", "night"]
 POPUP_COLORS = ["red", "yellow", "white", "dark"]
@@ -96,6 +96,13 @@ def normalize_scene(s: dict, idx: int) -> dict:
     elif ctype == "big_text":
         clean_card.update(title=_text(card.get("title"), 40).upper(),
                           lines=[_text(x, 40) for x in (card.get("lines") or [])][:3])
+    elif ctype == "equation":
+        left, right = _prop_name(card.get("left")), _prop_name(card.get("right"))
+        clean_card.update(title=_text(card.get("title"), 26).upper(), left=left, right=right,
+                          op=_text(card.get("op") or "=", 2), left_label=_text(card.get("left_label"), 18).upper(),
+                          right_label=_text(card.get("right_label"), 18).upper())
+        if not (left and right):
+            clean_card = {"type": "none"}
     elif ctype == "pie":
         try:
             val = float(re.sub(r"[^0-9.]", "", str(card.get("value", ""))) or 0)
@@ -160,8 +167,10 @@ def normalize_scene(s: dict, idx: int) -> dict:
     if isinstance(pop, dict) and _text(pop.get("text"), 24):
         popup = {"text": _text(pop.get("text"), 24), "color": _pick(pop.get("color"), POPUP_COLORS, "red")}
 
+    symbols = [n for n in (_prop_name(x) for x in (s.get("symbols") or [])[:5]) if n]
     return {
         "narration": _text(s.get("narration"), 400),
+        "symbols": symbols,
         "emotion": _pick(s.get("emotion"), EMOTIONS, "calm"),
         "background": _pick(s.get("background"), BACKGROUNDS, "city"),
         "mood": _pick(s.get("mood"), MOODS, "day"),
@@ -177,7 +186,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
     }
 
 
-VISUAL_KEYS = ("background", "mood", "label", "card", "props", "effect")
+VISUAL_KEYS = ("background", "mood", "label", "card", "props", "effect", "symbols")
 
 
 def _flatten_visuals(visuals: list) -> list[dict]:
