@@ -85,7 +85,8 @@
   window.PROPS = Object.keys(P);
   window.drawProp = function (name) {
     if (P[name]) return P[name]();
-    if (/^[a-z_]+$/.test(String(name))) return P.person();  // a character only the cinematic style knows
+    if (window.CUSTOM_OBJ && window.CUSTOM_OBJ[name]) return window.CUSTOM_OBJ[name];  // drawn for this story
+    if (/^[a-z_0-9]+$/.test(String(name))) return "";  // unknown object: draw nothing rather than an emoji
     // emoji fallback: name may be an emoji itself
     const txt = String(name || "❓").slice(0, 8).replace(/[<&>]/g, "");
     return `<text x="0" y="-12" text-anchor="middle" font-family='${EMOJI_FONT}' font-size="210">${txt}</text>`;

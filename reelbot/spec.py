@@ -75,7 +75,7 @@ def _pick(value, allowed, default):
 def _prop_name(name) -> str | None:
     raw = str(name or "").strip()
     if _is_emoji(raw):
-        return raw
+        return None  # no emoji: objects are drawn (library, characters, or newly drawn "objects")
     key = raw.lower().replace(" ", "_").replace("-", "_")
     if key in PROPS or key in CINE_PEOPLE or key in _EXTRA_NAMES:
         return key
@@ -160,9 +160,8 @@ def normalize_scene(s: dict, idx: int) -> dict:
         if len(items) < 2:
             clean_card = {"type": "none"}
     elif ctype == "icon_grid":
-        icon = str(card.get("icon") or "🧍").strip()
         clean_card.update(title=_text(card.get("title"), 26).upper(), subtitle=_text(card.get("subtitle"), 40),
-                          icon=icon if _is_emoji(icon) else "🧍",
+                          icon=_prop_name(card.get("icon")) or "person",
                           total=max(4, min(100, int(re.sub(r"[^0-9]", "", str(card.get("total", "10"))) or 10))),
                           highlight=max(0, min(100, int(re.sub(r"[^0-9]", "", str(card.get("highlight", "1"))) or 1))))
     elif ctype == "pair":
@@ -275,10 +274,17 @@ def normalize_cast(cast) -> dict:
     return out
 
 
+def _obj_key(k) -> str:
+    return re.sub(r"[^a-z0-9_]", "", str(k).lower().replace(" ", "_"))[:30]
+
+
 def normalize_script(script: dict) -> dict:
     script["cast"] = normalize_cast(script.get("cast"))
+    objs = script.get("objects") if isinstance(script.get("objects"), dict) else {}
+    script["objects"] = {_obj_key(k): str(v)[:200] for k, v in list(objs.items())[:10] if _obj_key(k) and _obj_key(k) not in PROPS}
     _EXTRA_NAMES.clear()
     _EXTRA_NAMES.update(script["cast"].keys())
+    _EXTRA_NAMES.update(script["objects"].keys())
     if script.get("visuals"):
         script["scenes"] = _flatten_visuals(script["visuals"])
     raw = [s for s in (script.get("scenes") or []) if isinstance(s, dict)]
@@ -304,6 +310,22 @@ def normalize_script(script: dict) -> dict:
     return script
 
 
+def prune_undrawn(script: dict, drawn: dict) -> dict:
+    """Drop references to objects that could not be drawn, so nothing renders as a blank or an emoji."""
+    missing = set(script.get("objects", {})) - set(drawn)
+    if not missing:
+        return script
+    for sc in script["scenes"]:
+        sc["props"] = [p for p in sc["props"] if p["name"] not in missing]
+        sc["symbols"] = [x for x in sc.get("symbols", []) if x not in missing]
+        c = sc["card"]
+        if c.get("type") == "equation" and (c.get("left") in missing or c.get("right") in missing):
+            sc["card"] = {"type": "none"}
+        if c.get("type") == "icon_grid" and c.get("icon") in missing:
+            c["icon"] = "person"
+    return script
+
+
 def build_render_spec(script: dict, words: list[dict], durations: list[float], audio: str) -> dict:
     t, scenes = 0.0, []
     for sc, d in zip(script["scenes"], durations):
@@ -311,12 +333,13 @@ def build_render_spec(script: dict, words: list[dict], durations: list[float], a
         t += d
     return {"fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
             "style": config.STYLE, "captions": config.CAPTIONS, "cast": script.get("cast", {}),
+            "objects": script.get("drawn", {}),
             "scenes": scenes, "words": words, "audio": audio}
 
 
 def prompt_catalog() -> str:
     return (f"backgrounds: {', '.join(BACKGROUNDS)}\n"
-            f"props (library): {', '.join(PROPS)} (or ANY single emoji character for other objects/animals, e.g. 🐘 🍕 🦠)\n"
+            f"props (library): {', '.join(PROPS)} (anything else: add it to \"objects\" and it will be drawn; never emoji)\n"
             f"prop slots: {', '.join(SLOTS)}\n"
             f"prop anims: {', '.join(ANIMS)}\n"
             f"character expressions: {', '.join(EXPRESSIONS)}\n"

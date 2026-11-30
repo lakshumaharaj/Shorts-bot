@@ -15,6 +15,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
   "topic": "short topic label",
   "category": "the category you used",
   "costume": "one costume from the list that fits the topic (or none)",
+  "objects": {"knocker_pole": "a long thin bamboo pole with a small hook at the top", "brass_pan": "a round shiny brass tray"},
   "cast": {"mummy_priest": {"color": "#E8DFC8", "body": "bandage", "head": "nemes", "eyes": "glow", "hold": "ankh"}},
   "hooks_considered": ["3 different hook lines you considered; line 1 below must be the strongest"],
   "visuals": [
@@ -26,7 +27,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
       "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
       "props": [{"name": "library prop or ONE emoji", "slot": "back_right", "count": 1, "anim": "pop", "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
       "effect": null,
-      "symbols": ["2-4 icons (library props or emoji) that fill empty space and match the idea, e.g. ⚙️ 📐 🔬 for engineering"],
+      "symbols": ["0-3 library props or drawn objects that fill empty space and match the idea"],
       "lines": [
         {
           "narration": "1 short spoken sentence (6-14 words), one idea",
@@ -51,11 +52,11 @@ Other card shapes you may use instead of headline:
   {"type": "calendar", "title": "ABOUT ONCE EVERY", "value": "100M", "unit": "YEARS"}
   {"type": "timeline", "title": "CLOSE CALLS", "items": [{"year": "1908", "label": "Tunguska"}, {"year": "2013", "label": "Chelyabinsk"}]}
   {"type": "bars", "title": "SIZE", "items": [{"label": "Car", "value": "4", "display": "4 m"}, {"label": "Asteroid", "value": "20", "display": "20 m"}]}
-  {"type": "equation", "title": "ONE BLOCK", "left": "stone_block", "left_label": "2.5 TONS", "op": "=", "right": "🚙", "right_label": "AN SUV"}
+  {"type": "equation", "title": "ONE BLOCK", "left": "stone_block", "left_label": "2.5 TONS", "op": "=", "right": "car", "right_label": "AN SUV"}
   {"type": "gauge", "value": 99.9, "display": "99.999%", "label": "speed of light"}
   {"type": "clock", "title": "YEAR 2", "speed": 20}
   {"type": "thermometer", "value": 20, "title": "-10°C"}
-  {"type": "icon_grid", "title": "OUT OF 100 PEOPLE", "icon": "🧍", "total": 100, "highlight": 3, "subtitle": "would notice"}
+  {"type": "icon_grid", "title": "OUT OF 100 PEOPLE", "icon": "person", "total": 100, "highlight": 3, "subtitle": "would notice"}
   {"type": "none"}"""
 
 WRITER_PROMPT = """You write viral, genuinely educational vertical explainer videos hosted by SYNAPTIC, a friendly
@@ -113,7 +114,9 @@ Do NOT repeat or closely resemble any of these previous videos:
   fire_glow, flood. Use one on most visuals when it fits.
 - CHARACTERS: use any ready-made character (king, queen, pharaoh, mummy, knight, roman, viking, astronaut, pirate,
   caveman, monk, wizard, doctor, chef, explorer, miner, police, businessman, samurai, priest, greek, scientist, ...)
-  as props. If the story needs someone else (e.g. "Cleopatra", "a medieval doctor", "an Aztec warrior"), CREATE them in
+  as props. OBJECTS: use library props when they exist; for anything else, add it to "objects" with a short
+  visual description and use that name as a prop/symbol/equation side - it will be drawn in the same style.
+  NEVER use emoji anywhere. If the story needs someone else (e.g. "Cleopatra", "a medieval doctor", "an Aztec warrior"), CREATE them in
   "cast" from the character parts (head, body, hold, hair, colors, beard, eyes) and use their cast name as a prop.
   All characters share the same minimal round-head style. Every person in the story should look like who they are.
 - Close-ups: set character.who to show a close-up of a story character (e.g. "mummy") instead of SYNAPTIC.

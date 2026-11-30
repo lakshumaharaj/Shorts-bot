@@ -63,6 +63,13 @@ def run(upload: bool, offline: bool) -> int:
     else:
         from .script_gen import write_script
         script = write_script([h["title"] for h in history])
+    if not offline and script.get("objects"):
+        from .draw import draw_objects
+        from .spec import prune_undrawn
+        t1 = time.time()
+        script["drawn"] = draw_objects(script["objects"])
+        prune_undrawn(script, script["drawn"])
+        print(f"[main] drew objects ({time.time() - t1:.0f}s)")
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
     print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} scenes, costume={script.get('costume')})")
 
@@ -71,6 +78,15 @@ def run(upload: bool, offline: bool) -> int:
     print(f"[main] voice ({time.time() - t0:.0f}s): {sum(durations):.1f}s, {len(words)} words")
 
     spec = build_render_spec(script, words, durations, str(voice))
+    if config.SOUND_DESIGN:
+        try:
+            from . import sfx
+            t0 = time.time()
+            sfx_path = sfx.build(spec, work / "sfx.wav")
+            spec["audio"] = str(sfx.mix(voice, sfx_path, work / "mix.wav"))
+            print(f"[main] sound design ({time.time() - t0:.0f}s)")
+        except Exception as e:  # noqa: BLE001 - never lose a video over background sound
+            print(f"[main] sound design skipped: {type(e).__name__}: {e}")
     spec_path = work / "render_spec.json"
     spec_path.write_text(json.dumps(spec, ensure_ascii=False))
     final = config.OUT_DIR / f"reel-{stamp}.mp4"

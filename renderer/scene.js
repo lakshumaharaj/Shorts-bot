@@ -142,11 +142,11 @@
     } else if (type === "icon_grid") {
       card.className = "infocard";
       const total = Math.max(4, Math.min(100, parseInt(c.total) || 10)), hi = Math.max(0, Math.min(total, parseInt(c.highlight) || 1));
-      const icon = esc(String(c.icon || "🧍").slice(0, 4));
+      const iconSvg = `<svg viewBox="-130 -400 260 410" width="72" height="112">${(CINE_ON && CINE.personProp(c.icon || "person", 0)) || drawProp(c.icon || "person")}</svg>`;
       const cols = total > 50 ? 10 : total > 20 ? 8 : 5;
       card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") +
         `<div class="grid" style="grid-template-columns:repeat(${cols},1fr)">` +
-        Array.from({ length: total }, (_, i) => `<span class="${i < hi ? "on" : ""}">${icon}</span>`).join("") + `</div>` +
+        Array.from({ length: total }, (_, i) => `<span class="${i < hi ? "on" : ""}">${iconSvg}</span>`).join("") + `</div>` +
         (c.subtitle ? `<div class="isub">${esc(c.subtitle)}</div>` : "");
     } else if (type === "pair") {
       card.className = "pair";
@@ -300,6 +300,7 @@
     spec = s;
     CINE_ON = s.style === "cinematic" && !!window.CINE;
     if (window.CINE) CINE.setCast(s.cast || {});
+    window.CUSTOM_OBJ = s.objects || {};
     document.body.classList.toggle("cine", CINE_ON);
     words = s.words || [];
     buildChunks();
