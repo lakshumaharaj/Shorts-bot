@@ -70,7 +70,7 @@
       card.className = "headline";
       card.innerHTML = `<div class="title">${esc(c.title)}</div>${c.subtitle ? `<div class="sub">${esc(c.subtitle)}</div>` : ""}`;
       const tt = card.querySelector(".title");
-      fitText(tt, 880, 120, 92, 56);
+      fitText(tt, 900, CINE_ON ? 170 : 120, CINE_ON ? 140 : 92, 56);
       if (tt.scrollWidth > tt.clientWidth + 1) { tt.classList.add("wrap"); fitText(tt, 880, 200, 80, 44); }
     } else if (type === "stat") {
       card.className = "stat";
@@ -85,6 +85,28 @@
       card.className = "bigtext";
       card.innerHTML = `<div class="btitle">${esc(c.title)}</div>` + (c.lines || []).slice(0, 4).map((l) => `<div class="bline">${esc(l)}</div>`).join("");
       fitText(card.querySelector(".btitle"), 940, 220, 104, 50);
+    } else if (type === "gauge") {
+      card.className = "infocard gauge";
+      const v = Math.max(0, Math.min(100, parseFloat(c.value) || 0)), a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, a = a0 + (a1 - a0) * v / 100;
+      const pt = (ang, r) => `${(260 + r * Math.cos(ang)).toFixed(1)},${(260 + r * Math.sin(ang)).toFixed(1)}`;
+      card.innerHTML = `<svg width="520" height="440" viewBox="0 0 520 440"><path d="M${pt(a0, 220)} A220,220 0 1,1 ${pt(a1, 220)}" stroke="#2A3360" stroke-width="22" fill="none" stroke-linecap="round"/>` +
+        `<path d="M${pt(a0, 220)} A220,220 0 ${v > 62.5 ? 1 : 0},1 ${pt(a, 220)}" stroke="#F6C96B" stroke-width="22" fill="none" stroke-linecap="round" filter="drop-shadow(0 0 12px #F6C96B)"/>` +
+        `<line x1="260" y1="260" x2="${pt(a, 170).split(",")[0]}" y2="${pt(a, 170).split(",")[1]}" stroke="#F2EEE3" stroke-width="8" stroke-linecap="round"/><circle cx="260" cy="260" r="14" fill="#F2EEE3"/>` +
+        `<text x="260" y="330" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" letter-spacing="4" fill="#CFE0FF">${esc((c.label || "").toUpperCase())}</text></svg>` +
+        `<div class="glowbig">${esc(c.display || v + "%")}</div>`;
+    } else if (type === "clock") {
+      card.className = "infocard clockcard";
+      card.innerHTML = `<svg width="440" height="440" viewBox="-220 -220 440 440"><circle r="200" fill="#F2EEE3" stroke="#1E2547" stroke-width="22"/>` +
+        Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="-170" x2="0" y2="-150" stroke="#0B0D16" stroke-width="8" transform="rotate(${i * 30})"/>`).join("") +
+        `<line id="hh" x1="0" y1="0" x2="0" y2="-95" stroke="#0B0D16" stroke-width="12" stroke-linecap="round"/><line id="mh" x1="0" y1="0" x2="0" y2="-150" stroke="#0B0D16" stroke-width="8" stroke-linecap="round"/><line id="sh" x1="0" y1="20" x2="0" y2="-165" stroke="#E0483C" stroke-width="4"/><circle r="10" fill="#0B0D16"/></svg>` +
+        (c.title ? `<div class="glowmid">${esc(c.title)}</div>` : "");
+    } else if (type === "thermometer") {
+      card.className = "infocard thermo";
+      const v = Math.max(0, Math.min(100, parseFloat(c.value) || 0));
+      card.innerHTML = `<svg width="200" height="760" viewBox="0 0 200 760"><rect x="70" y="20" width="60" height="620" rx="30" fill="#1E2547" stroke="#9EC8FF" stroke-width="4"/>` +
+        Array.from({ length: 10 }, (_, i) => `<line x1="136" y1="${60 + i * 56}" x2="160" y2="${60 + i * 56}" stroke="#9EC8FF" stroke-width="3"/>`).join("") +
+        `<rect id="tfill" x="84" y="${620 - 560 * v / 100}" width="32" height="${560 * v / 100 + 40}" rx="16" fill="#E8483C"/><circle cx="100" cy="680" r="62" fill="#E8483C" filter="drop-shadow(0 0 16px #E8483C)"/></svg>` +
+        (c.title ? `<div class="glowmid">${esc(c.title)}</div>` : "");
     } else if (type === "equation") {
       card.className = "infocard equation";
       const pic = (n) => `<svg class="eqpic" viewBox="-190 -270 380 290" width="380" height="290">${drawProp(n)}</svg>`;
@@ -137,7 +159,8 @@
   function enterScene(i) {
     const s = spec.scenes[i];
     if (curScene >= 0 && runStart[i] === runStart[curScene]) { curScene = i; return; }
-    $("bg").innerHTML = drawBackground(s.background, s.mood, hash(s.background + i) + 3);
+    $("bg").innerHTML = CINE_ON ? CINE.background(s.background, hash(s.background + i) + 3)
+                                : drawBackground(s.background, s.mood, hash(s.background + i) + 3);
     buildCard(s);
     curScene = i;
   }
@@ -187,7 +210,7 @@
         const L = esc(String(p.label).toUpperCase().slice(0, 26)), w = Math.max(160, L.length * 24 + 50);
         sign = `<g transform="translate(0,${p.label_y ?? (p.name === "building" ? -330 : -250)})"><rect x="${-w / 2}" y="-34" width="${w}" height="56" rx="8" fill="#2B2420" opacity=".92"/><text x="0" y="5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#FFCD3C">${L}</text></g>`;
       }
-      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${drawProp(p.name)}${sign}</g>`;
+      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${(CINE_ON && CINE.personProp(p.name)) || drawProp(p.name)}${sign}</g>`;
     }
     return out;
   }
@@ -195,8 +218,8 @@
   // Related icons that fill empty space (e.g. ⚙️ 📐 🔬 around "physics and engineering")
   function symbolsSvg(s, local, charX) {
     const sym = (s.symbols || []).slice(0, 5);
-    if (!sym.length) return "";
-    const busyCard = ["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid", "equation"].includes(s.card?.type);
+    if (!sym.length || CINE_ON) return "";
+    const busyCard = ["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid", "equation", "gauge", "clock", "thermometer"].includes(s.card?.type);
     if (busyCard) return "";
     const n = sym.length, hidden = charX == null;
     const y0 = hidden ? 760 : 620, size = hidden ? 1.25 : 1.0;
@@ -272,8 +295,11 @@
     return 0;
   }
 
+  let CINE_ON = false;
   window.setup = function (s) {
     spec = s;
+    CINE_ON = s.style === "cinematic" && !!window.CINE;
+    document.body.classList.toggle("cine", CINE_ON);
     words = s.words || [];
     buildChunks();
     computeRuns();
@@ -291,7 +317,7 @@
     const lineLocal = t - s.start;                                        // this line's time
     const ch = s.character || {};
     let cpos = ch.position || "center";
-    if (["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid", "equation"].includes(s.card?.type) && cpos !== "hidden" && !cpos.startsWith("corner")) cpos = cpos === "left" ? "corner_left" : "corner";
+    if (["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid", "equation", "gauge", "clock", "thermometer"].includes(s.card?.type) && cpos !== "hidden" && !cpos.startsWith("corner")) cpos = cpos === "left" ? "corner_left" : "corner";
     const pos = cpos === "hidden" ? null : (CHAR_POS[cpos] || CHAR_POS.center);
     const charX = pos ? pos[0] : null;
 
@@ -309,7 +335,8 @@
     });
     $("propsBack").innerHTML = symbolsSvg(s, local, charX) + back;
     $("propsFront").innerHTML = front;
-    $("fxFront").innerHTML = effects(s, local, dur, true);
+    const effType = typeof s.effect === "string" ? s.effect : s.effect?.type;
+    $("fxFront").innerHTML = effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
 
     let walk = 0, cx = charX;
     if (pos && i === 0 && t < 1.0) { const k = easeOut(clamp(t / 1.0)); cx = -160 + (charX + 160) * k; walk = (1 - k) > 0.02 ? Math.sin(t * 16) * 11 : 0; }
@@ -317,8 +344,26 @@
       const blink = ((t + 0.7) % 3.7) < 0.12 ? 1 : 0;
       const enter = clamp(lineLocal / 0.25);
       const hop = i > 0 && (spec.scenes[i - 1].character?.position || "center") !== (ch.position || "center") ? (1 - easeOut(enter)) * 40 : 0;
-      $("char").innerHTML = `<g transform="translate(${cx},${FEET - hop}) scale(${pos[1]})">${drawSynaptic({ pose: walk ? "idle" : (ch.pose || "idle"), expr: ch.expression || "neutral", costume: spec.costume, talk: talkAt(t), blink, t, walk })}</g>`;
+      if (CINE_ON) {
+        $("char").innerHTML = `<g transform="translate(${cx},${FEET - hop}) scale(${(pos[1] * 1.15).toFixed(3)})">${CINE.synaptic({ pose: ch.pose || "idle", expr: ch.expression || "neutral", t, walk })}</g>`;
+      } else {
+        $("char").innerHTML = `<g transform="translate(${cx},${FEET - hop}) scale(${pos[1]})">${drawSynaptic({ pose: walk ? "idle" : (ch.pose || "idle"), expr: ch.expression || "neutral", costume: spec.costume, talk: talkAt(t), blink, t, walk })}</g>`;
+      }
     } else $("char").innerHTML = "";
+
+    if (s.card?.type === "clock") {
+      const spd = parseFloat(s.card.speed) || 1;
+      const sec = local * 6 * spd, min = local * 0.6 * spd * 20, hr = min / 12;
+      const set = (id, a) => { const e = document.getElementById(id); if (e) e.setAttribute("transform", `rotate(${a.toFixed(1)})`); };
+      set("sh", sec * 6); set("mh", min * 6 + 30); set("hh", hr * 6 + 300);
+    }
+
+    // cinematic close-up reaction shot
+    if (CINE_ON && s.shot === "closeup") {
+      $("bg").setAttribute("filter", "url(#cublur)");
+      $("propsBack").innerHTML = ""; $("propsFront").innerHTML = "";
+      $("char").innerHTML = CINE.synapticCloseup({ expr: ch.expression || "neutral", t });
+    } else $("bg").removeAttribute("filter");
 
     // overlays
     const cardIn = easeOutBack(clamp(local / 0.35));
@@ -332,13 +377,13 @@
       const pl = lineLocal - (s.popup.delay ?? 0.5);
       pop.style.display = "block";
       pop.textContent = s.popup.text.toUpperCase();
-      pop.className = "popup " + (s.popup.color || "red");
+      pop.className = CINE_ON ? "popup cineglow" : "popup " + (s.popup.color || "red");
       const side = s.popup.position || (charX != null && charX > 540 ? "left" : charX != null && charX < 540 ? "right" : "center");
       pop.style.left = side === "left" ? "30%" : side === "right" ? "70%" : "50%";
       pop.style.top = (side === "center" ? 640 : 1020) + "px";
       const pw = pop.offsetWidth || 400, want = side === "left" ? 324 : side === "right" ? 756 : 540;
       pop.style.left = Math.max(pw / 2 + 24, Math.min(1080 - pw / 2 - 24, want)) + "px";
-      pop.style.transform = `translate(-50%,-50%) rotate(${s.popup.rotate ?? -7}deg) scale(${(pl < 0.3 ? easeOutBack(pl / 0.3) * 1.1 : 1).toFixed(3)})`;
+      pop.style.transform = `translate(-50%,-50%) rotate(${CINE_ON ? 0 : (s.popup.rotate ?? -7)}deg) scale(${(pl < 0.3 ? easeOutBack(pl / 0.3) * 1.1 : 1).toFixed(3)})`;
     } else pop.style.display = "none";
 
     // captions
@@ -349,6 +394,7 @@
       if (t >= st - 0.02 && t < en) { ci = k; break; }
     }
     const cap = $("caption");
+    if (CINE_ON && spec.captions !== true) ci = -1;
     if (ci >= 0) {
       cap.innerHTML = chunks[ci].map((j) => {
         const w = words[j];

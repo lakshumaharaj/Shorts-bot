@@ -77,6 +77,7 @@
     chisel: () => `<rect x="-14" y="-220" width="28" height="110" rx="8" fill="#9A6236"/><path d="M-12,-110 L12,-110 L10,-20 L0,0 L-10,-20Z" fill="#B87333"/>`,
     bread: () => `<ellipse cx="0" cy="-70" rx="120" ry="64" fill="#D9A05B"/><path d="M-60,-100 q20,-20 40,0 M0,-108 q20,-20 40,0 M50,-96 q16,-14 30,0" stroke="#B47A3C" stroke-width="8" fill="none" stroke-linecap="round"/>`,
     gear: () => `<g transform="translate(0,-110)">${Array.from({ length: 8 }, (_, i) => `<rect x="-18" y="-110" width="36" height="40" rx="6" fill="#8A93A6" transform="rotate(${i * 45})"/>`).join("")}<circle r="80" fill="#8A93A6"/><circle r="30" fill="#5A6275"/></g>`,
+    man: () => P.person(), woman: () => P.person(), elder: () => P.person(),
     skeleton_hand: () => `<path d="M0,0 V-120 M-40,-110 V-200 M-14,-120 V-230 M14,-120 V-226 M40,-110 V-190" stroke="#F3EBD8" stroke-width="16" stroke-linecap="round"/>`,
   };
 

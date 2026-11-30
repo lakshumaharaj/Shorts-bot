@@ -21,7 +21,8 @@ def _array(file: str, var: str) -> list[str]:
     return re.findall(r'"([^"]+)"', m.group(1)) if m else []
 
 
-BACKGROUNDS = _keys("backgrounds.js", r"^    (\w+)\(r\) \{")
+CINE_BACKGROUNDS = _keys("cine.js", r"^    (\w+)\(r\) \{")
+BACKGROUNDS = CINE_BACKGROUNDS + _keys("backgrounds.js", r"^    (\w+)\(r\) \{")
 PROPS = _keys("props.js", r"^    (\w+): \(\) =>")
 POSES = _keys("character.js", r"^    (\w+):\s*\{ L:")
 EXPRESSIONS = _array("character.js", "SYNAPTIC_EXPRESSIONS")
@@ -29,8 +30,12 @@ COSTUMES = _array("character.js", "SYNAPTIC_COSTUMES")
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
          "sky_left", "sky_center", "sky_right"]
 ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "fly_in", "orbit", "zoom_in", "none"]
-EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake", "shockwave", "impact"]
-CARDS = ["headline", "stat", "quote", "big_text", "pair", "pie", "calendar", "timeline", "bars", "icon_grid", "equation", "none"]
+EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake", "shockwave", "impact",
+           "speed_lines", "dust", "light_rays", "stars"]
+SHOTS = ["wide", "closeup"]
+PEOPLE = ["person", "man", "woman", "child", "scientist", "elder", "worker", "soldier", "farmer", "king"]
+CARDS = ["headline", "stat", "quote", "big_text", "pair", "pie", "calendar", "timeline", "bars", "icon_grid", "equation",
+         "gauge", "clock", "thermometer", "none"]
 POSITIONS = ["center", "left", "right", "corner", "hidden"]
 MOODS = ["day", "dusk", "night"]
 POPUP_COLORS = ["red", "yellow", "white", "dark"]
@@ -96,6 +101,22 @@ def normalize_scene(s: dict, idx: int) -> dict:
     elif ctype == "big_text":
         clean_card.update(title=_text(card.get("title"), 40).upper(),
                           lines=[_text(x, 40) for x in (card.get("lines") or [])][:3])
+    elif ctype == "gauge":
+        try:
+            v = float(re.sub(r"[^0-9.]", "", str(card.get("value", ""))) or 0)
+        except ValueError:
+            v = 0
+        clean_card.update(value=max(0, min(100, v)), display=_text(card.get("display") or f"{v:g}%", 12),
+                          label=_text(card.get("label"), 22))
+    elif ctype == "clock":
+        clean_card.update(title=_text(card.get("title"), 22).upper(),
+                          speed=max(1, min(60, int(re.sub(r"[^0-9]", "", str(card.get("speed", "8"))) or 8))))
+    elif ctype == "thermometer":
+        try:
+            v = float(re.sub(r"[^0-9.]", "", str(card.get("value", ""))) or 50)
+        except ValueError:
+            v = 50
+        clean_card.update(value=max(0, min(100, v)), title=_text(card.get("title"), 16))
     elif ctype == "equation":
         left, right = _prop_name(card.get("left")), _prop_name(card.get("right"))
         clean_card.update(title=_text(card.get("title"), 26).upper(), left=left, right=right,
@@ -172,7 +193,8 @@ def normalize_scene(s: dict, idx: int) -> dict:
         "narration": _text(s.get("narration"), 400),
         "symbols": symbols,
         "emotion": _pick(s.get("emotion"), EMOTIONS, "calm"),
-        "background": _pick(s.get("background"), BACKGROUNDS, "city"),
+        "background": _pick(s.get("background"), BACKGROUNDS, "night_city"),
+        "shot": _pick(s.get("shot"), SHOTS, "wide"),
         "mood": _pick(s.get("mood"), MOODS, "day"),
         "label": _text(s.get("label"), 24).upper(),
         "card": clean_card,
@@ -186,7 +208,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
     }
 
 
-VISUAL_KEYS = ("background", "mood", "label", "card", "props", "effect", "symbols")
+VISUAL_KEYS = ("background", "mood", "label", "card", "props", "effect", "symbols", "shot")
 
 
 def _flatten_visuals(visuals: list) -> list[dict]:
@@ -199,6 +221,8 @@ def _flatten_visuals(visuals: list) -> list[dict]:
         for k, ln in enumerate(lines):
             sc = {key: v.get(key) for key in VISUAL_KEYS}
             sc.update({key: ln.get(key) for key in ("narration", "emotion", "character", "popup", "highlight")})
+            if ln.get("shot"):
+                sc["shot"] = ln["shot"]
             sc["continue"] = k > 0
             out.append(sc)
     return out
@@ -232,6 +256,7 @@ def build_render_spec(script: dict, words: list[dict], durations: list[float], a
         scenes.append({**sc, "start": round(t, 3), "end": round(t + d, 3)})
         t += d
     return {"fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
+            "style": config.STYLE, "captions": config.CAPTIONS,
             "scenes": scenes, "words": words, "audio": audio}
 
 

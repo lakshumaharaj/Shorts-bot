@@ -18,6 +18,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
   "hooks_considered": ["3 different hook lines you considered; line 1 below must be the strongest"],
   "visuals": [
     {
+      "shot": "wide | closeup",
       "background": "one background from the list",
       "mood": "day | dusk | night",
       "label": "2-3 word section tag, e.g. THE PROBLEM",
@@ -50,6 +51,9 @@ Other card shapes you may use instead of headline:
   {"type": "timeline", "title": "CLOSE CALLS", "items": [{"year": "1908", "label": "Tunguska"}, {"year": "2013", "label": "Chelyabinsk"}]}
   {"type": "bars", "title": "SIZE", "items": [{"label": "Car", "value": "4", "display": "4 m"}, {"label": "Asteroid", "value": "20", "display": "20 m"}]}
   {"type": "equation", "title": "ONE BLOCK", "left": "stone_block", "left_label": "2.5 TONS", "op": "=", "right": "🚙", "right_label": "AN SUV"}
+  {"type": "gauge", "value": 99.9, "display": "99.999%", "label": "speed of light"}
+  {"type": "clock", "title": "YEAR 2", "speed": 20}
+  {"type": "thermometer", "value": 20, "title": "-10°C"}
   {"type": "icon_grid", "title": "OUT OF 100 PEOPLE", "icon": "🧍", "total": 100, "highlight": 3, "subtitle": "would notice"}
   {"type": "none"}"""
 
@@ -71,62 +75,44 @@ Do NOT repeat or closely resemble any of these previous videos:
 - Audience: curious teens and adults. Simple everyday words, no jargon or technical units; explain ideas with
   familiar comparisons. Not childish either: smart, a bit witty, confident.
 
-2) STRUCTURE (an explainer people watch to the end):
-- Line 1 = THE HOOK (max 12 words, first 2 seconds): ask the big question or make a bold promise that creates a
-  curiosity gap. e.g. "What would happen if an asteroid hit Earth?" / "You've been sleeping wrong. Here's why."
-  Never open with "Did you know", "Today we", "Hey guys". Write 3 hooks in "hooks_considered", use the best.
-- Line 2-3 = THE OPEN LOOP: promise an answer that is surprising, and hold it back for the end
-  ("...and the answer depends on one thing." / "but the real reason is not what you think").
-- MIDDLE = explain step by step, ONE idea at a time, like a good teacher talking to a friend: each line follows
-  from the last ("so...", "but...", "which means...", "and that's where it gets interesting").
-  Build from small to big (a small case -> a bigger case -> the biggest case), or cause -> effect -> consequence.
-  Use 1-2 real examples or moments from history with a place and year, and 1-3 numbers that are easy to picture.
-- Around 2/3 of the way: a twist or "wait, what?" moment that raises the stakes.
-- ENDING = the payoff: finally answer the hook's question clearly and satisfyingly, then a short memorable last
-  line (ideally echoing the hook so the video loops). No "follow for more".
-- Facts: only well-established, widely documented facts. No myths, no invented numbers or quotes; say "about" when
-  a number is approximate. Family-friendly; mention deaths respectfully, never graphically.
+2) STORY (cinematic "what if" storytelling, like the best animated explainer channels):
+- Turn the question into a STORY that "you" (shown as SYNAPTIC) live through, moving forward in time or scale:
+  e.g. "DAY 1 -> DAY 30 -> YEAR 2 -> 100 YEARS", or "small asteroid -> bigger -> dinosaur-killer", or
+  "1% light speed -> 50% -> 99.999%". Each step shows what changes for you, for people around you, for the world.
+- Line 1 = THE HOOK (max 12 words): the big question itself, e.g. "What if it never stopped raining for 100 years?"
+  Its visual: the question as the headline card over a striking scene. Write 3 hooks in "hooks_considered".
+- Line 2-3: set the stakes / open loop ("At first, you'd barely notice. But then...").
+- Middle: escalate step by step with real science/history behind each step, one idea per line; show consequences
+  on people (families, scientists, cities). Around 2/3: a twist that changes everything.
+- Ending: the payoff, then leave the viewer with a thought or a choice ("Would you keep traveling... or stay on Earth?").
+- Facts: only well-established, widely documented facts; "about" for approximations. Family-friendly.
 
 3) PACE & LENGTH:
-- No hurry. Calm, clear storytelling with room to breathe, the way the best explainer channels talk.
-  Short sentences (mostly 6-14 words). One idea per line. Let important points land.
-- The video runs 50-70 seconds spoken: about 130-170 words. Fewer ideas explained well beats many ideas rushed.
+- Calm, clear, unhurried narration with room to breathe. Short sentences (6-14 words), one idea per line.
+- 50-70 seconds spoken: about 130-170 words.
 
-4) VOICE (an expressive narrator follows punctuation and "emotion"):
-- Write for the ear: natural rhythm, contractions. "?" for questions, "..." before a reveal, "!" for real surprises.
-- Set "emotion" on every line: calm/warm for explaining, mysterious or dramatic for build-ups, excited or shocked
-  for reveals, funny for a light moment, sad for tragedy. Vary it with the story (at least 4 different emotions).
+4) VOICE: write for the ear; "?" for questions, "..." before reveals, "!" rarely. Set "emotion" on every line and
+  vary it (calm, mysterious, dramatic, shocked, sad, excited, funny).
 
-5) VISUALS (use ONLY values from the catalog below) - make them creative and explanatory:
-- Each visual (background + label + card + props + effect) stays on screen for its 1-4 lines; start a new visual
-  when the story moves to a new idea, place, number or moment. Usually 8-14 visuals.
-- Show, don't decorate: every visual must SHOW what is being said, like an infographic. Use the explainer tools:
-  * "label" = a small info tag at the top, e.g. "CHELYABINSK 2013 · ~20 M", "A FEW HUNDRED METERS", "YEARS OF WARNING".
-    Use it on most visuals; it is how numbers and places appear on screen.
-  * cards: "pie" for odds/shares, "calendar" for "once every X years"/dates, "timeline" for history in order,
-    "bars" for size/amount comparisons, "icon_grid" for "X out of Y", "stat" for 2-3 key numbers,
-    "quote" for real quotes, "big_text" for one huge moment, "headline" sparingly (key date/name), "none" often.
-  * props with motion: meteor "fly_in", satellite "orbit", things that "rise"/"fall"/"grow"/"zoom_in"/"march";
-    earth/asteroid/planet/sun/moon in "deep_space"; buildings, people, animals, objects, or ANY single emoji.
-  * effects: "shockwave" for blasts/sound/impacts, "impact" for a big hit, flood, rain, snow, fire_glow, sparkles.
-- SYNAPTIC hosts: he opens the video (asks the hook on screen) and closes it (delivers the payoff), and can pop in
-  at the twist. In the middle, most visuals are full-screen explainer scenes with SYNAPTIC "hidden" (or small in
-  "corner" reacting). When he is on screen, his expression and pose match the line.
-- Backgrounds must match the place AND era (ancient Egypt/Rome/Greece -> "ancient" or "desert", medieval ->
-  "castle", Victorian streets -> "old_town", modern cities -> "city", space -> "deep_space"/"space").
-- When SYNAPTIC is hidden, the props become large and fill the frame, so give those scenes 1-3 strong props.
-- NO EMPTY SPACE: every visual uses "symbols" (2-4 icons) that fill the empty sky/space with things related to the
-  line, e.g. "physics and engineering" -> ["⚙️", "📐", "🧲", "🏗️"]; "paid workers" -> ["bread", "coins", "🍺"];
-  "slavery myth" -> ["⛓️", "❌"]. Symbols are shown automatically where there is room.
-- BE SPECIFIC AND REALISTIC, never generic: show the actual thing being described. Use specific characters
-  (worker with tools, worker_pull pulling ropes, pharaoh, king, scientist, farmer, soldier) instead of plain
-  "person" silhouettes, and specific objects (stone_block, sledge, rope, hammer, chisel, gear, bread, coins...).
-  E.g. "workers dragged blocks on wooden sledges" -> props: sledge (center) + worker_pull x2 + rope, not a shadow.
-- Show comparisons visually with an "equation" card ("a block weighed as much as an SUV" -> stone_block = 🚙).
-- Objects are drawn BIG; never rely on a tiny far-away object to carry the meaning.
-- Give named places a sign: {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
-- Other people in the story appear as supporting characters via props (person, soldier, child, or a person emoji).
-- Popups (1-3 words) only on 2-4 big reveal moments. Cards, labels and popups must be TRUE (fact-checked too).
+5) VISUALS - CINEMATIC STYLE (dark, moody, glowing; NOT cartoon wallpapers with emoji). Use ONLY catalog values.
+- Shots: each visual has "shot": "wide" (a scene: place + small characters + objects) or "closeup" (a giant close-up
+  of SYNAPTIC's face reacting with an emotion; nothing else on screen). Alternate them: about 1 close-up for every
+  2-3 wide shots, on the strongest emotional moments (shock, worry, wonder). You may also set "shot" per line.
+- Backgrounds: prefer the cinematic ones: night_city, rain_city, rooftop, interior_window, lab_dark, space_warp,
+  planet_view, earth_orbit, launch_dusk, alien_lights, glow_dark (for data/number shots). Others look darker/blurred.
+- On-screen text is SHORT and glowing, no subtitles: "label" = small time/place stamp ("DAY 30", "YEAR 2",
+  "EARTH 2251", "ATMOSPHERE"); headline card = one big number or phrase ("100 YEARS", "MILLIONS AT RISK", "99.999%").
+- Data shots on glow_dark/space: "gauge" (speed/percent), "clock" (time passing; "speed" makes hands spin faster),
+  "thermometer" (temperature), "bars" (you vs Earth, before vs after), "timeline", "calendar", "pie", "icon_grid",
+  "stat", "equation". Use 2-4 data shots per video.
+- People: supporting characters are minimal figures: person, man, woman, child, elder, scientist, worker, soldier,
+  farmer, king (use count for crowds and "march" to make them walk). Objects from the prop library (rocket, earth,
+  planet, satellite, building, clock, car, ship, ...). Avoid emoji; use library objects and people instead.
+- Atmosphere effects make it cinematic: rain, snow, dust, stars, speed_lines (fast travel), light_rays, shockwave,
+  fire_glow, flood. Use one on most visuals when it fits.
+- SYNAPTIC (yellow body, glasses) is "you": he opens and closes the video, appears in wide shots living the story,
+  and in close-ups reacting. Other people react around him.
+- Popups: at most 2 per video, 1-3 words, for the biggest reveals.
 
 Catalog:
 {catalog}

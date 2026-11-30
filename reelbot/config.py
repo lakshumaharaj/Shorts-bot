@@ -53,6 +53,8 @@ if YT_PRIVACY not in ("public", "unlisted", "private"):
 YT_CATEGORY_ID = env("YT_CATEGORY_ID", "27")  # 27 = Education
 
 # --- Video ---
+STYLE = env("STYLE", "cinematic")            # cinematic (dark, glowing, minimal characters) | flat (bright cartoon)
+CAPTIONS = env("CAPTIONS", "0") == "1"       # word-by-word captions (off in cinematic style, like the references)
 W, H, FPS = 1080, 1920, 30
 CAPTION_FONT = env("CAPTION_FONT", "DejaVu Sans")
 MUSIC_VOLUME = float(env("MUSIC_VOLUME", "0.12"))
