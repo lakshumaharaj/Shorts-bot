@@ -62,6 +62,18 @@ def _recent_upload_minutes(history: list[dict]) -> float | None:
     return None
 
 
+def _latest_remote_history() -> list[dict]:
+    """History as it is on GitHub right now (another run may have uploaded since this one started)."""
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=config.ROOT, check=True, timeout=60)
+        out = subprocess.run(["git", "show", "origin/main:data/history.json"], cwd=config.ROOT,
+                             capture_output=True, text=True, check=True, timeout=30).stdout
+        return json.loads(out)
+    except Exception as e:  # noqa: BLE001
+        print(f"[main] couldn't refresh history: {e}")
+        return load_history()
+
+
 def run(upload: bool, offline: bool) -> int:
     import os
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -112,6 +124,12 @@ def run(upload: bool, offline: bool) -> int:
     print(f"[main] video: {final}")
 
     entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""), "video_id": None}
+    if upload and not offline and os.environ.get("EVENT") == "schedule":
+        mins = _recent_upload_minutes(_latest_remote_history())
+        if mins is not None and mins < 150:
+            print(f"[main] another run uploaded {mins:.0f} min ago; not uploading this late duplicate")
+            upload = False
+            entry["skipped_duplicate"] = True
     if upload and not offline:
         from .youtube import upload as yt_upload
         entry["video_id"] = yt_upload(final, script)
