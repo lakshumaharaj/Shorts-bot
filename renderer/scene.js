@@ -382,7 +382,7 @@
       pop.className = CINE_ON ? "popup cineglow" : "popup " + (s.popup.color || "red");
       const side = s.popup.position || (charX != null && charX > 540 ? "left" : charX != null && charX < 540 ? "right" : "center");
       pop.style.left = side === "left" ? "30%" : side === "right" ? "70%" : "50%";
-      pop.style.top = (side === "center" ? 640 : 1020) + "px";
+      pop.style.top = (CINE_ON && s.shot === "closeup" ? 560 : side === "center" ? 640 : 1020) + "px";
       const pw = pop.offsetWidth || 400, want = side === "left" ? 324 : side === "right" ? 756 : 540;
       pop.style.left = Math.max(pw / 2 + 24, Math.min(1080 - pw / 2 - 24, want)) + "px";
       pop.style.transform = `translate(-50%,-50%) rotate(${CINE_ON ? 0 : (s.popup.rotate ?? -7)}deg) scale(${(pl < 0.3 ? easeOutBack(pl / 0.3) * 1.1 : 1).toFixed(3)})`;

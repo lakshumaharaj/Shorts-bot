@@ -295,6 +295,10 @@ def normalize_script(script: dict) -> dict:
         for sc in (scenes[0], scenes[-1]):
             if sc["character"]["position"] == "hidden":
                 sc["character"]["position"] = "corner"
+    # close-ups are pure reaction shots: only a short glowing headline may sit above the face
+    for sc in scenes:
+        if sc.get("shot") == "closeup" and sc["card"].get("type") not in ("none", "headline"):
+            sc["shot"] = "wide"
     script["scenes"] = scenes
     script["costume"] = _pick(script.get("costume"), COSTUMES, "none")
     return script
