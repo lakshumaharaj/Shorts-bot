@@ -128,6 +128,102 @@
       default: return "";
     }
   }
+  // ---------- figure maker: one minimal style, endless characters ----------
+  // Every figure = round dark head + white eyes + thin limbs. Parts make the character:
+  //   color, legs, hair, glasses, beard, eyes:"glow", glow (eye colour), head:<headwear>, body:<outfit>, hold:<item>, cape:<colour>
+  const HEADWEAR = ["crown", "queen_crown", "nemes", "mummy_wrap", "knight_helmet", "roman_helmet", "viking", "astronaut",
+    "top_hat", "cowboy", "chef", "cap", "hood", "turban", "laurel", "pirate", "beanie", "graduation", "wizard",
+    "headband", "miner", "safari", "hard_hat", "headphones", "veil", "feather"];
+  const OUTFITS = ["plain", "bandage", "armor", "robe", "dress", "lab", "suit", "toga", "fur", "spacesuit", "stripes", "apron", "uniform", "vest"];
+  const ITEMS = ["staff", "sword", "spear", "torch", "scroll", "book", "flag", "umbrella", "lantern", "shield", "ankh",
+    "scepter", "phone", "tablet", "briefcase", "pickaxe", "wand", "bow", "basket", "microphone", "telescope", "cup", "coin", "rock"];
+
+  function headwear(R, kind, col) {
+    const k = R / 52, sw = (w) => (w * k).toFixed(1);
+    const c = col || "#F4C542";
+    switch (kind) {
+      case "crown": return `<path d="M${-R * 0.75},${-R * 0.72} L${-R * 0.82},${-R * 1.35} L${-R * 0.4},${-R * 1.0} L0,${-R * 1.45} L${R * 0.4},${-R * 1.0} L${R * 0.82},${-R * 1.35} L${R * 0.75},${-R * 0.72}Z" fill="#F4C542" stroke="#FFE59A" stroke-width="${sw(2)}"/><circle cx="0" cy="${-R * 0.95}" r="${R * 0.1}" fill="#E0483C"/>`;
+      case "queen_crown": return `<path d="M${-R * 0.6},${-R * 0.82} Q0,${-R * 1.25} ${R * 0.6},${-R * 0.82} L${R * 0.5},${-R * 1.12} L${R * 0.2},${-R * 0.98} L0,${-R * 1.25} L${-R * 0.2},${-R * 0.98} L${-R * 0.5},${-R * 1.12}Z" fill="#E8E2F2" stroke="#BFD8FF" stroke-width="${sw(2)}"/><circle cy="${-R * 1.05}" r="${R * 0.08}" fill="#7FD3FF"/>`;
+      case "nemes": return `<path d="M${-R * 1.05},${R * 0.55} L${-R * 1.1},${-R * 0.55} Q0,${-R * 1.45} ${R * 1.1},${-R * 0.55} L${R * 1.05},${R * 0.55} L${R * 0.72},${R * 0.2} L${R * 0.78},${-R * 0.35} Q0,${-R * 0.9} ${-R * 0.78},${-R * 0.35} L${-R * 0.72},${R * 0.2}Z" fill="#F4C542"/>` +
+        [-0.95, -0.65, -0.35].map((y) => `<path d="M${-R * 1.08},${R * (y + 0.5)} L${-R * 0.75},${R * (y + 0.45)} M${R * 1.08},${R * (y + 0.5)} L${R * 0.75},${R * (y + 0.45)}" stroke="#2F5FB8" stroke-width="${sw(7)}"/>`).join("") +
+        `<path d="M${-R * 0.78},${-R * 0.6} Q0,${-R * 1.05} ${R * 0.78},${-R * 0.6}" stroke="#2F5FB8" stroke-width="${sw(7)}" fill="none"/><path d="M0,${-R * 0.98} l${-R * 0.08},${-R * 0.18} l${R * 0.16},0z" fill="#E0483C"/>`;
+      case "mummy_wrap": return Array.from({ length: 6 }, (_, i) => `<path d="M${-R},${-R * 0.75 + i * R * 0.3} Q0,${-R * 0.9 + i * R * 0.3 + (i % 2 ? 10 * k : -10 * k)} ${R},${-R * 0.6 + i * R * 0.3}" stroke="#E8DFC8" stroke-width="${sw(10)}" fill="none" opacity=".95"/>`).join("");
+      case "knight_helmet": return `<path d="M${-R * 1.02},${R * 0.2} L${-R * 1.02},${-R * 0.5} Q0,${-R * 1.4} ${R * 1.02},${-R * 0.5} L${R * 1.02},${R * 0.2}Z" fill="#9AA3AD" opacity=".95"/><rect x="${-R * 0.9}" y="${-R * 0.2}" width="${R * 1.8}" height="${R * 0.14}" fill="#0B0D16"/><path d="M0,${-R * 1.1} q${R * 0.5},${-R * 0.5} ${R * 0.2},${-R * 0.9}" stroke="#E0483C" stroke-width="${sw(10)}" fill="none" stroke-linecap="round"/>`;
+      case "roman_helmet": return `<path d="M${-R * 0.95},${-R * 0.2} Q0,${-R * 1.4} ${R * 0.95},${-R * 0.2} L${R * 0.95},${R * 0.3} L${R * 0.75},${R * 0.3} L${R * 0.75},${-R * 0.25} L${-R * 0.75},${-R * 0.25} L${-R * 0.75},${R * 0.3} L${-R * 0.95},${R * 0.3}Z" fill="#C9A24A"/><path d="M${-R * 0.7},${-R * 1.05} Q0,${-R * 1.7} ${R * 0.7},${-R * 1.05}" stroke="#C0392B" stroke-width="${sw(16)}" fill="none"/>`;
+      case "viking": return `<path d="M${-R * 0.95},${-R * 0.4} Q0,${-R * 1.4} ${R * 0.95},${-R * 0.4}Z" fill="#9AA3AD"/><path d="M${-R * 0.9},${-R * 0.6} q${-R * 0.5},${-R * 0.2} ${-R * 0.45},${-R * 0.9} q${R * 0.2},${R * 0.5} ${R * 0.55},${R * 0.55}Z M${R * 0.9},${-R * 0.6} q${R * 0.5},${-R * 0.2} ${R * 0.45},${-R * 0.9} q${-R * 0.2},${R * 0.5} ${-R * 0.55},${R * 0.55}Z" fill="#F3EBD8"/>`;
+      case "astronaut": return `<circle r="${R * 1.35}" fill="#BFE3FF" fill-opacity=".12" stroke="#E8F2FA" stroke-width="${sw(6)}"/><path d="M${-R * 0.8},${-R * 0.85} Q${-R * 0.3},${-R * 1.25} ${R * 0.3},${-R * 1.2}" stroke="#fff" stroke-width="${sw(6)}" fill="none" opacity=".7" stroke-linecap="round"/>`;
+      case "top_hat": return `<rect x="${-R * 0.95}" y="${-R * 0.98}" width="${R * 1.9}" height="${R * 0.16}" rx="${R * 0.08}" fill="#1E1F2A"/><rect x="${-R * 0.6}" y="${-R * 1.9}" width="${R * 1.2}" height="${R * 0.96}" fill="#24252F"/><rect x="${-R * 0.6}" y="${-R * 1.12}" width="${R * 1.2}" height="${R * 0.14}" fill="#C0392B"/>`;
+      case "cowboy": return `<path d="M${-R * 1.4},${-R * 0.75} Q0,${-R * 0.5} ${R * 1.4},${-R * 0.75} Q${R * 0.7},${-R * 0.95} ${R * 0.55},${-R * 1.05} Q${R * 0.5},${-R * 1.55} 0,${-R * 1.45} Q${-R * 0.5},${-R * 1.55} ${-R * 0.55},${-R * 1.05} Q${-R * 0.7},${-R * 0.95} ${-R * 1.4},${-R * 0.75}Z" fill="#A9743F"/>`;
+      case "chef": return `<rect x="${-R * 0.6}" y="${-R * 1.3}" width="${R * 1.2}" height="${R * 0.45}" fill="#F3F3F3"/><circle cx="${-R * 0.4}" cy="${-R * 1.45}" r="${R * 0.38}" fill="#F3F3F3"/><circle cx="0" cy="${-R * 1.65}" r="${R * 0.45}" fill="#F3F3F3"/><circle cx="${R * 0.4}" cy="${-R * 1.45}" r="${R * 0.38}" fill="#F3F3F3"/>`;
+      case "cap": return `<path d="M${-R * 0.9},${-R * 0.55} Q0,${-R * 1.5} ${R * 0.9},${-R * 0.55}Z" fill="${col || "#3C7FD8"}"/><path d="M${R * 0.6},${-R * 0.6} L${R * 1.5},${-R * 0.5} L${R * 0.6},${-R * 0.42}Z" fill="${col || "#3C7FD8"}"/>`;
+      case "hood": return `<path d="M${-R * 1.25},${R * 0.9} Q${-R * 1.35},${-R * 1.45} 0,${-R * 1.35} Q${R * 1.35},${-R * 1.45} ${R * 1.25},${R * 0.9} L${R * 0.9},${R * 0.6} Q${R * 0.95},${-R * 0.95} 0,${-R * 1.0} Q${-R * 0.95},${-R * 0.95} ${-R * 0.9},${R * 0.6}Z" fill="${col || "#4A3A6A"}"/>`;
+      case "turban": return `<path d="M${-R * 0.95},${-R * 0.45} Q${-R},${-R * 1.45} 0,${-R * 1.4} Q${R},${-R * 1.45} ${R * 0.95},${-R * 0.45} Q0,${-R * 0.75} ${-R * 0.95},${-R * 0.45}Z" fill="${col || "#F2EEE3"}"/><path d="M${-R * 0.8},${-R * 0.7} Q0,${-R * 1.3} ${R * 0.8},${-R * 0.9}" stroke="#D8D2C2" stroke-width="${sw(6)}" fill="none"/><circle cy="${-R * 0.95}" r="${R * 0.1}" fill="#E0483C"/>`;
+      case "laurel": return Array.from({ length: 7 }, (_, i) => { const a = Math.PI * (1.15 + i * 0.12); return `<ellipse cx="${Math.cos(a) * R * 0.98}" cy="${Math.sin(a) * R * 0.98}" rx="${R * 0.2}" ry="${R * 0.09}" fill="#7BBF5A" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(0)} ${Math.cos(a) * R * 0.98} ${Math.sin(a) * R * 0.98})"/>`; }).join("");
+      case "pirate": return `<path d="M${-R * 1.4},${-R * 0.7} Q0,${-R * 0.35} ${R * 1.4},${-R * 0.7} Q${R},${-R * 1.7} 0,${-R * 1.55} Q${-R},${-R * 1.7} ${-R * 1.4},${-R * 0.7}Z" fill="#1E1F2A"/><circle cy="${-R * 1.15}" r="${R * 0.16}" fill="#F2EEE3"/>`;
+      case "beanie": return `<path d="M${-R * 0.95},${-R * 0.45} Q${-R},${-R * 1.4} 0,${-R * 1.38} Q${R},${-R * 1.4} ${R * 0.95},${-R * 0.45}Z" fill="${col || "#D8463C"}"/><rect x="${-R}" y="${-R * 0.6}" width="${R * 2}" height="${R * 0.25}" rx="${R * 0.1}" fill="#F2EEE3"/><circle cy="${-R * 1.45}" r="${R * 0.2}" fill="#F2EEE3"/>`;
+      case "graduation": return `<path d="M${-R * 1.4},${-R * 1.1} L0,${-R * 1.55} L${R * 1.4},${-R * 1.1} L0,${-R * 0.7}Z" fill="#1E1F2A"/><path d="M${R * 1.1},${-R * 1.15} l${R * 0.08},${R * 0.7}" stroke="#F4C542" stroke-width="${sw(4)}"/>`;
+      case "wizard": return `<path d="M${-R * 1.2},${-R * 0.75} Q0,${-R * 0.5} ${R * 1.2},${-R * 0.75} L${R * 0.15},${-R * 2.6} Z" fill="${col || "#3B3A8A"}"/><circle cx="${-R * 0.2}" cy="${-R * 1.4}" r="${R * 0.09}" fill="#F4C542"/><circle cx="${R * 0.25}" cy="${-R * 1.0}" r="${R * 0.07}" fill="#F4C542"/>`;
+      case "headband": return `<rect x="${-R}" y="${-R * 0.62}" width="${R * 2}" height="${R * 0.2}" fill="${col || "#E0483C"}"/>`;
+      case "miner": return `<path d="M${-R * 0.95},${-R * 0.45} Q0,${-R * 1.5} ${R * 0.95},${-R * 0.45}Z" fill="#F4C542"/><circle cy="${-R * 0.95}" r="${R * 0.16}" fill="#FFF6C8"/><circle cy="${-R * 0.95}" r="${R * 0.5}" fill="#FFF6C8" opacity=".35" filter="url(#softglow)"/>`;
+      case "safari": return `<ellipse cy="${-R * 0.7}" rx="${R * 1.25}" ry="${R * 0.22}" fill="#D9C08E"/><path d="M${-R * 0.85},${-R * 0.7} Q0,${-R * 1.65} ${R * 0.85},${-R * 0.7}Z" fill="#E6CF9E"/>`;
+      case "hard_hat": return `<path d="M${-R * 0.95},${-R * 0.5} Q0,${-R * 1.5} ${R * 0.95},${-R * 0.5}Z" fill="#F57C22"/><rect x="${-R * 1.15}" y="${-R * 0.6}" width="${R * 2.3}" height="${R * 0.18}" rx="${R * 0.09}" fill="#E06A12"/>`;
+      case "headphones": return `<path d="M${-R * 0.95},${R * 0.05} Q${-R},${-R * 1.25} 0,${-R * 1.25} Q${R},${-R * 1.25} ${R * 0.95},${R * 0.05}" stroke="#2A2A30" stroke-width="${sw(9)}" fill="none"/><rect x="${-R * 1.15}" y="${-R * 0.25}" width="${R * 0.35}" height="${R * 0.55}" rx="${R * 0.12}" fill="#E0483C"/><rect x="${R * 0.8}" y="${-R * 0.25}" width="${R * 0.35}" height="${R * 0.55}" rx="${R * 0.12}" fill="#E0483C"/>`;
+      case "veil": return `<path d="M${-R * 1.1},${R * 1.2} Q${-R * 1.3},${-R * 1.3} 0,${-R * 1.2} Q${R * 1.3},${-R * 1.3} ${R * 1.1},${R * 1.2} L${R * 0.85},${R * 0.2} Q${R * 0.9},${-R * 0.95} 0,${-R} Q${-R * 0.9},${-R * 0.95} ${-R * 0.85},${R * 0.2}Z" fill="${col || "#E8E2F2"}" opacity=".9"/>`;
+      case "feather": return `<rect x="${-R}" y="${-R * 0.62}" width="${R * 2}" height="${R * 0.18}" fill="#C0392B"/><path d="M${R * 0.4},${-R * 0.7} q${R * 0.3},${-R * 0.7} ${R * 0.1},${-R * 1.3} q${-R * 0.15},${R * 0.6} ${-R * 0.1},${R * 1.3}Z" fill="#F2EEE3"/>`;
+      default: return "";
+    }
+  }
+  // torso shape for an outfit; returns [behind-body, body, on-body details]
+  function outfit(kind, c, sh) {
+    const torso = `M-34,${sh} Q0,${sh - 12} 34,${sh} L38,-170 L-38,-170Z`;
+    switch (kind) {
+      case "bandage": return ["", `<path d="${torso}" fill="#E8DFC8"/>`, Array.from({ length: 6 }, (_, i) => `<path d="M-38,${sh + 12 + i * 22} L38,${sh + 2 + i * 22}" stroke="#C9BEA2" stroke-width="5"/>`).join("") + `<path d="M-14,-170 L-16,-60 M14,-170 L16,-60" stroke="#E8DFC8" stroke-width="15" stroke-linecap="round"/>`];
+      case "armor": return ["", `<path d="${torso}" fill="#9AA3AD"/>`, [0, 1, 2, 3].map((i) => `<path d="M-36,${sh + 30 + i * 30} Q0,${sh + 40 + i * 30} 36,${sh + 30 + i * 30}" stroke="#6E7782" stroke-width="5" fill="none"/>`).join("")];
+      case "robe": return ["", `<path d="M-34,${sh} Q0,${sh - 12} 34,${sh} L58,-6 L-58,-6Z" fill="${c}"/>`, `<path d="M0,${sh + 10} L0,-10" stroke="#000" stroke-width="3" opacity=".25"/>`];
+      case "dress": return ["", `<path d="M-30,${sh} Q0,${sh - 12} 30,${sh} L62,-70 L-62,-70Z" fill="${c}"/>`, ""];
+      case "lab": return ["", `<path d="M-34,${sh} L34,${sh} L44,-130 L-44,-130Z" fill="#EDEDF2"/>`, `<path d="M0,${sh} L0,-130" stroke="#C9C9D2" stroke-width="3"/>`];
+      case "suit": return ["", `<path d="${torso}" fill="#22283A"/>`, `<path d="M-14,${sh} L0,${sh + 40} L14,${sh}Z" fill="#F2EEE3"/><path d="M0,${sh + 20} l-7,12 l7,60 l7,-60z" fill="${c}"/>`];
+      case "toga": return ["", `<path d="${torso}" fill="#F2EEE3"/>`, `<path d="M-34,${sh + 4} L38,-180" stroke="${c}" stroke-width="16"/>`];
+      case "fur": return ["", `<path d="M-36,${sh} Q0,${sh - 10} 36,${sh} L40,-160 l-12,-14 l-10,14 l-12,-14 l-12,14 l-12,-14 l-10,14 Z" fill="#8A5A34"/>`, `<circle cx="-12" cy="${sh + 40}" r="5" fill="#5E3A20"/><circle cx="14" cy="${sh + 80}" r="5" fill="#5E3A20"/>`];
+      case "spacesuit": return ["", `<path d="M-40,${sh - 4} Q0,${sh - 18} 40,${sh - 4} L44,-160 L-44,-160Z" fill="#E8ECF2"/>`, `<rect x="-20" y="${sh + 40}" width="40" height="30" rx="4" fill="#3C7FD8"/><circle cx="-8" cy="${sh + 55}" r="4" fill="#E0483C"/><circle cx="8" cy="${sh + 55}" r="4" fill="#5CC7A8"/>`];
+      case "stripes": return ["", `<path d="${torso}" fill="${c}"/>`, [0, 1, 2, 3].map((i) => `<path d="M-36,${sh + 25 + i * 30} L36,${sh + 25 + i * 30}" stroke="#F2EEE3" stroke-width="8" opacity=".85"/>`).join("")];
+      case "apron": return ["", `<path d="${torso}" fill="${c}"/>`, `<path d="M-22,${sh + 30} L22,${sh + 30} L28,-176 L-28,-176Z" fill="#F2EEE3"/>`];
+      case "uniform": return ["", `<path d="${torso}" fill="${c}"/>`, `<rect x="-36" y="-196" width="72" height="12" fill="#1E1F2A"/><circle cx="-14" cy="${sh + 30}" r="5" fill="#F4C542"/><circle cx="-14" cy="${sh + 60}" r="5" fill="#F4C542"/>`];
+      case "vest": return ["", `<path d="${torso}" fill="${c}"/>`, `<path d="M-34,${sh} L-12,${sh} L-14,-170 L-38,-170Z M34,${sh} L12,${sh} L14,-170 L38,-170Z" fill="#000" opacity=".3"/>`];
+      default: return ["", `<path d="${torso}" fill="${c}"/>`, ""];
+    }
+  }
+  function item(kind, x, y) {
+    const T = (svg) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">${svg}</g>`;
+    switch (kind) {
+      case "staff": return T(`<path d="M0,-150 L0,190" stroke="#8A5A34" stroke-width="9" stroke-linecap="round"/><circle cy="-160" r="14" fill="#7FD3FF"/><circle cy="-160" r="34" fill="#7FD3FF" opacity=".35" filter="url(#softglow)"/>`);
+      case "sword": return T(`<path d="M0,10 L0,-150" stroke="#DCE3EA" stroke-width="10" stroke-linecap="round"/><path d="M-18,10 L18,10" stroke="#C9A24A" stroke-width="8"/>`);
+      case "spear": return T(`<path d="M0,170 L0,-170" stroke="#8A5A34" stroke-width="7"/><path d="M0,-200 l-12,34 l24,0z" fill="#DCE3EA"/>`);
+      case "torch": return T(`<path d="M0,0 L-6,-90" stroke="#8A5A34" stroke-width="10" stroke-linecap="round"/><path d="M-6,-150 q24,22 6,52 q-20,-10 -16,-28 q-12,14 -6,28 q-22,-22 16,-52z" fill="#FF9A2B"/><circle cx="-6" cy="-115" r="60" fill="#FFB43B" opacity=".35" filter="url(#softglow)"/>`);
+      case "scroll": return T(`<rect x="-26" y="-50" width="52" height="64" fill="#F1E3BC"/><rect x="-32" y="-56" width="64" height="12" rx="6" fill="#C9A86A"/><rect x="-32" y="8" width="64" height="12" rx="6" fill="#C9A86A"/>`);
+      case "book": return T(`<rect x="-30" y="-40" width="60" height="44" rx="4" fill="#3C7FD8"/><rect x="-26" y="-36" width="52" height="36" fill="#F2EEE3"/>`);
+      case "flag": return T(`<path d="M0,40 L0,-180" stroke="#C9C9D2" stroke-width="6"/><path d="M0,-180 L90,-160 L0,-130Z" fill="#E0483C"/>`);
+      case "umbrella": return T(`<path d="M0,40 L0,-120" stroke="#1E1F2A" stroke-width="6"/><path d="M-90,-110 Q0,-210 90,-110 Q60,-125 45,-110 Q22,-128 0,-110 Q-22,-128 -45,-110 Q-60,-125 -90,-110Z" fill="#3C7FD8"/>`);
+      case "lantern": return T(`<rect x="-18" y="-10" width="36" height="46" rx="6" fill="#FFE07F"/><circle cy="14" r="50" fill="#FFE07F" opacity=".35" filter="url(#softglow)"/><path d="M0,-10 v-16" stroke="#1E1F2A" stroke-width="5"/>`);
+      case "shield": return T(`<path d="M-40,-50 L40,-50 L36,20 Q0,60 -36,20Z" fill="#8E2B2B" stroke="#C9A24A" stroke-width="6"/>`);
+      case "ankh": return T(`<ellipse cy="-70" rx="16" ry="22" fill="none" stroke="#F4C542" stroke-width="8"/><path d="M0,-48 L0,30 M-24,-40 L24,-40" stroke="#F4C542" stroke-width="8"/>`);
+      case "scepter": return T(`<path d="M0,40 L0,-130" stroke="#F4C542" stroke-width="8"/><circle cy="-140" r="16" fill="#E0483C" stroke="#F4C542" stroke-width="5"/>`);
+      case "phone": return T(`<rect x="-14" y="-30" width="28" height="48" rx="5" fill="#1E1F2A"/><rect x="-10" y="-26" width="20" height="36" fill="#9AE0FF"/>`);
+      case "tablet": return T(`<rect x="-30" y="-40" width="60" height="78" rx="6" fill="#9AE0FF" opacity=".9"/>`);
+      case "briefcase": return T(`<rect x="-34" y="10" width="68" height="46" rx="6" fill="#6B4A2F"/><path d="M-12,10 v-10 h24 v10" stroke="#3E2A1C" stroke-width="5" fill="none"/>`);
+      case "pickaxe": return T(`<path d="M0,40 L0,-110" stroke="#8A5A34" stroke-width="9"/><path d="M-60,-100 Q0,-150 60,-100 Q0,-125 -60,-100Z" fill="#9AA3AD"/>`);
+      case "wand": return T(`<path d="M0,20 L22,-80" stroke="#1E1F2A" stroke-width="6"/><circle cx="24" cy="-88" r="8" fill="#FFF6C8"/><circle cx="24" cy="-88" r="28" fill="#FFF6C8" opacity=".4" filter="url(#softglow)"/>`);
+      case "bow": return T(`<path d="M10,-120 Q-50,-30 10,60" stroke="#8A5A34" stroke-width="7" fill="none"/><path d="M10,-120 L10,60" stroke="#F2EEE3" stroke-width="2"/>`);
+      case "basket": return T(`<path d="M-36,0 L36,0 L28,40 L-28,40Z" fill="#C9954F"/><circle cx="-12" cy="-4" r="10" fill="#E0483C"/><circle cx="10" cy="-6" r="10" fill="#F4C542"/>`);
+      case "microphone": return T(`<rect x="-6" y="-20" width="12" height="40" fill="#1E1F2A"/><circle cy="-32" r="16" fill="#9AA3AD"/>`);
+      case "telescope": return T(`<rect x="-10" y="-130" width="22" height="120" rx="6" fill="#C9A24A" transform="rotate(30)"/>`);
+      case "cup": return T(`<path d="M-18,-20 L18,-20 L14,16 L-14,16Z" fill="#F2EEE3"/>`);
+      case "coin": return T(`<circle r="16" fill="#F4C542" stroke="#C99A2E" stroke-width="4"/><circle r="40" fill="#F4C542" opacity=".25" filter="url(#softglow)"/>`);
+      case "rock": return T(`<path d="M-30,10 Q-34,-24 -6,-30 Q30,-34 32,0 Q30,24 0,26 Q-26,26 -30,10Z" fill="#8A7D72"/>`);
+      default: return "";
+    }
+  }
+
   // figure for wide shots; feet at (0,0), ~430px tall
   const ARMS = {
     idle: [[-30, 70], [-16, 140], [30, 70], [16, 140]], point: [[-30, 70], [-16, 140], [70, -10], [150, -40]],
@@ -136,43 +232,73 @@
     think: [[-30, 70], [-16, 140], [55, 40], [10, -40]], facepalm: [[-30, 70], [-16, 140], [50, 20], [8, -70]],
     shrug: [[-70, 40], [-110, -10], [70, 40], [110, -10]], present: [[-80, 30], [-150, 10], [80, 30], [150, 10]],
     scared: [[-50, 20], [-30, -70], [50, 20], [30, -70]], hips: [[-60, 50], [-24, 100], [60, 50], [24, 100]],
-    cheer: [[-30, 70], [-16, 140], [50, -50], [70, -140]], notepad: [[-40, 60], [-10, 40], [40, 60], [10, 40]], hold_up: [[-30, 70], [-16, 140], [60, -40], [80, -120]],
+    cheer: [[-30, 70], [-16, 140], [50, -50], [70, -140]], notepad: [[-40, 60], [-10, 40], [40, 60], [10, 40]],
+    hold_up: [[-30, 70], [-16, 140], [60, -40], [80, -120]], hold: [[-30, 70], [-16, 140], [40, 60], [56, 110]],
+    mummy: [[-20, 50], [-40, 0], [20, 50], [40, 0]].map(([x, y]) => [x * 2.5, y]),
   };
   function figure(o) {
     const R = 52, c = o.color || "#F4B731", t = o.t || 0;
-    const sh = -300, hx = 0, hy = -360;
-    const a = ARMS[o.pose] || ARMS.idle;
-    const arm = (s, e, h) => `<path d="M${s * 24},${sh + 10} l${e[0]},${e[1]} l${h[0] - e[0]},${h[1] - e[1]}" stroke="${INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const sh = -300, hy = -360;
+    const pose = o.pose || (o.hold ? "hold" : "idle");
+    const a = ARMS[pose] || ARMS.idle;
+    const armC = o.body === "bandage" ? "#E8DFC8" : o.body === "armor" ? "#9AA3AD" : o.body === "spacesuit" ? "#E8ECF2" : INK;
+    const arm = (s, e, h) => `<path d="M${s * 24},${sh + 10} l${e[0]},${e[1]} l${h[0] - e[0]},${h[1] - e[1]}" stroke="${armC}" stroke-width="${armC === INK ? 11 : 16}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     const bob = Math.sin(t * 2.2) * 3;
-    const coat = o.coat === "lab";
-    const body = coat
-      ? `<path d="M-34,${sh} L34,${sh} L44,-130 L-44,-130Z" fill="#EDEDF2"/>`
-      : `<path d="M-34,${sh} Q0,${sh - 12} 34,${sh} L38,-170 L-38,-170Z" fill="${c}"/>`;
+    const [behind, body, details] = outfit(o.coat === "lab" ? "lab" : o.body, c, sh);
+    const legC = o.legs || (o.body === "bandage" ? "#E8DFC8" : o.body === "spacesuit" ? "#E8ECF2" : INK);
+    const legW = legC === INK ? 13 : 18;
     const legs = o.walk
-      ? `<path d="M-12,-170 L${-14 + o.walk},0 M12,-170 L${14 - o.walk},0" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>`
-      : `<path d="M-12,-170 L-16,0 M12,-170 L16,0" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>`;
-    const rim = `<circle cx="${hx}" cy="${hy}" r="${R + 2}" fill="none" stroke="${o.rim || "#9EC8FF"}" stroke-width="3" opacity=".55"/>`;
-    return `<g><ellipse cx="0" cy="2" rx="60" ry="9" fill="#000" opacity=".35"/>${legs}<g transform="translate(0,${bob.toFixed(1)})">${body}${arm(-1, a[0], a[1])}${arm(1, a[2], a[3])}` +
-      `<g transform="translate(${hx},${hy})">${hair(R, o.hair)}<circle r="${R}" fill="${INK}"/>${o.hair === "curly" ? "" : ""}${face(R, o.expr || "neutral", o.glasses)}</g>${rim}` +
-      (o.pose === "notepad" ? `<rect x="-26" y="${sh + 60}" width="52" height="64" rx="6" fill="#9AE0FF" opacity=".9"/>` : "") + `</g></g>`;
+      ? `<path d="M-12,-170 L${-14 + o.walk},0 M12,-170 L${14 - o.walk},0" stroke="${legC}" stroke-width="${legW}" stroke-linecap="round"/>`
+      : `<path d="M-12,-170 L-16,0 M12,-170 L16,0" stroke="${legC}" stroke-width="${legW}" stroke-linecap="round"/>`;
+    const cape = o.cape ? `<path d="M-34,${sh} L34,${sh} L62,-20 L-62,-20Z" fill="${o.cape}" opacity=".95"/>` : "";
+    const rim = `<circle cx="0" cy="${hy}" r="${R + 2}" fill="none" stroke="${o.rim || "#9EC8FF"}" stroke-width="3" opacity=".55"/>`;
+    const handR = [24 + a[3][0], sh + 10 + a[3][1]];
+    const beard = o.beard ? `<path d="M${-R * 0.7},${R * 0.62} Q0,${R * 1.75} ${R * 0.7},${R * 0.62} Q0,${R * 0.95} ${-R * 0.7},${R * 0.62}Z" fill="${o.beard === true ? "#5A4636" : o.beard}"/>` : "";
+    const head = `${hair(R, o.hair)}<circle r="${R}" fill="${INK}"/>${eyesFace(R, o)}${beard}${headwear(R, o.head, o.head_color)}`;
+    return `<g><ellipse cx="0" cy="2" rx="60" ry="9" fill="#000" opacity=".35"/>${cape}${behind}${legs}<g transform="translate(0,${bob.toFixed(1)})">${body}${details}${arm(-1, a[0], a[1])}${arm(1, a[2], a[3])}` +
+      `${item(o.hold, handR[0], handR[1])}<g transform="translate(0,${hy})">${head}</g>${rim}` +
+      (pose === "notepad" ? `<rect x="-26" y="${sh + 60}" width="52" height="64" rx="6" fill="#9AE0FF" opacity=".9"/>` : "") + `</g></g>`;
+  }
+  function eyesFace(R, o) {
+    if (o.eyes === "glow") {
+      const g = o.glow || "#FF5A4E";
+      return [-1, 1].map((sx) => `<ellipse cx="${sx * R * 0.32}" cy="${-R * 0.05}" rx="${R * 0.12}" ry="${R * 0.09}" fill="${g}"/><circle cx="${sx * R * 0.32}" cy="${-R * 0.05}" r="${R * 0.3}" fill="${g}" opacity=".35" filter="url(#softglow)"/>`).join("");
+    }
+    return face(R, o.expr || "neutral", o.glasses);
   }
   // big close-up reaction shot (head + shoulders), centred
   function closeup(o) {
     const R = 300, c = o.color || "#F4B731", t = o.t || 0;
     const ring = o.ring || "#F6C96B";
     const breathe = Math.sin(t * 1.6) * 6;
-    return `<g transform="translate(540,${1180 + breathe})"><path d="M-420,560 Q-420,250 -180,230 L180,230 Q420,250 420,560Z" fill="${c}"/>` +
+    const shoulders = o.body === "bandage" ? "#E8DFC8" : o.body === "armor" ? "#9AA3AD" : o.body === "spacesuit" ? "#E8ECF2" : o.coat === "lab" || o.body === "lab" ? "#EDEDF2" : o.body === "suit" ? "#22283A" : c;
+    const wraps = o.body === "bandage" ? [0, 1, 2].map((i) => `<path d="M-420,${330 + i * 70} L420,${290 + i * 70}" stroke="#C9BEA2" stroke-width="16"/>`).join("") : "";
+    const beard = o.beard ? `<path d="M${-R * 0.7},${R * 0.62} Q0,${R * 1.75} ${R * 0.7},${R * 0.62} Q0,${R * 0.95} ${-R * 0.7},${R * 0.62}Z" fill="${o.beard === true ? "#5A4636" : o.beard}"/>` : "";
+    return `<g transform="translate(540,${1180 + breathe})">${o.cape ? `<path d="M-460,560 Q-460,220 -200,210 L200,210 Q460,220 460,560Z" fill="${o.cape}"/>` : ""}<path d="M-420,560 Q-420,250 -180,230 L180,230 Q420,250 420,560Z" fill="${shoulders}"/>${wraps}` +
       `<g transform="translate(0,-40)">${hair(R, o.hair)}<circle r="${R + 26}" fill="${ring}" opacity=".22" filter="url(#softglow)"/><circle r="${R}" fill="${INK}"/><circle r="${R + 6}" fill="none" stroke="${ring}" stroke-width="7" opacity=".85"/>` +
-      `<circle r="${R + 40}" fill="none" stroke="${ring}" stroke-width="2" opacity=".25"/><circle r="${R + 80}" fill="none" stroke="${ring}" stroke-width="1.5" opacity=".15"/>${face(R, o.expr || "neutral", o.glasses)}</g></g>`;
+      `<circle r="${R + 40}" fill="none" stroke="${ring}" stroke-width="2" opacity=".25"/><circle r="${R + 80}" fill="none" stroke="${ring}" stroke-width="1.5" opacity=".15"/>${eyesFace(R, o)}${beard}${headwear(R, o.head, o.head_color)}</g></g>`;
   }
 
   const SYNAPTIC = { color: "#F4B731", hair: "tuft", glasses: true };
+  // ready-made cast; scripts can also define brand-new characters from the same parts
   const PEOPLE = {
     person: { color: "#E0643C" }, man: { color: "#E0643C" }, woman: { color: "#9B6AD8", hair: "ponytail" },
     child: { color: "#E87AB0", scale: 0.72 }, scientist: { coat: "lab", glasses: true }, elder: { color: "#5FA8E8", hair: "curly" },
-    worker: { color: "#C98A4A" }, soldier: { color: "#6B7A4A" }, farmer: { color: "#8A6A3E" }, king: { color: "#8E2B2B", hair: "bun" },
+    worker: { color: "#C98A4A", head: "headband", hold: "pickaxe" }, soldier: { color: "#6B7A4A", body: "uniform", head: "cap", head_color: "#4E5A34" },
+    farmer: { color: "#8A6A3E", head: "safari", hold: "basket" }, king: { color: "#8E2B2B", body: "robe", head: "crown", cape: "#5A1A1A", hold: "scepter", beard: true },
+    queen: { color: "#7A3A9A", body: "dress", head: "queen_crown", hair: "bun" }, pharaoh: { color: "#F2EEE3", body: "robe", head: "nemes", hold: "ankh" },
+    mummy: { body: "bandage", head: "mummy_wrap", eyes: "glow", pose: "mummy" }, knight: { body: "armor", head: "knight_helmet", hold: "sword", cape: "#2F4C80" },
+    roman: { color: "#C0392B", body: "toga", head: "roman_helmet", hold: "spear" }, viking: { color: "#6B4A2F", body: "fur", head: "viking", beard: "#C98A4A", hold: "shield" },
+    astronaut: { body: "spacesuit", head: "astronaut" }, pirate: { color: "#C0392B", body: "stripes", head: "pirate", hold: "sword" },
+    caveman: { body: "fur", hair: "curly", hold: "rock", beard: "#3A2A20" }, monk: { color: "#C98A4A", body: "robe", head: "hood", head_color: "#8A5A34" },
+    wizard: { color: "#3B3A8A", body: "robe", head: "wizard", beard: "#E8E2F2", hold: "staff" }, doctor: { coat: "lab", head: "headband", head_color: "#9AE0FF" },
+    chef: { color: "#F2EEE3", body: "apron", head: "chef" }, explorer: { color: "#C9A86A", body: "vest", head: "safari", hold: "lantern" },
+    miner: { color: "#4A5A6A", head: "miner", hold: "pickaxe" }, police: { color: "#2F4C80", body: "uniform", head: "cap", head_color: "#1E2A44" },
+    businessman: { color: "#3C7FD8", body: "suit", hold: "briefcase" }, samurai: { color: "#5A1A1A", body: "armor", head: "headband", hold: "sword" },
+    priest: { color: "#F2EEE3", body: "robe", hold: "book" }, greek: { color: "#3C7FD8", body: "toga", head: "laurel", beard: "#E8E2F2", hold: "scroll" },
+    native: { color: "#A9743F", body: "vest", head: "feather", hold: "bow" }, nurse: { color: "#9AE0FF", body: "dress", head: "cap", head_color: "#F2EEE3" },
   };
-
+  let CAST = {};
   window.CINE = {
     DEFS,
     BACKGROUNDS: Object.keys(BG),
@@ -184,10 +310,13 @@
       return DEFS + `<g filter="url(#bgblur)">${window.drawBackground(name, "night", seed)}</g><rect width="${W}" height="${H}" fill="#0A0F2A" opacity=".55"/>` +
         `<defs><filter id="bgblur"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
     },
-    figure, closeup, SYNAPTIC, PEOPLE,
+    figure, closeup, SYNAPTIC, PEOPLE, HEADWEAR, OUTFITS, ITEMS,
+    setCast(c) { CAST = c || {}; },
+    lookup(name) { return CAST[name] || PEOPLE[name] || null; },
     synaptic(o) { return figure({ ...SYNAPTIC, ...o }); },
     synapticCloseup(o) { return closeup({ ...SYNAPTIC, ...o }); },
-    personProp(name) { const p = PEOPLE[name]; if (!p) return null; const sc = p.scale || 0.8; return `<g transform="scale(${sc})">${figure({ ...p, expr: "neutral" })}</g>`; },
+    closeupOf(name, o) { const p = this.lookup(name); return p ? closeup({ ...p, ...o }) : closeup({ ...SYNAPTIC, ...o }); },
+    personProp(name, t) { const p = this.lookup(name); if (!p) return null; const sc = p.scale || 0.8; return `<g transform="scale(${sc})">${figure({ expr: "neutral", ...p, t })}</g>`; },
     vignette: `<rect width="${W}" height="${H}" fill="url(#vig)"/>`,
     effects(type, local) {
       let out = "";

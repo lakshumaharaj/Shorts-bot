@@ -27,6 +27,16 @@ PROPS = _keys("props.js", r"^    (\w+): \(\) =>")
 POSES = _keys("character.js", r"^    (\w+):\s*\{ L:")
 EXPRESSIONS = _array("character.js", "SYNAPTIC_EXPRESSIONS")
 COSTUMES = _array("character.js", "SYNAPTIC_COSTUMES")
+_cine = (R / "cine.js").read_text(encoding="utf-8")
+def _cine_list(var):
+    m = re.search(rf"const {var} = \[([^\]]*)\]", _cine)
+    return re.findall(r'"([^"]+)"', m.group(1)) if m else []
+HEADWEAR, OUTFITS, ITEMS = _cine_list("HEADWEAR"), _cine_list("OUTFITS"), _cine_list("ITEMS")
+_pm = re.search(r"const PEOPLE = \{(.*?)\n  \};", _cine, re.S)
+CINE_PEOPLE = re.findall(r"(\w+): \{", _pm.group(1)) if _pm else []
+HAIR = ["none", "tuft", "ponytail", "curly", "bun"]
+_EXTRA_NAMES: set[str] = set()
+
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
          "sky_left", "sky_center", "sky_right"]
 ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "fly_in", "orbit", "zoom_in", "none"]
@@ -67,7 +77,7 @@ def _prop_name(name) -> str | None:
     if _is_emoji(raw):
         return raw
     key = raw.lower().replace(" ", "_").replace("-", "_")
-    if key in PROPS:
+    if key in PROPS or key in CINE_PEOPLE or key in _EXTRA_NAMES:
         return key
     if key in SYNONYMS:
         return SYNONYMS[key]
@@ -199,7 +209,8 @@ def normalize_scene(s: dict, idx: int) -> dict:
         "label": _text(s.get("label"), 24).upper(),
         "card": clean_card,
         "props": props,
-        "character": {"expression": _pick(ch.get("expression"), EXPRESSIONS, "neutral"),
+        "character": {"who": _prop_name(ch.get("who")) if ch.get("who") and str(ch.get("who")).lower() != "synaptic" else None,
+                      "expression": _pick(ch.get("expression"), EXPRESSIONS, "neutral"),
                       "pose": _pick(ch.get("pose"), POSES, "idle"),
                       "position": _pick(ch.get("position"), POSITIONS, "center")},
         "popup": popup,
@@ -228,7 +239,46 @@ def _flatten_visuals(visuals: list) -> list[dict]:
     return out
 
 
+_COLOR = re.compile(r"#[0-9a-fA-F]{6}")
+
+
+def normalize_cast(cast) -> dict:
+    """Characters the script invents for this story, built from the shared parts (same minimal style)."""
+    out = {}
+    if not isinstance(cast, dict):
+        return out
+    for name, d in list(cast.items())[:8]:
+        key = re.sub(r"[^a-z_]", "", str(name).lower().replace(" ", "_"))[:24]
+        if not key or key == "synaptic" or not isinstance(d, dict):
+            continue
+        c = {}
+        for k in ("color", "legs", "cape", "head_color", "glow"):
+            if _COLOR.fullmatch(str(d.get(k, ""))):
+                c[k] = d[k]
+        if d.get("beard") is True or _COLOR.fullmatch(str(d.get("beard", ""))):
+            c["beard"] = d["beard"]
+        if d.get("head") in HEADWEAR:
+            c["head"] = d["head"]
+        if d.get("body") in OUTFITS:
+            c["body"] = d["body"]
+        if d.get("hold") in ITEMS:
+            c["hold"] = d["hold"]
+        if d.get("hair") in HAIR:
+            c["hair"] = d["hair"]
+        if d.get("eyes") == "glow":
+            c["eyes"] = "glow"
+        if d.get("glasses") is True:
+            c["glasses"] = True
+        if d.get("child") is True:
+            c["scale"] = 0.72
+        out[key] = c
+    return out
+
+
 def normalize_script(script: dict) -> dict:
+    script["cast"] = normalize_cast(script.get("cast"))
+    _EXTRA_NAMES.clear()
+    _EXTRA_NAMES.update(script["cast"].keys())
     if script.get("visuals"):
         script["scenes"] = _flatten_visuals(script["visuals"])
     raw = [s for s in (script.get("scenes") or []) if isinstance(s, dict)]
@@ -256,7 +306,7 @@ def build_render_spec(script: dict, words: list[dict], durations: list[float], a
         scenes.append({**sc, "start": round(t, 3), "end": round(t + d, 3)})
         t += d
     return {"fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
-            "style": config.STYLE, "captions": config.CAPTIONS,
+            "style": config.STYLE, "captions": config.CAPTIONS, "cast": script.get("cast", {}),
             "scenes": scenes, "words": words, "audio": audio}
 
 
@@ -269,6 +319,9 @@ def prompt_catalog() -> str:
             f"character poses: {', '.join(POSES)}\n"
             f"character positions: {', '.join(POSITIONS)}\n"
             f"costumes (one per video): {', '.join(COSTUMES)}\n"
+            f"ready-made characters: {', '.join(CINE_PEOPLE)}\n"
+            f"character parts (for new cast members): head: {', '.join(HEADWEAR)}; body: {', '.join(OUTFITS)}; "
+            f"hold: {', '.join(ITEMS)}; hair: {', '.join(HAIR)}; also color/legs/cape/head_color as #hex, beard, eyes:\"glow\", glasses, child\n"
             f"effects: {', '.join(EFFECTS)}\n"
             f"moods: {', '.join(MOODS)}\n"
             f"popup colors: {', '.join(POPUP_COLORS)}\n"

@@ -15,6 +15,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
   "topic": "short topic label",
   "category": "the category you used",
   "costume": "one costume from the list that fits the topic (or none)",
+  "cast": {"mummy_priest": {"color": "#E8DFC8", "body": "bandage", "head": "nemes", "eyes": "glow", "hold": "ankh"}},
   "hooks_considered": ["3 different hook lines you considered; line 1 below must be the strongest"],
   "visuals": [
     {
@@ -30,7 +31,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
         {
           "narration": "1 short spoken sentence (6-14 words), one idea",
           "emotion": "voice delivery for this line",
-          "character": {"expression": "...", "pose": "...", "position": "center"},
+          "character": {"expression": "...", "pose": "...", "position": "center", "who": "synaptic or a cast/ready-made name (used in close-ups)"},
           "popup": {"text": "1-3 WORDS", "color": "red"},
           "highlight": ["1-2 key words from this line to colour yellow"]
         }
@@ -110,6 +111,12 @@ Do NOT repeat or closely resemble any of these previous videos:
   planet, satellite, building, clock, car, ship, ...). Avoid emoji; use library objects and people instead.
 - Atmosphere effects make it cinematic: rain, snow, dust, stars, speed_lines (fast travel), light_rays, shockwave,
   fire_glow, flood. Use one on most visuals when it fits.
+- CHARACTERS: use any ready-made character (king, queen, pharaoh, mummy, knight, roman, viking, astronaut, pirate,
+  caveman, monk, wizard, doctor, chef, explorer, miner, police, businessman, samurai, priest, greek, scientist, ...)
+  as props. If the story needs someone else (e.g. "Cleopatra", "a medieval doctor", "an Aztec warrior"), CREATE them in
+  "cast" from the character parts (head, body, hold, hair, colors, beard, eyes) and use their cast name as a prop.
+  All characters share the same minimal round-head style. Every person in the story should look like who they are.
+- Close-ups: set character.who to show a close-up of a story character (e.g. "mummy") instead of SYNAPTIC.
 - SYNAPTIC (yellow body, glasses) is "you": he opens and closes the video, appears in wide shots living the story,
   and in close-ups reacting. Other people react around him.
 - Popups: at most 2 per video, 1-3 words, for the biggest reveals.

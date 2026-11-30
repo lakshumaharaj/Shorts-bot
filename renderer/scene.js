@@ -210,7 +210,7 @@
         const L = esc(String(p.label).toUpperCase().slice(0, 26)), w = Math.max(160, L.length * 24 + 50);
         sign = `<g transform="translate(0,${p.label_y ?? (p.name === "building" ? -330 : -250)})"><rect x="${-w / 2}" y="-34" width="${w}" height="56" rx="8" fill="#2B2420" opacity=".92"/><text x="0" y="5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#FFCD3C">${L}</text></g>`;
       }
-      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${(CINE_ON && CINE.personProp(p.name)) || drawProp(p.name)}${sign}</g>`;
+      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${(CINE_ON && CINE.personProp(p.name, local + k)) || drawProp(p.name)}${sign}</g>`;
     }
     return out;
   }
@@ -299,6 +299,7 @@
   window.setup = function (s) {
     spec = s;
     CINE_ON = s.style === "cinematic" && !!window.CINE;
+    if (window.CINE) CINE.setCast(s.cast || {});
     document.body.classList.toggle("cine", CINE_ON);
     words = s.words || [];
     buildChunks();
@@ -362,7 +363,8 @@
     if (CINE_ON && s.shot === "closeup") {
       $("bg").setAttribute("filter", "url(#cublur)");
       $("propsBack").innerHTML = ""; $("propsFront").innerHTML = "";
-      $("char").innerHTML = CINE.synapticCloseup({ expr: ch.expression || "neutral", t });
+      $("char").innerHTML = ch.who && ch.who !== "synaptic" ? CINE.closeupOf(ch.who, { expr: ch.expression || "neutral", t })
+                                                       : CINE.synapticCloseup({ expr: ch.expression || "neutral", t });
     } else $("bg").removeAttribute("filter");
 
     // overlays

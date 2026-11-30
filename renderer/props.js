@@ -85,6 +85,7 @@
   window.PROPS = Object.keys(P);
   window.drawProp = function (name) {
     if (P[name]) return P[name]();
+    if (/^[a-z_]+$/.test(String(name))) return P.person();  // a character only the cinematic style knows
     // emoji fallback: name may be an emoji itself
     const txt = String(name || "❓").slice(0, 8).replace(/[<&>]/g, "");
     return `<text x="0" y="-12" text-anchor="middle" font-family='${EMOJI_FONT}' font-size="210">${txt}</text>`;
