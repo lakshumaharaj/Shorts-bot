@@ -261,6 +261,21 @@ def _validate(s: dict) -> dict:
     return s
 
 
+def screen_text(sc: dict) -> str:
+    """All text shown on screen for a scene (card, items, popup, label), for the fact-checker. Works for every card type."""
+    card = sc.get("card") or {}
+    bits = [sc.get("label") or ""]
+    for k in ("title", "subtitle", "text", "value", "unit", "left", "right", "left_label", "right_label"):
+        v = card.get(k)
+        if v not in (None, "") and not (k in ("left", "right") and card.get("type") == "equation"):
+            bits.append(str(v))
+    for it in card.get("items") or []:
+        if isinstance(it, dict):
+            bits.append(" ".join(str(it.get(k, "")) for k in ("year", "label", "display", "value") if it.get(k)))
+    bits.append(str((sc.get("popup") or {}).get("text", "")))
+    return " | ".join(b for b in bits if b)
+
+
 def write_script(previous_titles: list[str], category: str | None = None) -> dict:
     category = category or random.choice(config.CATEGORIES)
     previous = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
@@ -271,11 +286,7 @@ def write_script(previous_titles: list[str], category: str | None = None) -> dic
         if not (110 <= n_words <= 200) and attempt < 2:
             print(f"[script] draft {attempt + 1} is {n_words} words (target 130-170), rewriting")
             continue
-        def _screen(sc):
-            bits = [sc["card"].get("title") or sc["card"].get("text") or "", (sc.get("popup") or {}).get("text", "")]
-            items = " / ".join(f"{i['label']}: {i['value']}" for i in sc["card"].get("items", []))
-            return " | ".join(b for b in bits + [items] if b)
-        narration = "\n".join(f"{i}: {sc['narration']}   [on screen: {_screen(sc)}]" for i, sc in enumerate(draft["scenes"]))
+        narration = "\n".join(f"{i}: {sc['narration']}   [on screen: {screen_text(sc)}]" for i, sc in enumerate(draft["scenes"]))
         review = _gemini(CHECK_PROMPT.format(title=draft["title"], narration=narration,
                                              claims=json.dumps(draft.get("claims", []), ensure_ascii=False)), 0.1)
         if not review.get("pass", False):

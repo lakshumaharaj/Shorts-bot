@@ -23,6 +23,19 @@ h = normalize_script({"scenes": [{"narration": "Hi.", "character": {"position": 
 pos = [x["character"]["position"] for x in h["scenes"]]
 assert pos == ["corner", "hidden", "corner"], pos
 
+# the fact-checker's screen-text helper must handle every card type
+from reelbot.script_gen import screen_text  # noqa: E402
+from reelbot.spec import normalize_scene  # noqa: E402
+cards = [{"type": "headline", "title": "1932", "subtitle": "x"}, {"type": "stat", "items": [{"label": "a", "value": "1"}]},
+         {"type": "quote", "text": "q", "author": "a"}, {"type": "big_text", "title": "T", "lines": ["l"]},
+         {"type": "pair", "left": "a", "right": "b"}, {"type": "pie", "value": 3, "title": "3%"},
+         {"type": "calendar", "value": "100M", "unit": "years"}, {"type": "timeline", "items": [{"year": "1908", "label": "a"}, {"year": "2013", "label": "b"}]},
+         {"type": "bars", "items": [{"label": "a", "value": "1"}, {"label": "b", "value": "2"}]},
+         {"type": "icon_grid", "total": 10, "highlight": 2}, {"type": "equation", "left": "stone_block", "right": "car"}, {"type": "none"}]
+for c in cards:
+    sc = normalize_scene({"narration": "x y.", "card": c, "popup": {"text": "Wow"}, "symbols": ["gear"]}, 0)
+    screen_text(sc)
+
 # safe defaults
 assert config.YT_PRIVACY in ("private", "unlisted", "public")
 print("checks ok:", json.dumps({"scenes": len(s["scenes"]), "privacy_default": config.YT_PRIVACY}))
