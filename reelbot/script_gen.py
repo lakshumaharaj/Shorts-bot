@@ -279,8 +279,12 @@ def screen_text(sc: dict) -> str:
     return " | ".join(b for b in bits if b)
 
 
-def write_script(previous_titles: list[str], category: str | None = None) -> dict:
-    category = category or random.choice(config.CATEGORIES)
+def write_script(previous_titles: list[str], category: str | None = None,
+                 previous_categories: list[str] | None = None) -> dict:
+    if not category:
+        recent = [c for c in (previous_categories or [])][-4:]
+        fresh = [c for c in config.CATEGORIES if c not in recent] or config.CATEGORIES
+        category = random.choice(fresh)
     previous = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
     for attempt in range(3):
         draft = _validate(_gemini(WRITER_PROMPT.format(

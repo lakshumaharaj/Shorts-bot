@@ -150,7 +150,13 @@ def shimmer(d):
 def pad(d, mood="mysterious"):
     """Quiet evolving chords (A minor -> F -> C -> G), soft and dark."""
     t = _t(d)
-    chords = [[110, 130.8, 164.8], [87.3, 110, 130.8], [65.4, 82.4, 98.0], [98.0, 123.5, 146.8]]
+    progressions = {
+        "mysterious": [[110, 130.8, 164.8], [87.3, 110, 130.8], [65.4, 82.4, 98.0], [98.0, 123.5, 146.8]],
+        "epic": [[73.4, 110, 146.8], [87.3, 130.8, 174.6], [65.4, 98.0, 130.8], [98.0, 146.8, 196.0]],
+        "warm": [[65.4, 82.4, 98.0], [87.3, 110, 130.8], [98.0, 123.5, 146.8], [110, 138.6, 164.8]],
+        "tense": [[110, 130.8, 155.6], [103.8, 123.5, 146.8], [110, 130.8, 164.8], [98.0, 116.5, 146.8]],
+    }
+    chords = progressions.get(mood, progressions["mysterious"])
     seg = 8.0
     out = np.zeros(len(t), np.float32)
     for c in range(int(d / seg) + 2):
@@ -239,7 +245,9 @@ def build(spec: dict, out: Path) -> Path:
     _place(track, riser(1.4), 0.0, -30)
     _place(track, boom(1.6), 0.9, -24)
     pad_d = total + 1
-    p = pad(pad_d) * _env(int(SR * pad_d), 2.5, 2.5)
+    import random as _r
+    mood = _r.Random(len(scenes) * 7 + int(total)).choice(["mysterious", "epic", "warm", "tense"])
+    p = pad(pad_d, mood) * _env(int(SR * pad_d), 2.5, 2.5)
     swell = np.ones_like(p)
     tail = int(SR * 6)
     swell[-tail:] = np.linspace(1, 2.2, tail)

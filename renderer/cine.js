@@ -99,6 +99,7 @@
     for (const s of [-1, 1]) {
       const cx = s * ex;
       if (expr === "laugh") eyes += `<path d="M${cx - erx},${ey} q${erx},${-ery * 1.4} ${erx * 2},0" stroke="${FACE}" stroke-width="${R * 0.06}" fill="none" stroke-linecap="round"/>`;
+      else if (window.__blink) eyes += `<path d="M${cx - erx},${ey} h${erx * 2}" stroke="${FACE}" stroke-width="${R * 0.05}" stroke-linecap="round"/>`;
       else eyes += `<ellipse cx="${cx}" cy="${ey}" rx="${erx * (shock ? 1.1 : 1)}" ry="${ery * (shock ? 1.2 : expr === "smug" || expr === "bored" ? 0.55 : 1)}" fill="${FACE}"/>`;
       if (shock || sad || expr === "angry" || expr === "thinking" || expr === "confused") {
         let y1 = ey - ery * 1.9, y2 = y1;

@@ -314,6 +314,7 @@
     if (i !== curScene) enterScene(i);
     const s = spec.scenes[i];
     const r0 = spec.scenes[runStart[i]];
+    window.__blink = ((t + (runStart[i] * 0.37)) % 4.1) < 0.13;
     let rEnd = i; while (rEnd + 1 < spec.scenes.length && runStart[rEnd + 1] === runStart[i]) rEnd++;
     const local = t - r0.start, dur = spec.scenes[rEnd].end - r0.start;   // visual run time
     const lineLocal = t - s.start;                                        // this line's time
@@ -323,9 +324,10 @@
     const pos = cpos === "hidden" ? null : (CHAR_POS[cpos] || CHAR_POS.center);
     const charX = pos ? pos[0] : null;
 
-    // camera: slow push-in per scene + optional shake
-    let cam = 1 + 0.035 * clamp(local / Math.max(1, dur));
-    let sx = 0, sy = 0;
+    // camera: slow push-in per scene (stronger on close-ups), gentle sideways drift on wide shots, optional shake
+    const prog = clamp(local / Math.max(1, dur));
+    let cam = 1 + (CINE_ON && s.shot === "closeup" ? 0.07 : 0.035) * prog;
+    let sx = CINE_ON && s.shot !== "closeup" ? ((runStart[i] % 2 ? 1 : -1) * (prog - 0.5) * 40) : 0, sy = 0;
     if (s.effect === "shake" || s.effect?.type === "shake" || s.effect === "explosion") { const k = clamp(1 - local / 0.8); sx = Math.sin(local * 60) * 14 * k; sy = Math.cos(local * 50) * 10 * k; }
     $("world").setAttribute("transform", `translate(${540 + sx},${1300 + sy}) scale(${cam.toFixed(4)}) translate(-540,-1300)`);
 
@@ -408,5 +410,17 @@
     } else cap.innerHTML = "";
 
     $("progress").style.width = (clamp(t / spec.duration) * 100).toFixed(2) + "%";
+
+    // soft dip between visuals (cinematic), and the SYNAPTIC wordmark at the very end
+    if (CINE_ON) {
+      const runEnd = spec.scenes[rEnd].end, last = rEnd === spec.scenes.length - 1;
+      const dIn = 1 - clamp(local / 0.22), dOut = last ? 0 : clamp((t - (runEnd - 0.12)) / 0.12);
+      $("dip").style.opacity = (i === 0 ? 0 : Math.max(dIn, dOut) * 0.85).toFixed(2);
+      const wm = clamp((t - (spec.duration - 1.6)) / 0.5);
+      $("wordmark").style.opacity = wm.toFixed(2);
+      if (wm > 0) { card.style.opacity = (parseFloat(card.style.opacity || 1) * (1 - wm)).toFixed(2); $("label").style.opacity = (1 - wm).toFixed(2); }
+      const tt = document.querySelector("#card.headline .title");
+      if (tt) tt.style.textShadow = `0 0 ${(22 + 8 * Math.sin(t * 2.4)).toFixed(1)}px rgba(246,201,107,.85), 0 0 60px rgba(246,201,107,.4)`;
+    }
   };
 })();

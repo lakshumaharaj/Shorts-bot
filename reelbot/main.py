@@ -62,7 +62,8 @@ def run(upload: bool, offline: bool) -> int:
         script = normalize_script(json.loads(json.dumps(SAMPLE_SCRIPT)))
     else:
         from .script_gen import write_script
-        script = write_script([h["title"] for h in history])
+        script = write_script([h["title"] for h in history],
+                              previous_categories=[h.get("category", "") for h in history])
     if not offline and script.get("objects"):
         from .draw import draw_objects
         from .spec import prune_undrawn
