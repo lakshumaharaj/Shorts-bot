@@ -85,6 +85,40 @@
       card.className = "bigtext";
       card.innerHTML = `<div class="btitle">${esc(c.title)}</div>` + (c.lines || []).slice(0, 4).map((l) => `<div class="bline">${esc(l)}</div>`).join("");
       fitText(card.querySelector(".btitle"), 940, 220, 104, 50);
+    } else if (type === "pie") {
+      card.className = "infocard";
+      const v = Math.max(0.5, Math.min(100, parseFloat(c.value) || 1));
+      const a = (v / 100) * Math.PI * 2, x = 160 + 150 * Math.sin(a), y = 160 - 150 * Math.cos(a);
+      card.innerHTML = `<svg width="320" height="320" viewBox="0 0 320 320"><circle cx="160" cy="160" r="150" fill="#5BB55A" stroke="#1E1B1A" stroke-width="8"/>` +
+        `<path d="M160,160 L160,10 A150,150 0 ${v > 50 ? 1 : 0},1 ${x.toFixed(1)},${y.toFixed(1)} Z" fill="#E5463B" stroke="#1E1B1A" stroke-width="6"/></svg>` +
+        `<div class="ibig">${esc(c.title || v + "%")}</div>${c.subtitle ? `<div class="isub">${esc(c.subtitle)}</div>` : ""}`;
+    } else if (type === "calendar") {
+      card.className = "infocard";
+      card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") +
+        `<div class="cal"><div class="calhead"><i></i><i></i></div><div class="calval">${esc(c.value)}</div><div class="calunit">${esc(c.unit || "")}</div></div>`;
+      fitText(card.querySelector(".calval"), 360, 170, 150, 50);
+    } else if (type === "timeline") {
+      card.className = "infocard timeline";
+      const items = (c.items || []).slice(0, 5);
+      card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") + `<div class="tl">` +
+        items.map((it) => `<div class="tli"><div class="tly">${esc(it.year)}</div><div class="tld"></div><div class="tll">${esc(it.label)}</div></div>`).join("") + `</div>`;
+    } else if (type === "bars") {
+      card.className = "infocard bars";
+      const items = (c.items || []).slice(0, 4);
+      const max = Math.max(...items.map((it) => parseFloat(String(it.value).replace(/[^0-9.]/g, "")) || 0), 1);
+      card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") + items.map((it, i) => {
+        const n = parseFloat(String(it.value).replace(/[^0-9.]/g, "")) || 0;
+        return `<div class="bar"><div class="blab">${esc(it.label)}</div><div class="btrack"><div class="bfill" style="width:${Math.max(4, (n / max) * 100).toFixed(1)}%;background:${["#FFCD3C", "#FF8A3D", "#5BB5E8", "#7BD389"][i % 4]}"></div></div><div class="bval">${esc(it.display || it.value)}</div></div>`;
+      }).join("");
+    } else if (type === "icon_grid") {
+      card.className = "infocard";
+      const total = Math.max(4, Math.min(100, parseInt(c.total) || 10)), hi = Math.max(0, Math.min(total, parseInt(c.highlight) || 1));
+      const icon = esc(String(c.icon || "🧍").slice(0, 4));
+      const cols = total > 50 ? 10 : total > 20 ? 8 : 5;
+      card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") +
+        `<div class="grid" style="grid-template-columns:repeat(${cols},1fr)">` +
+        Array.from({ length: total }, (_, i) => `<span class="${i < hi ? "on" : ""}">${icon}</span>`).join("") + `</div>` +
+        (c.subtitle ? `<div class="isub">${esc(c.subtitle)}</div>` : "");
     } else if (type === "pair") {
       card.className = "pair";
       card.innerHTML = `<div class="ptitle">${esc(c.title || "")}</div><div class="prow"><div class="pcell">${esc(c.left)}</div><div class="pvs">VS</div><div class="pcell">${esc(c.right)}</div></div>`;
@@ -129,6 +163,9 @@
         case "pulse": s *= 1 + Math.sin(local * 6) * 0.06; break;
         case "march": px += -260 + (local / Math.max(1, sceneDur)) * 520; py += Math.abs(Math.sin(local * 8 + k)) * -10; break;
         case "flash": op = Math.sin(local * 12) > 0 ? 1 : 0.25; break;
+        case "fly_in": { const q = easeOut(clamp(kt / 1.2)); px += (1 - q) * -700; py += (1 - q) * -900; if (kt < 0) s = 0; break; }
+        case "orbit": { const a = local * 1.4 + k * 2; px += Math.cos(a) * 230; py += Math.sin(a) * 120; break; }
+        case "zoom_in": s *= 0.4 + 0.6 * easeOut(clamp(kt / 1.0)); break;
       }
       if (s <= 0.01) continue;
       let sign = "";
@@ -173,6 +210,18 @@
       case "spotlight":
         out += `<defs><radialGradient id="spot" cx=".5" cy=".62" r=".6"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#spot)"/>`;
         break;
+      case "shockwave": {
+        for (let r = 0; r < 4; r++) {
+          const ph = ((local * 0.9 + r * 0.25) % 1);
+          out += `<circle cx="540" cy="760" r="${(60 + ph * 700).toFixed(0)}" fill="none" stroke="#fff" stroke-width="${(14 * (1 - ph)).toFixed(1)}" opacity="${(0.85 * (1 - ph)).toFixed(2)}"/>`;
+        }
+        break;
+      }
+      case "impact": {
+        const f = clamp(1 - local / 0.7);
+        out += `<circle cx="540" cy="760" r="${(120 + (1 - f) * 900).toFixed(0)}" fill="#FFF3C4" opacity="${(f * 0.9).toFixed(2)}"/>`;
+        break;
+      }
       case "sparkles":
         for (let i = 0; i < 18; i++) { const x = (i * 197) % 1000 + 40, y = (i * 313) % 1100 + 300, k = (Math.sin(local * 5 + i) + 1) / 2; out += `<path d="M${x},${y - 18 * k} L${x + 6 * k},${y} L${x},${y + 18 * k} L${x - 6 * k},${y} Z" fill="#FFF3B0"/>`; }
         break;
@@ -207,8 +256,8 @@
     const lineLocal = t - s.start;                                        // this line's time
     const ch = s.character || {};
     let cpos = ch.position || "center";
-    if (["stat", "quote", "big_text"].includes(s.card?.type) && cpos !== "hidden" && !cpos.startsWith("corner")) cpos = cpos === "left" ? "corner_left" : "corner";
-    const pos = CHAR_POS[cpos] || CHAR_POS.center;
+    if (["stat", "quote", "big_text", "pie", "calendar", "timeline", "bars", "icon_grid"].includes(s.card?.type) && cpos !== "hidden" && !cpos.startsWith("corner")) cpos = cpos === "left" ? "corner_left" : "corner";
+    const pos = cpos === "hidden" ? null : (CHAR_POS[cpos] || CHAR_POS.center);
     const charX = pos ? pos[0] : null;
 
     // camera: slow push-in per scene + optional shake

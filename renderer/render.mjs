@@ -33,7 +33,7 @@ if (stillAt !== null) {
 
 const args = ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(fps), "-c:v", "mjpeg", "-i", "-"];
 if (spec.audio) args.push("-i", spec.audio);
-args.push("-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", String(fps));
+args.push("-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-r", String(fps));
 if (spec.audio) args.push("-af", "apad", "-c:a", "aac", "-b:a", "192k");
 args.push("-t", String(total / fps));
 args.push("-movflags", "+faststart", outPath);
@@ -46,7 +46,7 @@ const cdp = await page.context().newCDPSession(page);
 const t0 = Date.now();
 for (let f = 0; f < total; f++) {
   await page.evaluate((t) => window.renderAt(t), f / fps);
-  const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 90, clip: { x: 0, y: 0, width: 1080, height: 1920, scale: 1 } });
+  const { data } = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 95, clip: { x: 0, y: 0, width: 1080, height: 1920, scale: 1 } });
   const buf = Buffer.from(data, "base64");
   if (ffClosed) throw new Error("ffmpeg stopped early");
   if (!ff.stdin.write(buf)) await Promise.race([once(ff.stdin, "drain"), ffDone.catch(() => {})]);

@@ -31,7 +31,7 @@ IMAGE_STYLE = env(
 # kokoro = free open-source neural voice (default), piper = lighter backup, edge = Microsoft (often blocked on GitHub)
 VOICE_ENGINE = env("VOICE_ENGINE", "gemini")
 KOKORO_VOICE = env("KOKORO_VOICE", "am_fenrir")
-KOKORO_SPEED = float(env("KOKORO_SPEED", "1.1"))
+KOKORO_SPEED = float(env("KOKORO_SPEED", "1.0"))
 PITCH_SHIFT = env("PITCH_SHIFT", "0") == "1"
 # Target video length: 50-70 s, with a buffer (45-80 s allowed). Voice is gently sped up / slowed down to fit.
 MIN_SECONDS = float(env("MIN_SECONDS", "45"))
@@ -58,14 +58,14 @@ CAPTION_FONT = env("CAPTION_FONT", "DejaVu Sans")
 MUSIC_VOLUME = float(env("MUSIC_VOLUME", "0.12"))
 
 CATEGORIES = [
-    "human body & biology",
-    "weird science & physics",
-    "space & astronomy",
-    "strange history",
-    "animals & nature",
-    "engineering & how things work",
-    "food science",
-    "psychology & the brain",
-    "earth, oceans & weather",
-    "survival scenarios ('what would happen if...')",
+    "space & the universe (big 'what if' and 'how big/how far' questions)",
+    "history (how did people..., why did ... happen, what was life like)",
+    "the human body (why do we..., what happens when...)",
+    "food & drink (where it comes from, why it tastes/works that way, food history)",
+    "planet Earth & nature (why is..., what if... on Earth)",
+    "'what would happen if...' scenarios",
+    "how everyday things really work",
+    "animals (why do they..., how do they...)",
+    "the mind & everyday psychology",
+    "ancient mysteries & great inventions",
 ]

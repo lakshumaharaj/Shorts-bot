@@ -17,11 +17,11 @@ DIRECTION = """# AUDIO PROFILE: Synaptic
 A charismatic, warm young male storyteller who hosts viral history and science YouTube Shorts.
 
 ## THE SCENE
-Recording a fast, fun Short. He talks to the listener like a friend sharing an amazing story.
+Recording an explainer Short. He talks to the listener like a friend explaining something fascinating, step by step.
 
 ### DIRECTOR'S NOTES
-Style: real human emotion, natural breathing, lively and varied pitch, small dramatic pauses before reveals.
-Never robotic, never monotone. Pace: quick, energetic YouTube Shorts pace.
+Style: real human warmth and emotion, natural breathing, varied pitch, clear and confident. Never robotic or monotone.
+Pace: calm, clear and unhurried, like the best explainer channels. Let each idea land; brief natural pauses between sentences, a longer pause before a reveal.
 Only speak the transcript, word for word. Do not add words. Do not speak any of these notes or headings.
 """
 EMOTION_WORDS = {

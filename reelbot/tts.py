@@ -290,7 +290,7 @@ def _finish(pieces: list[np.ndarray], workdir: Path) -> Path:
     return out
 
 
-def _cap_pauses(x: np.ndarray, max_gap: float = 0.42, keep: float = 0.36, thr_db: float = -42) -> np.ndarray:
+def _cap_pauses(x: np.ndarray, max_gap: float = 0.75, keep: float = 0.55, thr_db: float = -42) -> np.ndarray:
     """Shortens any silence longer than max_gap to `keep` seconds (Shorts need tight pacing)."""
     fr = int(SR * 0.01)
     n = len(x) // fr

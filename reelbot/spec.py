@@ -28,9 +28,9 @@ EXPRESSIONS = _array("character.js", "SYNAPTIC_EXPRESSIONS")
 COSTUMES = _array("character.js", "SYNAPTIC_COSTUMES")
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
          "sky_left", "sky_center", "sky_right"]
-ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "none"]
-EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake"]
-CARDS = ["headline", "stat", "quote", "big_text", "pair", "none"]
+ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "fly_in", "orbit", "zoom_in", "none"]
+EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake", "shockwave", "impact"]
+CARDS = ["headline", "stat", "quote", "big_text", "pair", "pie", "calendar", "timeline", "bars", "icon_grid", "none"]
 POSITIONS = ["center", "left", "right", "corner", "hidden"]
 MOODS = ["day", "dusk", "night"]
 POPUP_COLORS = ["red", "yellow", "white", "dark"]
@@ -96,6 +96,37 @@ def normalize_scene(s: dict, idx: int) -> dict:
     elif ctype == "big_text":
         clean_card.update(title=_text(card.get("title"), 40).upper(),
                           lines=[_text(x, 40) for x in (card.get("lines") or [])][:3])
+    elif ctype == "pie":
+        try:
+            val = float(re.sub(r"[^0-9.]", "", str(card.get("value", ""))) or 0)
+        except ValueError:
+            val = 0
+        clean_card.update(value=max(0.5, min(100, val or 1)), title=_text(card.get("title"), 20).upper(),
+                          subtitle=_text(card.get("subtitle"), 40))
+    elif ctype == "calendar":
+        clean_card.update(title=_text(card.get("title"), 24).upper(), value=_text(card.get("value"), 8).upper(),
+                          unit=_text(card.get("unit"), 12).upper())
+        if not clean_card["value"]:
+            clean_card = {"type": "none"}
+    elif ctype == "timeline":
+        items = [{"year": _text(i.get("year"), 10), "label": _text(i.get("label"), 22)}
+                 for i in (card.get("items") or []) if isinstance(i, dict) and i.get("year")][:5]
+        clean_card.update(title=_text(card.get("title"), 26).upper(), items=items)
+        if len(items) < 2:
+            clean_card = {"type": "none"}
+    elif ctype == "bars":
+        items = [{"label": _text(i.get("label"), 16), "value": _text(i.get("value"), 14),
+                  "display": _text(i.get("display") or i.get("value"), 10)}
+                 for i in (card.get("items") or []) if isinstance(i, dict) and i.get("value")][:4]
+        clean_card.update(title=_text(card.get("title"), 26).upper(), items=items)
+        if len(items) < 2:
+            clean_card = {"type": "none"}
+    elif ctype == "icon_grid":
+        icon = str(card.get("icon") or "🧍").strip()
+        clean_card.update(title=_text(card.get("title"), 26).upper(), subtitle=_text(card.get("subtitle"), 40),
+                          icon=icon if _is_emoji(icon) else "🧍",
+                          total=max(4, min(100, int(re.sub(r"[^0-9]", "", str(card.get("total", "10"))) or 10))),
+                          highlight=max(0, min(100, int(re.sub(r"[^0-9]", "", str(card.get("highlight", "1"))) or 1))))
     elif ctype == "pair":
         clean_card.update(title=_text(card.get("title"), 30).upper(),
                           left=_text(card.get("left"), 24).upper(), right=_text(card.get("right"), 24).upper())

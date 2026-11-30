@@ -26,7 +26,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
       "effect": null,
       "lines": [
         {
-          "narration": "1 short spoken sentence or half-sentence (4-14 words)",
+          "narration": "1 short spoken sentence (6-14 words), one idea",
           "emotion": "voice delivery for this line",
           "character": {"expression": "...", "pose": "...", "position": "center"},
           "popup": {"text": "1-3 WORDS", "color": "red"},
@@ -44,94 +44,81 @@ Other card shapes you may use instead of headline:
   {"type": "quote", "text": "a real, well-documented quote", "author": "who said it"}
   {"type": "big_text", "title": "8 LIVES LOST", "lines": ["short line", "short line"]}
   {"type": "pair", "title": "THE ARMY", "left": "3 SOLDIERS", "right": "2 GUNS"}
+  {"type": "pie", "value": 1, "title": "TINY CHANCE", "subtitle": "in your lifetime"}   (value = percent 0-100)
+  {"type": "calendar", "title": "ABOUT ONCE EVERY", "value": "100M", "unit": "YEARS"}
+  {"type": "timeline", "title": "CLOSE CALLS", "items": [{"year": "1908", "label": "Tunguska"}, {"year": "2013", "label": "Chelyabinsk"}]}
+  {"type": "bars", "title": "SIZE", "items": [{"label": "Car", "value": "4", "display": "4 m"}, {"label": "Asteroid", "value": "20", "display": "20 m"}]}
+  {"type": "icon_grid", "title": "OUT OF 100 PEOPLE", "icon": "🧍", "total": 100, "highlight": 3, "subtitle": "would notice"}
   {"type": "none"}"""
 
-WRITER_PROMPT = """You write viral, genuinely educational vertical short videos hosted by SYNAPTIC, a friendly
-cartoon guy in a yellow hoodie and glasses. The visuals are flat 2D animation built from a fixed library.
+WRITER_PROMPT = """You write viral, genuinely educational vertical explainer videos hosted by SYNAPTIC, a friendly
+cartoon guy in a yellow hoodie and glasses. Visuals are flat 2D animation built from a fixed library.
 
-Category for this video: {category}
+Theme for this video: {category}
 Do NOT repeat or closely resemble any of these previous videos:
 {previous}
 
-Audience & depth (very important):
-- Aim at curious teens and adults with normal everyday knowledge, the way a fun friend explains it, not a professor.
-- Use simple everyday words. No jargon or technical units (no "newtons", "g/cm³", "colloidal", "liquefaction").
-  If a science idea is needed, explain it with a familiar comparison ("heavier than a car", "like a sponge").
-- Pick topics people can instantly relate to or find surprising. Keep numbers few and easy to picture.
-- Not childish either: no baby talk, no talking down. Interesting, a bit witty, and confident.
+1) PICK A BIG QUESTION PEOPLE ACTUALLY WONDER ABOUT (most important):
+- A broad, relatable question that millions of people have asked themselves, e.g.
+  "What would happen if an asteroid hit Earth?", "Why do we need to sleep?", "How were the pyramids built?",
+  "What's inside a black hole?", "Why does spicy food burn?", "What if the Moon disappeared?",
+  "How did people tell time before clocks?", "Why did the dinosaurs die out?", "What happens when you die... of old age?",
+  "How deep can humans dig?", "Why is the ocean salty?", "Who invented money?".
+- NOT a narrow lab curiosity or trivia only a scientist cares about (bad: "why microwaved water explodes",
+  "Prince Rupert's drops", "a shrimp that snaps"). If a normal person wouldn't type it into Google, pick again.
+- Audience: curious teens and adults. Simple everyday words, no jargon or technical units; explain ideas with
+  familiar comparisons. Not childish either: smart, a bit witty, confident.
 
-Story rules (match this proven format exactly):
-- LENGTH: the video must run 50-70 seconds when spoken (about 150-190 words at a lively pace).
-  Aim for about 60 seconds. Every line must earn its place: cut filler, keep the story moving.
-  Balance: not too wordy and not too busy. Usually 6-12 visuals; never a new visual for every line.
-- Use as many visuals as the story needs (no fixed number). Start a new visual whenever the story moves to a
-  new place, idea, number or moment; keep the same visual while the lines continue that moment.
-  Each visual has 1-4 lines. Fast, punchy storyteller tone,
-  mostly short past-tense sentences (present tense for science), sometimes split mid-sentence across lines.
-- Line 1 = THE HOOK, spoken in the first 2 seconds (max 12 words). It must stop the scroll with a bold
-  claim, a shocking number, or a "what would happen if" question that creates a curiosity gap, e.g.
-  "In 1814, London was hit by a tidal wave... of beer." / "Australia once lost a war. To birds."
-  Never open with "Did you know", "Today we", "Hey guys", "Have you ever", "X can actually...", or slow background.
-  Weak: "Walking through a doorway can actually disrupt your short-term memory."
-  Strong: "Walking through a door makes your brain delete things. On purpose."
-  Write 3 different hooks in "hooks_considered" and use the most surprising, most concrete one as line 1.
-  Visual for line 1: label = "PLACE, YEAR" (or the topic), headline card = the exact date or the striking
-  number, subtitle = place or short detail; SYNAPTIC looks shocked or excited, with a popup if it fits.
-- Keep viewers watching: open a question early and only answer it near the end ("but that's not the
-  weirdest part..."), escalate every 2-3 lines, and add a "wait, what?" turn around the middle.
-- The final line should land a twist and, if possible, link back to the hook so the video loops nicely.
-- Then build the story step by step with section labels like "THE BREWERY", "THE PROBLEM", "THE BURST",
-  "THE ARMY", "BATTLE", "THE RESULT", "THE QUOTE", "FACT CHECK". Each headline card carries a concrete
-  fact: a date, a number with unit ("1,000,000+ PINTS"), a name, or a punchy phrase ("IT DID NOT GO WELL").
-  Put the detail in the subtitle ("22 feet tall, bound with iron hoops").
-- Include a "stat" card with the final numbers when the story has them, and a "FACT CHECK" scene that
-  separates legend from fact when a popular claim is exaggerated.
-- The LAST scene recaps: headline card = the full name of the event/topic, subtitle = the date or one-line
-  takeaway; narration lands a twist, irony or lingering image. No "follow for more", no emojis in narration.
-- Only use facts that are well established and widely documented. No myths, no invented numbers or quotes.
-  If a number is uncertain, say "about" / "reportedly" or leave it out.
-- Family-friendly: mention deaths or injuries plainly and respectfully, never graphically (use a "big_text"
-  card on the "dark" background with a "spotlight" effect and props like candles for sombre moments).
+2) STRUCTURE (an explainer people watch to the end):
+- Line 1 = THE HOOK (max 12 words, first 2 seconds): ask the big question or make a bold promise that creates a
+  curiosity gap. e.g. "What would happen if an asteroid hit Earth?" / "You've been sleeping wrong. Here's why."
+  Never open with "Did you know", "Today we", "Hey guys". Write 3 hooks in "hooks_considered", use the best.
+- Line 2-3 = THE OPEN LOOP: promise an answer that is surprising, and hold it back for the end
+  ("...and the answer depends on one thing." / "but the real reason is not what you think").
+- MIDDLE = explain step by step, ONE idea at a time, like a good teacher talking to a friend: each line follows
+  from the last ("so...", "but...", "which means...", "and that's where it gets interesting").
+  Build from small to big (a small case -> a bigger case -> the biggest case), or cause -> effect -> consequence.
+  Use 1-2 real examples or moments from history with a place and year, and 1-3 numbers that are easy to picture.
+- Around 2/3 of the way: a twist or "wait, what?" moment that raises the stakes.
+- ENDING = the payoff: finally answer the hook's question clearly and satisfyingly, then a short memorable last
+  line (ideally echoing the hook so the video loops). No "follow for more".
+- Facts: only well-established, widely documented facts. No myths, no invented numbers or quotes; say "about" when
+  a number is approximate. Family-friendly; mention deaths respectfully, never graphically.
 
-Voice rules (the narration is read by an expressive voice that follows punctuation and "emotion"):
-- Write for the ear: short sentences, natural rhythm, contractions ("it's", "didn't").
-- Use punctuation to perform: "!" for excitement, "?" for questions, "..." for a dramatic pause before a reveal,
-  commas for small breaths. Split a sentence across lines only at a natural breath point.
-- Set "emotion" on EVERY line and vary it with the story: excited/shocked for surprises (higher, faster),
-  funny for punchlines, dramatic/mysterious for build-ups (lower, slower), sad for tragedy, calm for explaining.
-  Use at least 4 different emotions per video, and "calm" on at most 1 in 4 lines.
+3) PACE & LENGTH:
+- No hurry. Calm, clear storytelling with room to breathe, the way the best explainer channels talk.
+  Short sentences (mostly 6-14 words). One idea per line. Let important points land.
+- The video runs 50-70 seconds spoken: about 130-170 words. Fewer ideas explained well beats many ideas rushed.
 
-Visual rules (use ONLY values from the catalog below):
-- Each visual (background + label + card + props) stays on screen for all of its lines; only the narration
-  and SYNAPTIC's reaction change line by line.
-- Make every visual as good as possible: it should SHOW what is being said (the right place, the objects,
-  the numbers), be easy to read at a glance, and add something the narration doesn't (a date, a number,
-  a sign, a comparison). Vary backgrounds, card types and props so the video never feels repetitive.
-- Give named places a sign: e.g. {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
-- Pick backgrounds that match the place; keep the same background for consecutive scenes in one location.
-- Most scenes get a "headline" card with the key date / number / name. Use "stat" for 2-3 numbers,
-  "quote" only for real quotes, "big_text" for sombre or huge moments (use the "dark" background), "pair" for comparisons.
-- Props show what the narration talks about (0-3 per scene). Use count for groups (crowds, animals, soldiers).
-  Prefer the library when something similar exists (big_bird for emus/ostriches, soldier for troops,
-  person for crowds, building with a label for named places, barrel/vat for containers).
-  For things not in the prop library, use ONE emoji character as the name.
-- SYNAPTIC reacts to every line: vary expression AND pose a lot (use at least 6 different expressions
-  and 6 different poses across the video). Shocked/scared for surprises, laugh/smug for funny bits,
-  sad/worried for tragedy, thinking/confused for mysteries, notepad/present/point when explaining.
-- Popups: big 1-3 word reactions on the most surprising 3-5 lines. Popups and cards must be TRUE too:
-  never put a number or claim in a popup/card that the narration and sources don't support ("WAIT, WHAT?!", "JAMMED", "BOOM", "NOPE").
-- Effects only when they fit (flood for floods, rain, snow, explosion, fire_glow, spotlight, sparkles, shake).
-- SYNAPTIC is the one constant host of every video: he opens it (the hook), reacts at the key moments and
-  closes it. He does NOT need to be in every scene: use position "hidden" for scenes where the visual
-  (a big object, a place, supporting characters, a big card) works better on its own. Other people in the story
-  (scientists, kings, soldiers, crowds) appear as supporting characters via props: person, soldier, child,
-  or a person emoji (e.g. 👨‍🔬 👑 🧑‍🚀 👮). They can change from story to story; SYNAPTIC never does.
-- Use position "left"/"right" when big props or supporting characters share the scene.
+4) VOICE (an expressive narrator follows punctuation and "emotion"):
+- Write for the ear: natural rhythm, contractions. "?" for questions, "..." before a reveal, "!" for real surprises.
+- Set "emotion" on every line: calm/warm for explaining, mysterious or dramatic for build-ups, excited or shocked
+  for reveals, funny for a light moment, sad for tragedy. Vary it with the story (at least 4 different emotions).
+
+5) VISUALS (use ONLY values from the catalog below) - make them creative and explanatory:
+- Each visual (background + label + card + props + effect) stays on screen for its 1-4 lines; start a new visual
+  when the story moves to a new idea, place, number or moment. Usually 8-14 visuals.
+- Show, don't decorate: every visual must SHOW what is being said, like an infographic. Use the explainer tools:
+  * "label" = a small info tag at the top, e.g. "CHELYABINSK 2013 · ~20 M", "A FEW HUNDRED METERS", "YEARS OF WARNING".
+    Use it on most visuals; it is how numbers and places appear on screen.
+  * cards: "pie" for odds/shares, "calendar" for "once every X years"/dates, "timeline" for history in order,
+    "bars" for size/amount comparisons, "icon_grid" for "X out of Y", "stat" for 2-3 key numbers,
+    "quote" for real quotes, "big_text" for one huge moment, "headline" sparingly (key date/name), "none" often.
+  * props with motion: meteor "fly_in", satellite "orbit", things that "rise"/"fall"/"grow"/"zoom_in"/"march";
+    earth/asteroid/planet/sun/moon in "deep_space"; buildings, people, animals, objects, or ANY single emoji.
+  * effects: "shockwave" for blasts/sound/impacts, "impact" for a big hit, flood, rain, snow, fire_glow, sparkles.
+- SYNAPTIC hosts: he opens the video (asks the hook on screen) and closes it (delivers the payoff), and can pop in
+  at the twist. In the middle, most visuals are full-screen explainer scenes with SYNAPTIC "hidden" (or small in
+  "corner" reacting). When he is on screen, his expression and pose match the line.
+- Give named places a sign: {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
+- Other people in the story appear as supporting characters via props (person, soldier, child, or a person emoji).
+- Popups (1-3 words) only on 2-4 big reveal moments. Cards, labels and popups must be TRUE (fact-checked too).
 
 Catalog:
 {catalog}
 
 {schema}"""
+
 
 CHECK_PROMPT = """You are a strict fact-checker. Review this short-video script's narration.
 For each claim decide if it is accurate and well established.
@@ -267,8 +254,8 @@ def write_script(previous_titles: list[str], category: str | None = None) -> dic
         draft = _validate(_gemini(WRITER_PROMPT.format(
             category=category, previous=previous, catalog=prompt_catalog(), schema=SCHEMA_HINT), 1.0))
         n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
-        if not (125 <= n_words <= 230) and attempt < 2:
-            print(f"[script] draft {attempt + 1} is {n_words} words (target 150-200), rewriting")
+        if not (110 <= n_words <= 200) and attempt < 2:
+            print(f"[script] draft {attempt + 1} is {n_words} words (target 130-170), rewriting")
             continue
         def _screen(sc):
             bits = [sc["card"].get("title") or sc["card"].get("text") or "", (sc.get("popup") or {}).get("text", "")]

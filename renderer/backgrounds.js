@@ -96,6 +96,10 @@
         `<path d="M0,1340 Q540,1180 1080,1340 L1080,1920 L0,1920 Z" fill="#8C8C9A"/>` +
         Array.from({ length: 10 }, () => `<ellipse cx="${r() * W}" cy="${1400 + r() * 450}" rx="${20 + r() * 50}" ry="${8 + r() * 14}" fill="#6E6E7C"/>`).join("");
     },
+    deep_space(r) {
+      return sky("#050816", "#141A3A", "gdsp") + stars(r, 220, 1920) +
+        `<circle cx="180" cy="300" r="3" fill="#fff"/><ellipse cx="760" cy="1500" rx="420" ry="160" fill="#2A2F6B" opacity=".25"/>`;
+    },
     lab(r) {
       let s = rect(0, 0, W, G, "#DDE7EC");
       for (let x = 0; x < W; x += 90) for (let y = 0; y < G; y += 90) s += `<rect x="${x}" y="${y}" width="88" height="88" fill="none" stroke="#C5D2D9" stroke-width="2"/>`;
