@@ -154,6 +154,7 @@
     if (bigBuilding && charX != null && Math.abs(x - charX) < 300) x = charX <= 540 ? Math.max(x, charX + 330) : Math.min(x, charX - 330);
     // keep front props from sitting on top of the character
     if ((p.slot === "front_left" || p.slot === "front_right") && charX != null && Math.abs(x - charX) < 260) x = charX < 540 ? x + 120 : x - 120;
+    if (p.slot === "center" && charX != null) { x = charX <= 540 ? 860 : 220; sc *= 0.8; }  // never cover the host
     const count = Math.max(1, Math.min(14, p.count || 1));
     const anim = p.anim || "pop";
     const delay = (p.delay ?? 0.15 + i * 0.25);

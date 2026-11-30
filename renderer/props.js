@@ -4,7 +4,7 @@
 (function () {
   const S = "#3B3A40"; // silhouette
   const P = {
-    person: () => `<circle cx="0" cy="-170" r="30" fill="${S}"/><path d="M-40,-130 Q0,-145 40,-130 L46,-40 L28,-40 L24,0 L-24,0 L-28,-40 L-46,-40 Z" fill="${S}"/>`,
+    person: () => `<rect x="-26" y="-64" width="22" height="64" fill="#3B4A6B"/><rect x="4" y="-64" width="22" height="64" fill="#3B4A6B"/><path d="M-44,-170 Q-44,-186 -28,-188 L28,-188 Q44,-186 44,-170 L48,-60 L-48,-60Z" fill="#5BA3D9"/><path d="M-44,-160 q-26,40 -18,90 M44,-160 q26,40 18,90" stroke="#5BA3D9" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="-62" cy="-66" r="11" fill="#D9A27A"/><circle cx="62" cy="-66" r="11" fill="#D9A27A"/><circle cx="0" cy="-220" r="34" fill="#D9A27A"/><path d="M-34,-226 q4,-40 34,-40 q32,0 34,38 q-14,-18 -34,-18 q-20,0 -34,20z" fill="#3A2A20"/><circle cx="-11" cy="-218" r="4" fill="#1E1B1A"/><circle cx="11" cy="-218" r="4" fill="#1E1B1A"/><path d="M-10,-204 q10,7 20,0" stroke="#7A3A2A" stroke-width="4" fill="none" stroke-linecap="round"/>`,
     soldier: () => `<ellipse cx="0" cy="-196" rx="44" ry="12" fill="#6B6A4A"/><path d="M-32,-196 Q0,-236 32,-196Z" fill="#6B6A4A"/><circle cx="0" cy="-170" r="28" fill="#7D7B57"/><path d="M-40,-136 L40,-136 L46,-40 L-46,-40 Z" fill="#7D7B57"/><rect x="-30" y="-40" width="24" height="40" fill="#5E5D41"/><rect x="6" y="-40" width="24" height="40" fill="#5E5D41"/>`,
     child: () => `<g transform="scale(.7)">${P.person()}</g>`,
     house: () => `<rect x="-90" y="-130" width="180" height="130" fill="#E8DFCF"/><path d="M-110,-130 L0,-210 L110,-130Z" fill="#C0473A"/><rect x="-22" y="-70" width="44" height="70" fill="#7A5A3E"/><rect x="40" y="-100" width="32" height="32" fill="#7FB0D8"/>`,
