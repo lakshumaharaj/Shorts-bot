@@ -39,3 +39,8 @@ for c in cards:
 # safe defaults
 assert config.YT_PRIVACY in ("private", "unlisted", "public")
 print("checks ok:", json.dumps({"scenes": len(s["scenes"]), "privacy_default": config.YT_PRIVACY}))
+
+from reelbot.script_gen import _hard, SIMPLIFY_PROMPT  # noqa: E402
+SIMPLIFY_PROMPT.format(lines="0: x")
+assert _hard("Quantum particles move") == ["quantum", "particle"] and not _hard("tiny pieces move")
+print("simple words ok")
