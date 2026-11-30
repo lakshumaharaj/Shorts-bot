@@ -51,8 +51,25 @@ def render(spec_path, out_path) -> None:
     print(f"[main] rendered in {time.time() - t0:.0f}s")
 
 
+def _recent_upload_minutes(history: list[dict]) -> float | None:
+    for h in reversed(history):
+        if h.get("video_id"):
+            try:
+                t = datetime.strptime(h["date"], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
+                return (datetime.now(timezone.utc) - t).total_seconds() / 60
+            except (KeyError, ValueError):
+                return None
+    return None
+
+
 def run(upload: bool, offline: bool) -> int:
+    import os
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    if os.environ.get("EVENT") == "schedule" and upload and not offline:
+        mins = _recent_upload_minutes(load_history())
+        if mins is not None and mins < 150:
+            print(f"[main] a video was uploaded {mins:.0f} min ago (replacement for a late slot); skipping this late run")
+            return 0
     work = config.OUT_DIR / stamp
     work.mkdir(parents=True, exist_ok=True)
     history = load_history()
