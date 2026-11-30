@@ -95,7 +95,7 @@ Do NOT repeat or closely resemble any of these previous videos:
 
 3) PACE & LENGTH:
 - Calm, clear, unhurried narration with room to breathe. Short sentences (6-14 words), one idea per line.
-- 50-70 seconds spoken: about 130-170 words.
+- 50-70 seconds spoken: the narration MUST total 140-165 words (about 14-18 lines). Count them. Under 130 words is rejected.
 
 4) VOICE: write for the ear; "?" for questions, "..." before reveals, "!" rarely. Set "emotion" on every line and
   vary it (calm, mysterious, dramatic, shocked, sad, excited, funny).
@@ -168,6 +168,20 @@ ALSO (plain language, for viewers aged 13-50): if any line, card or popup uses a
 thing in everyday words, same length and style. Use the same "fixes" / "card_fixes" / "popup_fixes" lists."""
 
 
+LENGTH_PROMPT = """This short-video script's narration is {n} words. It MUST be 140-165 words in total.
+Keep the same question, story, style, humour and JSON shape. If too short, add 2-5 new lines (each with its own
+visual fields from the catalog) that deepen the real science or add a funny consequence, and lengthen thin lines.
+If too long, cut the weakest lines. Every narration line stays 6-14 words. Keep "claims" accurate and complete.
+
+Script JSON:
+{script}
+
+Catalog:
+{catalog}
+
+Return ONLY the full revised script JSON (same keys, with "scenes")."""
+
+
 class ScriptError(RuntimeError):
     pass
 
@@ -209,50 +223,90 @@ def _models() -> list[str]:
     return _models_cache
 
 
-def _gemini(prompt: str, temperature: float) -> dict:
+_fast_model: str | None = None  # the model that answered last time: tried first on the next call
+
+
+def _thinking(model: str) -> dict:
+    """Keep 'thinking' short: these are quick, structured tasks, and long thinking made every call take minutes."""
+    if re.search(r"gemini-(3|[4-9])", model):
+        return {"thinkingLevel": "low"}
+    if "2.5" in model:
+        return {"thinkingBudget": 1024}
+    return {}
+
+
+def call_gemini(parts: list[dict], temperature: float, timeout: int = 300, tag: str = "gemini",
+                quick: bool = False) -> dict:
+    """One JSON request to Gemini, shared by every step. Logs each wait, so slow runs are easy to diagnose."""
+    global _fast_model
     if not config.GEMINI_API_KEY:
         raise ScriptError("GEMINI_API_KEY is not set (get a free key at aistudio.google.com).")
-    last_err = None
-    for model in _models()[:6]:
+    order = _models()[:6]
+    if _fast_model in order:
+        order = [_fast_model] + [m for m in order if m != _fast_model]
+    last_err, t_all = None, time.time()
+    from . import llm_fallback
+    # with a backup AI set up, don't wait for Gemini's limits to reset: go round once, then switch
+    rounds = order if llm_fallback.available() else order + ["__pause__"] + order
+    for model in rounds:
+        if model == "__pause__":  # every model was busy: wait for the per-minute limits to reset, then go round once more
+            print(f"[{tag}] all models busy; waiting 65s")
+            time.sleep(65)
+            continue
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        body = {
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"},
-        }
+        gen = {"temperature": temperature, "responseMimeType": "application/json"}
+        if quick and _thinking(model):  # full thinking for writing and checks; short only for simple steps
+            gen["thinkingConfig"] = _thinking(model)
         for attempt in range(3):
+            body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": gen}
+            t0 = time.time()
             try:
-                r = requests.post(url, json=body, timeout=90,
-                                  headers={"x-goog-api-key": config.GEMINI_API_KEY})
+                r = requests.post(url, json=body, timeout=timeout, headers={"x-goog-api-key": config.GEMINI_API_KEY})
             except requests.RequestException as e:
-                last_err = e
-                print(f"[script] {model}: network error {type(e).__name__}, retrying")
-                time.sleep(5 * (attempt + 1))
+                last_err = ScriptError(f"{model}: {type(e).__name__} after {time.time() - t0:.0f}s")
+                print(f"[{tag}] {last_err}")
+                if isinstance(e, requests.Timeout):
+                    break  # this model is too slow right now: try the next one instead of waiting again
+                time.sleep(5)
                 continue
-            if r.status_code in (403, 404) or (r.status_code == 400 and "not supported" in r.text):
-                # model retired / not on free tier -> try the next one
-                last_err = ScriptError(f"{model}: HTTP {r.status_code} {r.text[:200]}")
-                print(f"[script] skipping {last_err}")
-                break
+            if r.status_code == 400 and "thinking" in r.text.lower() and "thinkingConfig" in gen:
+                gen.pop("thinkingConfig")  # this model doesn't accept the setting: ask again without it
+                continue
             if r.status_code == 400 and "API key" in r.text:
                 raise ScriptError(f"Gemini rejected the API key: {r.text[:300]}")
-            if r.status_code == 429 and "limit: 0" in r.text:  # not available on free tier
-                last_err = ScriptError(f"{model}: no free quota")
-                print(f"[script] skipping {last_err}")
+            if r.status_code in (400, 403, 404) or (r.status_code == 429 and "limit: 0" in r.text):
+                last_err = ScriptError(f"{model}: HTTP {r.status_code} {r.text[:160]}")
+                print(f"[{tag}] skipping {last_err}")
                 break
-            if r.status_code in (429, 500, 502, 503, 504):
-                last_err = ScriptError(f"{model}: HTTP {r.status_code} {r.text[:200]}")
-                print(f"[script] {model}: HTTP {r.status_code} (busy/limit), retry {attempt + 1}")
-                time.sleep(10 * (attempt + 1))
+            if r.status_code == 429 or (r.status_code in (500, 502, 503, 504) and attempt >= 1):
+                # this model's quota is used up / it's overloaded: another model has its own quota, so move on
+                last_err = ScriptError(f"{model}: HTTP {r.status_code}")
+                print(f"[{tag}] {last_err}, trying another model")
+                break
+            if r.status_code in (500, 502, 503, 504):
+                last_err = ScriptError(f"{model}: HTTP {r.status_code}")
+                print(f"[{tag}] {last_err}, retrying in 10s")
+                time.sleep(10)
                 continue
-            if r.status_code != 200:
-                raise ScriptError(f"{model}: HTTP {r.status_code} {r.text[:500]}")
             try:
-                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                return _parse_json(text)
+                out = _parse_json(r.json()["candidates"][0]["content"]["parts"][0]["text"])
             except (KeyError, IndexError, ValueError) as e:
-                last_err = ScriptError(f"{model}: bad response {e}: {r.text[:300]}")
+                last_err = ScriptError(f"{model}: bad response {e}")
+                print(f"[{tag}] {last_err}")
                 continue
-    raise ScriptError(f"Gemini failed: {last_err}")
+            _fast_model = model
+            print(f"[{tag}] {model} answered in {time.time() - t0:.0f}s (total {time.time() - t_all:.0f}s)")
+            return out
+    if llm_fallback.available():
+        print(f"[{tag}] Gemini unavailable ({last_err}); switching to the free backup AI")
+        out = llm_fallback.call(parts, temperature, tag=tag)
+        if out is not None:
+            return out
+    raise ScriptError(f"Gemini failed after {time.time() - t_all:.0f}s: {last_err}")
+
+
+def _gemini(prompt: str, temperature: float, tag: str = "script", quick: bool = False) -> dict:
+    return call_gemini([{"text": prompt}], temperature, tag=tag, quick=quick)
 
 
 def _parse_json(text: str) -> dict:
@@ -337,9 +391,20 @@ def write_script(previous_titles: list[str], category: str | None = None,
         draft = _validate(_gemini(WRITER_PROMPT.format(
             category=category, previous=previous, catalog=prompt_catalog(), schema=SCHEMA_HINT), 1.0))
         n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
-        if not (95 <= n_words <= 210) and attempt < 1:
-            print(f"[script] draft {attempt + 1} is {n_words} words (target 130-170), rewriting")
-            continue
+        if not (125 <= n_words <= 190):
+            # keep the idea and fix the length (one cheap call) instead of writing a whole new script
+            print(f"[script] draft {attempt + 1} is {n_words} words (target 140-165), adjusting length")
+            try:
+                draft = _validate(_gemini(LENGTH_PROMPT.format(
+                    n=n_words, script=json.dumps({k: draft[k] for k in ("title", "scenes", "cast", "objects", "costume",
+                                                                        "description", "tags", "claims") if k in draft},
+                                                 ensure_ascii=False),
+                    catalog=prompt_catalog()), 0.7, tag="script"))
+                n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
+            except (ScriptError, ValueError, KeyError) as e:
+                print(f"[script] length fix failed: {e}")
+            if not (95 <= n_words <= 210):  # still usable if a bit short/long; only reject if far off
+                continue
         narration = "\n".join(f"{i}: {sc['narration']}   [on screen: {screen_text(sc)}]" for i, sc in enumerate(draft["scenes"]))
         review = _gemini(CHECK_PROMPT.format(title=draft["title"], narration=narration,
                                              claims=json.dumps(draft.get("claims", []), ensure_ascii=False)), 0.1)

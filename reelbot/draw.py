@@ -1,6 +1,5 @@
 """Draws objects the library doesn't have, as flat vector art in the house style (via Gemini),
 so videos never fall back to emoji. Output is sanitized SVG markup."""
-import json
 import re
 import xml.etree.ElementTree as ET
 
