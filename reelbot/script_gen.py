@@ -67,16 +67,19 @@ Theme for this video: {category}
 Do NOT repeat or closely resemble any of these previous videos:
 {previous}
 
-1) PICK A BIG QUESTION PEOPLE ACTUALLY WONDER ABOUT (most important):
-- A broad, relatable question that millions of people have asked themselves, e.g.
-  "What would happen if an asteroid hit Earth?", "Why do we need to sleep?", "How were the pyramids built?",
-  "What's inside a black hole?", "Why does spicy food burn?", "What if the Moon disappeared?",
-  "How did people tell time before clocks?", "Why did the dinosaurs die out?", "What happens when you die... of old age?",
-  "How deep can humans dig?", "Why is the ocean salty?", "Who invented money?".
-- NOT a narrow lab curiosity or trivia only a scientist cares about (bad: "why microwaved water explodes",
-  "Prince Rupert's drops", "a shrimp that snaps"). If a normal person wouldn't type it into Google, pick again.
-- Audience: curious teens and adults. Simple everyday words, no jargon or technical units; explain ideas with
-  familiar comparisons. Not childish either: smart, a bit witty, confident.
+1) PICK A BIG, EVERYDAY QUESTION ANYONE AGED 13 TO 50 WOULD CLICK (most important):
+- Something a 13-year-old and their 50-year-old parent would BOTH wonder about and enjoy together, e.g.
+  "Why do we need to sleep?", "What if the Moon disappeared?", "Why is the ocean salty?", "Why do we get goosebumps?",
+  "What happens if you don't drink water?", "How were the pyramids built?", "Why do onions make you cry?",
+  "What if humans could fly?", "Why does time feel faster as you get older?", "Who invented money?".
+- It must connect to daily life, the body, food, famous places/history everyone knows, or a big "what if".
+- NOT nerdy or niche (bad: "how birds navigate with magnetic fields", "how ice was shipped before fridges",
+  "quantum tunnelling", "why microwaved water explodes"). If it needs background knowledge, or most people
+  wouldn't type it into Google, pick another question.
+- NOT childish either (no baby-ish tone or topics): smart, a bit witty, confident.
+- LANGUAGE: words a 13-year-old knows. No science or technical terms (quantum, molecule, atoms, magnetic field,
+  electromagnetic, neurons, photons, enzyme, wavelength, metabolism...). Say what it DOES in everyday words
+  ("tiny pieces", "signals in your brain", "light"). No units people don't use daily.
 
 2) STORY (cinematic "what if" storytelling, like the best animated explainer channels):
 - Turn the question into a STORY that "you" (shown as SYNAPTIC) live through, moving forward in time or scale:
@@ -159,7 +162,10 @@ Return ONLY JSON:
 }}
 Check narration, card text, popups AND the title. Only include fixes for inaccurate or exaggerated items
 (e.g. a made-up multiplier like "3X FASTER" that the research doesn't state).
-Set "pass" to false only if the core premise of the video is false or misleading."""
+Set "pass" to false only if the core premise of the video is false or misleading.
+ALSO (plain language, for viewers aged 13-50): if any line, card or popup uses a word a 13-year-old wouldn't know
+(e.g. quantum, molecule, magnetic field, neurons, photons, enzyme, metabolism), add a fix that says the same
+thing in everyday words, same length and style. Use the same "fixes" / "card_fixes" / "popup_fixes" lists."""
 
 
 class ScriptError(RuntimeError):

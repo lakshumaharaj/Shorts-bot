@@ -60,15 +60,16 @@ W, H, FPS = 1080, 1920, 30
 CAPTION_FONT = env("CAPTION_FONT", "DejaVu Sans")
 MUSIC_VOLUME = float(env("MUSIC_VOLUME", "0.12"))
 
+# Everyday topics that work for anyone aged 13-50 (no niche science, nothing childish).
 CATEGORIES = [
-    "space & the universe (big 'what if' and 'how big/how far' questions)",
-    "history (how did people..., why did ... happen, what was life like)",
-    "the human body (why do we..., what happens when...)",
-    "food & drink (where it comes from, why it tastes/works that way, food history)",
-    "planet Earth & nature (why is..., what if... on Earth)",
-    "'what would happen if...' scenarios",
-    "how everyday things really work",
-    "animals (why do they..., how do they...)",
-    "the mind & everyday psychology",
-    "ancient mysteries & great inventions",
+    "space & the universe (big 'what if' questions everyone wonders about)",
+    "famous history everyone knows (pyramids, dinosaurs, Titanic, ancient Rome...)",
+    "your body (why do we..., what happens to you when...)",
+    "food & drink everyone eats (why it tastes/works that way)",
+    "planet Earth & weather (why is the sky..., what if the ocean...)",
+    "'what would happen if...' scenarios about everyday life",
+    "how everyday things really work (phones, money, planes, sleep...)",
+    "common animals people love (cats, dogs, sharks, birds... why do they...)",
+    "the mind & everyday habits (why do we..., why does it feel like...)",
+    "great inventions that changed daily life",
 ]
