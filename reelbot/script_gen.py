@@ -110,6 +110,9 @@ Do NOT repeat or closely resemble any of these previous videos:
 - SYNAPTIC hosts: he opens the video (asks the hook on screen) and closes it (delivers the payoff), and can pop in
   at the twist. In the middle, most visuals are full-screen explainer scenes with SYNAPTIC "hidden" (or small in
   "corner" reacting). When he is on screen, his expression and pose match the line.
+- Backgrounds must match the place AND era (ancient Egypt/Rome/Greece -> "ancient" or "desert", medieval ->
+  "castle", Victorian streets -> "old_town", modern cities -> "city", space -> "deep_space"/"space").
+- When SYNAPTIC is hidden, the props become large and fill the frame, so give those scenes 1-3 strong props.
 - Give named places a sign: {{"name": "building", "slot": "back_center", "label": "HORSE SHOE BREWERY"}}.
 - Other people in the story appear as supporting characters via props (person, soldier, child, or a person emoji).
 - Popups (1-3 words) only on 2-4 big reveal moments. Cards, labels and popups must be TRUE (fact-checked too).

@@ -96,6 +96,20 @@
         `<path d="M0,1340 Q540,1180 1080,1340 L1080,1920 L0,1920 Z" fill="#8C8C9A"/>` +
         Array.from({ length: 10 }, () => `<ellipse cx="${r() * W}" cy="${1400 + r() * 450}" rx="${20 + r() * 50}" ry="${8 + r() * 14}" fill="#6E6E7C"/>`).join("");
     },
+    ancient(r) {
+      let s = sky("#F2C38A", "#F7E2B8", "ganc") + `<circle cx="830" cy="380" r="100" fill="#FFF1C2" opacity=".85"/>` +
+        `<path d="M520,1300 L760,980 L1000,1300Z" fill="#D9A866"/><path d="M760,980 L1000,1300 L840,1300Z" fill="#C08B4C"/>`;
+      let x = -20;
+      while (x < 1100) {
+        const w = 140 + r() * 110, h = 140 + r() * 160, c = ["#D8B583", "#CFA86F", "#E2C291"][Math.floor(r() * 3)];
+        s += rect(x, G - h, w, h, c) + rect(x + w * 0.4, G - 80, 44, 80, "#7A5A3E") + rect(x + 18, G - h + 30, 30, 30, "#8A6A48");
+        x += w + 10;
+      }
+      const palm = (px) => `<path d="M${px},${G} q-10,-120 10,-230" stroke="#7A5A3E" stroke-width="16" fill="none"/>` +
+        [-60, -20, 20, 60].map((a) => `<ellipse cx="${px + 10}" cy="${G - 236}" rx="80" ry="18" fill="#4E9A4A" transform="rotate(${a} ${px + 10} ${G - 236})"/>`).join("");
+      s += palm(120) + palm(960);
+      return s + ground("#E3BE84", "#CFA86F");
+    },
     deep_space(r) {
       return sky("#050816", "#141A3A", "gdsp") + stars(r, 220, 1920) +
         `<circle cx="180" cy="300" r="3" fill="#fff"/><ellipse cx="760" cy="1500" rx="420" ry="160" fill="#2A2F6B" opacity=".25"/>`;

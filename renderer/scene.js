@@ -137,6 +137,11 @@
 
   function propSvg(p, i, local, sceneDur, charX) {
     let [x, y, sc] = SLOTS[p.slot] || SLOTS.back_right;
+    if (charX == null) {  // host off screen: give the visual the whole frame
+      if (String(p.slot).startsWith("back")) { sc *= 1.9; y = 1330; x = 540 + (x - 540) * 0.75; }
+      else if (String(p.slot).startsWith("front") || p.slot === "center") { sc *= 1.35; }
+      else if (String(p.slot).startsWith("sky")) { sc *= 1.3; }
+    }
     const bigBuilding = p.label && p.name === "building";
     sc *= (p.scale || 1) * (bigBuilding ? 2.0 : 1);
     if (bigBuilding && charX != null && Math.abs(x - charX) < 300) x = charX <= 540 ? Math.max(x, charX + 330) : Math.min(x, charX - 330);
@@ -301,6 +306,8 @@
       const side = s.popup.position || (charX != null && charX > 540 ? "left" : charX != null && charX < 540 ? "right" : "center");
       pop.style.left = side === "left" ? "30%" : side === "right" ? "70%" : "50%";
       pop.style.top = (side === "center" ? 640 : 1020) + "px";
+      const pw = pop.offsetWidth || 400, want = side === "left" ? 324 : side === "right" ? 756 : 540;
+      pop.style.left = Math.max(pw / 2 + 24, Math.min(1080 - pw / 2 - 24, want)) + "px";
       pop.style.transform = `translate(-50%,-50%) rotate(${s.popup.rotate ?? -7}deg) scale(${(pl < 0.3 ? easeOutBack(pl / 0.3) * 1.1 : 1).toFixed(3)})`;
     } else pop.style.display = "none";
 
