@@ -225,6 +225,7 @@ def _gemini(prompt: str, temperature: float) -> dict:
                                   headers={"x-goog-api-key": config.GEMINI_API_KEY})
             except requests.RequestException as e:
                 last_err = e
+                print(f"[script] {model}: network error {type(e).__name__}, retrying")
                 time.sleep(5 * (attempt + 1))
                 continue
             if r.status_code in (403, 404) or (r.status_code == 400 and "not supported" in r.text):
@@ -240,6 +241,7 @@ def _gemini(prompt: str, temperature: float) -> dict:
                 break
             if r.status_code in (429, 500, 502, 503, 504):
                 last_err = ScriptError(f"{model}: HTTP {r.status_code} {r.text[:200]}")
+                print(f"[script] {model}: HTTP {r.status_code} (busy/limit), retry {attempt + 1}")
                 time.sleep(10 * (attempt + 1))
                 continue
             if r.status_code != 200:
@@ -335,7 +337,7 @@ def write_script(previous_titles: list[str], category: str | None = None,
         draft = _validate(_gemini(WRITER_PROMPT.format(
             category=category, previous=previous, catalog=prompt_catalog(), schema=SCHEMA_HINT), 1.0))
         n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
-        if not (110 <= n_words <= 200) and attempt < 2:
+        if not (95 <= n_words <= 210) and attempt < 1:
             print(f"[script] draft {attempt + 1} is {n_words} words (target 130-170), rewriting")
             continue
         narration = "\n".join(f"{i}: {sc['narration']}   [on screen: {screen_text(sc)}]" for i, sc in enumerate(draft["scenes"]))
