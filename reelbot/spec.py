@@ -35,6 +35,7 @@ HEADWEAR, OUTFITS, ITEMS = _cine_list("HEADWEAR"), _cine_list("OUTFITS"), _cine_
 _pm = re.search(r"const PEOPLE = \{(.*?)\n  \};", _cine, re.S)
 CINE_PEOPLE = re.findall(r"(\w+): \{", _pm.group(1)) if _pm else []
 HAIR = ["none", "tuft", "ponytail", "curly", "bun"]
+ACTIONS, STATES = _cine_list("ACTIONS"), _cine_list("STATES")
 _EXTRA_NAMES: set[str] = set()
 
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
@@ -176,6 +177,9 @@ def normalize_scene(s: dict, idx: int) -> dict:
         if not name:
             continue
         item = {"name": name, "slot": _pick(p.get("slot"), SLOTS, "back_right"),
+                **({"action": p["action"]} if p.get("action") in ACTIONS else {}),
+                **({"state": p["state"]} if p.get("state") in STATES else {}),
+                **({"expression": p["expression"]} if p.get("expression") in EXPRESSIONS else {}),
                 "count": max(1, min(12, int(p.get("count") or 1))) if str(p.get("count") or "1").isdigit() else 1,
                 "anim": _pick(p.get("anim"), ANIMS, "pop")}
         if _text(p.get("label"), 26):
@@ -210,6 +214,9 @@ def normalize_scene(s: dict, idx: int) -> dict:
         "props": props,
         "character": {"who": _prop_name(ch.get("who")) if ch.get("who") and str(ch.get("who")).lower() != "synaptic" else None,
                       "expression": _pick(ch.get("expression"), EXPRESSIONS, "neutral"),
+                      "action": ch.get("action") if ch.get("action") in ACTIONS else None,
+                      "state": ch.get("state") if ch.get("state") in STATES else None,
+                      "hold": _prop_name(ch.get("hold")) if ch.get("hold") else None,
                       "pose": _pick(ch.get("pose"), POSES, "idle"),
                       "position": _pick(ch.get("position"), POSITIONS, "center")},
         "popup": popup,
@@ -349,6 +356,8 @@ def prompt_catalog() -> str:
             f"ready-made characters: {', '.join(CINE_PEOPLE)}\n"
             f"character parts (for new cast members): head: {', '.join(HEADWEAR)}; body: {', '.join(OUTFITS)}; "
             f"hold: {', '.join(ITEMS)}; hair: {', '.join(HAIR)}; also color/legs/cape/head_color as #hex, beard, eyes:\"glow\", glasses, child\n"
+            f"character actions: {', '.join(ACTIONS)}\n"
+            f"body states (animated): {', '.join(STATES)}\n"
             f"effects: {', '.join(EFFECTS)}\n"
             f"moods: {', '.join(MOODS)}\n"
             f"popup colors: {', '.join(POPUP_COLORS)}\n"

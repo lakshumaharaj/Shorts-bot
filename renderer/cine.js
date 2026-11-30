@@ -136,7 +136,7 @@
     "headband", "miner", "safari", "hard_hat", "headphones", "veil", "feather"];
   const OUTFITS = ["plain", "bandage", "armor", "robe", "dress", "lab", "suit", "toga", "fur", "spacesuit", "stripes", "apron", "uniform", "vest"];
   const ITEMS = ["staff", "sword", "spear", "torch", "scroll", "book", "flag", "umbrella", "lantern", "shield", "ankh",
-    "scepter", "phone", "tablet", "briefcase", "pickaxe", "wand", "bow", "basket", "microphone", "telescope", "cup", "coin", "rock"];
+    "scepter", "phone", "tablet", "briefcase", "pickaxe", "wand", "bow", "basket", "microphone", "telescope", "cup", "coin", "rock", "food"];
 
   function headwear(R, kind, col) {
     const k = R / 52, sw = (w) => (w * k).toFixed(1);
@@ -219,6 +219,7 @@
       case "telescope": return T(`<rect x="-10" y="-130" width="22" height="120" rx="6" fill="#C9A24A" transform="rotate(30)"/>`);
       case "cup": return T(`<path d="M-18,-20 L18,-20 L14,16 L-14,16Z" fill="#F2EEE3"/>`);
       case "coin": return T(`<circle r="16" fill="#F4C542" stroke="#C99A2E" stroke-width="4"/><circle r="40" fill="#F4C542" opacity=".25" filter="url(#softglow)"/>`);
+      case "food": return T(`<ellipse cx="0" cy="-6" rx="26" ry="16" fill="#D9A05B"/><path d="M-16,-12 q8,-8 16,0" stroke="#B47A3C" stroke-width="4" fill="none"/>`);
       case "rock": return T(`<path d="M-30,10 Q-34,-24 -6,-30 Q30,-34 32,0 Q30,24 0,26 Q-26,26 -30,10Z" fill="#8A7D72"/>`);
       default: return "";
     }
@@ -235,18 +236,83 @@
     cheer: [[-30, 70], [-16, 140], [50, -50], [70, -140]], notepad: [[-40, 60], [-10, 40], [40, 60], [10, 40]],
     hold_up: [[-30, 70], [-16, 140], [60, -40], [80, -120]], hold: [[-30, 70], [-16, 140], [40, 60], [56, 110]],
     mummy: [[-20, 50], [-40, 0], [20, 50], [40, 0]].map(([x, y]) => [x * 2.5, y]),
+    drink: [[-30, 70], [-16, 140], [50, 30], [10, -40]], eat: [[-30, 70], [-16, 140], [50, 30], [8, -36]],
+    phone: [[-30, 70], [-16, 140], [48, 10], [30, -58]], read: [[-40, 60], [-10, 40], [40, 60], [10, 40]],
+    run: [[-50, 40], [-10, 90], [50, -20], [80, 40]], cough: [[-30, 70], [-16, 140], [44, 26], [-2, -30]],
+    carry: [[-50, 60], [-30, 20], [50, 60], [30, 20]],
   };
+  // ---------- actions & body states (animated with o.st = seconds since the line started) ----------
+  const ACTIONS = ["drink", "eat", "phone", "read", "run", "sleep", "cough", "point_at", "carry"];
+  const STATES = ["red_face", "sweat", "tears", "steam", "fire_mouth", "shiver", "sick", "zzz", "dizzy", "glow", "cold"];
+  function headFill(o) {
+    const k = Math.min(1, (o.st || 0) / 1.2);
+    if (o.state === "red_face") return mixHex("#0B0D16", "#B3261E", 0.25 + 0.6 * k);
+    if (o.state === "sick") return mixHex("#0B0D16", "#3F7A3A", 0.6);
+    if (o.state === "cold") return mixHex("#0B0D16", "#3E6FB0", 0.55);
+    return INK;
+  }
+  function mixHex(a, b, k) {
+    const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const A = p(a), B = p(b);
+    return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join("");
+  }
+  function stateFx(R, o) {
+    const t = o.st || 0, s = o.state;
+    let out = "";
+    if (s === "red_face") out += `<circle r="${R * 1.25}" fill="#FF4A2B" opacity="${(0.15 + 0.2 * Math.min(1, t / 1.2)).toFixed(2)}" filter="url(#softglow)"/>`;
+    if (s === "steam" || s === "red_face") for (let i = 0; i < 4; i++) {
+      const ph = ((t * 0.7 + i * 0.25) % 1), x = (i % 2 ? 1 : -1) * R * (0.35 + 0.25 * i / 3), y = -R * (1.05 + ph * 1.2);
+      out += `<circle cx="${(x + Math.sin(t * 3 + i) * R * 0.1).toFixed(1)}" cy="${y.toFixed(1)}" r="${(R * (0.12 + ph * 0.18)).toFixed(1)}" fill="#E8ECF8" opacity="${(0.55 * (1 - ph)).toFixed(2)}"/>`;
+    }
+    if (s === "sweat" || s === "red_face") for (let i = 0; i < 3; i++) {
+      const ph = ((t * 0.8 + i * 0.33) % 1), x = [-0.75, 0.7, 0.85][i] * R, y = -R * 0.35 + ph * R * 1.1;
+      out += `<path d="M${x},${y - R * 0.12} q${R * 0.08},${R * 0.12} 0,${R * 0.16} q${-R * 0.08},${-R * 0.04} 0,${-R * 0.16}z" fill="#8FD3FF" opacity="${(1 - ph).toFixed(2)}"/>`;
+    }
+    if (s === "tears") for (const sx of [-1, 1]) {
+      const ph = (t * 0.9) % 1;
+      out += `<path d="M${sx * R * 0.32},${R * 0.08} q${sx * R * 0.04},${R * 0.4} 0,${R * (0.3 + ph * 0.5)}" stroke="#8FD3FF" stroke-width="${R * 0.07}" fill="none" stroke-linecap="round" opacity=".9"/>`;
+    }
+    if (s === "fire_mouth") {
+      const f = 1 + Math.sin(t * 18) * 0.12;
+      out += `<g transform="translate(${R * 0.25},${R * 0.45}) scale(${f.toFixed(2)})"><path d="M0,0 q${R * 0.6},${-R * 0.3} ${R * 1.3},${-R * 0.1} q${-R * 0.4},${R * 0.2} ${-R * 0.2},${R * 0.4} q${-R * 0.5},${-R * 0.1} ${-R * 1.1},${-R * 0.3}z" fill="#FF7A2B"/><path d="M0,0 q${R * 0.4},${-R * 0.15} ${R * 0.8},${-R * 0.05} q${-R * 0.3},${R * 0.15} ${-R * 0.8},${R * 0.05}z" fill="#FFD23F"/></g>`;
+    }
+    if (s === "zzz") for (let i = 0; i < 3; i++) {
+      const ph = ((t * 0.5 + i / 3) % 1);
+      out += `<text x="${(R * (0.6 + ph * 0.6)).toFixed(1)}" y="${(-R * (0.9 + ph * 1.2)).toFixed(1)}" font-family="Inter" font-weight="900" font-size="${(R * (0.35 + ph * 0.3)).toFixed(1)}" fill="#CFE0FF" opacity="${(1 - ph).toFixed(2)}">Z</text>`;
+    }
+    if (s === "dizzy") for (let i = 0; i < 4; i++) {
+      const a = t * 4 + i * Math.PI / 2;
+      out += `<circle cx="${(Math.cos(a) * R * 0.7).toFixed(1)}" cy="${(-R * 1.15 + Math.sin(a) * R * 0.18).toFixed(1)}" r="${R * 0.09}" fill="#F6C96B"/>`;
+    }
+    if (s === "glow") out += `<circle r="${R * 1.4}" fill="#F6C96B" opacity=".25" filter="url(#softglow)"/>`;
+    if (s === "cold") for (let i = 0; i < 3; i++) out += `<circle cx="${(R * 0.2 + i * R * 0.25).toFixed(1)}" cy="${(R * 0.55 - i * R * 0.05).toFixed(1)}" r="${(R * (0.1 + i * 0.05)).toFixed(1)}" fill="#E8ECF8" opacity="${(0.5 - i * 0.12).toFixed(2)}"/>`;
+    return out;
+  }
+  // hand-held object for actions (drawn at the hand)
+  function actionItem(o) {
+    if (o.action === "drink") return o.hold || "cup";
+    if (o.action === "eat") return o.hold || "food";
+    if (o.action === "phone") return "phone";
+    if (o.action === "read") return "book";
+    return o.hold;
+  }
+
   function figure(o) {
     const R = 52, c = o.color || "#F4B731", t = o.t || 0;
     const sh = -300, hy = -360;
-    const pose = o.pose || (o.hold ? "hold" : "idle");
+    const pose = (o.action && ARMS[o.action] ? o.action : null) || o.pose || (o.hold ? "hold" : "idle");
     const a = ARMS[pose] || ARMS.idle;
     const armC = o.body === "bandage" ? "#E8DFC8" : o.body === "armor" ? "#9AA3AD" : o.body === "spacesuit" ? "#E8ECF2" : INK;
     const arm = (s, e, h) => `<path d="M${s * 24},${sh + 10} l${e[0]},${e[1]} l${h[0] - e[0]},${h[1] - e[1]}" stroke="${armC}" stroke-width="${armC === INK ? 11 : 16}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-    const bob = Math.sin(t * 2.2) * 3;
+    let bob = Math.sin(t * 2.2) * 3;
+    if (o.action === "run") bob = Math.abs(Math.sin(t * 9)) * -14;
+    if (o.action === "drink") bob += 0;
+    if (o.state === "shiver") bob += Math.sin(t * 60) * 2;
     const [behind, body, details] = outfit(o.coat === "lab" ? "lab" : o.body, c, sh);
     const legC = o.legs || (o.body === "bandage" ? "#E8DFC8" : o.body === "spacesuit" ? "#E8ECF2" : INK);
     const legW = legC === INK ? 13 : 18;
+    const walkAmt = o.walk || (o.action === "run" ? Math.sin(t * 9) * 26 : 0);
+    o = { ...o, walk: walkAmt };
     const legs = o.walk
       ? `<path d="M-12,-170 L${-14 + o.walk},0 M12,-170 L${14 - o.walk},0" stroke="${legC}" stroke-width="${legW}" stroke-linecap="round"/>`
       : `<path d="M-12,-170 L-16,0 M12,-170 L16,0" stroke="${legC}" stroke-width="${legW}" stroke-linecap="round"/>`;
@@ -254,9 +320,10 @@
     const rim = `<circle cx="0" cy="${hy}" r="${R + 2}" fill="none" stroke="${o.rim || "#9EC8FF"}" stroke-width="3" opacity=".55"/>`;
     const handR = [24 + a[3][0], sh + 10 + a[3][1]];
     const beard = o.beard ? `<path d="M${-R * 0.7},${R * 0.62} Q0,${R * 1.75} ${R * 0.7},${R * 0.62} Q0,${R * 0.95} ${-R * 0.7},${R * 0.62}Z" fill="${o.beard === true ? "#5A4636" : o.beard}"/>` : "";
-    const head = `${hair(R, o.hair)}<circle r="${R}" fill="${INK}"/>${eyesFace(R, o)}${beard}${headwear(R, o.head, o.head_color)}`;
+    const tilt = o.action === "drink" ? -12 : o.action === "sleep" ? 18 : o.action === "cough" ? 10 * Math.max(0, Math.sin((o.st || t) * 8)) : 0;
+    const head = `<g transform="rotate(${tilt.toFixed(1)})">${hair(R, o.hair)}<circle r="${R}" fill="${headFill(o)}"/>${eyesFace(R, o.action === "sleep" ? { ...o, expr: "laugh" } : o)}${beard}${headwear(R, o.head, o.head_color)}${stateFx(R, o.action === "sleep" && !o.state ? { ...o, state: "zzz" } : o)}</g>`;
     return `<g><ellipse cx="0" cy="2" rx="60" ry="9" fill="#000" opacity=".35"/>${cape}${behind}${legs}<g transform="translate(0,${bob.toFixed(1)})">${body}${details}${arm(-1, a[0], a[1])}${arm(1, a[2], a[3])}` +
-      `${item(o.hold, handR[0], handR[1])}<g transform="translate(0,${hy})">${head}</g>${rim}` +
+      `<g transform="translate(0,${hy})">${head}</g>${item(actionItem(o), handR[0], handR[1])}${rim}` +
       (pose === "notepad" ? `<rect x="-26" y="${sh + 60}" width="52" height="64" rx="6" fill="#9AE0FF" opacity=".9"/>` : "") + `</g></g>`;
   }
   function eyesFace(R, o) {
@@ -276,7 +343,20 @@
     const beard = o.beard ? `<path d="M${-R * 0.7},${R * 0.62} Q0,${R * 1.75} ${R * 0.7},${R * 0.62} Q0,${R * 0.95} ${-R * 0.7},${R * 0.62}Z" fill="${o.beard === true ? "#5A4636" : o.beard}"/>` : "";
     return `<g transform="translate(540,${1180 + breathe})">${o.cape ? `<path d="M-460,560 Q-460,220 -200,210 L200,210 Q460,220 460,560Z" fill="${o.cape}"/>` : ""}<path d="M-420,560 Q-420,250 -180,230 L180,230 Q420,250 420,560Z" fill="${shoulders}"/>${wraps}` +
       `<g transform="translate(0,-40)">${hair(R, o.hair)}<circle r="${R + 26}" fill="${ring}" opacity=".22" filter="url(#softglow)"/><circle r="${R}" fill="${INK}"/><circle r="${R + 6}" fill="none" stroke="${ring}" stroke-width="7" opacity=".85"/>` +
-      `<circle r="${R + 40}" fill="none" stroke="${ring}" stroke-width="2" opacity=".25"/><circle r="${R + 80}" fill="none" stroke="${ring}" stroke-width="1.5" opacity=".15"/>${eyesFace(R, o)}${beard}${headwear(R, o.head, o.head_color)}</g></g>`;
+      `<circle r="${R + 40}" fill="none" stroke="${ring}" stroke-width="2" opacity=".25"/><circle r="${R + 80}" fill="none" stroke="${ring}" stroke-width="1.5" opacity=".15"/>${eyesFace(R, o)}${beard}${headwear(R, o.head, o.head_color)}${stateFx(R, o)}</g>${closeupAction(o)}</g>`;
+  }
+  function closeupAction(o) {
+    const t = o.st || 0;
+    if (o.action === "drink") {
+      const lift = Math.min(1, t / 0.6), tip = Math.min(1, t / 1.2) * -25;
+      return `<g transform="translate(${230 - 40 * lift},${(400 - 230 * lift).toFixed(1)}) rotate(${tip.toFixed(1)})"><path d="M-70,-110 L70,-110 L55,90 L-55,90Z" fill="#CFE6FF" opacity=".55" stroke="#E8F2FF" stroke-width="6"/><path d="M-62,-40 L62,-40 L55,90 L-55,90Z" fill="#7FC8FF" opacity=".6"/></g>` +
+        `<circle cx="${270 - 40 * lift}" cy="${(490 - 230 * lift).toFixed(1)}" r="62" fill="#0B0D16"/>`;
+    }
+    if (o.action === "eat") {
+      const lift = Math.min(1, t / 0.6);
+      return `<g transform="translate(${160 - 30 * lift},${(330 - 230 * lift).toFixed(1)}) rotate(-30)">${window.drawProp ? `<g transform="scale(.9)">${(window.CUSTOM_OBJ && window.CUSTOM_OBJ[o.hold]) || window.drawProp(o.hold || "bread")}</g>` : ""}</g><circle cx="${200 - 30 * lift}" cy="${(420 - 230 * lift).toFixed(1)}" r="62" fill="#0B0D16"/>`;
+    }
+    return "";
   }
 
   const SYNAPTIC = { color: "#F4B731", hair: "tuft", glasses: true };
@@ -310,13 +390,17 @@
       return DEFS + `<g filter="url(#bgblur)">${window.drawBackground(name, "night", seed)}</g><rect width="${W}" height="${H}" fill="#0A0F2A" opacity=".55"/>` +
         `<defs><filter id="bgblur"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
     },
-    figure, closeup, SYNAPTIC, PEOPLE, HEADWEAR, OUTFITS, ITEMS,
+    figure, closeup, SYNAPTIC, PEOPLE, HEADWEAR, OUTFITS, ITEMS, ACTIONS, STATES,
     setCast(c) { CAST = c || {}; },
     lookup(name) { return CAST[name] || PEOPLE[name] || null; },
     synaptic(o) { return figure({ ...SYNAPTIC, ...o }); },
     synapticCloseup(o) { return closeup({ ...SYNAPTIC, ...o }); },
     closeupOf(name, o) { const p = this.lookup(name); return p ? closeup({ ...p, ...o }) : closeup({ ...SYNAPTIC, ...o }); },
-    personProp(name, t) { const p = this.lookup(name); if (!p) return null; const sc = p.scale || 0.8; return `<g transform="scale(${sc})">${figure({ expr: "neutral", ...p, t })}</g>`; },
+    personProp(name, t, extra) {
+      const p = this.lookup(name); if (!p) return null;
+      const ex = Object.fromEntries(Object.entries(extra || {}).filter(([, v]) => v != null && !(typeof v === "number" && isNaN(v))));
+      const sc = p.scale || 0.8; return `<g transform="scale(${sc})">${figure({ expr: "neutral", ...p, ...ex, t })}</g>`;
+    },
     vignette: `<rect width="${W}" height="${H}" fill="url(#vig)"/>`,
     effects(type, local) {
       let out = "";

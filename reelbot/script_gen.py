@@ -32,7 +32,8 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
         {
           "narration": "1 short spoken sentence (6-14 words), one idea",
           "emotion": "voice delivery for this line",
-          "character": {"expression": "...", "pose": "...", "position": "center", "who": "synaptic or a cast/ready-made name (used in close-ups)"},
+          "character": {"expression": "...", "pose": "...", "position": "center", "who": "synaptic or a cast/ready-made name (used in close-ups)",
+                        "action": "optional: drink | eat | phone | read | run | sleep | cough | carry", "state": "optional: red_face | sweat | tears | steam | fire_mouth | shiver | sick | zzz | dizzy | glow | cold", "hold": "optional object in hand, e.g. chili_pepper"},
           "popup": {"text": "1-3 WORDS", "color": "red"},
           "highlight": ["1-2 key words from this line to colour yellow"]
         }
@@ -119,6 +120,12 @@ Do NOT repeat or closely resemble any of these previous videos:
   NEVER use emoji anywhere. If the story needs someone else (e.g. "Cleopatra", "a medieval doctor", "an Aztec warrior"), CREATE them in
   "cast" from the character parts (head, body, hold, hair, colors, beard, eyes) and use their cast name as a prop.
   All characters share the same minimal round-head style. Every person in the story should look like who they are.
+- SHOW THE ACTION, LITERALLY: whenever a line describes someone doing something or something happening to a body,
+  act it out with "action" and "state" on SYNAPTIC (character) or on a person prop. Examples:
+  "you gulp cold water... it makes it worse" -> action "drink" + state "red_face" (face turns red, steam rises);
+  "you bite the pepper" -> action "eat", hold "chili_pepper", state "fire_mouth"; "you can't sleep" -> state "zzz"/"dizzy";
+  "you'd freeze" -> state "cold"/"shiver"; "people cried" -> people with state "tears"; "he ran" -> action "run".
+  A close-up with an action (drink/eat) shows the cup/food at the mouth. Never just stand when the line describes action.
 - Close-ups: set character.who to show a close-up of a story character (e.g. "mummy") instead of SYNAPTIC.
 - SYNAPTIC (yellow body, glasses) is "you": he opens and closes the video, appears in wide shots living the story,
   and in close-ups reacting. Other people react around him.
