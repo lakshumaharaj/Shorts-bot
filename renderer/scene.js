@@ -421,6 +421,8 @@
       }).join("");
       const ct = t - words[chunks[ci][0]].start;
       cap.style.transform = `translateX(-50%) scale(${(ct < 0.12 ? 0.9 + ct / 1.2 : 1).toFixed(3)})`;
+      // middle of the screen normally; below the host when a tall data card fills the top half
+      if (CINE_ON) cap.style.top = (s.shot === "closeup" ? 1380 : (s.card && !["headline", "none"].includes(s.card.type)) ? 1440 : 820) + "px";
     } else cap.innerHTML = "";
 
     $("progress").style.width = (clamp(t / spec.duration) * 100).toFixed(2) + "%";
