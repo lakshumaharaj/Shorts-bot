@@ -38,7 +38,8 @@ permissions:
   contents: write   # to save data/history.json so topics don't repeat
 
 concurrency:
-  group: reel-bot
+  # slot runs (main) queue together; test-branch runs have their own queue and never delay a slot
+  group: reel-bot-${{ github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -83,7 +84,8 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           # test runs (manual, no upload) use a separate key when set, so they never eat the scheduled posts' quota
-          GEMINI_API_KEY: ${{ (github.event_name == 'workflow_dispatch' && inputs.upload != true && secrets.GEMINI_TEST_API_KEY) || secrets.GEMINI_API_KEY }}
+          # the main key is ONLY for scheduled/slot uploads from main; every other run uses the test key
+          GEMINI_API_KEY: ${{ ((github.ref_name != 'main' || (github.event_name == 'workflow_dispatch' && inputs.upload != true)) && secrets.GEMINI_TEST_API_KEY) || secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -97,7 +99,7 @@ jobs:
           DO_UPLOAD: ${{ inputs.upload }}
           SLOT_RUN: ${{ inputs.slot == true }}
         run: |
-          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; then
+          if [ "$GITHUB_REF_NAME" != "main" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; }; then
             python -m reelbot.main --no-upload
           else
             python -m reelbot.main
@@ -143,5 +145,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Save history
-        if: success() && (github.event_name == 'schedule' || inputs.mode == 'reel')
+        if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
         run: python scripts/save_history.py

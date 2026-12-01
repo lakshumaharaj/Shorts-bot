@@ -109,7 +109,8 @@ def run(upload: bool, offline: bool) -> int:
     else:
         from .script_gen import write_script
         script = write_script([h["title"] for h in history],
-                              previous_categories=[h.get("category", "") for h in history])
+                              previous_categories=[h.get("category", "") for h in history],
+                              previous_formats=[h.get("format", "") for h in history])
     if not offline and script.get("objects"):
         from .draw import draw_objects
         from .spec import prune_undrawn
@@ -139,8 +140,16 @@ def run(upload: bool, offline: bool) -> int:
     final = config.OUT_DIR / f"reel-{stamp}.mp4"
     render(spec_path, final)
     print(f"[main] video: {final}")
+    from .quality import check as quality_check
+    qa = quality_check(final, min_s=max(15, config.MIN_SECONDS - 12), max_s=config.MAX_SECONDS + 8)
 
-    entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""), "video_id": None}
+    entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""),
+             "format": script.get("format", ""), "video_id": None,
+             **({"quality": qa["problems"]} if qa["problems"] else {})}
+    if not qa["ok"] and not offline:
+        print("[main] the video looks broken; not uploading it")
+        save_history(history + [{**entry, "skipped_broken": True}])
+        return 1
     if upload and not offline and _is_slot_run() and slot_has_video(_latest_remote_history()):
         print("[main] another run already posted this slot's video; not uploading a duplicate")
         upload = False

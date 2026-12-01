@@ -34,9 +34,9 @@ VOICE_ENGINE = env("VOICE_ENGINE", "gemini")
 KOKORO_VOICE = env("KOKORO_VOICE", "am_fenrir")
 KOKORO_SPEED = float(env("KOKORO_SPEED", "1.0"))
 PITCH_SHIFT = env("PITCH_SHIFT", "0") == "1"
-# Target video length: 50-70 s, with a buffer (45-80 s allowed). Voice is gently sped up / slowed down to fit.
-MIN_SECONDS = float(env("MIN_SECONDS", "45"))
-MAX_SECONDS = float(env("MAX_SECONDS", "80"))
+# Target video length: 35-50 s (Shorts retain better when shorter), with a buffer (30-58 s allowed). Voice is gently sped up / slowed down to fit.
+MIN_SECONDS = float(env("MIN_SECONDS", "30"))
+MAX_SECONDS = float(env("MAX_SECONDS", "58"))
 GEMINI_VOICE = env("GEMINI_VOICE", "Charon")  # used when VOICE_ENGINE=gemini
 TTS_VOICE = env("TTS_VOICE", "en-US-AndrewMultilingualNeural")
 TTS_RATE = env("TTS_RATE", "+8%")
@@ -55,8 +55,8 @@ YT_CATEGORY_ID = env("YT_CATEGORY_ID", "27")  # 27 = Education
 
 # --- Video ---
 STYLE = env("STYLE", "cinematic")            # cinematic (dark, glowing, minimal characters) | flat (bright cartoon)
-CAPTIONS = env("CAPTIONS", "0") == "1"
-SOUND_DESIGN = env("SOUND_DESIGN", "1") == "1"  # subtle ambience, whooshes, intro/outro, music pad       # word-by-word captions (off in cinematic style, like the references)
+CAPTIONS = env("CAPTIONS", "1") == "1"  # big bold captions, spoken word highlighted
+SOUND_DESIGN = env("SOUND_DESIGN", "1") == "1"  # subtle ambience, whooshes, impacts, music pad
 W, H, FPS = 1080, 1920, 30
 CAPTION_FONT = env("CAPTION_FONT", "DejaVu Sans")
 MUSIC_VOLUME = float(env("MUSIC_VOLUME", "0.12"))
@@ -74,3 +74,13 @@ CATEGORIES = [
     "the mind & everyday habits (why do we..., why does it feel like...)",
     "great inventions that changed daily life",
 ]
+
+# Series formats rotate so the channel never feels template-made (YouTube penalises repetitive mass-produced content).
+FORMATS = {
+    "what_if": "WHAT IF: a big 'what if...?' lived step by step (Day 1 -> Year 1 -> 100 years, or small -> huge).",
+    "survive": "COULD YOU SURVIVE: put 'you' in an extreme situation; each step is a new danger and what keeps you alive (or not).",
+    "myth": "MYTH OR FACT: open with a thing everyone believes, reveal the twist, then the real reason with proof.",
+    "why": "WHY DOES...: an everyday mystery ('Why do we yawn?'); start from the weirdest part, peel it back layer by layer.",
+    "versus": "WHO WINS / WHICH IS BIGGER: two famous things go head to head in 3 rounds; a surprising winner.",
+    "how_it_was": "HOW DID THEY...: how people did something before modern tech (pyramids, ice, light); show the clever trick.",
+}

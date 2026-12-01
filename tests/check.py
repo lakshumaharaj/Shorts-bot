@@ -6,7 +6,7 @@ from reelbot.spec import normalize_script, prompt_catalog
 from reelbot import config
 
 # prompts must format without KeyError (literal braces must be doubled)
-WRITER_PROMPT.format(category="x", previous="- a", catalog=prompt_catalog(), schema=SCHEMA_HINT)
+WRITER_PROMPT.format(category="x", previous="- a", format="f", catalog=prompt_catalog(), schema=SCHEMA_HINT)
 CHECK_PROMPT.format(title="t", narration="0: a", claims="[]")
 
 # visuals -> lines flattening keeps the visual on screen
@@ -59,3 +59,9 @@ late_prev = [{"date": "20261201-0230" + "00", "video_id": "b"}]
 assert not slot_has_video(late_prev, U("20261201-0437")) # a late previous video never blocks the next slot
 assert not slot_has_video([{"date": "20261201-030000", "video_id": None}], U("20261201-0310"))
 print("slot guard ok")
+
+# formats rotate: never the same as either of the last two
+from reelbot.script_gen import pick_format  # noqa: E402
+for _ in range(50):
+    assert pick_format(["what_if", "myth"]) not in ("what_if", "myth")
+print("formats ok")

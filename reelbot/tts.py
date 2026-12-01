@@ -350,11 +350,17 @@ def _narrate_gemini(scenes: list[dict], workdir: Path):
 def narrate(scenes: list[dict], workdir: Path, offline: bool = False):
     """Returns (audio_path, all_words, scene_durations)."""
     if not offline and config.VOICE_ENGINE == "gemini" and "gemini" not in _failed:
-        try:
-            return _narrate_gemini(scenes, workdir)
-        except Exception as e:  # noqa: BLE001
-            _failed.add("gemini")
-            print(f"[tts] gemini voice failed ({type(e).__name__}: {str(e)[:200]}); using kokoro")
+        for attempt in (1, 2):  # an off-script take is random: one more take usually fixes it
+            try:
+                return _narrate_gemini(scenes, workdir)
+            except Exception as e:  # noqa: BLE001
+                msg = f"{type(e).__name__}: {str(e)[:200]}"
+                if attempt == 1 and "match the script" in msg:
+                    print(f"[tts] gemini take 1 went off-script ({msg}); one more take")
+                    continue
+                _failed.add("gemini")
+                print(f"[tts] gemini voice failed ({msg}); using kokoro")
+                break
     pieces, all_words, durations, t = [], [], [], 0.0
     for g in _group(scenes):
         texts = [scenes[i]["narration"].strip() for i in g]

@@ -173,14 +173,14 @@
       else if (String(p.slot).startsWith("sky")) { sc *= 1.15; }
     }
     const bigBuilding = p.label && p.name === "building";
-    sc *= (p.scale || 1) * (bigBuilding ? 2.0 : 1);
+    sc *= (p.scale || 1) * (p.size || 1) * (bigBuilding ? 2.0 : 1);
     if (bigBuilding && charX != null && Math.abs(x - charX) < 300) x = charX <= 540 ? Math.max(x, charX + 330) : Math.min(x, charX - 330);
     // keep front props from sitting on top of the character
     if ((p.slot === "front_left" || p.slot === "front_right") && charX != null && Math.abs(x - charX) < 260) x = charX < 540 ? x + 120 : x - 120;
     if (p.slot === "center" && charX != null) { x = charX <= 540 ? 860 : 220; sc *= 0.8; }  // never cover the host
     const count = Math.max(1, Math.min(14, p.count || 1));
-    const anim = p.anim || "pop";
-    const delay = (p.delay ?? 0.15 + i * 0.25);
+    const anim = HOOK_RUN && ["pop", "rise", "fall", "fly_in", "zoom_in"].includes(p.anim || "pop") ? "none" : (p.anim || "pop");
+    const delay = HOOK_RUN ? 0 : (p.delay ?? 0.15 + i * 0.25);   // the opening shot is complete on frame 1
     const lt = local - delay;
     if (lt < 0 && anim !== "none" && anim !== "float") return "";
     let out = "";
@@ -210,7 +210,7 @@
         const L = esc(String(p.label).toUpperCase().slice(0, 26)), w = Math.max(160, L.length * 24 + 50);
         sign = `<g transform="translate(0,${p.label_y ?? (p.name === "building" ? -330 : -250)})"><rect x="${-w / 2}" y="-34" width="${w}" height="56" rx="8" fill="#2B2420" opacity=".92"/><text x="0" y="5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#FFCD3C">${L}</text></g>`;
       }
-      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${(CINE_ON && CINE.personProp(p.name, local + k, { action: p.action, state: p.state, hold: p.hold, st: local - delay, expr: p.expression })) || drawProp(p.name)}${sign}</g>`;
+      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${(CINE_ON && CINE.personProp(p.name, local + k, { action: p.action, state: p.state, hold: p.hold, st: local - delay, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name)}${sign}</g>`;
     }
     return out;
   }
@@ -295,7 +295,7 @@
     return 0;
   }
 
-  let CINE_ON = false;
+  let CINE_ON = false, HOOK_RUN = false;
   window.setup = function (s) {
     spec = s;
     CINE_ON = s.style === "cinematic" && !!window.CINE;
@@ -324,13 +324,26 @@
     const pos = cpos === "hidden" ? null : (CHAR_POS[cpos] || CHAR_POS.center);
     const charX = pos ? pos[0] : null;
 
-    // camera: slow push-in per scene (stronger on close-ups), gentle sideways drift on wide shots, optional shake
-    const prog = clamp(local / Math.max(1, dur));
-    let cam = 1 + (CINE_ON && s.shot === "closeup" ? 0.07 : 0.035) * prog;
-    let sx = CINE_ON && s.shot !== "closeup" ? ((runStart[i] % 2 ? 1 : -1) * (prog - 0.5) * 40) : 0, sy = 0;
-    if (s.effect === "shake" || s.effect?.type === "shake" || s.effect === "explosion") { const k = clamp(1 - local / 0.8); sx = Math.sin(local * 60) * 14 * k; sy = Math.cos(local * 50) * 10 * k; }
-    $("world").setAttribute("transform", `translate(${540 + sx},${1300 + sy}) scale(${cam.toFixed(4)}) translate(-540,-1300)`);
+    // camera: a new framing about every 2.2 s (like a new shot), with a slow drift inside each shot, so the screen
+    // never sits still. Wide shots cycle wide / medium / tight / pan framings; close-ups alternate push-in and pull-back.
+    const SHOT = 2.2, seg = Math.floor(local / SHOT), segT = local - seg * SHOT, sp = clamp(segT / SHOT);
+    const hseed = hash((runStart[i] + 1) * 7919 + seg);
+    let k, fx, fy;
+    if (CINE_ON && s.shot === "closeup") {
+      k = seg % 2 ? 1.12 - 0.06 * sp : 1.0 + 0.08 * sp; fx = 540; fy = 900;
+    } else {
+      const frames = [[1.0, 540, 1100], [1.14, charX ?? 540, 1150], [1.26, charX ?? 540, 1080], [1.1, 420, 1150], [1.1, 660, 1150], [1.2, 540, 900]];
+      const f = seg === 0 ? frames[0] : frames[1 + (hseed % (frames.length - 1))];
+      k = f[0] * (1 + 0.035 * sp); fx = f[1] + ((hseed >> 4) % 2 ? 1 : -1) * 30 * (sp - 0.5); fy = f[2];
+    }
+    if (seg > 0 && segT < 0.18) k *= 1 + 0.03 * (1 - segT / 0.18);   // small punch on each new framing
+    if (!CINE_ON) { k = 1 + 0.035 * clamp(local / Math.max(1, dur)); fx = 540; fy = 1300; }
+    fx = clamp(fx, 540 / k, W - 540 / k); fy = clamp(fy, 960 / k, H - 960 / k);
+    let sx = 0, sy = 0;
+    if (s.effect === "shake" || s.effect?.type === "shake" || s.effect === "explosion") { const q = clamp(1 - local / 0.8); sx = Math.sin(local * 60) * 14 * q; sy = Math.cos(local * 50) * 10 * q; }
+    $("world").setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${k.toFixed(4)}) translate(${(-fx).toFixed(1)},${(-fy).toFixed(1)})`);
 
+    HOOK_RUN = runStart[i] === 0;
     const props = s.props || [];
     let back = "", front = "";
     props.forEach((p, k) => {
@@ -343,7 +356,7 @@
     $("fxFront").innerHTML = effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
 
     let walk = 0, cx = charX;
-    if (pos && i === 0 && t < 1.0) { const k = easeOut(clamp(t / 1.0)); cx = -160 + (charX + 160) * k; walk = (1 - k) > 0.02 ? Math.sin(t * 16) * 11 : 0; }
+    // (no walk-in: the host is on screen and reacting from the very first frame)
     if (pos) {
       const blink = ((t + 0.7) % 3.7) < 0.12 ? 1 : 0;
       const enter = clamp(lineLocal / 0.25);
@@ -371,11 +384,12 @@
     } else $("bg").removeAttribute("filter");
 
     // overlays
-    const cardIn = easeOutBack(clamp(local / 0.35));
+    const first = runStart[i] === 0;   // the hook: everything on screen from frame 1 (no fade-in, no blank start)
+    const cardIn = first ? 1 : easeOutBack(clamp(local / 0.35));
     const card = $("card");
-    card.style.transform = `translateX(-50%) scale(${(0.6 + 0.4 * cardIn).toFixed(3)})`;
-    card.style.opacity = clamp(local / 0.2).toFixed(2);
-    $("label").style.opacity = clamp(local / 0.2).toFixed(2);
+    card.style.transform = `translateX(-50%) scale(${((first ? 1 + 0.04 * Math.sin(t * 3) : 0.6 + 0.4 * cardIn)).toFixed(3)})`;
+    card.style.opacity = first ? "1" : clamp(local / 0.2).toFixed(2);
+    $("label").style.opacity = first ? "1" : clamp(local / 0.2).toFixed(2);
 
     const pop = $("popup");
     if (s.popup && s.popup.text && lineLocal > (s.popup.delay ?? 0.5)) {
@@ -385,7 +399,7 @@
       pop.className = CINE_ON ? "popup cineglow" : "popup " + (s.popup.color || "red");
       const side = s.popup.position || (charX != null && charX > 540 ? "left" : charX != null && charX < 540 ? "right" : "center");
       pop.style.left = side === "left" ? "30%" : side === "right" ? "70%" : "50%";
-      pop.style.top = (CINE_ON && s.shot === "closeup" ? 560 : side === "center" ? 640 : 1020) + "px";
+      pop.style.top = (CINE_ON ? (s.shot === "closeup" ? 560 : 640) : side === "center" ? 640 : 1020) + "px";
       const pw = pop.offsetWidth || 400, want = side === "left" ? 324 : side === "right" ? 756 : 540;
       pop.style.left = Math.max(pw / 2 + 24, Math.min(1080 - pw / 2 - 24, want)) + "px";
       pop.style.transform = `translate(-50%,-50%) rotate(${CINE_ON ? 0 : (s.popup.rotate ?? -7)}deg) scale(${(pl < 0.3 ? easeOutBack(pl / 0.3) * 1.1 : 1).toFixed(3)})`;
@@ -402,21 +416,21 @@
     if (CINE_ON && spec.captions !== true) ci = -1;
     if (ci >= 0) {
       cap.innerHTML = chunks[ci].map((j) => {
-        const w = words[j];
-        return `<span class="${isHighlight(w.word, s) ? "hl" : ""}">${esc(w.word)}</span>`;
-      }).join(" ");
+        const w = words[j], now = t >= w.start - 0.03 && t < (words[j + 1]?.start ?? w.end + 0.3);
+        return `<span class="${now ? "now" : isHighlight(w.word, s) ? "hl" : ""}">${esc(w.word)}</span>`;
+      }).join("");
       const ct = t - words[chunks[ci][0]].start;
       cap.style.transform = `translateX(-50%) scale(${(ct < 0.12 ? 0.9 + ct / 1.2 : 1).toFixed(3)})`;
     } else cap.innerHTML = "";
 
     $("progress").style.width = (clamp(t / spec.duration) * 100).toFixed(2) + "%";
 
-    // soft dip between visuals (cinematic), and the SYNAPTIC wordmark at the very end
+    // soft dip between visuals (cinematic)
     if (CINE_ON) {
       const runEnd = spec.scenes[rEnd].end, last = rEnd === spec.scenes.length - 1;
       const dIn = 1 - clamp(local / 0.22), dOut = last ? 0 : clamp((t - (runEnd - 0.12)) / 0.12);
       $("dip").style.opacity = (i === 0 ? 0 : Math.max(dIn, dOut) * 0.85).toFixed(2);
-      const wm = clamp((t - (spec.duration - 1.6)) / 0.5);
+      const wm = 0;   // no end card: the last line flows straight back into the hook when the Short replays
       $("wordmark").style.opacity = wm.toFixed(2);
       if (wm > 0) { card.style.opacity = (parseFloat(card.style.opacity || 1) * (1 - wm)).toFixed(2); $("label").style.opacity = (1 - wm).toFixed(2); }
       const tt = document.querySelector("#card.headline .title");

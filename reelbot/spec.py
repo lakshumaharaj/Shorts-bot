@@ -37,6 +37,18 @@ CINE_PEOPLE = re.findall(r"(\w+): \{", _pm.group(1)) if _pm else []
 HAIR = ["none", "tuft", "ponytail", "curly", "bun"]
 ACTIONS, STATES = _cine_list("ACTIONS"), _cine_list("STATES")
 _EXTRA_NAMES: set[str] = set()
+_animals_js = (R / "animals.js").read_text(encoding="utf-8")
+
+
+def _obj_keys(var: str) -> list[str]:
+    m = re.search(rf"const {var} = \{{(.*?)\n  \}};", _animals_js, re.S)
+    return re.findall(r"^\s{4}(\w+):", m.group(1), re.M) if m else []
+
+
+ANIMAL_NAMES, FURNITURE_NAMES = _obj_keys("ANIMALS"), _obj_keys("FURNITURE")
+_om = re.search(r"const O = \{(.*?)\n  \};", (R / "objects.js").read_text(encoding="utf-8"), re.S)
+OBJECT_NAMES = re.findall(r"^\s{4}(\w+):", _om.group(1), re.M) if _om else []
+READY = set(ANIMAL_NAMES) | set(FURNITURE_NAMES) | set(OBJECT_NAMES)
 
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
          "sky_left", "sky_center", "sky_right"]
@@ -78,7 +90,7 @@ def _prop_name(name) -> str | None:
     if _is_emoji(raw):
         return None  # no emoji: objects are drawn (library, characters, or newly drawn "objects")
     key = raw.lower().replace(" ", "_").replace("-", "_")
-    if key in PROPS or key in CINE_PEOPLE or key in _EXTRA_NAMES:
+    if key in PROPS or key in CINE_PEOPLE or key in READY or key in _EXTRA_NAMES:
         return key
     if key in SYNONYMS:
         return SYNONYMS[key]
@@ -170,7 +182,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
                           left=_text(card.get("left"), 24).upper(), right=_text(card.get("right"), 24).upper())
 
     props = []
-    for p in (s.get("props") or [])[:3]:
+    for p in (s.get("props") or [])[:4]:
         if not isinstance(p, dict):
             continue
         name = _prop_name(p.get("name"))
@@ -184,6 +196,13 @@ def normalize_scene(s: dict, idx: int) -> dict:
                 "anim": _pick(p.get("anim"), ANIMS, "pop")}
         if _text(p.get("label"), 26):
             item["label"] = _text(p.get("label"), 26)
+        try:
+            if p.get("size") is not None:
+                item["size"] = round(max(0.3, min(6.0, float(p["size"]))), 2)
+        except (TypeError, ValueError):
+            pass
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", str(p.get("cover", ""))):
+            item["cover"] = p["cover"]
         props.append(item)
 
     ch = s.get("character") or {}
@@ -288,7 +307,7 @@ def _obj_key(k) -> str:
 def normalize_script(script: dict) -> dict:
     script["cast"] = normalize_cast(script.get("cast"))
     objs = script.get("objects") if isinstance(script.get("objects"), dict) else {}
-    script["objects"] = {_obj_key(k): str(v)[:200] for k, v in list(objs.items())[:10] if _obj_key(k) and _obj_key(k) not in PROPS}
+    script["objects"] = {_obj_key(k): str(v)[:200] for k, v in list(objs.items())[:10] if _obj_key(k) and _obj_key(k) not in PROPS and _obj_key(k) not in READY}
     _EXTRA_NAMES.clear()
     _EXTRA_NAMES.update(script["cast"].keys())
     _EXTRA_NAMES.update(script["objects"].keys())
@@ -354,6 +373,10 @@ def prompt_catalog() -> str:
             f"character positions: {', '.join(POSITIONS)}\n"
             f"costumes (one per video): {', '.join(COSTUMES)}\n"
             f"ready-made characters: {', '.join(CINE_PEOPLE)}\n"
+            f"ANIMATED ANIMALS (use as props; they walk/run/jump/sit/sleep/fall via \"action\"; \"size\" 0.3-6): {', '.join(ANIMAL_NAMES)}\n"
+            f"furniture & home: {', '.join(FURNITURE_NAMES)}\n"
+            f"READY-MADE OBJECTS (sky & space, buildings, vehicles, nature, food, everyday; animated; "
+            f"\"cover\": \"#hex\" slowly coats it in that colour): {', '.join(OBJECT_NAMES)}\n"
             f"character parts (for new cast members): head: {', '.join(HEADWEAR)}; body: {', '.join(OUTFITS)}; "
             f"hold: {', '.join(ITEMS)}; hair: {', '.join(HAIR)}; also color/legs/cape/head_color as #hex, beard, eyes:\"glow\", glasses, child\n"
             f"character actions: {', '.join(ACTIONS)}\n"

@@ -11,7 +11,8 @@ from .spec import normalize_script, prompt_catalog
 
 SCHEMA_HINT = """Return ONLY JSON in this exact shape:
 {
-  "title": "YouTube Shorts title, 40-65 chars, curiosity gap + the key subject, true (no clickbait lies), e.g. 'Australia Lost a War to Emus' or 'What Happens If You Never Sleep?'",
+  "title": "YouTube Shorts title, 25-50 chars, curiosity gap + the key subject, true (no clickbait lies), e.g. 'Australia Lost a War to Emus' or 'What If You Never Slept?'",
+  "format": "the format key you used",
   "topic": "short topic label",
   "category": "the category you used",
   "costume": "one costume from the list that fits the topic (or none)",
@@ -25,12 +26,12 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
       "mood": "day | dusk | night",
       "label": "2-3 word section tag, e.g. THE PROBLEM",
       "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
-      "props": [{"name": "library prop or ONE emoji", "slot": "back_right", "count": 1, "anim": "pop", "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
+      "props": [{"name": "an animal, ready-made object, library prop or character (up to 4)", "slot": "back_right", "count": 1, "anim": "pop", "size": 1, "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
       "effect": null,
       "symbols": ["0-3 library props or drawn objects that fill empty space and match the idea"],
       "lines": [
         {
-          "narration": "1 short spoken sentence (6-14 words), one idea",
+          "narration": "1 short spoken sentence (5-13 words), one idea",
           "emotion": "voice delivery for this line",
           "character": {"expression": "...", "pose": "...", "position": "center", "who": "synaptic or a cast/ready-made name (used in close-ups)",
                         "action": "optional: drink | eat | phone | read | run | sleep | cough | carry", "state": "optional: red_face | sweat | tears | steam | fire_mouth | shiver | sick | zzz | dizzy | glow | cold", "hold": "optional object in hand, e.g. chili_pepper"},
@@ -81,26 +82,34 @@ Do NOT repeat or closely resemble any of these previous videos:
   electromagnetic, neurons, photons, enzyme, wavelength, metabolism...). Say what it DOES in everyday words
   ("tiny pieces", "signals in your brain", "light"). No units people don't use daily.
 
-2) STORY (cinematic "what if" storytelling, like the best animated explainer channels):
-- Turn the question into a STORY that "you" (shown as SYNAPTIC) live through, moving forward in time or scale:
-  e.g. "DAY 1 -> DAY 30 -> YEAR 2 -> 100 YEARS", or "small asteroid -> bigger -> dinosaur-killer", or
-  "1% light speed -> 50% -> 99.999%". Each step shows what changes for you, for people around you, for the world.
-- Line 1 = THE HOOK (max 12 words): the big question itself, e.g. "What if it never stopped raining for 100 years?"
-  Its visual: the question as the headline card over a striking scene. Write 3 hooks in "hooks_considered".
-- Line 2-3: set the stakes / open loop ("At first, you'd barely notice. But then...").
-- Middle: escalate step by step with real science/history behind each step, one idea per line; show consequences
-  on people (families, scientists, cities). Around 2/3: a twist that changes everything.
-- Ending: the payoff, then leave the viewer with a thought or a choice ("Would you keep traveling... or stay on Earth?").
+2) FORMAT for this video: {format}
+   Use this format's structure, told as a cinematic story that "you" (shown as SYNAPTIC) live through.
+
+3) THE FIRST 2 SECONDS DECIDE EVERYTHING (viewers swipe away instantly):
+- NO intro, no "today we...", no greeting, no channel name. Line 1 drops the viewer straight into the most
+  surprising moment or the question itself (max 10 words), e.g. "What if your cat was the size of an elephant?"
+  or "Your body is glowing right now. Literally." Write 3 different hooks in "hooks_considered"; line 1 = strongest.
+- Visual 1 = the most striking, surprising IMAGE of the whole video (the giant cat on the house, the frozen city),
+  with the question as a big headline card, plus SYNAPTIC reacting (shocked / scared / excited), never just standing.
+- Line 2 opens a loop the viewer needs closed ("And by day three, it gets much worse..."). Give a reason to stay
+  every ~10 seconds: a new escalation, a number, a twist. Around 2/3: a twist that changes everything.
+- Every line must add something new. Cut anything slow or obvious. Fast, clear, never rushed.
+
+4) LOOP ENDING (replays count a lot on Shorts):
+- The LAST line ends unfinished so it flows naturally back into line 1 when the video replays, e.g. last line
+  "...and that's exactly why scientists still ask:" -> (replay) "What if the Moon disappeared?".
+  The payoff must already have been given before the last line. No "thanks for watching", no "subscribe".
+- SYNAPTIC's signature: in the final visual he does his trademark reaction - a close-up, expression "smug"
+  (eyebrow up, "told you so") or "shocked", depending on the ending. Keep him funny, curious, a bit cheeky.
+
+5) PACE & LENGTH:
+- Short sentences (5-13 words), one idea per line, written for the ear.
+- 35-50 seconds spoken: the narration MUST total 100-125 words (about 10-14 lines). Count them.
 - Facts: only well-established, widely documented facts; "about" for approximations. Family-friendly.
+- VOICE: "?" for questions, "..." before reveals, "!" rarely. Set "emotion" on every line and vary it
+  (calm, mysterious, dramatic, shocked, sad, excited, funny).
 
-3) PACE & LENGTH:
-- Calm, clear, unhurried narration with room to breathe. Short sentences (6-14 words), one idea per line.
-- 50-70 seconds spoken: the narration MUST total 140-165 words (about 14-18 lines). Count them. Under 130 words is rejected.
-
-4) VOICE: write for the ear; "?" for questions, "..." before reveals, "!" rarely. Set "emotion" on every line and
-  vary it (calm, mysterious, dramatic, shocked, sad, excited, funny).
-
-5) VISUALS - CINEMATIC STYLE (dark, moody, glowing; NOT cartoon wallpapers with emoji). Use ONLY catalog values.
+6) VISUALS - CINEMATIC STYLE (dark, moody, glowing; NOT cartoon wallpapers with emoji). Use ONLY catalog values.
 - Shots: each visual has "shot": "wide" (a scene: place + small characters + objects) or "closeup" (a giant close-up
   of SYNAPTIC's face reacting with an emotion; nothing else on screen). Alternate them: about 1 close-up for every
   2-3 wide shots, on the strongest emotional moments (shock, worry, wonder). You may also set "shot" per line.
@@ -111,6 +120,10 @@ Do NOT repeat or closely resemble any of these previous videos:
 - Data shots on glow_dark/space: "gauge" (speed/percent), "clock" (time passing; "speed" makes hands spin faster),
   "thermometer" (temperature), "bars" (you vs Earth, before vs after), "timeline", "calendar", "pie", "icon_grid",
   "stat", "equation". Use 2-4 data shots per video.
+- THE SUBJECT MUST BE ON SCREEN, BIG: if the line is about a cat, show the cat (animals use "size": 0.3-6, e.g. a
+  cat with size 5 next to a house for "a cat as big as an elephant"); about the Sun, show the sun; about a bus,
+  the bus. Prefer the ANIMATED ANIMALS and READY-MADE OBJECTS (sun, moon, earth, planets, buildings, vehicles,
+  food, nature...) over generic props. "cover": "#hex" makes something slowly get coated (Earth turning red).
 - People: supporting characters are minimal figures: person, man, woman, child, elder, scientist, worker, soldier,
   farmer, king (use count for crowds and "march" to make them walk). Objects from the prop library (rocket, earth,
   planet, satellite, building, clock, car, ship, ...). Avoid emoji; use library objects and people instead.
@@ -132,6 +145,8 @@ Do NOT repeat or closely resemble any of these previous videos:
 - Close-ups: set character.who to show a close-up of a story character (e.g. "mummy") instead of SYNAPTIC.
 - SYNAPTIC (yellow body, glasses) is "you": he opens and closes the video, appears in wide shots living the story,
   and in close-ups reacting. Other people react around him.
+- CHANGE WHAT'S ON SCREEN OFTEN: a new visual (new background, shot or prop) about every 2 lines, never the same
+  framing for more than ~5 seconds. Mix wide shots, close-ups and data shots.
 - Popups: at most 2 per video, 1-3 words, for the biggest reveals.
 
 Catalog:
@@ -168,10 +183,10 @@ ALSO (plain language, for viewers aged 13-50): if any line, card or popup uses a
 thing in everyday words, same length and style. Use the same "fixes" / "card_fixes" / "popup_fixes" lists."""
 
 
-LENGTH_PROMPT = """This short-video script's narration is {n} words. It MUST be 140-165 words in total.
+LENGTH_PROMPT = """This short-video script's narration is {n} words. It MUST be 100-125 words in total.
 Keep the same question, story, style, humour and JSON shape. If too short, add 2-5 new lines (each with its own
 visual fields from the catalog) that deepen the real science or add a funny consequence, and lengthen thin lines.
-If too long, cut the weakest lines. Every narration line stays 6-14 words. Keep "claims" accurate and complete.
+If too long, cut the weakest lines (never line 1 or the loop ending). Every narration line stays 5-13 words. Keep "claims" accurate and complete.
 
 Script JSON:
 {script}
@@ -380,8 +395,14 @@ def simplify_language(draft: dict) -> None:
             draft["scenes"][i]["narration"] = txt[:400]
 
 
+def pick_format(previous_formats: list[str] | None = None) -> str:
+    recent = [f for f in (previous_formats or []) if f][-2:]
+    return random.choice([k for k in config.FORMATS if k not in recent] or list(config.FORMATS))
+
+
 def write_script(previous_titles: list[str], category: str | None = None,
-                 previous_categories: list[str] | None = None) -> dict:
+                 previous_categories: list[str] | None = None, previous_formats: list[str] | None = None) -> dict:
+    fmt = pick_format(previous_formats)
     if not category:
         recent = [c for c in (previous_categories or [])][-4:]
         fresh = [c for c in config.CATEGORIES if c not in recent] or config.CATEGORIES
@@ -389,11 +410,12 @@ def write_script(previous_titles: list[str], category: str | None = None,
     previous = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
     for attempt in range(3):
         draft = _validate(_gemini(WRITER_PROMPT.format(
-            category=category, previous=previous, catalog=prompt_catalog(), schema=SCHEMA_HINT), 1.0))
+            category=category, previous=previous, format=config.FORMATS[fmt], catalog=prompt_catalog(),
+            schema=SCHEMA_HINT), 1.0))
         n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
-        if not (125 <= n_words <= 190):
+        if not (92 <= n_words <= 135):
             # keep the idea and fix the length (one cheap call) instead of writing a whole new script
-            print(f"[script] draft {attempt + 1} is {n_words} words (target 140-165), adjusting length")
+            print(f"[script] draft {attempt + 1} is {n_words} words (target 100-125), adjusting length")
             try:
                 draft = _validate(_gemini(LENGTH_PROMPT.format(
                     n=n_words, script=json.dumps({k: draft[k] for k in ("title", "scenes", "cast", "objects", "costume",
@@ -403,7 +425,7 @@ def write_script(previous_titles: list[str], category: str | None = None,
                 n_words = sum(len(sc["narration"].split()) for sc in draft["scenes"])
             except (ScriptError, ValueError, KeyError) as e:
                 print(f"[script] length fix failed: {e}")
-            if not (95 <= n_words <= 210):  # still usable if a bit short/long; only reject if far off
+            if not (80 <= n_words <= 150):  # still usable if a bit short/long; only reject if far off
                 continue
         narration = "\n".join(f"{i}: {sc['narration']}   [on screen: {screen_text(sc)}]" for i, sc in enumerate(draft["scenes"]))
         review = _gemini(CHECK_PROMPT.format(title=draft["title"], narration=narration,
@@ -440,6 +462,7 @@ def write_script(previous_titles: list[str], category: str | None = None,
             print(f"[script] title-fix: {draft['title']}")
         simplify_language(draft)
         draft["category"] = category
+        draft["format"] = fmt
         draft["fact_check"] = review.get("verdicts", [])
         print(f"[script] hook: {draft['scenes'][0]['narration']} | {n_words} words")
         return draft

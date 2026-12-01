@@ -76,6 +76,12 @@
              font-weight: 900; font-size: 86px; line-height: 1.1; letter-spacing: 0; word-spacing: 6px;
              -webkit-text-stroke: 12px #111; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,.35); }
   #caption .hl { color: #FFCD3C; }
+  #caption span { display: inline-block; margin: 0 20px; }
+  #caption .now { color: #FFCD3C; transform: scale(1.12); }
+  body.cine #caption { top: 820px; width: 840px; font-size: 78px; -webkit-text-stroke: 14px #05060C;
+             text-shadow: 0 6px 0 rgba(0,0,0,.5), 0 0 30px rgba(0,0,0,.6); }
+  body.cine #caption .hl { color: #FFFFFF; }
+  body.cine #caption .now { color: #F6C96B; }
   /* ---------- cinematic style ---------- */
   #dip { position: absolute; inset: 0; background: #03040B; opacity: 0; pointer-events: none; }
   #wordmark { position: absolute; left: 0; right: 0; top: 860px; text-align: center; opacity: 0; color: #F6C96B; font-weight: 900;
@@ -117,6 +123,8 @@
 <script src="character.js"></script>
 <script src="backgrounds.js"></script>
 <script src="props.js"></script>
+<script src="objects.js"></script>
+<script src="animals.js"></script>
 <script src="cine.js"></script>
 <script src="scene.js"></script>
 </body>

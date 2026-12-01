@@ -1,6 +1,6 @@
 """Subtle sound design, synthesized from scratch (no downloads, no copyright):
 ambience per scene (rain, wind, city, space, fire, lab hum), whooshes on scene changes,
-an intro riser + hit, booms for impacts, clock ticks, soft popup hits, a quiet atmospheric
+an opening hit, booms for impacts, clock ticks, soft popup hits, a quiet atmospheric
 music pad, and an ending swell + chime. Everything is ducked under the voice when mixed."""
 import json
 import subprocess
@@ -241,18 +241,14 @@ def build(spec: dict, out: Path) -> Path:
         if s.get("popup") and (s["popup"] or {}).get("text"):
             _place(track, hit(), s["start"] + 0.5, -27)
 
-    # intro: riser into a hit on the title; outro: swell + chime
-    _place(track, riser(1.4), 0.0, -30)
-    _place(track, boom(1.6), 0.9, -24)
+    # opening: an impact on frame 1 (no slow riser: the first second must grab). No "ending" chime or swell:
+    # the video loops straight back into the hook, so the music stays level to the last frame.
+    _place(track, boom(1.6), 0.0, -24)
     pad_d = total + 1
     import random as _r
     mood = _r.Random(len(scenes) * 7 + int(total)).choice(["mysterious", "epic", "warm", "tense"])
-    p = pad(pad_d, mood) * _env(int(SR * pad_d), 2.5, 2.5)
-    swell = np.ones_like(p)
-    tail = int(SR * 6)
-    swell[-tail:] = np.linspace(1, 2.2, tail)
-    _place(track, p * swell, 0, -33)
-    _place(track, chime(), max(0, total - 2.6), -28)
+    p = pad(pad_d, mood) * _env(int(SR * pad_d), 0.25, 0.4)
+    _place(track, p, 0, -33)
 
     track = np.clip(track * 2.0, -1, 1)  # +6 dB bus gain: present but still under the voice
     stereo = np.stack([track, np.roll(track, 220)], axis=1)  # tiny delay = width
