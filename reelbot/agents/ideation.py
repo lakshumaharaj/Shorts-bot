@@ -110,6 +110,17 @@ def next_idea(previous_titles: list[str]) -> dict:
     return idea
 
 
+# formats that no longer exist (e.g. saved in an older idea batch) map to the closest current one
+OLD_FORMATS = {"science": "why", "how_it_works": "why", "history": "how_it_was", "what_happens": "what_if"}
+
+
+def _format(idea: dict) -> str:
+    f = idea.get("format")
+    f = f if f in config.FORMATS else OLD_FORMATS.get(f, next(iter(config.FORMATS)))
+    idea["format"] = f if f in config.FORMATS else next(iter(config.FORMATS))
+    return idea["format"]
+
+
 def _brief(idea: dict) -> str:
     return (f"{idea.get('theme', '')}\nTOPIC (decided): {idea['topic']}\nANGLE: {idea.get('angle', '')}\n"
             f"LINE 1 / HOOK (use it, you may polish a word): {idea['hook']}\n"
@@ -123,7 +134,7 @@ def _words(draft: dict) -> int:
 def write(idea: dict, previous_titles: list[str]) -> dict:
     prev = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
     draft = _validate(_gemini(WRITER_PROMPT.format(
-        category=_brief(idea), previous=prev, format=config.FORMATS[idea["format"]], catalog=prompt_catalog(),
+        category=_brief(idea), previous=prev, format=config.FORMATS[_format(idea)], catalog=prompt_catalog(),
         schema=SCHEMA_HINT), 1.0))
     # no separate length request: if the draft is too short/long, the audit sends it back with the other notes
     draft["category"], draft["format"], draft["idea"] = idea.get("theme", ""), idea["format"], idea
