@@ -132,6 +132,7 @@ def run(upload: bool, offline: bool) -> int:
     # 3) Asset & Voice
     media = assets.make(script, work, offline=offline)
     spec = media["spec"]
+    (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))  # now with drawings
 
     # 4) Assembly & Captions
     final, manifest = assembly.build(spec, work, stamp, {"title": script["title"], "format": script.get("format"),
