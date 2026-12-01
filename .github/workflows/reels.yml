@@ -11,6 +11,9 @@ on:
     - cron: "37 12 * * *"
     - cron: "37 16 * * *"
     - cron: "37 20 * * *"
+    # Backup for each slot ~1h20m later: GitHub sometimes drops a scheduled run.
+    # If the slot's video was already uploaded, the backup run stops at once (no Gemini calls).
+    - cron: "57 1,5,9,13,17,21 * * *"
   workflow_dispatch:
     inputs:
       upload:
