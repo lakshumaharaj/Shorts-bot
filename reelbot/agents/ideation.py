@@ -21,14 +21,7 @@ BATCH_PROMPT = """You are the head of ideas for a hit animated YouTube Shorts ch
 by SYNAPTIC, a cartoon guy in a yellow hoodie). Plan the next {n} videos.
 
 Rules:
-- REAL KNOWLEDGE ONLY: each video teaches something true and genuinely useful or fascinating about how the world
-  works - science, the body, space, Earth, nature, history, inventions, everyday technology. The viewer should walk
-  away knowing something real. Basic level of understanding: anyone aged 13-50 follows it, no jargon.
-- NO silly, absurd or impossible hypotheticals (no "what if Earth was a cube", "what if the Moon vanished",
-  "could you survive being buried alive", "cat the size of an elephant"), no gimmicks, no clickbait.
-  Good: "Why is the sky blue?", "How do vaccines train your body?", "How did the Romans build roads that last
-  2,000 years?", "What happens to your body when you don't sleep?", "Why does ice float?", "How do planes stay up?".
-- It must still be something a 13-year-old and a 50-year-old would both click: big, clear, curious.
+- Each is a BIG everyday question a 13-year-old and a 50-year-old would both click. Not niche, not childish.
 - All {n} must be clearly different: different themes and different formats; no two about the same subject.
 - None may repeat or closely resemble these earlier videos:
 {previous}
