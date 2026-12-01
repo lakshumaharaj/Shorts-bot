@@ -35,6 +35,13 @@ Check:
    a reason to keep watching every ~10 seconds; the last line flows back into line 1 for a loop.
 3. CLARITY: a 13-year-old understands every line instantly; no jargon.
 4. HOOK: line 1 is gripping in under 2 seconds and the on-screen card says the same idea.
+5. PICTURE MATCHES THE WORDS (very important): for every line, the things on screen must show what it says.
+   A named person must be on screen and dressed as described ("only emperors wore purple" -> an emperor/king
+   character in a PURPLE robe, made in "cast" with that colour). People doing something must be shown doing it
+   ("workers boiled shells in huge vats" -> workers + a big vat with steam/fire + shells). Smells, sounds and
+   feelings are shown as effects, never as a random object ("smelled like rotting fish" -> the "smell" effect,
+   not a fish). Nothing on screen that the line doesn't mention (no random sand, rain or animals).
+   Any mismatch -> rewrite_needed = true with a note naming the line and exactly what must be on screen.
 
 Return ONLY JSON:
 {{
@@ -139,7 +146,13 @@ def _apply(d: dict, r: dict) -> None:
 def audit(d: dict) -> dict:
     """Returns {"approved": bool, "fatal": bool, "notes": [...]} and applies safe fixes in place."""
     notes = code_checks(d)
-    lines = "\n".join(f"{i}: {s['narration']}   [on screen: {screen_text(s)}]" for i, s in enumerate(d["scenes"]))
+    def shown(s):
+        ps = ", ".join(f"{p['name']}" + (f" ({p['state']})" if p.get("state") else "") + (f" x{p['count']}" if p.get("count", 1) > 1 else "")
+                       for p in s.get("props") or [])
+        eff = s.get("effect") if isinstance(s.get("effect"), str) else (s.get("effect") or {}).get("type")
+        return f"[text: {screen_text(s)}] [shows: {ps or 'nothing'}; background {s.get('background')}" + (f"; effect {eff}" if eff else "") + "]"
+    cast = "; ".join(f"{k}: {v}" for k, v in (d.get("cast") or {}).items())
+    lines = "\n".join(f"{i}: {s['narration']}   {shown(s)}" for i, s in enumerate(d["scenes"])) + (f"\nCast: {cast}" if cast else "")
     r = _gemini(AUDIT_PROMPT.format(title=d["title"], lines=lines,
                                     claims=json.dumps(d.get("claims", []), ensure_ascii=False)), 0.1, tag="audit")
     _apply(d, r)

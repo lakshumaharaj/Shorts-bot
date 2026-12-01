@@ -56,7 +56,14 @@ SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", 
          "sky_left", "sky_center", "sky_right"]
 ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "fly_in", "orbit", "zoom_in", "none"]
 EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake", "shockwave", "impact",
-           "speed_lines", "dust", "light_rays", "stars"]
+           "speed_lines", "dust", "light_rays", "stars", "smell", "steam"]
+# atmospheric effects only appear on lines that are actually about them (no random sand storms or hiss)
+EFFECT_NEEDS = {"dust": r"sand|dust|desert|storm|wind|dirt|dry", "rain": r"rain|storm|flood|wet|monsoon|downpour",
+                "snow": r"snow|cold|ice|freez|winter|frost|blizzard", "flood": r"flood|water|ocean|sea|wave|drown|rain",
+                "fire_glow": r"fire|burn|hot|heat|flame|lava|boil|cook|sun", "speed_lines": r"fast|speed|race|rush|fly|zoom|travel|light",
+                "smell": r"smell|stink|stench|odou?r|rott|reek|fumes", "steam": r"steam|boil|hot|cook|vapou?r|sweat"}
+SMELL_RX = r"\b(smell\w*|stink\w*|stench|odou?rs?|reek\w*|fumes)\b"
+STEAM_RX = r"\b(boil\w*|steam\w*|simmer\w*)\b"
 SHOTS = ["wide", "closeup"]
 PEOPLE = ["person", "man", "woman", "child", "scientist", "elder", "worker", "soldier", "farmer", "king"]
 CARDS = ["headline", "stat", "quote", "big_text", "pair", "pie", "calendar", "timeline", "bars", "icon_grid", "equation",
@@ -404,6 +411,20 @@ def normalize_script(script: dict) -> dict:
     for sc in scenes:
         if sc.get("shot") == "closeup" and sc["card"].get("type") not in ("none", "headline"):
             sc["shot"] = "wide"
+    for sc in scenes:   # effects follow the words of each line
+        t = (sc.get("narration") or "").lower()
+        e = sc.get("effect")
+        et = e.get("type") if isinstance(e, dict) else e
+        if et in EFFECT_NEEDS and not re.search(EFFECT_NEEDS[et], t):
+            sc["effect"] = None
+        if re.search(SMELL_RX, t):
+            sc["effect"] = "smell"
+            # "smelled like rotting fish": the fish is a comparison, not something on screen
+            m = re.search(r"\b(like|as)\b(.*)", t)
+            if m:
+                sc["props"] = [p for p in sc.get("props") or [] if not _mentioned(p["name"], m.group(2))]
+        elif re.search(STEAM_RX, t) and not sc.get("effect"):
+            sc["effect"] = "steam"
     infer_states(scenes)
     script["star"] = _prop_name(script.get("star")) if script.get("star") else None
     if script["star"] is None and script.get("star_object"):

@@ -243,6 +243,18 @@
     const color = (typeof e === "object" && e.color) || "#5B3A1E";
     let out = "";
     if (!front) return "";
+    if (type === "smell" || type === "steam") {   // smell: wavy green-yellow stink lines rising; steam: soft white wisps
+      const col = type === "smell" ? ["#9ACD32", "#C8D84A", "#7FB03A"] : ["#F2F4F8", "#DDE3EC", "#FFFFFF"];
+      for (let k = 0; k < 9; k++) {
+        const x0 = 200 + k * 85 + Math.sin(k * 2.1) * 30, rise = ((local * 90 + k * 140) % 700);
+        const y0 = 1350 - rise, a = 1 - rise / 700;
+        let d = `M${x0},${y0}`;
+        for (let j = 1; j <= 6; j++) d += ` Q${(x0 + (j % 2 ? 1 : -1) * 28 + Math.sin(local * 3 + k) * 8).toFixed(0)},${y0 - j * 38 + 19} ${x0},${y0 - j * 38}`;
+        out += `<path d="${d}" stroke="${col[k % 3]}" stroke-width="${type === "smell" ? 9 : 14}" stroke-linecap="round" fill="none" opacity="${(a * (type === "smell" ? 0.75 : 0.35)).toFixed(2)}"/>`;
+      }
+      if (type === "smell") out += `<circle cx="540" cy="1300" r="330" fill="#8FBF2A" opacity="${(0.06 + 0.03 * Math.sin(local * 2)).toFixed(3)}"/>`;
+      return out;
+    }
     switch (type) {
       case "flood": {
         const level = 1920 - easeOut(clamp(local / Math.max(1, dur * 0.7))) * 560;
@@ -421,7 +433,7 @@
       `<g transform="translate(540,1000)">${rays}</g>` +
       `<circle cx="540" cy="1050" r="620" fill="url(#heroglow)"/>` + dots +
       `<ellipse cx="540" cy="1440" rx="${(300 * grow).toFixed(0)}" ry="40" fill="#000" opacity=".45"/>` +
-      `<g transform="translate(540,${(1440 + bob).toFixed(1)}) rotate(${sway.toFixed(2)}) scale(${sc.toFixed(3)})" filter="url(#tex)">${body}</g>` +
+      `<g transform="translate(540,${(1440 + bob).toFixed(1)}) rotate(${sway.toFixed(2)})"><g id="heroBody" data-grow="${grow.toFixed(4)}" data-sc="${sc.toFixed(3)}" transform="scale(${sc.toFixed(3)})" filter="url(#tex)">${body}</g></g>` +
       `<rect x="${sweepX.toFixed(0)}" y="-200" width="160" height="2400" fill="#FFFFFF" opacity=".06" transform="rotate(18,540,960)"/>`;
   }
 
@@ -566,6 +578,14 @@
       // rack focus: the backdrop starts soft and pulls into focus over 0.7 s
       $("bg").setAttribute("filter", `url(#${segT < 0.25 ? "rf1" : segT < 0.48 ? "rf2" : "rf3"})`);
     } else $("bg").removeAttribute("filter");
+    const hb = document.getElementById("heroBody");
+    if (hb) {   // fit the star to the frame whatever its drawn size: about 800 px tall / 860 px wide
+      try {
+        const b = hb.getBBox(), g = parseFloat(hb.dataset.grow) || 1;
+        const fit = Math.min(800 / Math.max(1, b.height), 860 / Math.max(1, b.width), 3.2) * g;
+        hb.setAttribute("transform", `scale(${fit.toFixed(3)})`);
+      } catch (e) { /* keep the default scale */ }
+    }
     const hideCard = CINE_ON && ["hero", "react", "tight"].includes(kind) && shotIdx !== 0;
     animateParts(t);
 
@@ -608,7 +628,7 @@
       const ct = t - words[chunks[ci][0]].start;
       cap.style.transform = `translateX(-50%) scale(${(ct < 0.12 ? 0.9 + ct / 1.2 : 1).toFixed(3)})`;
       // middle of the screen normally; below the host when a tall data card fills the top half
-      if (CINE_ON) cap.style.top = (kind === "hero" ? 1530 : kind === "tight" ? 1560 : isClose ? 1460 : (s.card && !["headline", "none"].includes(s.card.type)) ? 1440 : 820) + "px";
+      if (CINE_ON) cap.style.top = "1515px";   // always low, below everything, clear of cards
     } else cap.innerHTML = "";
 
     $("progress").style.width = (clamp(t / spec.duration) * 100).toFixed(2) + "%";
