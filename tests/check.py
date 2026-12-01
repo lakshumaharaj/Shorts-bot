@@ -113,3 +113,11 @@ assert _run([200], light=True) == ["m-3-flash"]
 assert _run([429, 200]) == ["m-3.8-flash", "m-3.6-flash"] and _run([200]) == ["m-3.6-flash"]
 _g.time.sleep, _g.requests.post, _g._models_cache, _g._limited = _sleep, _post, None, set()
 print("gemini calls ok")
+
+# figures of speech never break things; real breaking still does; flips are detected
+from reelbot.spec import normalize_script as _ns  # noqa: E402
+_st = lambda t, n: next(p.get("state") for p in _ns({"scenes": [{"narration": t, "props": [{"name": n}]}]})["scenes"][0]["props"])  # noqa: E731
+assert _st("Cats seem to break a basic law of physics.", "cat") is None
+assert _st("The boat cracks apart in the storm.", "boat") == "broken"
+assert _st("It twists in mid-air and lands on its feet.", "cat") == "flip"
+print("states ok")
