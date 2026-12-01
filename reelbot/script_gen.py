@@ -73,9 +73,11 @@ Do NOT repeat or closely resemble any of these previous videos:
 
 1) PICK A BIG, EVERYDAY QUESTION ANYONE AGED 13 TO 50 WOULD CLICK (most important):
 - Something a 13-year-old and their 50-year-old parent would BOTH wonder about and enjoy together, e.g.
-  "Why do we need to sleep?", "What if the Moon disappeared?", "Why is the ocean salty?", "Why do we get goosebumps?",
+  "Why do we need to sleep?", "Why is the ocean salty?", "Why do we get goosebumps?", "How do planes stay up?",
   "What happens if you don't drink water?", "How were the pyramids built?", "Why do onions make you cry?",
-  "What if humans could fly?", "Why does time feel faster as you get older?", "Who invented money?".
+  "How do vaccines work?", "Why does time feel faster as you get older?", "Who invented money?".
+- REAL KNOWLEDGE, not stunts: teach something true about how the world works. No silly or impossible
+  hypotheticals (cube Earth, giant cats, Moon vanishing); the viewer must learn something real.
 - It must connect to daily life, the body, food, famous places/history everyone knows, or a big "what if".
 - NOT nerdy or niche (bad: "how birds navigate with magnetic fields", "how ice was shipped before fridges",
   "quantum tunnelling", "why microwaved water explodes"). If it needs background knowledge, or most people

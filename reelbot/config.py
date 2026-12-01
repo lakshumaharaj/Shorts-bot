@@ -77,10 +77,10 @@ CATEGORIES = [
 
 # Series formats rotate so the channel never feels template-made (YouTube penalises repetitive mass-produced content).
 FORMATS = {
-    "what_if": "WHAT IF: a big 'what if...?' lived step by step (Day 1 -> Year 1 -> 100 years, or small -> huge).",
-    "survive": "COULD YOU SURVIVE: put 'you' in an extreme situation; each step is a new danger and what keeps you alive (or not).",
-    "myth": "MYTH OR FACT: open with a thing everyone believes, reveal the twist, then the real reason with proof.",
-    "why": "WHY DOES...: an everyday mystery ('Why do we yawn?'); start from the weirdest part, peel it back layer by layer.",
-    "versus": "WHO WINS / WHICH IS BIGGER: two famous things go head to head in 3 rounds; a surprising winner.",
-    "how_it_was": "HOW DID THEY...: how people did something before modern tech (pyramids, ice, light); show the clever trick.",
+    "how_it_works": "HOW IT REALLY WORKS: a thing everyone uses or sees (a fridge, a plane, vaccines, rainbows); show the mechanism step by step until it clicks.",
+    "why": "WHY DOES...: a real everyday mystery ('Why is the sky blue?', 'Why do we yawn?'); start from the weirdest part, then the real reason with proof.",
+    "myth": "MYTH OR FACT: something most people believe that's wrong; reveal the truth and the evidence.",
+    "history": "TRUE STORY: a real moment in history that changed how we live (the first vaccine, the Titanic's rivets, how the pyramids were built), told as a story with real facts.",
+    "science": "REAL SCIENCE: a real fact about space, Earth, the body or nature that sounds unbelievable but is true (why the Sun shines, how deep the ocean is); explain it simply.",
+    "what_happens": "WHAT HAPPENS WHEN: a REAL situation people face (what happens to your body when you don't sleep, when you hold your breath, when lightning hits a plane); real science only.",
 }
