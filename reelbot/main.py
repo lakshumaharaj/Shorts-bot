@@ -4,7 +4,7 @@ import json
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from . import config, tts
 from .spec import build_render_spec, normalize_script
@@ -51,15 +51,34 @@ def render(spec_path, out_path) -> None:
     print(f"[main] rendered in {time.time() - t0:.0f}s")
 
 
-def _recent_upload_minutes(history: list[dict]) -> float | None:
-    for h in reversed(history):
-        if h.get("video_id"):
-            try:
-                t = datetime.strptime(h["date"], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
-                return (datetime.now(timezone.utc) - t).total_seconds() / 60
-            except (KeyError, ValueError):
-                return None
-    return None
+SLOT_HOURS = (0, 4, 8, 12, 16, 20)  # UTC; each slot starts at HH:37 (= 6:07, 10:07 ... IST)
+
+
+def slot_start(now: datetime) -> datetime:
+    """Start of the posting slot that `now` belongs to (a late run still belongs to its slot)."""
+    t = now - timedelta(minutes=37)
+    t = t.replace(hour=(t.hour // 4) * 4, minute=0, second=0, microsecond=0)
+    return t + timedelta(minutes=37)
+
+
+def slot_has_video(history: list[dict], now: datetime | None = None) -> bool:
+    start = slot_start(now or datetime.now(timezone.utc))
+    for h in history:
+        if not h.get("video_id"):
+            continue
+        try:
+            t = datetime.strptime(h["date"], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
+        except (KeyError, ValueError):
+            continue
+        if t >= start - timedelta(minutes=5):
+            return True
+    return False
+
+
+def _is_slot_run() -> bool:
+    """Scheduled runs (GitHub timer, backup timer, or the on-time dispatcher) make one video per slot."""
+    import os
+    return os.environ.get("EVENT") == "schedule" or os.environ.get("SLOT_RUN") == "true"
 
 
 def _latest_remote_history() -> list[dict]:
@@ -77,11 +96,9 @@ def _latest_remote_history() -> list[dict]:
 def run(upload: bool, offline: bool) -> int:
     import os
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    if os.environ.get("EVENT") == "schedule" and upload and not offline:
-        mins = _recent_upload_minutes(load_history())
-        if mins is not None and mins < 150:
-            print(f"[main] a video was uploaded {mins:.0f} min ago (replacement for a late slot); skipping this late run")
-            return 0
+    if _is_slot_run() and upload and not offline and slot_has_video(load_history()):
+        print(f"[main] this slot ({slot_start(datetime.now(timezone.utc)):%H:%M} UTC) already has its video; skipping")
+        return 0
     work = config.OUT_DIR / stamp
     work.mkdir(parents=True, exist_ok=True)
     history = load_history()
@@ -124,12 +141,10 @@ def run(upload: bool, offline: bool) -> int:
     print(f"[main] video: {final}")
 
     entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""), "video_id": None}
-    if upload and not offline and os.environ.get("EVENT") == "schedule":
-        mins = _recent_upload_minutes(_latest_remote_history())
-        if mins is not None and mins < 150:
-            print(f"[main] another run uploaded {mins:.0f} min ago; not uploading this late duplicate")
-            upload = False
-            entry["skipped_duplicate"] = True
+    if upload and not offline and _is_slot_run() and slot_has_video(_latest_remote_history()):
+        print("[main] another run already posted this slot's video; not uploading a duplicate")
+        upload = False
+        entry["skipped_duplicate"] = True
     if upload and not offline:
         from .youtube import upload as yt_upload
         entry["video_id"] = yt_upload(final, script)

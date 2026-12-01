@@ -25,6 +25,10 @@ on:
         type: choice
         options: [reel, voice_samples]
         default: reel
+      slot:
+        description: "Scheduled slot run (skips if this slot already has its video)"
+        type: boolean
+        default: false
       publish_demo:
         description: "Also copy the result to the 'demos' branch (for previewing)"
         type: boolean
@@ -91,6 +95,7 @@ jobs:
           GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Charon' }}
           EVENT: ${{ github.event_name }}
           DO_UPLOAD: ${{ inputs.upload }}
+          SLOT_RUN: ${{ inputs.slot == true }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; then
             python -m reelbot.main --no-upload

@@ -44,3 +44,18 @@ from reelbot.script_gen import _hard, SIMPLIFY_PROMPT  # noqa: E402
 SIMPLIFY_PROMPT.format(lines="0: x")
 assert _hard("Quantum particles move") == ["quantum", "particle"] and not _hard("tiny pieces move")
 print("simple words ok")
+
+# one video per slot: a late run belongs to its slot and skips if that slot already has a video
+from datetime import datetime, timezone  # noqa: E402
+from reelbot.main import slot_has_video, slot_start  # noqa: E402
+U = lambda d: datetime.strptime(d, "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)  # noqa: E731
+assert slot_start(U("20261201-0245")) == U("20261201-0037")
+assert slot_start(U("20261201-0030")) == U("20261130-2037")
+assert slot_start(U("20261201-0437")) == U("20261201-0437")
+hist = [{"date": "20261201-024130", "video_id": "a"}]
+assert slot_has_video(hist, U("20261201-0247"))          # 2h-late GitHub run after replacement -> skip
+assert not slot_has_video(hist, U("20261201-0440"))      # next slot still gets its video
+late_prev = [{"date": "20261201-0230" + "00", "video_id": "b"}]
+assert not slot_has_video(late_prev, U("20261201-0437")) # a late previous video never blocks the next slot
+assert not slot_has_video([{"date": "20261201-030000", "video_id": None}], U("20261201-0310"))
+print("slot guard ok")
