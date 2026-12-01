@@ -11,7 +11,7 @@ import re
 from datetime import datetime, timezone
 
 from .. import config
-from ..script_gen import (SCHEMA_HINT, WRITER_PROMPT, LENGTH_PROMPT, ScriptError, _gemini, _validate)
+from ..script_gen import (SCHEMA_HINT, WRITER_PROMPT, ScriptError, _gemini, _validate)
 from ..spec import prompt_catalog
 
 PLAN_FILE = config.DATA_DIR / "plan.json"
@@ -75,7 +75,7 @@ def plan_batch(previous_titles: list[str]) -> list[dict]:
     prev = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
     res = _gemini(BATCH_PROMPT.format(n=BATCH, previous=prev, themes="; ".join(config.CATEGORIES),
                                       formats="; ".join(f"{k} = {v}" for k, v in config.FORMATS.items())), 1.0,
-                  tag="ideas")
+                  tag="ideas", light=True)
     ideas, seen = [], list(previous_titles)
     for it in (res.get("ideas") or []) if isinstance(res, dict) else []:
         if not isinstance(it, dict) or not it.get("topic") or not it.get("hook"):
@@ -125,14 +125,7 @@ def write(idea: dict, previous_titles: list[str]) -> dict:
     draft = _validate(_gemini(WRITER_PROMPT.format(
         category=_brief(idea), previous=prev, format=config.FORMATS[idea["format"]], catalog=prompt_catalog(),
         schema=SCHEMA_HINT), 1.0))
-    n = _words(draft)
-    if not (92 <= n <= 135):  # one cheap length fix keeps the idea
-        print(f"[ideas] draft is {n} words (target 100-125), adjusting length")
-        try:
-            draft = _validate(_gemini(LENGTH_PROMPT.format(
-                n=n, script=json.dumps(_core(draft), ensure_ascii=False), catalog=prompt_catalog()), 0.7))
-        except (ScriptError, ValueError, KeyError) as e:
-            print(f"[ideas] length fix failed: {e}")
+    # no separate length request: if the draft is too short/long, the audit sends it back with the other notes
     draft["category"], draft["format"], draft["idea"] = idea.get("theme", ""), idea["format"], idea
     return draft
 

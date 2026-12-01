@@ -92,3 +92,24 @@ _m = metadata({"title": "WHAT IF THE MOON DISAPPEARED TONIGHT AND NEVER EVER CAM
                "scenes": [{"narration": "What if the Moon vanished?"}], "description": "Facts."})
 assert len(_m["title"]) <= 61 and not _m["title"].isupper() and _m["tags"] == ["moon", "space"], _m
 print("agents ok")
+
+# Gemini calls: best model first; limit-reached models go to the back; overload -> wait and retry; light jobs on older models
+import json as _json  # noqa: E402
+from reelbot import script_gen as _g  # noqa: E402
+_g.config.GEMINI_API_KEY = _g.config.GEMINI_API_KEY or "test"
+_g._models_cache, _g._limited = ["m-3.8-flash", "m-3.6-flash", "m-3-flash"], set()
+_sleep, _post = _g.time.sleep, _g.requests.post
+_g.time.sleep = lambda s: None
+class _R:
+    def __init__(s, c): s.status_code, s.text = c, ""
+    def json(s): return {"candidates": [{"content": {"parts": [{"text": _json.dumps({"ok": 1})}]}}]}
+def _run(codes, **kw):
+    calls, it = [], iter(codes)
+    _g.requests.post = lambda url, **k: (calls.append(url.split("/models/")[1].split(":")[0]), _R(next(it)))[1]
+    assert _g.call_gemini([{"text": "x"}], 0.5, **kw) == {"ok": 1}
+    return calls
+assert _run([503] * 6 + [200]) == ["m-3.8-flash"] * 2 + ["m-3.6-flash"] * 2 + ["m-3-flash"] * 2 + ["m-3.8-flash"]
+assert _run([200], light=True) == ["m-3-flash"]
+assert _run([429, 200]) == ["m-3.8-flash", "m-3.6-flash"] and _run([200]) == ["m-3.6-flash"]
+_g.time.sleep, _g.requests.post, _g._models_cache, _g._limited = _sleep, _post, None, set()
+print("gemini calls ok")
