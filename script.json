@@ -1,0 +1,548 @@
+{
+  "title": "The Cube Earth Survival Guide",
+  "star": "cube_earth",
+  "scenes": [
+    {
+      "narration": "If Earth were a cube, the edges would become massive mountains.",
+      "symbols": [
+        "asteroid"
+      ],
+      "emotion": "mysterious",
+      "background": "space",
+      "shot": "wide",
+      "mood": "night",
+      "light": "sunny",
+      "label": "NEW WORLD",
+      "card": {
+        "type": "headline",
+        "title": "CUBE EARTH",
+        "subtitle": "GEOMETRY GONE WRONG"
+      },
+      "props": [
+        {
+          "name": "cube_earth",
+          "slot": "center",
+          "count": 1,
+          "anim": "spin",
+          "size": 3.0,
+          "state": "grow"
+        }
+      ],
+      "character": {
+        "who": null,
+        "expression": "shocked",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "scared",
+        "position": "left"
+      },
+      "popup": {
+        "text": "GEOMETRY GONE WRONG"
+      },
+      "effect": "stars",
+      "highlight": [
+        "oceans",
+        "mountains"
+      ]
+    },
+    {
+      "narration": "Right now, gravity pulls you straight down toward the core.",
+      "symbols": [
+        "asteroid"
+      ],
+      "emotion": "calm",
+      "background": "space",
+      "shot": "wide",
+      "mood": "night",
+      "light": "sunny",
+      "label": "NEW WORLD",
+      "card": {
+        "type": "headline",
+        "title": "GRAVITY",
+        "subtitle": "GEOMETRY GONE WRONG"
+      },
+      "props": [
+        {
+          "name": "cube_earth",
+          "slot": "center",
+          "count": 1,
+          "anim": "spin",
+          "size": 3.0,
+          "state": "grow"
+        }
+      ],
+      "character": {
+        "who": null,
+        "expression": "thinking",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "point_up",
+        "position": "left"
+      },
+      "popup": {
+        "text": "PULLS DOWN"
+      },
+      "effect": "stars",
+      "highlight": [
+        "gravity",
+        "core"
+      ]
+    },
+    {
+      "narration": "But on a cube, gravity pulls you toward the very center of the planet.",
+      "symbols": [],
+      "emotion": "dramatic",
+      "background": "space_warp",
+      "shot": "closeup",
+      "mood": "night",
+      "light": "normal",
+      "label": "THE SHIFT",
+      "card": {
+        "type": "none"
+      },
+      "props": [],
+      "character": {
+        "who": null,
+        "expression": "worried",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "facepalm",
+        "position": "center"
+      },
+      "popup": {
+        "text": "GRAVITY SHIFT",
+        "color": "red"
+      },
+      "effect": "speed_lines",
+      "highlight": [
+        "middle",
+        "edges"
+      ]
+    },
+    {
+      "narration": "So as you walk toward an edge, you're actually climbing a steep hill.",
+      "symbols": [],
+      "emotion": "shocked",
+      "background": "space_warp",
+      "shot": "closeup",
+      "mood": "night",
+      "light": "normal",
+      "label": "THE SHIFT",
+      "card": {
+        "type": "none"
+      },
+      "props": [],
+      "character": {
+        "who": null,
+        "expression": "scared",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "scared",
+        "position": "center"
+      },
+      "popup": {
+        "text": "STEEP SLOPE"
+      },
+      "effect": "speed_lines",
+      "highlight": [
+        "angle"
+      ]
+    },
+    {
+      "narration": "The ground feels like it's tilting into a vertical cliff.",
+      "symbols": [
+        "mountain"
+      ],
+      "emotion": "dramatic",
+      "background": "night_city",
+      "shot": "wide",
+      "mood": "day",
+      "light": "sunny",
+      "label": "THE CLIMB",
+      "card": {
+        "type": "gauge",
+        "value": 45.0,
+        "display": "45° TILT",
+        "label": "FEELING OF SLOPE"
+      },
+      "props": [
+        {
+          "name": "cube_earth",
+          "slot": "back_center",
+          "state": "spin",
+          "count": 1,
+          "anim": "none",
+          "size": 5.0
+        },
+        {
+          "name": "person",
+          "slot": "front_right",
+          "count": 1,
+          "anim": "shake",
+          "size": 1.0
+        }
+      ],
+      "character": {
+        "who": null,
+        "expression": "scared",
+        "action": "run",
+        "state": null,
+        "hold": null,
+        "pose": "scared",
+        "position": "right"
+      },
+      "popup": {
+        "text": "VERTICAL CLIFF"
+      },
+      "effect": "dust",
+      "highlight": [
+        "vertical cliff"
+      ]
+    },
+    {
+      "narration": "Oceans would pool into giant domes at the heart of each face.",
+      "symbols": [
+        "mountain"
+      ],
+      "emotion": "mysterious",
+      "background": "night_city",
+      "shot": "wide",
+      "mood": "day",
+      "light": "sunny",
+      "label": "THE CLIMB",
+      "card": {
+        "type": "gauge",
+        "value": 45.0,
+        "display": "45° TILT",
+        "label": "FEELING OF SLOPE"
+      },
+      "props": [
+        {
+          "name": "cube_earth",
+          "slot": "back_center",
+          "state": "grow",
+          "count": 1,
+          "anim": "none",
+          "size": 5.0
+        },
+        {
+          "name": "person",
+          "slot": "front_right",
+          "count": 1,
+          "anim": "shake",
+          "size": 1.0
+        }
+      ],
+      "character": {
+        "who": null,
+        "expression": "thinking",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "point_left",
+        "position": "right"
+      },
+      "popup": {
+        "text": "OCEAN POOLS",
+        "color": "red"
+      },
+      "effect": "dust",
+      "highlight": [
+        "heart",
+        "domes"
+      ]
+    },
+    {
+      "narration": "Meanwhile, the edges would be dry, jagged peaks poking into space.",
+      "symbols": [
+        "moon"
+      ],
+      "emotion": "dramatic",
+      "background": "earth_orbit",
+      "shot": "wide",
+      "mood": "night",
+      "light": "dim",
+      "label": "ATMOSPHERE",
+      "card": {
+        "type": "big_text",
+        "title": "SPACE PEAKS",
+        "lines": [
+          "NO AIR ON EDGES",
+          "NO WATER"
+        ]
+      },
+      "props": [
+        {
+          "name": "cube_earth",
+          "slot": "center",
+          "state": "grow",
+          "count": 1,
+          "anim": "none",
+          "size": 3.0
+        },
+        {
+          "name": "air_bubble",
+          "slot": "center",
+          "count": 1,
+          "anim": "pulse",
+          "size": 2.0
+        }
+      ],
+      "character": {
+        "who": null,
+        "expression": "sad",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "shrug",
+        "position": "left"
+      },
+      "popup": {
+        "text": "DEAD ZONES"
+      },
+      "effect": "stars",
+      "highlight": [
+        "jagged peaks",
+        "space"
+      ]
+    },
+    {
+      "narration": "Even the air would huddle around the center of those six sides.",
+      "symbols": [
+        "moon"
+      ],
+      "emotion": "calm",
+      "background": "earth_orbit",
+      "shot": "wide",
+      "mood": "night",
+      "light": "dim",
+      "label": "ATMOSPHERE",
+      "card": {
+        "type": "big_text",
+        "title": "THIN AIR",
+        "lines": [
+          "NO AIR ON EDGES",
+          "NO WATER"
+        ]
+      },
+      "props": [
+        {
+          "name": "cube_earth",
+          "slot": "center",
+          "state": "grow",
+          "count": 1,
+          "anim": "none",
+          "size": 3.0
+        },
+        {
+          "name": "air_bubble",
+          "slot": "center",
+          "count": 1,
+          "anim": "pulse",
+          "size": 2.0
+        }
+      ],
+      "character": {
+        "who": null,
+        "expression": "thinking",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "think",
+        "position": "left"
+      },
+      "popup": {
+        "text": "ATMOSPHERE"
+      },
+      "effect": "stars",
+      "highlight": [
+        "air",
+        "midpoint"
+      ]
+    },
+    {
+      "narration": "If you stood on a corner, you’d be gasping in a vacuum.",
+      "symbols": [],
+      "emotion": "shocked",
+      "background": "glow_dark",
+      "shot": "wide",
+      "mood": "night",
+      "light": "dark",
+      "label": "SURVIVAL",
+      "card": {
+        "type": "icon_grid",
+        "title": "NO OXYGEN",
+        "subtitle": "LIVING CIRCLES",
+        "icon": "earth",
+        "total": 6,
+        "highlight": 6
+      },
+      "props": [],
+      "character": {
+        "who": null,
+        "expression": "scared",
+        "action": "cough",
+        "state": "red_face",
+        "hold": null,
+        "pose": "scared",
+        "position": "center"
+      },
+      "popup": {
+        "text": "VACUUM",
+        "color": "red"
+      },
+      "effect": null,
+      "highlight": [
+        "gasping"
+      ]
+    },
+    {
+      "narration": "Humans would be trapped in six circular islands of life.",
+      "symbols": [],
+      "emotion": "dramatic",
+      "background": "glow_dark",
+      "shot": "wide",
+      "mood": "night",
+      "light": "dark",
+      "label": "SURVIVAL",
+      "card": {
+        "type": "icon_grid",
+        "title": "6 LIFE ZONES",
+        "subtitle": "LIVING CIRCLES",
+        "icon": "earth",
+        "total": 6,
+        "highlight": 6
+      },
+      "props": [],
+      "character": {
+        "who": null,
+        "expression": "worried",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "shrug",
+        "position": "center"
+      },
+      "popup": {
+        "text": "ISLANDS OF LIFE"
+      },
+      "effect": null,
+      "highlight": [
+        "trapped",
+        "islands"
+      ]
+    },
+    {
+      "narration": "Which makes you wonder about the weirdest 'what if':",
+      "symbols": [
+        "question"
+      ],
+      "emotion": "funny",
+      "background": "space",
+      "shot": "wide",
+      "mood": "night",
+      "light": "sunny",
+      "label": "THE LOOP",
+      "card": {
+        "type": "none"
+      },
+      "props": [
+        {
+          "name": "cube_earth",
+          "slot": "center",
+          "count": 1,
+          "anim": "spin",
+          "size": 4.0
+        }
+      ],
+      "character": {
+        "who": null,
+        "expression": "smug",
+        "action": null,
+        "state": null,
+        "hold": null,
+        "pose": "point_left",
+        "position": "left"
+      },
+      "popup": {
+        "text": "WHAT IF?"
+      },
+      "effect": "stars",
+      "highlight": [
+        "weirdest"
+      ]
+    }
+  ],
+  "cast": {},
+  "objects": {
+    "cube_earth": "a massive green and brown cube with sharp edges and corners floating in space",
+    "water_dome": "a massive bulging dome of blue water sitting in the middle of a flat square face",
+    "air_bubble": "a faint glowing blue haze hugging only the middle of a cube face like a lens"
+  },
+  "costume": "none",
+  "description": "What if our planet suddenly became a giant cube? If Earth were a cube, gravity would pull you toward the core of each face, making every walk feel like a vertical climb. Discover why the oceans would turn into mountains and the edges would have no air to breathe.",
+  "tags": [
+    "earth",
+    "physics",
+    "gravity",
+    "space",
+    "science facts",
+    "what if",
+    "astronomy",
+    "education",
+    "cubical earth",
+    "synaptic"
+  ],
+  "claims": [
+    "Gravity on a cube Earth would pull towards the center of each face.",
+    "Walking toward the edge of a cube Earth would feel like walking up a steep slope.",
+    "Water and atmosphere would accumulate in the center of each of the six faces.",
+    "The edges and corners of a cube Earth would be outside the atmosphere, creating a vacuum.",
+    "Life would only be sustainable in six circular zones in the center of each face."
+  ],
+  "music": "mysterious",
+  "topic": "What If Earth Was a Cube?",
+  "category": "space & the universe",
+  "format": "what_if",
+  "idea": {
+    "topic": "The physics of a Cube Earth",
+    "theme": "space & the universe",
+    "format": "what_if",
+    "hook": "If Earth were a cube, the oceans would become mountains.",
+    "hook_card": "CUBE EARTH",
+    "angle": "Gravity would pull you toward the center of each face, making every walk feel like climbing a steep cliff.",
+    "title": "What If the Earth Was a Cube?",
+    "used": "20261201-150041"
+  },
+  "fact_check": [
+    {
+      "claim": "Gravity on a cube Earth would pull towards the center of each face.",
+      "ok": false,
+      "note": "Gravity pulls toward the center of the cube's mass. It is only perpendicular to the surface at the center of each face."
+    },
+    {
+      "claim": "Walking toward the edge of a cube Earth would feel like walking up a steep slope.",
+      "ok": true,
+      "note": "Correct. The gravity vector becomes increasingly angled relative to the flat surface as you move toward the edges."
+    },
+    {
+      "claim": "Water and atmosphere would accumulate in the center of each of the six faces.",
+      "ok": true,
+      "note": "Correct. These are the points of lowest gravitational potential."
+    },
+    {
+      "claim": "The edges and corners of a cube Earth would be outside the atmosphere, creating a vacuum.",
+      "ok": true,
+      "note": "Correct. The corners are roughly 73% further from the center than the face midpoints, exceeding the atmosphere's scale height."
+    },
+    {
+      "claim": "Life would only be sustainable in six circular zones in the center of each face.",
+      "ok": true,
+      "note": "Correct. These are the only areas with liquid water and breathable air pressure."
+    }
+  ]
+}
