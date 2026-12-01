@@ -317,7 +317,7 @@
         for (let i = 0; i < 14; i++) { const y = -((st * 160 + i * 47) % 420), x = -150 + ((i * 53) % 300) + Math.sin(st * 4 + i) * 12; fl += `<circle cx="${x.toFixed(0)}" cy="${(y - 60).toFixed(0)}" r="${(10 + (i % 4) * 5) * (1 + y / 500)}" fill="${i % 2 ? "#FF8A2A" : "#FFC24A"}" opacity="${(0.85 + y / 500).toFixed(2)}"/>`; }
         return `<g style="filter: sepia(.6) saturate(1.8) hue-rotate(-15deg) brightness(.85)">${svg}</g>${fl}`;
       }
-      case "grow": return `<g transform="scale(${(1 + 0.6 * ek).toFixed(3)})">${svg}</g>`;
+      case "grow": return `<g transform="scale(${(1 + 0.25 * ek).toFixed(3)})">${svg}</g>`;   // modest: big props must stay in frame
       case "shrink": return `<g transform="scale(${(1 - 0.55 * ek).toFixed(3)})">${svg}</g>`;
       case "stretch": return `<g transform="translate(0,${(-60 * ek).toFixed(1)}) scale(${(1 - 0.45 * ek).toFixed(3)},${(1 + 0.9 * ek).toFixed(3)})">${svg}</g>`;
       case "shake": return `<g transform="translate(${(Math.sin(st * 47) * 10).toFixed(1)},${(Math.cos(st * 39) * 6).toFixed(1)}) rotate(${(Math.sin(st * 31) * 2.5).toFixed(2)})">${svg}</g>`;
@@ -455,7 +455,7 @@
     const [shotIdx, shotObj] = shotAt(t);
     const kind = shotObj ? shotObj.kind : "base";
     const shotLocal = shotObj ? t - shotObj.start : local, shotDur = shotObj ? shotObj.end - shotObj.start : dur;
-    const isClose = CINE_ON && (s.shot === "closeup" || kind === "react" || kind === "tight");
+    const isClose = CINE_ON && ((s.shot === "closeup" && kind !== "hero") || kind === "react" || kind === "tight");
     const SHOT = 2.2, seg = shotObj ? (shotIdx === 0 ? 0 : 1) : Math.floor(local / SHOT);
     const segT = shotObj ? shotLocal : local - seg * SHOT, sp = clamp(segT / (shotObj ? shotDur : SHOT));
     const hseed = hash((shotObj ? shotIdx : runStart[i]) * 7919 + 13 + seg);

@@ -265,8 +265,8 @@ _RX = {
     "frozen": r"\b(freez\w*|froze|frozen|ice over|iced over|turns? to ice)\b",
     "burning": r"\b(burn\w*|on fire|flames?|melt\w*|boil\w*|scorch\w*)\b",
     "stretch": r"\b(stretch\w*|spaghetti\w*|taffy|pulled? apart|elongat\w*)\b",
-    "grow": r"\b(grow\w*|expand\w*|bigger|swell\w*|giant|huge|massive)\b",
-    "shrink": r"\b(shrink\w*|smaller|tiny|compress\w*)\b",
+    "grow": r"\b(grows|growing|grew|expand\w*|gets? bigger|swell\w*)\b",   # a change, not just "huge"
+    "shrink": r"\b(shrink\w*|shrank|gets? smaller|compress\w*)\b",
     "shake": r"\b(shak\w*|trembl\w*|quake\w*|rumbl\w*|vibrat\w*|wobbl\w*)\b",
     "spin": r"\b(spin\w*|rotat\w*|twirl\w*|whirl\w*|tilt\w*)\b",
 }
