@@ -119,7 +119,13 @@ def run(upload: bool, offline: bool) -> int:
                 print("[main] rewrite cap reached; going ahead with the audited script (notes kept in the manifest)")
                 break
             print(f"[main] audit sent {len(report['notes'])} note(s) back to ideation (rewrite {attempt + 1}/2)")
-            script = ideation.rewrite(script, report["notes"])
+            try:
+                script = ideation.rewrite(script, report["notes"])
+            except Exception as e:  # noqa: BLE001 - never lose the slot over a failed rewrite
+                if report["fatal"]:
+                    raise
+                print(f"[main] rewrite failed ({type(e).__name__}: {str(e)[:120]}); going ahead with the audited script")
+                break
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
     print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} lines, music={script.get('music')})")
 
