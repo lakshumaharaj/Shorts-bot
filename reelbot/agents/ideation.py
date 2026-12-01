@@ -138,7 +138,7 @@ def write(idea: dict, previous_titles: list[str]) -> dict:
 
 
 def _core(d: dict) -> dict:
-    return {k: d[k] for k in ("title", "scenes", "cast", "objects", "costume", "description", "tags", "claims",
+    return {k: d[k] for k in ("title", "star", "scenes", "cast", "objects", "costume", "description", "tags", "claims",
                               "music") if k in d}
 
 

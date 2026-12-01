@@ -43,7 +43,8 @@ Return ONLY JSON:
   "card_fixes": [{{"scene": 0, "title": "corrected card title"}}],
   "popup_fixes": [{{"scene": 0, "text": "corrected popup or empty string to remove"}}],
   "title_fix": "",
-  "notes": ["only problems a small fix can't solve, each a precise instruction for the writer, e.g. 'lines 4-6 repeat the same idea: replace line 5 with a new consequence'"],
+  "rewrite_needed": false,
+  "notes": ["ONLY if rewrite_needed: problems your fixes above could NOT solve, each a precise instruction for the writer, e.g. 'lines 4-6 repeat the same idea: replace line 5 with a new consequence'. Never list fixes you already made."],
   "verdicts": [{{"claim": "...", "ok": true, "note": "..."}}]
 }}
 "pass" = false only if the core premise is false or misleading. Prefer exact "fixes" over "notes"."""
@@ -88,6 +89,18 @@ def code_checks(d: dict) -> list[str]:
         if emo[i] and emo[i] == emo[i - 1] == emo[i - 2] == emo[i - 3]:
             notes.append(f"lines {i - 3}-{i} all have emotion '{emo[i]}'; vary the delivery so the voice doesn't drone")
             break
+    star = d.get("star")
+    if star:
+        sig = [json.dumps([[p.get("name"), p.get("state"), p.get("size")] for p in s.get("props") or []] + [s.get("card")],
+                          sort_keys=True) for s in sc]
+        run = 1
+        for i in range(1, len(sig)):
+            run = run + 1 if sig[i] == sig[i - 1] else 1
+            if run == 4:
+                notes.append(f"lines {i - 3}-{i} show the star '{star}' exactly the same; make every line change it "
+                             f"visibly (state: glow/off/dying/broken/frozen/burning/grow/shrink/stretch/shake/spin, size, "
+                             f"a new card with its new number)")
+                break
     hard = sorted({w for l in lines for w in HARD_WORDS if re.search(rf"\b{re.escape(w)}", l.lower())})
     if hard:
         notes.append(f"replace hard words {hard} with everyday words")
@@ -131,7 +144,8 @@ def audit(d: dict) -> dict:
                                     claims=json.dumps(d.get("claims", []), ensure_ascii=False)), 0.1, tag="audit")
     _apply(d, r)
     d["fact_check"] = r.get("verdicts", [])
-    notes += [str(n) for n in (r.get("notes") or []) if str(n).strip()][:6]
+    if r.get("rewrite_needed"):  # notes describing fixes already applied are not problems
+        notes += [str(n) for n in (r.get("notes") or []) if str(n).strip()][:6]
     fatal = not r.get("pass", False)
     if fatal:
         notes.insert(0, "the core premise was judged false or misleading; fix the premise with well-established facts")

@@ -127,7 +127,8 @@ Do NOT repeat or closely resemble any of these previous videos:
   "sun". If there is no exact library object, add it to "objects" so it gets drawn - never substitute a lookalike.
 - SHOW WHAT HAPPENS TO THINGS, literally and realistically: set a prop's "state" when the line says so -
   "glow" (shining, alive, powered), "off" (gone dark, dead, switched off), "dying" (fading out), "wilted" (plants
-  dying), "broken" (it breaks, cracks, shatters, collapses, sinks - it splits apart on screen), "frozen", "burning".
+  dying), "broken" (it breaks, cracks, shatters, collapses, sinks - it splits apart on screen), "frozen", "burning",
+  "grow", "shrink", "stretch" (pulled long, like spaghetti), "shake", "spin". Also "size" to show big vs small.
   If the line says the crops break, the crops break; if a boat breaks, the boat breaks.
 - LIGHT follows the story: set "light" on each visual: "sunny" (warm golden sunlight, the sun glowing), "normal",
   "dim" (fading, colder), "dark" (the sun/light is gone: everything dull and grey).

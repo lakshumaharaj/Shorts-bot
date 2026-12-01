@@ -250,7 +250,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
 VISUAL_KEYS = ("background", "mood", "light", "label", "card", "props", "effect", "symbols", "shot")
 
 # --- what the line SAYS must show on screen: light and object states follow the narration ---
-OBJECT_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning"]
+OBJECT_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin"]
 LIGHTS = ["sunny", "normal", "dim", "dark"]
 PLANTS = {"crops", "corn_plant", "grass", "tree", "palm_tree", "pine_tree", "flower", "bush", "cactus"}
 MENTION = {"crops": r"crops?|wheat|harvests?|farms?|fields?|plants?|food", "corn_plant": r"corn|crops?|plants?",
@@ -264,6 +264,11 @@ _RX = {
     "wilted": r"\b(die|dies|died|dying|dead|wilt\w*|wither\w*|rot\w*|fail\w*|starv\w*|shrivel\w*)\b",
     "frozen": r"\b(freez\w*|froze|frozen|ice over|iced over|turns? to ice)\b",
     "burning": r"\b(burn\w*|on fire|flames?|melt\w*|boil\w*|scorch\w*)\b",
+    "stretch": r"\b(stretch\w*|spaghetti\w*|taffy|pulled? apart|elongat\w*)\b",
+    "grow": r"\b(grow\w*|expand\w*|bigger|swell\w*|giant|huge|massive)\b",
+    "shrink": r"\b(shrink\w*|smaller|tiny|compress\w*)\b",
+    "shake": r"\b(shak\w*|trembl\w*|quake\w*|rumbl\w*|vibrat\w*|wobbl\w*)\b",
+    "spin": r"\b(spin\w*|rotat\w*|twirl\w*|whirl\w*|tilt\w*)\b",
 }
 
 
@@ -304,6 +309,8 @@ def infer_states(scenes: list[dict]) -> None:
                 p["state"] = "frozen"
             elif hit and re.search(_RX["burning"], t):
                 p["state"] = "burning"
+            elif (hit or p is objs[0]) and any(re.search(_RX[k], t) for k in ("stretch", "shake", "spin", "grow", "shrink")):
+                p["state"] = next(k for k in ("stretch", "shake", "spin", "grow", "shrink") if re.search(_RX[k], t))
             else:
                 p["state"] = carried.get(p["name"])
                 if not p["state"] and p["name"] in PLANTS and sc["light"] == "dark":
@@ -442,7 +449,7 @@ def plan_shots(scenes: list[dict], star: str | None = None) -> list[dict]:
         d = sc["end"] - sc["start"]
         n = max(1, math.ceil(d / MAX_SHOT - 0.15))
         key = _visual_key(sc)
-        has_subject = bool(sc.get("props") or sc.get("symbols"))
+        has_subject = bool(sc.get("props") or sc.get("symbols") or star)  # the star can always be cut to
         closeup = sc.get("shot") == "closeup"
         # the video's STAR (one main subject, like the Sun) owns the screen: its lines open on its hero shot
         starred = bool(star) and any(p.get("name") == star for p in sc.get("props") or [])

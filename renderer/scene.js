@@ -317,6 +317,11 @@
         for (let i = 0; i < 14; i++) { const y = -((st * 160 + i * 47) % 420), x = -150 + ((i * 53) % 300) + Math.sin(st * 4 + i) * 12; fl += `<circle cx="${x.toFixed(0)}" cy="${(y - 60).toFixed(0)}" r="${(10 + (i % 4) * 5) * (1 + y / 500)}" fill="${i % 2 ? "#FF8A2A" : "#FFC24A"}" opacity="${(0.85 + y / 500).toFixed(2)}"/>`; }
         return `<g style="filter: sepia(.6) saturate(1.8) hue-rotate(-15deg) brightness(.85)">${svg}</g>${fl}`;
       }
+      case "grow": return `<g transform="scale(${(1 + 0.6 * ek).toFixed(3)})">${svg}</g>`;
+      case "shrink": return `<g transform="scale(${(1 - 0.55 * ek).toFixed(3)})">${svg}</g>`;
+      case "stretch": return `<g transform="translate(0,${(-60 * ek).toFixed(1)}) scale(${(1 - 0.45 * ek).toFixed(3)},${(1 + 0.9 * ek).toFixed(3)})">${svg}</g>`;
+      case "shake": return `<g transform="translate(${(Math.sin(st * 47) * 10).toFixed(1)},${(Math.cos(st * 39) * 6).toFixed(1)}) rotate(${(Math.sin(st * 31) * 2.5).toFixed(2)})">${svg}</g>`;
+      case "spin": return `<g transform="rotate(${((st * 70) % 360).toFixed(1)},0,-200)">${svg}</g>`;
       case "broken": {   // the object cracks, then splits into pieces that fall apart
         const id = "brk" + (stateUid++), a = clamp((st - 0.25) / 1.4), ea = easeOut(a);
         const crack = st < 0.5 ? `<path d="M0,-420 L-18,-320 L14,-240 L-12,-150 L10,-60 L0,0" stroke="#FFF4C0" stroke-width="${(8 * (1 - a)).toFixed(1)}" fill="none" opacity="${(1 - a).toFixed(2)}"/>` : "";
@@ -348,7 +353,7 @@
     return "";
   }
 
-  const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning"];
+  const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin"];
   let CUR_T = 0;
   function stated(svg, p) {   // state time counts from when the state first appeared (so a broken boat stays broken)
     return OBJ_STATES.includes(p.state) ? withState(svg, p.state, CUR_T - (p.state_t0 ?? CUR_T)) : svg;
@@ -362,7 +367,7 @@
 
   // the scene's main subject, huge and glowing in the middle of the frame (no host): the "hero" shot
   function heroSvg(s, sl, sd) {
-    const p = (s.props || [])[0] || ((s.symbols || [])[0] ? { name: s.symbols[0] } : null);
+    const p = (s.props || [])[0] || ((s.symbols || [])[0] ? { name: s.symbols[0] } : null) || (spec.star ? { name: spec.star } : null);
     if (!p) return "";
     const grow = 1 + 0.07 * clamp(sl / Math.max(1, sd));
     const sway = Math.sin(sl * 1.6) * 2.5, bob = Math.sin(sl * 2.2) * 10;
@@ -481,7 +486,8 @@
     $("propsBack").innerHTML = symbolsSvg(s, local, charX) + back;
     $("propsFront").innerHTML = front;
     const effType = typeof s.effect === "string" ? s.effect : s.effect?.type;
-    $("fxFront").innerHTML = lightOverlay(s.light, t) + effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
+    $("propsBack").insertAdjacentHTML("beforeend", lightOverlay(s.light, t));   // under the host: the world is graded, Synaptic keeps his colour
+    $("fxFront").innerHTML = effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
     // (light is graded with overlays, not a full-frame CSS filter: filters make every frame ~10x slower)
 
     let walk = 0, cx = charX;
