@@ -6,8 +6,8 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from . import config, tts
-from .spec import build_render_spec, normalize_script
+from . import config
+from .spec import normalize_script
 
 SAMPLE_SCRIPT = {
     "title": "Australia Lost a War to Emus",
@@ -43,12 +43,6 @@ def load_history() -> list[dict]:
 def save_history(items: list[dict]) -> None:
     config.DATA_DIR.mkdir(exist_ok=True)
     config.HISTORY_FILE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
-
-
-def render(spec_path, out_path) -> None:
-    t0 = time.time()
-    subprocess.run(["node", str(config.ROOT / "renderer" / "render.mjs"), str(spec_path), str(out_path)], check=True)
-    print(f"[main] rendered in {time.time() - t0:.0f}s")
 
 
 SLOT_HOURS = (0, 4, 8, 12, 16, 20)  # UTC; each slot starts at HH:37 (= 6:07, 10:07 ... IST)
@@ -94,7 +88,6 @@ def _latest_remote_history() -> list[dict]:
 
 
 def run(upload: bool, offline: bool) -> int:
-    import os
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     if _is_slot_run() and upload and not offline and slot_has_video(load_history()):
         print(f"[main] this slot ({slot_start(datetime.now(timezone.utc)):%H:%M} UTC) already has its video; skipping")
@@ -102,52 +95,60 @@ def run(upload: bool, offline: bool) -> int:
     work = config.OUT_DIR / stamp
     work.mkdir(parents=True, exist_ok=True)
     history = load_history()
+    titles = [h["title"] for h in history]
+    from .agents import assembly, assets, audit, ideation, publish, qa
 
+    # 1) Topic & Hook  +  2) Script & Statement Audit (max 2 rewrites, never loops)
     t0 = time.time()
+    audit_notes: list[str] = []
     if offline:
         script = normalize_script(json.loads(json.dumps(SAMPLE_SCRIPT)))
+        script["music"] = "warm"
     else:
-        from .script_gen import write_script
-        script = write_script([h["title"] for h in history],
-                              previous_categories=[h.get("category", "") for h in history])
-    if not offline and script.get("objects"):
-        from .draw import draw_objects
-        from .spec import prune_undrawn
-        t1 = time.time()
-        script["drawn"] = draw_objects(script["objects"])
-        prune_undrawn(script, script["drawn"])
-        print(f"[main] drew objects ({time.time() - t1:.0f}s)")
+        idea = ideation.next_idea(titles)
+        print(f"[main] idea: {idea.get('title') or idea['topic']} ({idea['format']}) | hook: {idea['hook']}")
+        script = ideation.write(idea, titles)
+        for attempt in range(3):
+            report = audit.audit(script)
+            audit_notes = report["notes"]
+            if report["approved"]:
+                break
+            if attempt == 2:
+                if report["fatal"]:
+                    raise RuntimeError("the audit rejected the script's premise 3 times; not making this video")
+                print("[main] rewrite cap reached; going ahead with the audited script (notes kept in the manifest)")
+                break
+            print(f"[main] audit sent {len(report['notes'])} note(s) back to ideation (rewrite {attempt + 1}/2)")
+            script = ideation.rewrite(script, report["notes"])
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
-    print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} scenes, costume={script.get('costume')})")
+    print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} lines, music={script.get('music')})")
 
-    t0 = time.time()
-    voice, words, durations = tts.narrate(script["scenes"], work, offline=offline)
-    print(f"[main] voice ({time.time() - t0:.0f}s): {sum(durations):.1f}s, {len(words)} words")
+    # 3) Asset & Voice
+    media = assets.make(script, work, offline=offline)
+    spec = media["spec"]
 
-    spec = build_render_spec(script, words, durations, str(voice))
-    if config.SOUND_DESIGN:
-        try:
-            from . import sfx
-            t0 = time.time()
-            sfx_path = sfx.build(spec, work / "sfx.wav")
-            spec["audio"] = str(sfx.mix(voice, sfx_path, work / "mix.wav"))
-            print(f"[main] sound design ({time.time() - t0:.0f}s)")
-        except Exception as e:  # noqa: BLE001 - never lose a video over background sound
-            print(f"[main] sound design skipped: {type(e).__name__}: {e}")
-    spec_path = work / "render_spec.json"
-    spec_path.write_text(json.dumps(spec, ensure_ascii=False))
-    final = config.OUT_DIR / f"reel-{stamp}.mp4"
-    render(spec_path, final)
+    # 4) Assembly & Captions
+    final, manifest = assembly.build(spec, work, stamp, {"title": script["title"], "format": script.get("format"),
+                                                         "audit_notes": audit_notes})
     print(f"[main] video: {final}")
 
-    entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""), "video_id": None}
+    # 5) Pre-publish QA (broken renders are quarantined, never uploaded)
+    report = qa.check(final, spec, quarantine=not offline)
+    entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""),
+             "format": script.get("format", ""), "video_id": None,
+             **({"quality": report["warnings"]} if report["warnings"] else {})}
+    if not report["ok"]:
+        if not offline:
+            save_history(history + [{**entry, "quarantined": report["fatal"]}])
+        return 0 if offline else 1
+
+    # 6) Metadata & Upload
     if upload and not offline and _is_slot_run() and slot_has_video(_latest_remote_history()):
         print("[main] another run already posted this slot's video; not uploading a duplicate")
         upload = False
         entry["skipped_duplicate"] = True
     if upload and not offline:
-        from .youtube import upload as yt_upload
-        entry["video_id"] = yt_upload(final, script)
+        entry["video_id"] = publish.upload(final, script)
         print(f"[main] uploaded: https://youtube.com/shorts/{entry['video_id']}")
     if not offline:
         save_history(history + [entry])

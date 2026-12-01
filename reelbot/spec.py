@@ -3,6 +3,8 @@
 The allowed backgrounds / props / poses / expressions / costumes are read from
 the renderer's JS files, so there is one source of truth.
 """
+import json
+import math
 import re
 import unicodedata
 
@@ -37,6 +39,18 @@ CINE_PEOPLE = re.findall(r"(\w+): \{", _pm.group(1)) if _pm else []
 HAIR = ["none", "tuft", "ponytail", "curly", "bun"]
 ACTIONS, STATES = _cine_list("ACTIONS"), _cine_list("STATES")
 _EXTRA_NAMES: set[str] = set()
+_animals_js = (R / "animals.js").read_text(encoding="utf-8")
+
+
+def _obj_keys(var: str) -> list[str]:
+    m = re.search(rf"const {var} = \{{(.*?)\n  \}};", _animals_js, re.S)
+    return re.findall(r"^\s{4}(\w+):", m.group(1), re.M) if m else []
+
+
+ANIMAL_NAMES, FURNITURE_NAMES = _obj_keys("ANIMALS"), _obj_keys("FURNITURE")
+_om = re.search(r"const O = \{(.*?)\n  \};", (R / "objects.js").read_text(encoding="utf-8"), re.S)
+OBJECT_NAMES = re.findall(r"^\s{4}(\w+):", _om.group(1), re.M) if _om else []
+READY = set(ANIMAL_NAMES) | set(FURNITURE_NAMES) | set(OBJECT_NAMES)
 
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
          "sky_left", "sky_center", "sky_right"]
@@ -78,7 +92,7 @@ def _prop_name(name) -> str | None:
     if _is_emoji(raw):
         return None  # no emoji: objects are drawn (library, characters, or newly drawn "objects")
     key = raw.lower().replace(" ", "_").replace("-", "_")
-    if key in PROPS or key in CINE_PEOPLE or key in _EXTRA_NAMES:
+    if key in PROPS or key in CINE_PEOPLE or key in READY or key in _EXTRA_NAMES:
         return key
     if key in SYNONYMS:
         return SYNONYMS[key]
@@ -170,7 +184,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
                           left=_text(card.get("left"), 24).upper(), right=_text(card.get("right"), 24).upper())
 
     props = []
-    for p in (s.get("props") or [])[:3]:
+    for p in (s.get("props") or [])[:4]:
         if not isinstance(p, dict):
             continue
         name = _prop_name(p.get("name"))
@@ -178,12 +192,19 @@ def normalize_scene(s: dict, idx: int) -> dict:
             continue
         item = {"name": name, "slot": _pick(p.get("slot"), SLOTS, "back_right"),
                 **({"action": p["action"]} if p.get("action") in ACTIONS else {}),
-                **({"state": p["state"]} if p.get("state") in STATES else {}),
+                **({"state": p["state"]} if p.get("state") in STATES or p.get("state") in OBJECT_STATES else {}),
                 **({"expression": p["expression"]} if p.get("expression") in EXPRESSIONS else {}),
                 "count": max(1, min(12, int(p.get("count") or 1))) if str(p.get("count") or "1").isdigit() else 1,
                 "anim": _pick(p.get("anim"), ANIMS, "pop")}
         if _text(p.get("label"), 26):
             item["label"] = _text(p.get("label"), 26)
+        try:
+            if p.get("size") is not None:
+                item["size"] = round(max(0.3, min(6.0, float(p["size"]))), 2)
+        except (TypeError, ValueError):
+            pass
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", str(p.get("cover", ""))):
+            item["cover"] = p["cover"]
         props.append(item)
 
     ch = s.get("character") or {}
@@ -209,6 +230,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
         "background": _pick(s.get("background"), BACKGROUNDS, "night_city"),
         "shot": _pick(s.get("shot"), SHOTS, "wide"),
         "mood": _pick(s.get("mood"), MOODS, "day"),
+        "light": _pick(s.get("light"), LIGHTS, None),
         "label": _text(s.get("label"), 24).upper(),
         "card": clean_card,
         "props": props,
@@ -225,7 +247,77 @@ def normalize_scene(s: dict, idx: int) -> dict:
     }
 
 
-VISUAL_KEYS = ("background", "mood", "label", "card", "props", "effect", "symbols", "shot")
+VISUAL_KEYS = ("background", "mood", "light", "label", "card", "props", "effect", "symbols", "shot")
+
+# --- what the line SAYS must show on screen: light and object states follow the narration ---
+OBJECT_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin"]
+LIGHTS = ["sunny", "normal", "dim", "dark"]
+PLANTS = {"crops", "corn_plant", "grass", "tree", "palm_tree", "pine_tree", "flower", "bush", "cactus"}
+MENTION = {"crops": r"crops?|wheat|harvests?|farms?|fields?|plants?|food", "corn_plant": r"corn|crops?|plants?",
+           "grass": r"grass|plants?", "boat": r"boats?|ships?", "ship": r"ships?|boats?", "sun": r"sun|sunlight",
+           "tree": r"trees?|forests?", "earth": r"earth|planet|world", "planet": r"planet|earth|world"}
+_RX = {
+    "sun_off": r"\bsun\b[^.?!]*\b(dies|died|dead|goes out|went out|burns? out|disappear\w*|vanish\w*|gone|stops?|stopped|switch\w* off|turns? off|explod\w*|broke|breaks)|(without|no) (the )?sun|\b(darkness|pitch black|goes dark|went dark|total dark)",
+    "sunny": r"\b(sunlight|sunshine|sunny|sun shines|sun is shining|bright sun|warm sun|daylight)\b",
+    "dim": r"\b(dim\w*|fading|fades|getting darker|growing darker|dusk|twilight|colder and darker)\b",
+    "broken": r"\b(break|breaks|broke|broken|shatter\w*|crack\w*|smash\w*|collaps\w*|crumbl\w*|split\w*|snap\w*|destroy\w*|crush\w*|sinks?|sank|sunk|wreck\w*)\b",
+    "wilted": r"\b(die|dies|died|dying|dead|wilt\w*|wither\w*|rot\w*|fail\w*|starv\w*|shrivel\w*)\b",
+    "frozen": r"\b(freez\w*|froze|frozen|ice over|iced over|turns? to ice)\b",
+    "burning": r"\b(burn\w*|on fire|flames?|melt\w*|boil\w*|scorch\w*)\b",
+    "stretch": r"\b(stretch\w*|spaghetti\w*|taffy|pulled? apart|elongat\w*)\b",
+    "grow": r"\b(grows|growing|grew|expand\w*|gets? bigger|swell\w*)\b",   # a change, not just "huge"
+    "shrink": r"\b(shrink\w*|shrank|gets? smaller|compress\w*)\b",
+    "shake": r"\b(shak\w*|trembl\w*|quake\w*|rumbl\w*|vibrat\w*|wobbl\w*)\b",
+    "spin": r"\b(spin\w*|rotat\w*|twirl\w*|whirl\w*|tilt\w*)\b",
+}
+
+
+def _mentioned(name: str, text: str) -> bool:
+    pat = MENTION.get(name) or "|".join(re.escape(w) + "s?" for w in name.split("_") if len(w) > 2)
+    return bool(pat) and re.search(rf"\b({pat})\b", text) is not None
+
+
+def infer_states(scenes: list[dict]) -> None:
+    """Make the picture follow the words: sunlight is golden and the sun glows; when the sun goes out the light goes
+    dull and the sun stops glowing; things that break are shown breaking, crops that die wilt, frozen things freeze.
+    States carry on to the next lines while the same object stays on screen; the light carries on until it changes."""
+    light, carried = None, {}
+    for sc in scenes:
+        t = (sc.get("narration") or "").lower()
+        if sc.get("light"):
+            light = sc["light"]
+        elif re.search(_RX["sun_off"], t):
+            light = "dark"
+        elif re.search(_RX["dim"], t):
+            light = "dim"
+        elif re.search(_RX["sunny"], t):
+            light = "sunny"
+        sc["light"] = light or "normal"
+        sc["props"] = [dict(p) for p in sc.get("props") or []]  # lines sharing a visual must not share states
+        objs = [p for p in sc["props"] if p["name"] not in CINE_PEOPLE]
+        for p in objs:
+            if p.get("state"):
+                continue
+            hit = _mentioned(p["name"], t)
+            if p["name"] == "sun":
+                p["state"] = {"dark": "off", "dim": "dying", "sunny": "glow"}.get(sc["light"]) or carried.get("sun")
+            elif hit and re.search(_RX["broken"], t):
+                p["state"] = "broken"
+            elif hit and p["name"] in PLANTS and re.search(_RX["wilted"], t):
+                p["state"] = "wilted"
+            elif hit and re.search(_RX["frozen"], t):
+                p["state"] = "frozen"
+            elif hit and re.search(_RX["burning"], t):
+                p["state"] = "burning"
+            elif (hit or p is objs[0]) and any(re.search(_RX[k], t) for k in ("stretch", "shake", "spin", "grow", "shrink")):
+                p["state"] = next(k for k in ("stretch", "shake", "spin", "grow", "shrink") if re.search(_RX[k], t))
+            else:
+                p["state"] = carried.get(p["name"])
+                if not p["state"] and p["name"] in PLANTS and sc["light"] == "dark":
+                    p["state"] = "dying"
+            if not p.get("state"):
+                p.pop("state", None)
+        carried = {p["name"]: p.get("state") for p in objs if p.get("state")}
 
 
 def _flatten_visuals(visuals: list) -> list[dict]:
@@ -288,7 +380,7 @@ def _obj_key(k) -> str:
 def normalize_script(script: dict) -> dict:
     script["cast"] = normalize_cast(script.get("cast"))
     objs = script.get("objects") if isinstance(script.get("objects"), dict) else {}
-    script["objects"] = {_obj_key(k): str(v)[:200] for k, v in list(objs.items())[:10] if _obj_key(k) and _obj_key(k) not in PROPS}
+    script["objects"] = {_obj_key(k): str(v)[:200] for k, v in list(objs.items())[:10] if _obj_key(k) and _obj_key(k) not in PROPS and _obj_key(k) not in READY}
     _EXTRA_NAMES.clear()
     _EXTRA_NAMES.update(script["cast"].keys())
     _EXTRA_NAMES.update(script["objects"].keys())
@@ -312,6 +404,10 @@ def normalize_script(script: dict) -> dict:
     for sc in scenes:
         if sc.get("shot") == "closeup" and sc["card"].get("type") not in ("none", "headline"):
             sc["shot"] = "wide"
+    infer_states(scenes)
+    script["star"] = _prop_name(script.get("star")) if script.get("star") else None
+    if script["star"] is None and script.get("star_object"):
+        script["star"] = _prop_name(script["star_object"])
     script["scenes"] = scenes
     script["costume"] = _pick(script.get("costume"), COSTUMES, "none")
     return script
@@ -333,12 +429,66 @@ def prune_undrawn(script: dict, drawn: dict) -> dict:
     return script
 
 
+MAX_SHOT = 2.4  # seconds: a new picture at least this often (viewers swipe if the screen sits still)
+
+
+def _visual_key(sc: dict) -> str:
+    return json.dumps([sc.get("background"), sc.get("card"), [p.get("name") for p in sc.get("props") or []],
+                       sc.get("shot")], sort_keys=True, default=str)
+
+
+def plan_shots(scenes: list[dict], star: str | None = None) -> list[dict]:
+    """Split the timeline into shots of at most MAX_SHOT seconds. Each shot is one of:
+    base  - the scene as written (place, host, props, card)
+    hero  - the scene's main subject huge in the centre, glowing, with light and particles (no host)
+    react - a close-up of SYNAPTIC (or the story character) reacting with the line's emotion
+    tight - (close-up lines only) an extreme close-up of the same face (eyes and expression fill the screen)
+    Consecutive shots are always different kinds, and a new visual always opens on its base shot."""
+    shots, prev_kind, prev_key = [], None, None
+    for i, sc in enumerate(scenes):
+        d = sc["end"] - sc["start"]
+        n = max(1, math.ceil(d / MAX_SHOT - 0.15))
+        key = _visual_key(sc)
+        has_subject = bool(sc.get("props") or sc.get("symbols") or star)  # the star can always be cut to
+        closeup = sc.get("shot") == "closeup"
+        # the video's STAR (one main subject, like the Sun) owns the screen: its lines open on its hero shot
+        starred = bool(star) and any(p.get("name") == star for p in sc.get("props") or [])
+        for j in range(n):
+            a, b = sc["start"] + d * j / n, sc["start"] + d * (j + 1) / n
+            if j == 0 and (key != prev_key or i == 0):
+                kind = "hero" if starred and i > 0 and prev_kind != "hero" else "base"
+            else:
+                order = (["hero", "base", "react"] if has_subject else ["react", "base"])
+                if closeup:  # a close-up's own shot already is a reaction: cut to the subject or pull back wide
+                    order = (["hero"] if has_subject else []) + ["tight", "base"]
+                kind = next((k for k in order if k != prev_kind), "base")
+            shots.append({"scene": i, "start": round(a, 3), "end": round(b, 3), "kind": kind})
+            prev_kind = kind
+        prev_key = key
+    return shots
+
+
 def build_render_spec(script: dict, words: list[dict], durations: list[float], audio: str) -> dict:
     t, scenes = 0.0, []
     for sc, d in zip(script["scenes"], durations):
         scenes.append({**sc, "start": round(t, 3), "end": round(t + d, 3)})
         t += d
-    return {"fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
+    since: dict = {}  # when each object's current state began, so animations (breaking, wilting) play once
+    for sc in scenes:
+        sc["props"] = [dict(p) for p in sc.get("props") or []]
+        for p in sc["props"]:
+            if p.get("state"):
+                key = (p["name"], p["state"])
+                since.setdefault(key, sc["start"])
+                p["state_t0"] = since[key]
+    star = script.get("star")
+    if star:  # the star leads each visual it appears in, so the hero shot shows it
+        for sc in scenes:
+            ps = sc.get("props") or []
+            k = next((n for n, p in enumerate(ps) if p.get("name") == star), None)
+            if k:
+                ps.insert(0, ps.pop(k))
+    return {"shots": plan_shots(scenes, star), "star": star, "fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
             "style": config.STYLE, "captions": config.CAPTIONS, "cast": script.get("cast", {}),
             "objects": script.get("drawn", {}),
             "scenes": scenes, "words": words, "audio": audio}
@@ -354,6 +504,10 @@ def prompt_catalog() -> str:
             f"character positions: {', '.join(POSITIONS)}\n"
             f"costumes (one per video): {', '.join(COSTUMES)}\n"
             f"ready-made characters: {', '.join(CINE_PEOPLE)}\n"
+            f"ANIMATED ANIMALS (use as props; they walk/run/jump/sit/sleep/fall via \"action\"; \"size\" 0.3-6): {', '.join(ANIMAL_NAMES)}\n"
+            f"furniture & home: {', '.join(FURNITURE_NAMES)}\n"
+            f"READY-MADE OBJECTS (sky & space, buildings, vehicles, nature, food, everyday; animated; "
+            f"\"cover\": \"#hex\" slowly coats it in that colour): {', '.join(OBJECT_NAMES)}\n"
             f"character parts (for new cast members): head: {', '.join(HEADWEAR)}; body: {', '.join(OUTFITS)}; "
             f"hold: {', '.join(ITEMS)}; hair: {', '.join(HAIR)}; also color/legs/cape/head_color as #hex, beard, eyes:\"glow\", glasses, child\n"
             f"character actions: {', '.join(ACTIONS)}\n"

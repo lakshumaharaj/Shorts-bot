@@ -4,6 +4,7 @@ import subprocess
 import sys
 
 PATH = "data/history.json"
+PLAN = "data/plan.json"  # the ideation agent's current batch of 6 ideas (which ones are used)
 
 
 def sh(*a, check=True):
@@ -12,18 +13,26 @@ def sh(*a, check=True):
 
 def main() -> int:
     mine = json.load(open(PATH))
+    try:
+        plan = open(PLAN).read()
+    except FileNotFoundError:
+        plan = None
     for attempt in range(5):
         sh("git", "fetch", "-q", "origin", "main")
         remote = json.loads(sh("git", "show", f"origin/main:{PATH}").stdout or "[]")
         seen = {(h.get("date"), h.get("title")) for h in remote}
         merged = remote + [h for h in mine if (h.get("date"), h.get("title")) not in seen]
-        if len(merged) == len(remote):
+        remote_plan = sh("git", "show", f"origin/main:{PLAN}", check=False).stdout
+        if len(merged) == len(remote) and (plan is None or plan == remote_plan):
             print("history already up to date")
             return 0
         sh("git", "checkout", "-q", "-B", "hist", "origin/main")
         json.dump(merged, open(PATH, "w"), indent=2, ensure_ascii=False)
         open(PATH, "a").write("\n")
         sh("git", "add", PATH)
+        if plan is not None:
+            open(PLAN, "w").write(plan)
+            sh("git", "add", PLAN)
         sh("git", "-c", "user.name=reel-bot", "-c", "user.email=reel-bot@users.noreply.github.com",
            "commit", "-qm", "reel: history [skip ci]")
         if sh("git", "push", "-q", "origin", "hist:main", check=False).returncode == 0:

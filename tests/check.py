@@ -6,7 +6,7 @@ from reelbot.spec import normalize_script, prompt_catalog
 from reelbot import config
 
 # prompts must format without KeyError (literal braces must be doubled)
-WRITER_PROMPT.format(category="x", previous="- a", catalog=prompt_catalog(), schema=SCHEMA_HINT)
+WRITER_PROMPT.format(category="x", previous="- a", format="f", catalog=prompt_catalog(), schema=SCHEMA_HINT)
 CHECK_PROMPT.format(title="t", narration="0: a", claims="[]")
 
 # visuals -> lines flattening keeps the visual on screen
@@ -59,3 +59,36 @@ late_prev = [{"date": "20261201-0230" + "00", "video_id": "b"}]
 assert not slot_has_video(late_prev, U("20261201-0437")) # a late previous video never blocks the next slot
 assert not slot_has_video([{"date": "20261201-030000", "video_id": None}], U("20261201-0310"))
 print("slot guard ok")
+
+# formats rotate: never the same as either of the last two
+from reelbot.script_gen import pick_format  # noqa: E402
+for _ in range(50):
+    assert pick_format(["what_if", "myth"]) not in ("what_if", "myth")
+print("formats ok")
+
+# a new picture at least every ~2.4 s, and two shots in a row are never the same kind
+from reelbot.spec import plan_shots  # noqa: E402
+_sc = [{"start": 0, "end": 3.4, "props": [{"name": "cat"}], "background": "a"},
+       {"start": 3.4, "end": 7.0, "props": [{"name": "cat"}], "background": "a"},
+       {"start": 7.0, "end": 12.0, "shot": "closeup", "background": "b"}]
+_sh = plan_shots(_sc)
+assert all(x["end"] - x["start"] <= 2.6 for x in _sh), _sh
+assert all(a["kind"] != b["kind"] for a, b in zip(_sh, _sh[1:]) if a["scene"] == b["scene"] or True), _sh
+print("shots ok")
+
+# agent pipeline: ideation dedupe, audit code checks, metadata
+from reelbot.agents.ideation import is_duplicate  # noqa: E402
+from reelbot.agents.audit import code_checks  # noqa: E402
+from reelbot.agents.publish import metadata  # noqa: E402
+assert is_duplicate("What If the Moon Disappeared?", ["What if the moon disappeared"])
+assert not is_duplicate("Why Do Onions Make You Cry?", ["What if the moon disappeared"])
+_d = {"scenes": [{"narration": "What if the Moon vanished tonight?", "emotion": "dramatic", "card": {"type": "headline", "title": "NO MOON?"}}]
+      + [{"narration": f"Line number {i} adds one more new idea here.", "emotion": "calm"} for i in range(11)]}
+_n = code_checks(_d)
+assert any("emotion" in n for n in _n) and _d["music"] in ("mysterious", "epic", "warm", "tense"), _n
+_d2 = {"scenes": [{"narration": "Your stomach is full of acid.", "card": {"type": "headline", "title": "LIQUID FIRE"}}]}
+assert any("hook card" in n for n in code_checks(_d2))
+_m = metadata({"title": "WHAT IF THE MOON DISAPPEARED TONIGHT AND NEVER EVER CAME BACK AGAIN?", "tags": ["Moon", "moon", "space!"],
+               "scenes": [{"narration": "What if the Moon vanished?"}], "description": "Facts."})
+assert len(_m["title"]) <= 61 and not _m["title"].isupper() and _m["tags"] == ["moon", "space"], _m
+print("agents ok")

@@ -398,6 +398,14 @@
     synapticCloseup(o) { return closeup({ ...SYNAPTIC, ...o }); },
     closeupOf(name, o) { const p = this.lookup(name); return p ? closeup({ ...p, ...o }) : closeup({ ...SYNAPTIC, ...o }); },
     personProp(name, t, extra) {
+      const L = window.ANIMALS_LIB;   // animated animals + furniture
+      if (L && L.ANIMALS[name]) {
+        const ex = Object.fromEntries(Object.entries(extra || {}).filter(([, v]) => v != null));
+        return L.animal({ kind: name, ...ex, t });
+      }
+      if (L && L.FURNITURE[name]) return L.FURNITURE[name]();
+      const OB = window.OBJECTS_LIB;  // sky & space, buildings, vehicles, nature, food, everyday things
+      if (OB && OB.O[name]) return OB.O[name]({ t, ...(extra || {}) });
       const p = this.lookup(name); if (!p) return null;
       const ex = Object.fromEntries(Object.entries(extra || {}).filter(([, v]) => v != null && !(typeof v === "number" && isNaN(v))));
       const sc = p.scale || 0.8; return `<g transform="scale(${sc})">${figure({ expr: "neutral", ...p, ...ex, t })}</g>`;
