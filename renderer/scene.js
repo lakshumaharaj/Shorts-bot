@@ -210,7 +210,7 @@
         const L = esc(String(p.label).toUpperCase().slice(0, 26)), w = Math.max(160, L.length * 24 + 50);
         sign = `<g transform="translate(0,${p.label_y ?? (p.name === "building" ? -330 : -250)})"><rect x="${-w / 2}" y="-34" width="${w}" height="56" rx="8" fill="#2B2420" opacity=".92"/><text x="0" y="5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#FFCD3C">${L}</text></g>`;
       }
-      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${stated((CINE_ON && CINE.personProp(p.name, local + k, { action: p.action, state: p.state, hold: p.hold, st: local - delay, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name), p)}${sign}</g>`;
+      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${rimmed(stated((CINE_ON && CINE.personProp(p.name, local + k, { action: p.action, state: p.state, hold: p.hold, st: local - delay, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name), p), p)}${sign}</g>`;
     }
     return out;
   }
@@ -355,8 +355,38 @@
 
   const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin"];
   let CUR_T = 0;
+  function rimmed(svg, p) {   // a soft rim of light behind the video's star, so it separates from the background
+    return CINE_ON && spec.star && p.name === spec.star ? `<circle cx="0" cy="-200" r="320" fill="url(#halo)" opacity="${(0.45 + 0.1 * Math.sin(CUR_T * 2)).toFixed(2)}"/>${svg}` : svg;
+  }
   function stated(svg, p) {   // state time counts from when the state first appeared (so a broken boat stays broken)
     return OBJ_STATES.includes(p.state) ? withState(svg, p.state, CUR_T - (p.state_t0 ?? CUR_T)) : svg;
+  }
+
+  // living background: big soft coloured lights that drift and breathe, out-of-focus bokeh, slow parallax.
+  // All gradients (no blur filters), so it costs almost nothing to render.
+  const SPACE_BG = ["space_warp", "planet_view", "earth_orbit", "glow_dark", "alien_lights", "launch_dusk"];
+  function ambient(s, t) {
+    const eff = typeof s.effect === "string" ? s.effect : s.effect?.type;
+    const burning = (s.props || []).some((p) => p.state === "burning") || ["fire_glow", "explosion"].includes(eff);
+    const pal = burning ? ["aRed", "aGold", "aRed", "aPurple"]
+      : s.light === "sunny" ? ["aGold", "aGold", "aTeal", "aGold"]
+      : SPACE_BG.includes(s.background) ? ["aBlue", "aPurple", "aTeal", "aBlue"]
+      : s.light === "dark" ? ["aBlue", "aPurple", "aBlue", "aBlue"]
+      : ["aTeal", "aBlue", "aGold", "aPurple"];
+    const dimK = s.light === "dark" ? 0.55 : s.light === "dim" ? 0.75 : 1;
+    let out = "";
+    const spots = [[260, 520, 620], [860, 760, 560], [420, 1300, 680], [820, 1600, 520]];
+    spots.forEach(([x, y, r], k) => {
+      const dx = Math.sin(t * 0.23 + k * 1.7) * 140, dy = Math.cos(t * 0.19 + k * 2.3) * 110;
+      const br = (0.65 + 0.35 * Math.sin(t * 0.9 + k * 1.3)) * dimK;
+      out += `<circle cx="${(x + dx).toFixed(0)}" cy="${(y + dy).toFixed(0)}" r="${(r * (0.92 + 0.08 * Math.sin(t * 0.6 + k))).toFixed(0)}" fill="url(#${pal[k]})" opacity="${br.toFixed(2)}"/>`;
+    });
+    for (let k = 0; k < 18; k++) {   // bokeh: soft discs at different depths, slower when further away
+      const depth = 0.4 + (k % 3) * 0.3, r = 18 + ((k * 37) % 46) * depth;
+      const x = ((k * 211 + t * 14 * depth) % 1240) - 80, y = ((k * 397 - t * 22 * depth) % 2080 + 2080) % 2080 - 80;
+      out += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="url(#bokeh)" opacity="${((0.25 + 0.35 * ((Math.sin(t * 1.3 + k) + 1) / 2)) * dimK).toFixed(2)}"/>`;
+    }
+    return out;
   }
 
   function shotAt(t) {
@@ -387,11 +417,11 @@
     const sweepX = -600 + ((sl * 700) % 2400);
     const pulse = 0.55 + 0.2 * Math.sin(sl * 3.2);
     return `<defs><radialGradient id="heroglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity="${pulse.toFixed(2)}"/><stop offset=".45" stop-color="#F6A94A" stop-opacity=".18"/><stop offset="1" stop-color="#F6A94A" stop-opacity="0"/></radialGradient></defs>` +
-      `<rect width="1080" height="1920" fill="#04050C" opacity=".55"/>` +
+      `<rect width="1080" height="1920" fill="#04050C" opacity=".32"/>` +
       `<g transform="translate(540,1000)">${rays}</g>` +
       `<circle cx="540" cy="1050" r="620" fill="url(#heroglow)"/>` + dots +
       `<ellipse cx="540" cy="1440" rx="${(300 * grow).toFixed(0)}" ry="40" fill="#000" opacity=".45"/>` +
-      `<g transform="translate(540,${(1440 + bob).toFixed(1)}) rotate(${sway.toFixed(2)}) scale(${sc.toFixed(3)})">${body}</g>` +
+      `<g transform="translate(540,${(1440 + bob).toFixed(1)}) rotate(${sway.toFixed(2)}) scale(${sc.toFixed(3)})" filter="url(#tex)">${body}</g>` +
       `<rect x="${sweepX.toFixed(0)}" y="-200" width="160" height="2400" fill="#FFFFFF" opacity=".06" transform="rotate(18,540,960)"/>`;
   }
 
@@ -462,7 +492,11 @@
     let k, fx, fy;
     if (kind === "tight") {
       k = 1.42 + 0.06 * sp; fx = 540; fy = 820;           // eyes fill the screen
-    } else if (isClose || kind === "hero") {
+    } else if (kind === "hero") {
+      // dramatic moves on the star: dive deep into it, or start inside it and pull out to reveal it
+      const e = sp < 0.5 ? 2 * sp * sp : 1 - Math.pow(-2 * sp + 2, 2) / 2;
+      k = hseed % 2 ? 1.0 + 0.55 * e : 1.6 - 0.6 * e; fx = 540; fy = 1000;
+    } else if (isClose) {
       k = hseed % 2 ? 1.12 - 0.07 * sp : 1.0 + 0.09 * sp; fx = 540; fy = 960;
     } else {
       const frames = [[1.0, 540, 1100], [1.14, charX ?? 540, 1150], [1.26, charX ?? 540, 1080], [1.1, 420, 1150], [1.1, 660, 1150], [1.2, 540, 900]];
@@ -470,13 +504,19 @@
       k = f[0] * (1 + 0.035 * sp); fx = f[1] + ((hseed >> 4) % 2 ? 1 : -1) * 30 * (sp - 0.5); fy = f[2];
     }
     if (seg > 0 && segT < 0.18) k *= 1 + 0.04 * (1 - segT / 0.18);   // small punch on each new shot
+    const whip = CINE_ON && seg > 0 && segT < 0.14 ? 1 - segT / 0.14 : 0;   // whip-pan into each new shot
     if (!CINE_ON) { k = 1 + 0.035 * clamp(local / Math.max(1, dur)); fx = 540; fy = 1300; }
     fx = clamp(fx, 540 / k, W - 540 / k); fy = clamp(fy, 960 / k, H - 960 / k);
-    let sx = 0, sy = 0;
+    let sx = whip ? (hseed % 2 ? 1 : -1) * 140 * whip * whip : 0, sy = 0;
     if (s.effect === "shake" || s.effect?.type === "shake" || s.effect === "explosion") { const q = clamp(1 - local / 0.8); sx = Math.sin(local * 60) * 14 * q; sy = Math.cos(local * 50) * 10 * q; }
     $("world").setAttribute("transform", `translate(${(540 + sx).toFixed(1)},${(960 + sy).toFixed(1)}) scale(${k.toFixed(4)}) translate(${(-fx).toFixed(1)},${(-fy).toFixed(1)})`);
 
     HOOK_RUN = runStart[i] === 0;
+    if (CINE_ON) {
+      $("amb").innerHTML = ambient(s, t);
+      // slow parallax: the backdrop drifts against the foreground, so the frame is never still
+      $("bg").setAttribute("transform", `translate(${(Math.sin(t * 0.31) * 26).toFixed(1)},${(Math.cos(t * 0.27) * 16).toFixed(1)}) scale(1.05) translate(-27,-48)`);
+    }
     const props = s.props || [];
     let back = "", front = "";
     props.forEach((p, k) => {
@@ -487,7 +527,9 @@
     $("propsFront").innerHTML = front;
     const effType = typeof s.effect === "string" ? s.effect : s.effect?.type;
     $("propsBack").insertAdjacentHTML("beforeend", lightOverlay(s.light, t));   // under the host: the world is graded, Synaptic keeps his colour
-    $("fxFront").innerHTML = effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
+    let streaks = "";
+    if (whip > 0) for (let q = 0; q < 26; q++) streaks += `<rect x="${((q * 173) % 1300) - 110}" y="${(q * 79) % 1920}" width="${(260 + (q % 4) * 120) * whip}" height="${3 + (q % 3) * 2}" fill="#FFFFFF" opacity="${(0.35 * whip).toFixed(2)}"/>`;
+    $("fxFront").innerHTML = streaks + effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
     // (light is graded with overlays, not a full-frame CSS filter: filters make every frame ~10x slower)
 
     let walk = 0, cx = charX;
@@ -520,6 +562,9 @@
       $("bg").setAttribute("filter", "url(#cublur)");
       $("propsBack").innerHTML = heroSvg(s, shotLocal, shotDur);
       $("propsFront").innerHTML = ""; $("char").innerHTML = "";
+    } else if (CINE_ON && kind === "base" && segT < 0.7 && shotIdx > 0) {
+      // rack focus: the backdrop starts soft and pulls into focus over 0.7 s
+      $("bg").setAttribute("filter", `url(#${segT < 0.25 ? "rf1" : segT < 0.48 ? "rf2" : "rf3"})`);
     } else $("bg").removeAttribute("filter");
     const hideCard = CINE_ON && ["hero", "react", "tight"].includes(kind) && shotIdx !== 0;
     animateParts(t);
