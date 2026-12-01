@@ -3,17 +3,17 @@ name: Make & post reel
 on:
   schedule:
     # Times are UTC. GitHub may start scheduled runs a few minutes late.
-    # 6 reels/day, every 4 hours: runs start 00:07, 04:07 ... UTC (30 min early, so the video is up by the slot)
-    # (= 5:37, 9:37, 1:37, 5:37, 9:37, 1:37 IST; posted by 6:07, 10:07 ...). 6/day is YouTube's free upload quota limit.
-    - cron: "7 0 * * *"
-    - cron: "7 4 * * *"
-    - cron: "7 8 * * *"
-    - cron: "7 12 * * *"
-    - cron: "7 16 * * *"
-    - cron: "7 20 * * *"
+    # 6 reels/day, every 4 hours: 00:37, 04:37, 08:37, 12:37, 16:37, 20:37 UTC
+    # (= 06:07, 10:07, 14:07, 18:07, 22:07, 02:07 IST). 6/day is YouTube's free upload quota limit.
+    - cron: "37 0 * * *"
+    - cron: "37 4 * * *"
+    - cron: "37 8 * * *"
+    - cron: "37 12 * * *"
+    - cron: "37 16 * * *"
+    - cron: "37 20 * * *"
     # Backup for each slot ~1h20m later: GitHub sometimes drops a scheduled run.
     # If the slot's video was already uploaded, the backup run stops at once (no Gemini calls).
-    - cron: "27 1,5,9,13,17,21 * * *"
+    - cron: "57 1,5,9,13,17,21 * * *"
   workflow_dispatch:
     inputs:
       upload:
