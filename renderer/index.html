@@ -78,8 +78,8 @@
   #caption .hl { color: #FFCD3C; }
   #caption span { display: inline-block; margin: 0 20px; }
   #caption .now { color: #FFCD3C; transform: scale(1.12); }
-  body.cine #caption { top: 820px; width: 840px; font-size: 78px; -webkit-text-stroke: 14px #05060C;
-             text-shadow: 0 6px 0 rgba(0,0,0,.5), 0 0 30px rgba(0,0,0,.6); }
+  body.cine #caption { top: 820px; width: 840px; font-size: 60px; -webkit-text-stroke: 0; text-transform: uppercase;
+             letter-spacing: 2px; text-shadow: 0 2px 10px rgba(0,0,0,.95), 0 0 30px rgba(0,0,0,.7); }
   body.cine #caption .hl { color: #FFFFFF; }
   body.cine #caption .now { color: #F6C96B; }
   /* ---------- cinematic style ---------- */
@@ -110,6 +110,12 @@
 <body>
 <div id="stage">
   <svg viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="halo"><stop offset="0" stop-color="#FFE48A" stop-opacity=".9"/><stop offset=".4" stop-color="#FFC24A" stop-opacity=".45"/><stop offset="1" stop-color="#FF9A2A" stop-opacity="0"/></radialGradient>
+    <filter id="tex" x="-5%" y="-5%" width="110%" height="110%"><!-- surface grain: makes flat shapes look real -->
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.55 0" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="gm"/>
+      <feBlend in="SourceGraphic" in2="gm" mode="overlay"/></filter></defs>
     <g id="world"><g id="bg"></g><g id="propsBack"></g><g id="char"></g><g id="propsFront"></g><g id="fxFront"></g></g>
   </svg>
   <div id="ptrack"><div id="progress"></div></div>

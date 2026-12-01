@@ -210,7 +210,7 @@
         const L = esc(String(p.label).toUpperCase().slice(0, 26)), w = Math.max(160, L.length * 24 + 50);
         sign = `<g transform="translate(0,${p.label_y ?? (p.name === "building" ? -330 : -250)})"><rect x="${-w / 2}" y="-34" width="${w}" height="56" rx="8" fill="#2B2420" opacity=".92"/><text x="0" y="5" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="#FFCD3C">${L}</text></g>`;
       }
-      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${(CINE_ON && CINE.personProp(p.name, local + k, { action: p.action, state: p.state, hold: p.hold, st: local - delay, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name)}${sign}</g>`;
+      out += `<g transform="translate(${px.toFixed(1)},${py.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${s.toFixed(3)})" opacity="${op}">${stated((CINE_ON && CINE.personProp(p.name, local + k, { action: p.action, state: p.state, hold: p.hold, st: local - delay, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name), p)}${sign}</g>`;
     }
     return out;
   }
@@ -297,6 +297,63 @@
 
   let CINE_ON = false, HOOK_RUN = false;
 
+  // object states that follow the narration: glowing, switched off, dying, wilted, broken apart, frozen, burning
+  let stateUid = 0;
+  function withState(svg, state, st) {
+    if (!state || !svg) return svg;
+    const k = clamp(st / 1.6), ek = easeOut(k);
+    switch (state) {
+      case "glow": {   // a pulsing light halo behind it (one shared gradient defined in the page: fast to render)
+        const q = 0.75 + 0.25 * Math.sin(st * 3);
+        return [340, 260, 190, 140].map((r, i) => `<circle cx="0" cy="-200" r="${(r * (0.95 + 0.05 * q)).toFixed(0)}" fill="${["#FF9A2A", "#FFB43C", "#FFC94A", "#FFE08A"][i]}" opacity="${(0.07 + i * 0.05).toFixed(2)}"/>`).join("") + svg;
+      }
+      case "off": return `<g style="filter: grayscale(.55) brightness(.55) sepia(.5) hue-rotate(-12deg)">${svg}</g>`;   // a dead sun: dull red-brown, still readable
+      case "dying": return `<g style="filter: grayscale(${(0.85 * ek).toFixed(2)}) brightness(${(1 - 0.5 * ek).toFixed(2)})">${svg}</g>`;
+      case "wilted": return `<g transform="skewX(${(10 * ek).toFixed(1)}) scale(1,${(1 - 0.28 * ek).toFixed(3)})" style="filter: sepia(${(0.8 * ek).toFixed(2)}) saturate(${(1 - 0.5 * ek).toFixed(2)}) hue-rotate(${(-25 * ek).toFixed(0)}deg) brightness(${(1 - 0.3 * ek).toFixed(2)})">${svg}</g>`;
+      case "frozen": return `<g style="filter: saturate(${(1 - 0.75 * ek).toFixed(2)}) brightness(${(1 + 0.25 * ek).toFixed(2)}) hue-rotate(${(170 * ek).toFixed(0)}deg) sepia(${(0.15 * ek).toFixed(2)})">${svg}</g>` +
+        (ek > 0.3 ? `<g opacity="${(ek * 0.8).toFixed(2)}">${[-120, -40, 60, 130].map((x, i) => `<path d="M${x},${-60 - i * 70} l12,-26 l12,26 z" fill="#E8F6FF"/>`).join("")}</g>` : "");
+      case "burning": {
+        let fl = "";
+        for (let i = 0; i < 14; i++) { const y = -((st * 160 + i * 47) % 420), x = -150 + ((i * 53) % 300) + Math.sin(st * 4 + i) * 12; fl += `<circle cx="${x.toFixed(0)}" cy="${(y - 60).toFixed(0)}" r="${(10 + (i % 4) * 5) * (1 + y / 500)}" fill="${i % 2 ? "#FF8A2A" : "#FFC24A"}" opacity="${(0.85 + y / 500).toFixed(2)}"/>`; }
+        return `<g style="filter: sepia(.6) saturate(1.8) hue-rotate(-15deg) brightness(.85)">${svg}</g>${fl}`;
+      }
+      case "broken": {   // the object cracks, then splits into pieces that fall apart
+        const id = "brk" + (stateUid++), a = clamp((st - 0.25) / 1.4), ea = easeOut(a);
+        const crack = st < 0.5 ? `<path d="M0,-420 L-18,-320 L14,-240 L-12,-150 L10,-60 L0,0" stroke="#FFF4C0" stroke-width="${(8 * (1 - a)).toFixed(1)}" fill="none" opacity="${(1 - a).toFixed(2)}"/>` : "";
+        const piece = (clipD, dx, dy, rot) => `<g transform="translate(${(dx * ea).toFixed(1)},${(dy * ea).toFixed(1)}) rotate(${(rot * ea).toFixed(1)})"><g clip-path="url(#${id}${clipD})">${svg}</g></g>`;
+        let dust = "";
+        if (a > 0 && a < 1) for (let i = 0; i < 10; i++) dust += `<circle cx="${(-120 + i * 26 + Math.sin(i) * 20).toFixed(0)}" cy="${(-30 - a * 60 * (i % 3)).toFixed(0)}" r="${4 + (i % 3) * 3}" fill="#9A8F80" opacity="${(0.6 * (1 - a)).toFixed(2)}"/>`;
+        return `<defs><clipPath id="${id}L"><path d="M-900,-1400 L0,-1400 L-18,-320 L14,-240 L-12,-150 L10,-60 L0,200 L-900,200 Z"/></clipPath>` +
+          `<clipPath id="${id}R"><path d="M900,-1400 L0,-1400 L-18,-320 L14,-240 L-12,-150 L10,-60 L0,200 L900,200 Z"/></clipPath></defs>` +
+          `<g style="filter: brightness(${(1 - 0.25 * ea).toFixed(2)}) saturate(${(1 - 0.3 * ea).toFixed(2)})">` +
+          piece("L", -70, 50, -16) + piece("R", 80, 70, 19) + `</g>` + crack + dust;
+      }
+    }
+    return svg;
+  }
+
+  // the light of the scene follows the story: golden sunlight, normal, dimming, dead dark
+  function lightGrade(light) {
+    return { sunny: "saturate(1.3) brightness(1.12) sepia(.18)", dim: "saturate(.6) brightness(.8)",
+             dark: "saturate(.35) brightness(.66) contrast(1.08)" }[light] || "";   // dark is dull, never invisible
+  }
+  function lightOverlay(light, t) {
+    if (light === "sunny") {
+      let r = "";
+      for (let k = 0; k < 7; k++) r += `<path d="M${-200 + k * 120},-100 L${200 + k * 170},2000 L${290 + k * 170},2000 Z" fill="#FFE08A" opacity="${(0.07 + 0.03 * Math.sin(t * 1.3 + k)).toFixed(3)}"/>`;
+      return `<rect width="1080" height="1920" fill="#FFC94A" opacity=".14"/>${r}`;
+    }
+    if (light === "dark") return `<rect width="1080" height="1920" fill="#8A8A8A" style="mix-blend-mode:saturation" opacity=".75"/><rect width="1080" height="1920" fill="#0A0F2A" opacity=".38"/>`;
+    if (light === "dim") return `<rect width="1080" height="1920" fill="#8A8A8A" style="mix-blend-mode:saturation" opacity=".4"/><rect width="1080" height="1920" fill="#2A2F45" opacity=".25"/>`;
+    return "";
+  }
+
+  const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning"];
+  let CUR_T = 0;
+  function stated(svg, p) {   // state time counts from when the state first appeared (so a broken boat stays broken)
+    return OBJ_STATES.includes(p.state) ? withState(svg, p.state, CUR_T - (p.state_t0 ?? CUR_T)) : svg;
+  }
+
   function shotAt(t) {
     const sh = spec.shots || [];
     for (let k = sh.length - 1; k >= 0; k--) if (t >= sh[k].start) return [k, sh[k]];
@@ -309,7 +366,7 @@
     if (!p) return "";
     const grow = 1 + 0.07 * clamp(sl / Math.max(1, sd));
     const sway = Math.sin(sl * 1.6) * 2.5, bob = Math.sin(sl * 2.2) * 10;
-    const body = (CINE_ON && CINE.personProp(p.name, sl, { action: p.action, state: p.state, st: sl, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name);
+    const body = stated((CINE_ON && CINE.personProp(p.name, sl, { action: p.action, state: p.state, st: sl, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name), p);
     const isPerson = CINE_ON && CINE.lookup && CINE.lookup(p.name);
     const sc = (isPerson ? 2.1 : 2.5) * grow;
     let rays = "";
@@ -329,7 +386,7 @@
       `<g transform="translate(540,1000)">${rays}</g>` +
       `<circle cx="540" cy="1050" r="620" fill="url(#heroglow)"/>` + dots +
       `<ellipse cx="540" cy="1440" rx="${(300 * grow).toFixed(0)}" ry="40" fill="#000" opacity=".45"/>` +
-      `<g transform="translate(540,${(1440 + bob).toFixed(1)}) rotate(${sway.toFixed(2)}) scale(${sc.toFixed(3)})" style="filter: drop-shadow(0 0 18px rgba(255,214,140,.55))">${body}</g>` +
+      `<g transform="translate(540,${(1440 + bob).toFixed(1)}) rotate(${sway.toFixed(2)}) scale(${sc.toFixed(3)})">${body}</g>` +
       `<rect x="${sweepX.toFixed(0)}" y="-200" width="160" height="2400" fill="#FFFFFF" opacity=".06" transform="rotate(18,540,960)"/>`;
   }
 
@@ -351,7 +408,7 @@
     });
     root.querySelectorAll(".part-glow").forEach((g, k) => {
       const q = (Math.sin(t * 3.4 + k) + 1) / 2;
-      g.style.filter = `drop-shadow(0 0 ${(10 + 22 * q).toFixed(0)}px rgba(255,220,120,${(0.55 + 0.4 * q).toFixed(2)}))`;
+      g.style.filter = `brightness(${(1 + 0.35 * q).toFixed(2)}) saturate(${(1 + 0.3 * q).toFixed(2)})`;   // no blur filters: they make frames ~25x slower
       g.setAttribute("opacity", (0.8 + 0.2 * q).toFixed(2));
     });
     const around = (g, f) => { try { const b = g.getBBox(); const cx = b.x + b.width / 2, cy = b.y + b.height / 2; g.setAttribute("transform", `${f(cx, cy)} ${g.getAttribute("transform") || ""}`); } catch (e) { /* not rendered */ } };
@@ -373,6 +430,7 @@
   };
 
   window.renderAt = function (t) {
+    CUR_T = t; stateUid = 0;
     const i = sceneAt(t);
     if (i !== curScene) enterScene(i);
     const s = spec.scenes[i];
@@ -423,7 +481,8 @@
     $("propsBack").innerHTML = symbolsSvg(s, local, charX) + back;
     $("propsFront").innerHTML = front;
     const effType = typeof s.effect === "string" ? s.effect : s.effect?.type;
-    $("fxFront").innerHTML = effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
+    $("fxFront").innerHTML = lightOverlay(s.light, t) + effects(s, local, dur, true) + (CINE_ON ? CINE.effects(effType, local) + CINE.vignette : "");
+    // (light is graded with overlays, not a full-frame CSS filter: filters make every frame ~10x slower)
 
     let walk = 0, cx = charX;
     // (no walk-in: the host is on screen and reacting from the very first frame)

@@ -13,6 +13,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
 {
   "title": "YouTube Shorts title, 25-50 chars, curiosity gap + the key subject, true (no clickbait lies), e.g. 'Australia Lost a War to Emus' or 'What If You Never Slept?'",
   "format": "the format key you used",
+  "star": "THE ONE main subject of the whole video (library/ready-made/drawn object name, e.g. sun, stomach, earth, crops) - it stays on screen most of the video and changes with every line",
   "music": "background music mood that fits the story: mysterious | epic | warm | tense",
   "topic": "short topic label",
   "category": "the category you used",
@@ -25,6 +26,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
       "shot": "wide | closeup",
       "background": "one background from the list",
       "mood": "day | dusk | night",
+      "light": "sunny | normal | dim | dark (follows the story)",
       "label": "2-3 word section tag, e.g. THE PROBLEM",
       "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
       "props": [{"name": "an animal, ready-made object, library prop or character (up to 4)", "slot": "back_right", "count": 1, "anim": "pop", "size": 1, "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
@@ -121,6 +123,19 @@ Do NOT repeat or closely resemble any of these previous videos:
 - Data shots on glow_dark/space: "gauge" (speed/percent), "clock" (time passing; "speed" makes hands spin faster),
   "thermometer" (temperature), "bars" (you vs Earth, before vs after), "timeline", "calendar", "pie", "icon_grid",
   "stat", "equation". Use 2-4 data shots per video.
+- USE THE EXACT THING THE LINE NAMES. Crops are "crops" (or corn_plant), never a tree; a boat is "boat"; the Sun is
+  "sun". If there is no exact library object, add it to "objects" so it gets drawn - never substitute a lookalike.
+- SHOW WHAT HAPPENS TO THINGS, literally and realistically: set a prop's "state" when the line says so -
+  "glow" (shining, alive, powered), "off" (gone dark, dead, switched off), "dying" (fading out), "wilted" (plants
+  dying), "broken" (it breaks, cracks, shatters, collapses, sinks - it splits apart on screen), "frozen", "burning".
+  If the line says the crops break, the crops break; if a boat breaks, the boat breaks.
+- LIGHT follows the story: set "light" on each visual: "sunny" (warm golden sunlight, the sun glowing), "normal",
+  "dim" (fading, colder), "dark" (the sun/light is gone: everything dull and grey).
+- ONE STAR, LIKE THE BEST CHANNELS: pick ONE main subject for the whole video ("star": the Sun, the stomach,
+  the Earth...). Keep it on screen in most visuals (first prop) and make EVERY LINE CHANGE IT visibly: it lights up,
+  dims, cracks, grows, shrinks, freezes, gets coated, splits in half, a number card shows its new value. The picture
+  must EXPLAIN the line (show the idea happening), not just decorate it. Fewer things on screen, but each one
+  meaningful; the host is a reactor, not the star.
 - THE FIRST PROP OF EVERY VISUAL IS ITS STAR: the video cuts to it in a huge glowing close-up, so put the line's
   real subject first (the stomach, the battery, the cat), never a generic filler. Describe drawn objects so they look
   REAL and specific (shape, parts, what is inside, what moves), e.g. "a human stomach, curved bean shape with folds,
