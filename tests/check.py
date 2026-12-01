@@ -65,3 +65,13 @@ from reelbot.script_gen import pick_format  # noqa: E402
 for _ in range(50):
     assert pick_format(["what_if", "myth"]) not in ("what_if", "myth")
 print("formats ok")
+
+# a new picture at least every ~2.4 s, and two shots in a row are never the same kind
+from reelbot.spec import plan_shots  # noqa: E402
+_sc = [{"start": 0, "end": 3.4, "props": [{"name": "cat"}], "background": "a"},
+       {"start": 3.4, "end": 7.0, "props": [{"name": "cat"}], "background": "a"},
+       {"start": 7.0, "end": 12.0, "shot": "closeup", "background": "b"}]
+_sh = plan_shots(_sc)
+assert all(x["end"] - x["start"] <= 2.6 for x in _sh), _sh
+assert all(a["kind"] != b["kind"] for a, b in zip(_sh, _sh[1:]) if a["scene"] == b["scene"] or True), _sh
+print("shots ok")

@@ -3,6 +3,8 @@
 The allowed backgrounds / props / poses / expressions / costumes are read from
 the renderer's JS files, so there is one source of truth.
 """
+import json
+import math
 import re
 import unicodedata
 
@@ -352,12 +354,49 @@ def prune_undrawn(script: dict, drawn: dict) -> dict:
     return script
 
 
+MAX_SHOT = 2.4  # seconds: a new picture at least this often (viewers swipe if the screen sits still)
+
+
+def _visual_key(sc: dict) -> str:
+    return json.dumps([sc.get("background"), sc.get("card"), [p.get("name") for p in sc.get("props") or []],
+                       sc.get("shot")], sort_keys=True, default=str)
+
+
+def plan_shots(scenes: list[dict]) -> list[dict]:
+    """Split the timeline into shots of at most MAX_SHOT seconds. Each shot is one of:
+    base  - the scene as written (place, host, props, card)
+    hero  - the scene's main subject huge in the centre, glowing, with light and particles (no host)
+    react - a close-up of SYNAPTIC (or the story character) reacting with the line's emotion
+    tight - (close-up lines only) an extreme close-up of the same face (eyes and expression fill the screen)
+    Consecutive shots are always different kinds, and a new visual always opens on its base shot."""
+    shots, prev_kind, prev_key = [], None, None
+    for i, sc in enumerate(scenes):
+        d = sc["end"] - sc["start"]
+        n = max(1, math.ceil(d / MAX_SHOT - 0.15))
+        key = _visual_key(sc)
+        has_subject = bool(sc.get("props") or sc.get("symbols"))
+        closeup = sc.get("shot") == "closeup"
+        for j in range(n):
+            a, b = sc["start"] + d * j / n, sc["start"] + d * (j + 1) / n
+            if j == 0 and (key != prev_key or i == 0):
+                kind = "base"
+            else:
+                order = (["hero", "react", "base"] if has_subject else ["react", "base"])
+                if closeup:  # a close-up's own shot already is a reaction: cut to the subject or pull back wide
+                    order = (["hero"] if has_subject else []) + ["tight", "base"]
+                kind = next((k for k in order if k != prev_kind), "base")
+            shots.append({"scene": i, "start": round(a, 3), "end": round(b, 3), "kind": kind})
+            prev_kind = kind
+        prev_key = key
+    return shots
+
+
 def build_render_spec(script: dict, words: list[dict], durations: list[float], audio: str) -> dict:
     t, scenes = 0.0, []
     for sc, d in zip(script["scenes"], durations):
         scenes.append({**sc, "start": round(t, 3), "end": round(t + d, 3)})
         t += d
-    return {"fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
+    return {"shots": plan_shots(scenes), "fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
             "style": config.STYLE, "captions": config.CAPTIONS, "cast": script.get("cast", {}),
             "objects": script.get("drawn", {}),
             "scenes": scenes, "words": words, "audio": audio}

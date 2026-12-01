@@ -6,7 +6,7 @@
     front_left: [200, FEET, 1.25], front_right: [880, FEET, 1.25], center: [540, FEET, 1.45],
     sky_left: [230, 880, 1.1], sky_center: [540, 780, 1.15], sky_right: [850, 880, 1.1],
   };
-  const CHAR_POS = { center: [540, 1], left: [330, 1], right: [750, 1], corner: [860, 0.62], corner_left: [220, 0.62], hidden: null };
+  const CHAR_POS = { center: [540, 1], left: [330, 1], right: [750, 1], corner: [830, 0.8], corner_left: [250, 0.8], hidden: null };
   const YELLOW = "#FFCD3C";
   let spec, words = [], chunks = [], curScene = -1;
   const $ = (id) => document.getElementById(id);
@@ -296,6 +296,69 @@
   }
 
   let CINE_ON = false, HOOK_RUN = false;
+
+  function shotAt(t) {
+    const sh = spec.shots || [];
+    for (let k = sh.length - 1; k >= 0; k--) if (t >= sh[k].start) return [k, sh[k]];
+    return [-1, null];
+  }
+
+  // the scene's main subject, huge and glowing in the middle of the frame (no host): the "hero" shot
+  function heroSvg(s, sl, sd) {
+    const p = (s.props || [])[0] || ((s.symbols || [])[0] ? { name: s.symbols[0] } : null);
+    if (!p) return "";
+    const grow = 1 + 0.07 * clamp(sl / Math.max(1, sd));
+    const sway = Math.sin(sl * 1.6) * 2.5, bob = Math.sin(sl * 2.2) * 10;
+    const body = (CINE_ON && CINE.personProp(p.name, sl, { action: p.action, state: p.state, st: sl, expr: p.expression, expression: p.expression, cover: p.cover })) || drawProp(p.name);
+    const isPerson = CINE_ON && CINE.lookup && CINE.lookup(p.name);
+    const sc = (isPerson ? 2.1 : 2.5) * grow;
+    let rays = "";
+    for (let k = 0; k < 14; k++) {
+      const a = (k / 14) * 360 + sl * 12;
+      rays += `<path d="M0,0 L-70,-1300 L70,-1300 Z" fill="#FFE2A0" opacity="${(0.05 + 0.03 * Math.sin(sl * 2 + k)).toFixed(3)}" transform="rotate(${a.toFixed(1)})"/>`;
+    }
+    let dots = "";
+    for (let k = 0; k < 34; k++) {
+      const x = (k * 151) % 1080, y = 1500 - ((sl * (40 + (k % 5) * 18) + k * 97) % 1300), r = 2 + (k % 4);
+      dots += `<circle cx="${x}" cy="${y.toFixed(0)}" r="${r}" fill="#FFE7B0" opacity="${(0.25 + 0.35 * ((Math.sin(sl * 3 + k) + 1) / 2)).toFixed(2)}"/>`;
+    }
+    const sweepX = -600 + ((sl * 700) % 2400);
+    const pulse = 0.55 + 0.2 * Math.sin(sl * 3.2);
+    return `<defs><radialGradient id="heroglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD98A" stop-opacity="${pulse.toFixed(2)}"/><stop offset=".45" stop-color="#F6A94A" stop-opacity=".18"/><stop offset="1" stop-color="#F6A94A" stop-opacity="0"/></radialGradient></defs>` +
+      `<rect width="1080" height="1920" fill="#04050C" opacity=".55"/>` +
+      `<g transform="translate(540,1000)">${rays}</g>` +
+      `<circle cx="540" cy="1050" r="620" fill="url(#heroglow)"/>` + dots +
+      `<ellipse cx="540" cy="1440" rx="${(300 * grow).toFixed(0)}" ry="40" fill="#000" opacity=".45"/>` +
+      `<g transform="translate(540,${(1440 + bob).toFixed(1)}) rotate(${sway.toFixed(2)}) scale(${sc.toFixed(3)})" style="filter: drop-shadow(0 0 18px rgba(255,214,140,.55))">${body}</g>` +
+      `<rect x="${sweepX.toFixed(0)}" y="-200" width="160" height="2400" fill="#FFFFFF" opacity=".06" transform="rotate(18,540,960)"/>`;
+  }
+
+  // bring drawn objects' layers to life (liquid sloshes, bubbles rise, the key part glows, parts move/spin/throb)
+  function animateParts(t) {
+    const root = document.getElementById("world");
+    root.querySelectorAll(".part-liquid").forEach((g, k) => {
+      for (const c of g.children) {
+        const base = c.getAttribute("transform") || "";
+        c.setAttribute("transform", `translate(${(Math.sin(t * 2.1 + k) * 14).toFixed(1)},${(Math.cos(t * 1.7 + k) * 5).toFixed(1)}) skewX(${(Math.sin(t * 2.1 + k) * 6).toFixed(2)}) ${base}`);
+      }
+    });
+    root.querySelectorAll(".part-bubbles").forEach((g, k) => {
+      [...g.children].forEach((c, j) => {
+        const rise = (t * 55 + j * 37 + k * 11) % 140;
+        c.setAttribute("transform", `translate(${(Math.sin(t * 3 + j) * 6).toFixed(1)},${(-rise).toFixed(1)}) ${c.getAttribute("transform") || ""}`);
+        c.setAttribute("opacity", (1 - rise / 140).toFixed(2));
+      });
+    });
+    root.querySelectorAll(".part-glow").forEach((g, k) => {
+      const q = (Math.sin(t * 3.4 + k) + 1) / 2;
+      g.style.filter = `drop-shadow(0 0 ${(10 + 22 * q).toFixed(0)}px rgba(255,220,120,${(0.55 + 0.4 * q).toFixed(2)}))`;
+      g.setAttribute("opacity", (0.8 + 0.2 * q).toFixed(2));
+    });
+    const around = (g, f) => { try { const b = g.getBBox(); const cx = b.x + b.width / 2, cy = b.y + b.height / 2; g.setAttribute("transform", `${f(cx, cy)} ${g.getAttribute("transform") || ""}`); } catch (e) { /* not rendered */ } };
+    root.querySelectorAll(".part-spin").forEach((g, k) => around(g, (cx, cy) => `rotate(${((t * 120 + k * 40) % 360).toFixed(1)},${cx.toFixed(1)},${cy.toFixed(1)})`));
+    root.querySelectorAll(".part-move").forEach((g, k) => g.setAttribute("transform", `translate(${(Math.sin(t * 2.6 + k) * 6).toFixed(1)},${(Math.sin(t * 3.3 + k) * 9).toFixed(1)}) ${g.getAttribute("transform") || ""}`));
+    root.querySelectorAll(".part-pulse").forEach((g, k) => around(g, (cx, cy) => { const z = 1 + 0.07 * Math.max(0, Math.sin(t * 5 + k)); return `translate(${cx},${cy}) scale(${z.toFixed(3)}) translate(${-cx},${-cy})`; }));
+  }
   window.setup = function (s) {
     spec = s;
     CINE_ON = s.style === "cinematic" && !!window.CINE;
@@ -326,17 +389,24 @@
 
     // camera: a new framing about every 2.2 s (like a new shot), with a slow drift inside each shot, so the screen
     // never sits still. Wide shots cycle wide / medium / tight / pan framings; close-ups alternate push-in and pull-back.
-    const SHOT = 2.2, seg = Math.floor(local / SHOT), segT = local - seg * SHOT, sp = clamp(segT / SHOT);
-    const hseed = hash((runStart[i] + 1) * 7919 + seg);
+    const [shotIdx, shotObj] = shotAt(t);
+    const kind = shotObj ? shotObj.kind : "base";
+    const shotLocal = shotObj ? t - shotObj.start : local, shotDur = shotObj ? shotObj.end - shotObj.start : dur;
+    const isClose = CINE_ON && (s.shot === "closeup" || kind === "react" || kind === "tight");
+    const SHOT = 2.2, seg = shotObj ? (shotIdx === 0 ? 0 : 1) : Math.floor(local / SHOT);
+    const segT = shotObj ? shotLocal : local - seg * SHOT, sp = clamp(segT / (shotObj ? shotDur : SHOT));
+    const hseed = hash((shotObj ? shotIdx : runStart[i]) * 7919 + 13 + seg);
     let k, fx, fy;
-    if (CINE_ON && s.shot === "closeup") {
-      k = seg % 2 ? 1.12 - 0.06 * sp : 1.0 + 0.08 * sp; fx = 540; fy = 900;
+    if (kind === "tight") {
+      k = 1.42 + 0.06 * sp; fx = 540; fy = 820;           // eyes fill the screen
+    } else if (isClose || kind === "hero") {
+      k = hseed % 2 ? 1.12 - 0.07 * sp : 1.0 + 0.09 * sp; fx = 540; fy = 960;
     } else {
       const frames = [[1.0, 540, 1100], [1.14, charX ?? 540, 1150], [1.26, charX ?? 540, 1080], [1.1, 420, 1150], [1.1, 660, 1150], [1.2, 540, 900]];
       const f = seg === 0 ? frames[0] : frames[1 + (hseed % (frames.length - 1))];
       k = f[0] * (1 + 0.035 * sp); fx = f[1] + ((hseed >> 4) % 2 ? 1 : -1) * 30 * (sp - 0.5); fy = f[2];
     }
-    if (seg > 0 && segT < 0.18) k *= 1 + 0.03 * (1 - segT / 0.18);   // small punch on each new framing
+    if (seg > 0 && segT < 0.18) k *= 1 + 0.04 * (1 - segT / 0.18);   // small punch on each new shot
     if (!CINE_ON) { k = 1 + 0.035 * clamp(local / Math.max(1, dur)); fx = 540; fy = 1300; }
     fx = clamp(fx, 540 / k, W - 540 / k); fy = clamp(fy, 960 / k, H - 960 / k);
     let sx = 0, sy = 0;
@@ -375,20 +445,26 @@
       set("sh", sec * 6); set("mh", min * 6 + 30); set("hh", hr * 6 + 300);
     }
 
-    // cinematic close-up reaction shot
-    if (CINE_ON && s.shot === "closeup") {
+    // cinematic close-up reaction shot (a close-up line, or a "react" cut inside any line)
+    if (isClose) {
       $("bg").setAttribute("filter", "url(#cublur)");
       $("propsBack").innerHTML = ""; $("propsFront").innerHTML = "";
       const act = { expr: ch.expression || "neutral", t, action: ch.action, state: ch.state, hold: ch.hold, st: lineLocal };
       $("char").innerHTML = ch.who && ch.who !== "synaptic" ? CINE.closeupOf(ch.who, act) : CINE.synapticCloseup(act);
+    } else if (CINE_ON && kind === "hero") {
+      $("bg").setAttribute("filter", "url(#cublur)");
+      $("propsBack").innerHTML = heroSvg(s, shotLocal, shotDur);
+      $("propsFront").innerHTML = ""; $("char").innerHTML = "";
     } else $("bg").removeAttribute("filter");
+    const hideCard = CINE_ON && ["hero", "react", "tight"].includes(kind) && shotIdx !== 0;
+    animateParts(t);
 
     // overlays
     const first = runStart[i] === 0;   // the hook: everything on screen from frame 1 (no fade-in, no blank start)
     const cardIn = first ? 1 : easeOutBack(clamp(local / 0.35));
     const card = $("card");
     card.style.transform = `translateX(-50%) scale(${((first ? 1 + 0.04 * Math.sin(t * 3) : 0.6 + 0.4 * cardIn)).toFixed(3)})`;
-    card.style.opacity = first ? "1" : clamp(local / 0.2).toFixed(2);
+    card.style.opacity = hideCard ? "0" : first ? "1" : clamp(local / 0.2).toFixed(2);
     $("label").style.opacity = first ? "1" : clamp(local / 0.2).toFixed(2);
 
     const pop = $("popup");
@@ -422,7 +498,7 @@
       const ct = t - words[chunks[ci][0]].start;
       cap.style.transform = `translateX(-50%) scale(${(ct < 0.12 ? 0.9 + ct / 1.2 : 1).toFixed(3)})`;
       // middle of the screen normally; below the host when a tall data card fills the top half
-      if (CINE_ON) cap.style.top = (s.shot === "closeup" ? 1380 : (s.card && !["headline", "none"].includes(s.card.type)) ? 1440 : 820) + "px";
+      if (CINE_ON) cap.style.top = (kind === "hero" ? 1530 : kind === "tight" ? 1560 : isClose ? 1460 : (s.card && !["headline", "none"].includes(s.card.type)) ? 1440 : 820) + "px";
     } else cap.innerHTML = "";
 
     $("progress").style.width = (clamp(t / spec.duration) * 100).toFixed(2) + "%";

@@ -236,6 +236,17 @@ def build(spec: dict, out: Path) -> Path:
         if k > 0:
             _place(track, whoosh(0.6), st - 0.3, -31)
 
+    # every cut inside a line gets a quick, quiet whoosh (hero cuts a soft shimmer-hit) so new shots feel alive
+    scene_starts = {round(s["start"], 2) for s in scenes}
+    for sh in spec.get("shots") or []:
+        if round(sh["start"], 2) in scene_starts:
+            continue
+        if sh["kind"] == "hero":
+            _place(track, whoosh(0.5), sh["start"] - 0.2, -30)
+            _place(track, hit(0.5), sh["start"], -33)
+        else:
+            _place(track, whoosh(0.4), sh["start"] - 0.15, -33)
+
     # popups: soft hit
     for s in scenes:
         if s.get("popup") and (s["popup"] or {}).get("text"):

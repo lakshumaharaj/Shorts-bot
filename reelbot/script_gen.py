@@ -120,6 +120,13 @@ Do NOT repeat or closely resemble any of these previous videos:
 - Data shots on glow_dark/space: "gauge" (speed/percent), "clock" (time passing; "speed" makes hands spin faster),
   "thermometer" (temperature), "bars" (you vs Earth, before vs after), "timeline", "calendar", "pie", "icon_grid",
   "stat", "equation". Use 2-4 data shots per video.
+- THE FIRST PROP OF EVERY VISUAL IS ITS STAR: the video cuts to it in a huge glowing close-up, so put the line's
+  real subject first (the stomach, the battery, the cat), never a generic filler. Describe drawn objects so they look
+  REAL and specific (shape, parts, what is inside, what moves), e.g. "a human stomach, curved bean shape with folds,
+  half full of glowing yellow-green acid that sloshes, bubbles rising".
+- EVERY VISUAL MUST SHOW WHAT ITS LINES SAY. No unrelated grids, icons or charts. The hook card says the SAME idea
+  as line 1 (line 1 "You have acid inside your belly" -> card "ACID INSIDE YOU", not a different phrase).
+- Comparisons must be fair and true (compare like with like, e.g. acid strength vs acid strength).
 - THE SUBJECT MUST BE ON SCREEN, BIG: if the line is about a cat, show the cat (animals use "size": 0.3-6, e.g. a
   cat with size 5 next to a house for "a cat as big as an elephant"); about the Sun, show the sun; about a bus,
   the bus. Prefer the ANIMATED ANIMALS and READY-MADE OBJECTS (sun, moon, earth, planets, buildings, vehicles,
