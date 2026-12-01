@@ -257,7 +257,8 @@ def build(spec: dict, out: Path) -> Path:
     _place(track, boom(1.6), 0.0, -24)
     pad_d = total + 1
     import random as _r
-    mood = _r.Random(len(scenes) * 7 + int(total)).choice(["mysterious", "epic", "warm", "tense"])
+    mood = spec.get("music") if spec.get("music") in ("mysterious", "epic", "warm", "tense") else \
+        _r.Random(len(scenes) * 7 + int(total)).choice(["mysterious", "epic", "warm", "tense"])
     p = pad(pad_d, mood) * _env(int(SR * pad_d), 0.25, 0.4)
     _place(track, p, 0, -33)
 

@@ -75,3 +75,20 @@ _sh = plan_shots(_sc)
 assert all(x["end"] - x["start"] <= 2.6 for x in _sh), _sh
 assert all(a["kind"] != b["kind"] for a, b in zip(_sh, _sh[1:]) if a["scene"] == b["scene"] or True), _sh
 print("shots ok")
+
+# agent pipeline: ideation dedupe, audit code checks, metadata
+from reelbot.agents.ideation import is_duplicate  # noqa: E402
+from reelbot.agents.audit import code_checks  # noqa: E402
+from reelbot.agents.publish import metadata  # noqa: E402
+assert is_duplicate("What If the Moon Disappeared?", ["What if the moon disappeared"])
+assert not is_duplicate("Why Do Onions Make You Cry?", ["What if the moon disappeared"])
+_d = {"scenes": [{"narration": "What if the Moon vanished tonight?", "emotion": "dramatic", "card": {"type": "headline", "title": "NO MOON?"}}]
+      + [{"narration": f"Line number {i} adds one more new idea here.", "emotion": "calm"} for i in range(11)]}
+_n = code_checks(_d)
+assert any("emotion" in n for n in _n) and _d["music"] in ("mysterious", "epic", "warm", "tense"), _n
+_d2 = {"scenes": [{"narration": "Your stomach is full of acid.", "card": {"type": "headline", "title": "LIQUID FIRE"}}]}
+assert any("hook card" in n for n in code_checks(_d2))
+_m = metadata({"title": "WHAT IF THE MOON DISAPPEARED TONIGHT AND NEVER EVER CAME BACK AGAIN?", "tags": ["Moon", "moon", "space!"],
+               "scenes": [{"narration": "What if the Moon vanished?"}], "description": "Facts."})
+assert len(_m["title"]) <= 61 and not _m["title"].isupper() and _m["tags"] == ["moon", "space"], _m
+print("agents ok")

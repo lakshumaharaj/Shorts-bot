@@ -13,6 +13,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
 {
   "title": "YouTube Shorts title, 25-50 chars, curiosity gap + the key subject, true (no clickbait lies), e.g. 'Australia Lost a War to Emus' or 'What If You Never Slept?'",
   "format": "the format key you used",
+  "music": "background music mood that fits the story: mysterious | epic | warm | tense",
   "topic": "short topic label",
   "category": "the category you used",
   "costume": "one costume from the list that fits the topic (or none)",
