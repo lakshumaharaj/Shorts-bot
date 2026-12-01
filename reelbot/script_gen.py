@@ -141,6 +141,11 @@ Do NOT repeat or closely resemble any of these previous videos:
   real subject first (the stomach, the battery, the cat), never a generic filler. Describe drawn objects so they look
   REAL and specific (shape, parts, what is inside, what moves), e.g. "a human stomach, curved bean shape with folds,
   half full of glowing yellow-green acid that sloshes, bubbles rising".
+- PEOPLE AS DESCRIBED: a named person is on screen and looks the part ("only emperors could wear purple" -> an
+  emperor in a PURPLE robe: create him in "cast" with color "#6B2A8A" and a crown). People doing work are shown
+  doing it ("workers boiled shells in huge vats" -> workers + a big vat with steam/fire_glow + shells).
+- SENSES AS EFFECTS: smells -> effect "smell" (rising stink lines), steam -> "steam"; never a random object for a
+  smell ("smelled like rotting fish" -> smell effect, NOT a fish). No effects the line doesn't mention.
 - EVERY VISUAL MUST SHOW WHAT ITS LINES SAY. No unrelated grids, icons or charts. The hook card says the SAME idea
   as line 1 (line 1 "You have acid inside your belly" -> card "ACID INSIDE YOU", not a different phrase).
 - Comparisons must be fair and true (compare like with like, e.g. acid strength vs acid strength).

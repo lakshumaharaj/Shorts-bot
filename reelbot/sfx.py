@@ -176,11 +176,12 @@ def pad(d, mood="mysterious"):
 # ---------------------------------------------------------------- timeline
 AMBIENCE_BY_EFFECT = {"rain": (rain, -27), "flood": (rain, -28), "snow": (wind, -29), "dust": (wind, -33),
                       "fire_glow": (crackle, -29), "light_rays": (shimmer, -40), "speed_lines": (wind, -27)}
+# quiet room tone only; no wind/hiss beds (they sounded like random hissing). Wind comes only from dust/snow effects,
+# which now appear only when the line is about them.
 AMBIENCE_BY_BG = {"night_city": city, "rain_city": city, "rooftop": city, "city": city, "old_town": city, "night": city,
                   "interior_window": city, "space_warp": space, "planet_view": space, "earth_orbit": space,
                   "space": space, "deep_space": space, "alien_lights": space, "glow_dark": space,
-                  "lab_dark": lab_hum, "lab": lab_hum, "hospital": lab_hum, "desert": wind, "snow": wind,
-                  "volcano": crackle, "launch_dusk": wind, "ocean": wind, "beach": wind, "sky": wind}
+                  "lab_dark": lab_hum, "lab": lab_hum, "hospital": lab_hum, "volcano": crackle}
 
 
 def _place(track: np.ndarray, snd: np.ndarray, at: float, db: float) -> None:
@@ -218,7 +219,7 @@ def build(spec: dict, out: Path) -> Path:
             _place(track, fn(d + 0.6) * fade, st, db)
         bg = AMBIENCE_BY_BG.get(s.get("background"))
         if bg and s.get("shot") != "closeup":
-            _place(track, bg(d + 0.6) * fade, st, -34)
+            _place(track, bg(d + 0.6) * fade, st, -40)
         if eff in ("shockwave", "impact", "explosion"):
             _place(track, boom(), st + 0.05, -20)
         if eff == "speed_lines":
