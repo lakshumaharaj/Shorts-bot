@@ -257,7 +257,7 @@ def normalize_scene(s: dict, idx: int) -> dict:
 VISUAL_KEYS = ("background", "mood", "light", "label", "card", "props", "effect", "symbols", "shot")
 
 # --- what the line SAYS must show on screen: light and object states follow the narration ---
-OBJECT_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin"]
+OBJECT_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin", "flip"]
 LIGHTS = ["sunny", "normal", "dim", "dark"]
 PLANTS = {"crops", "corn_plant", "grass", "tree", "palm_tree", "pine_tree", "flower", "bush", "cactus"}
 MENTION = {"crops": r"crops?|wheat|harvests?|farms?|fields?|plants?|food", "corn_plant": r"corn|crops?|plants?",
@@ -275,6 +275,7 @@ _RX = {
     "grow": r"\b(grows|growing|grew|expand\w*|gets? bigger|swell\w*)\b",   # a change, not just "huge"
     "shrink": r"\b(shrink\w*|shrank|gets? smaller|compress\w*)\b",
     "shake": r"\b(shak\w*|trembl\w*|quake\w*|rumbl\w*|vibrat\w*|wobbl\w*)\b",
+    "flip": r"\b(flip\w*|twist\w*|lands? on (its|their|his|her) feet|turns? (itself |themselves )?(over|around)|righting|somersault\w*|mid-?air)\b",
     "spin": r"\b(spin\w*|rotat\w*|twirl\w*|whirl\w*|tilt\w*)\b",
 }
 
@@ -282,6 +283,14 @@ _RX = {
 def _mentioned(name: str, text: str) -> bool:
     pat = MENTION.get(name) or "|".join(re.escape(w) + "s?" for w in name.split("_") if len(w) > 2)
     return bool(pat) and re.search(rf"\b({pat})\b", text) is not None
+
+
+# "break the law", "break a record", "crack the code"... are figures of speech: nothing physically breaks
+IDIOMS = r"\b(break|breaks|broke|broken|breaking|crack\w*|smash\w*|shatter\w*|split\w*|snap\w*|destroy\w*|crush\w*)\s+(a |an |the |every |all |its |their |your |his |her |this |that |these |those |some |any |no )?(\w+ ){0,2}?(laws?|rules?|records?|habits?|silence|news|promises?|hearts?|ice|codes?|cases?|myths?|barriers?|limits?|expectations?|stereotypes?|traditions?|deals?|bank|spell|mold|mould|world records?)\b"
+
+
+def _physical(t: str) -> str:
+    return re.sub(IDIOMS, " ", t)
 
 
 def infer_states(scenes: list[dict]) -> None:
@@ -308,7 +317,7 @@ def infer_states(scenes: list[dict]) -> None:
             hit = _mentioned(p["name"], t)
             if p["name"] == "sun":
                 p["state"] = {"dark": "off", "dim": "dying", "sunny": "glow"}.get(sc["light"]) or carried.get("sun")
-            elif hit and re.search(_RX["broken"], t):
+            elif hit and re.search(_RX["broken"], _physical(t)):
                 p["state"] = "broken"
             elif hit and p["name"] in PLANTS and re.search(_RX["wilted"], t):
                 p["state"] = "wilted"
@@ -316,8 +325,8 @@ def infer_states(scenes: list[dict]) -> None:
                 p["state"] = "frozen"
             elif hit and re.search(_RX["burning"], t):
                 p["state"] = "burning"
-            elif (hit or p is objs[0]) and any(re.search(_RX[k], t) for k in ("stretch", "shake", "spin", "grow", "shrink")):
-                p["state"] = next(k for k in ("stretch", "shake", "spin", "grow", "shrink") if re.search(_RX[k], t))
+            elif (hit or p is objs[0]) and any(re.search(_RX[k], _physical(t)) for k in ("flip", "stretch", "shake", "spin", "grow", "shrink")):
+                p["state"] = next(k for k in ("flip", "stretch", "shake", "spin", "grow", "shrink") if re.search(_RX[k], t))
             else:
                 p["state"] = carried.get(p["name"])
                 if not p["state"] and p["name"] in PLANTS and sc["light"] == "dark":
@@ -462,6 +471,7 @@ def plan_shots(scenes: list[dict], star: str | None = None) -> list[dict]:
     """Split the timeline into shots of at most MAX_SHOT seconds. Each shot is one of:
     base  - the scene as written (place, host, props, card)
     hero  - the scene's main subject huge in the centre, glowing, with light and particles (no host)
+    detail - an extreme close-up on the front/top of the subject (a cat's head and front paws, a planet's surface)
     react - a close-up of SYNAPTIC (or the story character) reacting with the line's emotion
     tight - (close-up lines only) an extreme close-up of the same face (eyes and expression fill the screen)
     Consecutive shots are always different kinds, and a new visual always opens on its base shot."""
@@ -479,7 +489,7 @@ def plan_shots(scenes: list[dict], star: str | None = None) -> list[dict]:
             if j == 0 and (key != prev_key or i == 0):
                 kind = "hero" if starred and i > 0 and prev_kind != "hero" else "base"
             else:
-                order = (["hero", "base", "react"] if has_subject else ["react", "base"])
+                order = (["hero", "detail", "base", "react"] if has_subject else ["react", "base"])
                 if closeup:  # a close-up's own shot already is a reaction: cut to the subject or pull back wide
                     order = (["hero"] if has_subject else []) + ["tight", "base"]
                 kind = next((k for k in order if k != prev_kind), "base")

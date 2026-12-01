@@ -334,6 +334,11 @@
       case "stretch": return `<g transform="translate(0,${(-60 * ek).toFixed(1)}) scale(${(1 - 0.45 * ek).toFixed(3)},${(1 + 0.9 * ek).toFixed(3)})">${svg}</g>`;
       case "shake": return `<g transform="translate(${(Math.sin(st * 47) * 10).toFixed(1)},${(Math.cos(st * 39) * 6).toFixed(1)}) rotate(${(Math.sin(st * 31) * 2.5).toFixed(2)})">${svg}</g>`;
       case "spin": return `<g transform="rotate(${((st * 70) % 360).toFixed(1)},0,-200)">${svg}</g>`;
+      case "flip": {   // a full mid-air flip, then a landing, every 2 s (twisting, rotating, landing on its feet)
+        const c = st % 2.0, p = clamp(c / 1.1), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const lift = Math.sin(Math.PI * p) * 140, squash = c > 1.1 && c < 1.3 ? 1 - 0.12 * Math.sin(Math.PI * (c - 1.1) / 0.2) : 1;
+        return `<g transform="translate(0,${(-lift).toFixed(1)}) rotate(${(360 * e).toFixed(1)},0,-130) scale(${(2 - squash).toFixed(3)},${squash.toFixed(3)})">${svg}</g>`;
+      }
       case "broken": {   // the object cracks, then splits into pieces that fall apart
         const id = "brk" + (stateUid++), a = clamp((st - 0.25) / 1.4), ea = easeOut(a);
         const crack = st < 0.5 ? `<path d="M0,-420 L-18,-320 L14,-240 L-12,-150 L10,-60 L0,0" stroke="#FFF4C0" stroke-width="${(8 * (1 - a)).toFixed(1)}" fill="none" opacity="${(1 - a).toFixed(2)}"/>` : "";
@@ -365,7 +370,7 @@
     return "";
   }
 
-  const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin"];
+  const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin", "flip"];
   let CUR_T = 0;
   function rimmed(svg, p) {   // a soft rim of light behind the video's star, so it separates from the background
     return CINE_ON && spec.star && p.name === spec.star ? `<circle cx="0" cy="-200" r="320" fill="url(#halo)" opacity="${(0.45 + 0.1 * Math.sin(CUR_T * 2)).toFixed(2)}"/>${svg}` : svg;
@@ -399,6 +404,25 @@
       out += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(0)}" fill="url(#bokeh)" opacity="${((0.25 + 0.35 * ((Math.sin(t * 1.3 + k) + 1) / 2)) * dimK).toFixed(2)}"/>`;
     }
     return out;
+  }
+
+  // never let a title card sit on top of the picture: if the subject reaches up into it, lift the card, then shrink it
+  function dodgeCard() {
+    const card = $("card");
+    card.style.top = ""; card.style.zoom = "";
+    if (!card.textContent.trim() || parseFloat(card.style.opacity || "1") < 0.05) return;
+    const c = card.getBoundingClientRect();
+    let top = Infinity;
+    document.querySelectorAll("#propsBack > g, #propsFront > g, #char > g").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 1000 || r.height < 20) return;                 // full-screen overlays aren't subjects
+      if (r.right < c.left + 20 || r.left > c.right - 20) return;  // not under the card
+      top = Math.min(top, r.top);
+    });
+    if (top >= c.bottom + 16) return;
+    const lifted = Math.max(70, top - c.height - 16);
+    card.style.top = lifted + "px";
+    if (lifted === 70 && top < 70 + c.height + 16) card.style.zoom = String(Math.max(0.6, (top - 86) / c.height));
   }
 
   function shotAt(t) {
@@ -504,6 +528,10 @@
     let k, fx, fy;
     if (kind === "tight") {
       k = 1.42 + 0.06 * sp; fx = 540; fy = 820;           // eyes fill the screen
+    } else if (kind === "detail") {
+      // extreme close-up on the front/top of the star (animals face right: their head and front paws)
+      const animal = !!(window.ANIMALS_LIB && window.ANIMALS_LIB.ANIMALS[((s.props || [])[0] || {}).name || spec.star]);
+      k = 2.0 + 0.14 * sp; fx = animal ? 720 : 540; fy = 860 + 30 * Math.sin(sp * Math.PI);
     } else if (kind === "hero") {
       // dramatic moves on the star: dive deep into it, or start inside it and pull out to reveal it
       const e = sp < 0.5 ? 2 * sp * sp : 1 - Math.pow(-2 * sp + 2, 2) / 2;
@@ -570,7 +598,7 @@
       $("propsBack").innerHTML = ""; $("propsFront").innerHTML = "";
       const act = { expr: ch.expression || "neutral", t, action: ch.action, state: ch.state, hold: ch.hold, st: lineLocal };
       $("char").innerHTML = ch.who && ch.who !== "synaptic" ? CINE.closeupOf(ch.who, act) : CINE.synapticCloseup(act);
-    } else if (CINE_ON && kind === "hero") {
+    } else if (CINE_ON && (kind === "hero" || kind === "detail")) {
       $("bg").setAttribute("filter", "url(#cublur)");
       $("propsBack").innerHTML = heroSvg(s, shotLocal, shotDur);
       $("propsFront").innerHTML = ""; $("char").innerHTML = "";
@@ -578,15 +606,17 @@
       // rack focus: the backdrop starts soft and pulls into focus over 0.7 s
       $("bg").setAttribute("filter", `url(#${segT < 0.25 ? "rf1" : segT < 0.48 ? "rf2" : "rf3"})`);
     } else $("bg").removeAttribute("filter");
+    const hideCard = CINE_ON && ["hero", "detail", "react", "tight"].includes(kind) && shotIdx !== 0;
     const hb = document.getElementById("heroBody");
-    if (hb) {   // fit the star to the frame whatever its drawn size: about 800 px tall / 860 px wide
+    if (hb) {   // fit the star to the frame whatever its drawn size, and keep it clear of a visible title card
       try {
         const b = hb.getBBox(), g = parseFloat(hb.dataset.grow) || 1;
-        const fit = Math.min(800 / Math.max(1, b.height), 860 / Math.max(1, b.width), 3.2) * g;
+        const cardOn = !hideCard && $("card").textContent.trim();
+        const room = cardOn ? Math.min(800, 1440 - ($("card").getBoundingClientRect().bottom || 460) - 40) : 800;
+        const fit = Math.min(Math.max(380, room) / Math.max(1, b.height), 860 / Math.max(1, b.width), 3.2) * g;
         hb.setAttribute("transform", `scale(${fit.toFixed(3)})`);
       } catch (e) { /* keep the default scale */ }
     }
-    const hideCard = CINE_ON && ["hero", "react", "tight"].includes(kind) && shotIdx !== 0;
     animateParts(t);
 
     // overlays
@@ -631,6 +661,7 @@
       if (CINE_ON) cap.style.top = "1515px";   // always low, below everything, clear of cards
     } else cap.innerHTML = "";
 
+    if (CINE_ON) dodgeCard();
     $("progress").style.width = (clamp(t / spec.duration) * 100).toFixed(2) + "%";
 
     // soft dip between visuals (cinematic)
