@@ -10,7 +10,7 @@ ALLOWED = {"g", "path", "rect", "circle", "ellipse", "polygon", "polyline", "lin
 PARTS = ("liquid", "glow", "move", "spin", "bubbles", "pulse")  # animated layers the renderer brings to life
 ATTRS = {"d", "x", "y", "width", "height", "rx", "ry", "cx", "cy", "r", "points", "x1", "y1", "x2", "y2", "fill",
          "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "opacity", "fill-opacity", "stroke-opacity",
-         "transform", "id", "offset", "stop-color", "stop-opacity", "gradientUnits", "fx", "fy", "class", "clip-path"}
+         "transform", "id", "offset", "stop-color", "stop-opacity", "fill-rule", "stroke-dasharray", "gradientUnits", "fx", "fy", "class", "clip-path"}
 
 PROMPT = """You are the lead illustrator of a hit animated explainer channel (dark, cinematic, glowing 2D style).
 Draw each object below as a RICH, believable 2D illustration in SVG - not a generic icon. It must look like the real
@@ -42,9 +42,25 @@ Objects:
 Return ONLY JSON: {{"name": "<svg elements only (defs, g, path, rect, circle, ellipse, polygon, line, clipPath), no <svg> wrapper>", ...}}"""
 
 
+ANATOMY = """
+
+QUALITY BAR (this drawing goes into a permanent library and is reused in many videos):
+- 40-90 shapes. Build bodies from smooth curved <path>s (cubic beziers), NEVER rectangles, trapezoids or boxes.
+- Four-legged animals: a curved torso (chest deeper than the hips), a neck, a head with muzzle/snout, ears, an eye
+  with highlight, four legs with visible joints (thigh, knee, lower leg, paw/hoof) - the far legs a shade darker -
+  and the tail. Get the proportions of THAT species right (cheetah slim and long-legged, bear heavy, lion with a mane
+  that frames the whole face and neck).
+- Fish/sea animals: correct fin positions, gill line, scales or skin pattern. Birds: beak shape, wing feathers, legs.
+- People: a natural figure with clothes of their era; simple face (eyes, nose, mouth). Buildings and machines:
+  real structure (windows, columns, wheels, rivets).
+- Use colours you write as attributes (fill="#E8A040", stop-color="#..."), never style="...".
+"""
+
+
 def _sanitize(markup: str, prefix: str = "o") -> str | None:
     markup = re.sub(r"<\?xml.*?\?>|<!--.*?-->", "", markup or "", flags=re.S).strip()
     markup = re.sub(r"^<svg[^>]*>|</svg>$", "", markup.strip()).strip()
+    markup = re.sub(r"""url\(['"](#[\w-]+)['"]\)""", r"url(\1)", markup)
     if not markup or len(markup) > 60000:
         return None
     try:
@@ -56,6 +72,12 @@ def _sanitize(markup: str, prefix: str = "o") -> str | None:
             if ch.tag.split("}")[-1] not in ALLOWED:
                 parent.remove(ch)
     for el in root.iter():
+        style = el.attrib.pop("style", "")
+        for decl in style.split(";"):   # style="stop-color:#f80;fill:red" -> real attributes
+            if ":" in decl:
+                k, v = (x.strip() for x in decl.split(":", 1))
+                if k in ATTRS and k not in el.attrib and "url(" not in v.replace("url(#", ""):
+                    el.attrib[k] = v
         for a in list(el.attrib):
             if a.split("}")[-1] not in ATTRS or "url(" in el.attrib[a] and not re.fullmatch(r"url\(#[\w-]+\)", el.attrib[a]):
                 del el.attrib[a]
@@ -72,7 +94,7 @@ def _sanitize(markup: str, prefix: str = "o") -> str | None:
     return out if out.count("<") >= 2 else None
 
 
-def draw_objects(objects: dict, retry: bool = True) -> dict:
+def draw_objects(objects: dict, retry: bool = True, best: bool = False) -> dict:
     """objects: {name: description} -> {name: safe svg markup}. Never raises."""
     objects = {re.sub(r"[^a-z0-9_]", "", k.lower().replace(" ", "_"))[:30]: str(v)[:200]
                for k, v in list((objects or {}).items())[:10] if k}
@@ -84,8 +106,8 @@ def draw_objects(objects: dict, retry: bool = True) -> dict:
         if not todo:
             break
         try:
-            res = script_gen._gemini(PROMPT.format(objects="\n".join(f"- {k}: {v}" for k, v in todo.items())), 0.4,
-                                     tag="draw", light=True)
+            res = script_gen._gemini(PROMPT.format(objects="\n".join(f"- {k}: {v}" for k, v in todo.items()))
+                                     + (ANATOMY if best else ""), 0.4, tag="draw", light=not best)
         except Exception as e:  # noqa: BLE001
             print(f"[draw] failed: {e}")
             break
