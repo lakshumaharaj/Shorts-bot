@@ -157,9 +157,10 @@ def run(upload: bool, offline: bool, reserve: bool = False) -> int:
 def _claim_slot() -> bool:
     """One chain of attempts per slot: the first run claims the slot; later automatic runs (GitHub's own timer, backup,
     watchdog) only step in if nobody claimed it (e.g. the first run was dropped). Retries (RETRY=1,2) always go."""
+    import os
     from .reserve import fetch_file, push_files
     key = slot_start(datetime.now(timezone.utc)).strftime("%Y%m%d-%H%M")
-    if _retry_no() > 0:
+    if _retry_no() > 0 or not os.environ.get("GITHUB_ACTIONS"):   # only real GitHub runs claim slots
         return True
     try:
         claimed = json.loads(fetch_file("slotstate", "slot.json") or b"{}").get("slot") == key
