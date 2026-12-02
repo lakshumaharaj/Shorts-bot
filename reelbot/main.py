@@ -109,8 +109,9 @@ def fail_reason(e: Exception) -> str:
 
 
 def run(upload: bool, offline: bool, reserve: bool = False) -> int:
-    """Make (and post) this slot's video. If that fails: post the spare video, or - if Google was only busy -
-    ask the workflow to try the same (saved) video again in 22 minutes, at most twice; then leave the slot."""
+    """Make (and post) this slot's video. If it fails because Google is busy: retry the same (saved) video 22 min
+    later, twice; then carry it to the next slot for 2 more tries; then drop it and post a spare short.
+    If every key's quota is used up: post a spare short at once."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     slot_run = upload and not offline and not reserve and _is_slot_run()
     if slot_run and not _claim_slot():
@@ -121,18 +122,35 @@ def run(upload: bool, offline: bool, reserve: bool = False) -> int:
         from .agents.publish import LoginExpired
         if isinstance(e, LoginExpired) or not (slot_run or (reserve and not offline)):
             raise
-        if slot_run:
-            print(f"[main] couldn't make this slot's video ({type(e).__name__}: {str(e)[:200]}); posting the spare video")
+        reason, n = fail_reason(e), _retry_no()
+        what = "this slot's video" if slot_run else "the spare short"
+        print(f"[main] couldn't make {what} ({type(e).__name__}: {str(e)[:200]}); reason: {reason}")
+        again = reason != "quota" and n < MAX_RETRIES
+        if slot_run and reason == "quota":
+            print("[main] every key's quota is used up: posting a spare short instead")
             if _post_reserve(stamp):
                 return 0
-        else:
-            print(f"[main] couldn't make the spare video ({type(e).__name__}: {str(e)[:200]})")
-        reason, n = fail_reason(e), _retry_no()
-        again = reason != "quota" and n < MAX_RETRIES
+        elif slot_run and not again:
+            # this slot's 2 retries are used up: carry the finished video to the next slot once, then drop it
+            from . import checkpoint
+            checkpoint.BRANCH = "checkpoint"
+            cp = checkpoint.info()
+            ready = bool(cp) and cp.get("stage") in ("script", "media")
+            if ready and int(cp.get("slots_failed") or 0) < 1:
+                checkpoint.mark_slot_failed()
+                print("[main] leaving this slot; its finished script + visuals carry over to the next slot "
+                      "(2 more tries there, then a spare short)")
+            else:
+                if ready:
+                    checkpoint.clear()
+                    print("[main] this video failed in 2 slots: dropping it")
+                print("[main] posting a spare short for this slot")
+                if _post_reserve(stamp):
+                    return 0
         (config.OUT_DIR).mkdir(parents=True, exist_ok=True)
         (config.OUT_DIR / "fail.json").write_text(json.dumps({"reason": reason, "retry": n, "again": again}))
-        print(f"[main] reason: {reason}; " + (f"the same video will be tried again in 22 min (retry {n + 1} of {MAX_RETRIES})"
-                                                if again else "leaving it; the next video carries on"))
+        if again:
+            print(f"[main] the same video will be tried again in 22 min (retry {n + 1} of {MAX_RETRIES})")
         raise
 
 
@@ -165,14 +183,14 @@ def _post_reserve(stamp: str) -> bool:
     work.mkdir(parents=True, exist_ok=True)
     got = reserve.take(work)
     if not got:
-        print("[main] no spare video available")
+        print("[main] no spare short available")
         return False
-    video, script = got
+    video, script, day = got
     vid = publish.upload(video, script)
-    print(f"[main] uploaded the spare video: https://youtube.com/shorts/{vid}")
+    print(f"[main] uploaded the spare short from {day}: https://youtube.com/shorts/{vid}")
     save_history(load_history() + [{"date": stamp, "title": script.get("title", ""), "category": script.get("category", ""),
-                                    "format": script.get("format", ""), "video_id": vid, "from_reserve": True}])
-    reserve.clear()
+                                    "format": script.get("format", ""), "video_id": vid, "from_reserve": day}])
+    reserve.clear(day)
     return True
 
 
@@ -180,8 +198,8 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     t_run = time.time()
     if reserve:
         from . import reserve as _rs
-        if not offline and _rs.exists():
-            print("[main] a spare video is already waiting; nothing to make")
+        if not offline and not _rs.need_new():
+            print(f"[main] spare stock: {len(_rs.stock())}/{_rs.STOCK} (one per day); nothing to make today")
             return 0
         upload = False
     if not reserve and _is_slot_run() and upload and not offline and slot_has_video(load_history()):

@@ -295,14 +295,14 @@ _saved, _posted = [], []
 _bk = (_mn._make, _mn.slot_has_video, _mn._latest_remote_history, _mn.load_history, _mn.save_history, _mn._is_slot_run,
        _rsv.take, _rsv.clear, _pub.upload)
 def _boom(*a, **k):
-    raise RuntimeError("Gemini failed: HTTP 429")
+    raise RuntimeError("Gemini failed: HTTP 429")   # every key used up -> spare posted at once
 _claim_bk = _mn._claim_slot
 _mn._make, _mn._is_slot_run, _mn._claim_slot = _boom, (lambda: True), (lambda: True)
 _mn._latest_remote_history, _mn.load_history = lambda: [], lambda: []
 _mn.slot_has_video = lambda h, now=None: False
 _mn.save_history = lambda items: _saved.append(items[-1])
-_rsv.take = lambda work: (work / "reserve.mp4", {"title": "Spare", "scenes": [{"narration": "a"}]})
-_rsv.clear = lambda: _posted.append("cleared")
+_rsv.take = lambda work: (work / "reserve.mp4", {"title": "Spare", "scenes": [{"narration": "a"}]}, "20261203")
+_rsv.clear = lambda day: _posted.append("cleared")
 _pub.upload = lambda v, s, **k: (_posted.append(s["title"]), "SPAREVID")[1]
 assert _mn.run(upload=True, offline=False) == 0
 assert _posted == ["Spare", "cleared"] and _saved[-1]["video_id"] == "SPAREVID" and _saved[-1]["from_reserve"], (_posted, _saved)
@@ -446,3 +446,40 @@ assert _f2["again"] is True, _f2
 (_m2.config.OUT_DIR / "fail.json").unlink(); _os2.environ.pop("RETRY", None)
 _m2._make = _mb2[0]
 print("spare keys + spare retries ok")
+
+# 3 Dec: busy slot A (after its 2 retries) -> finished video carries to slot B; slot B fails too (after 2 retries)
+# -> video dropped and a spare short posted; spare stock = 12 shorts from 12 different days
+import reelbot.checkpoint as _ck  # noqa: E402
+_ckb = (_ck.info, _ck.mark_slot_failed, _ck.clear)
+_log = []
+_state = {"stage": "media", "slots_failed": 0}
+_ck.info = lambda: dict(_state)
+_ck.mark_slot_failed = lambda: (_log.append("carried"), _state.update(slots_failed=_state["slots_failed"] + 1))[0]
+_ck.clear = lambda: _log.append("dropped")
+_mb3 = (_m2._make, _m2._is_slot_run, _m2._post_reserve, _m2._claim_slot)
+_m2._is_slot_run, _m2._claim_slot = (lambda: True), (lambda: True)
+_m2._post_reserve = lambda st: (_log.append("spare"), True)[1]
+_m2._make = lambda *a: (_ for _ in ()).throw(RuntimeError("Gemini failed: HTTP 503"))
+_os2.environ["RETRY"] = "2"   # the slot's last retry
+try:
+    _m2.run(upload=True, offline=False)          # slot A, last try
+except RuntimeError:
+    pass
+assert _log == ["carried"], _log                 # no spare yet: the video moves to slot B
+assert _m2.run(upload=True, offline=False) == 0  # slot B, last try fails too
+assert _log == ["carried", "dropped", "spare"], _log
+(_m2._make, _m2._is_slot_run, _m2._post_reserve, _m2._claim_slot) = _mb3
+(_ck.info, _ck.mark_slot_failed, _ck.clear) = _ckb
+_os2.environ.pop("RETRY", None)
+_fj = _m2.config.OUT_DIR / "fail.json"
+if _fj.exists():
+    _fj.unlink()
+assert _rsv.STOCK == 12
+_rsb = _rsv.stock
+_rsv.stock = lambda: ["20261201", "20261202"]
+assert _rsv.need_new(_d3(2026, 12, 3, 5, 30, tzinfo=_tz3.utc))          # 3 Dec: room and none made today
+assert not _rsv.need_new(_d3(2026, 12, 2, 5, 30, tzinfo=_tz3.utc))      # 2 Dec already has one
+_rsv.stock = lambda: [f"202612{d:02d}" for d in range(1, 13)]
+assert not _rsv.need_new(_d3(2026, 12, 20, 5, 30, tzinfo=_tz3.utc))     # stock full (12)
+_rsv.stock = _rsb
+print("carry-over + 12 spare shorts ok")
