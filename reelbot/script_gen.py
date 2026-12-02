@@ -127,6 +127,9 @@ Do NOT repeat or closely resemble any of these previous videos:
   "stat", "equation". Use 2-4 data shots per video.
 - USE THE EXACT THING THE LINE NAMES. Crops are "crops" (or corn_plant), never a tree; a boat is "boat"; the Sun is
   "sun". If there is no exact library object, add it to "objects" so it gets drawn - never substitute a lookalike.
+- ANIMALS ARE THE EXACT SPECIES: when the narration names an animal (goldfish, lion, octopus, eagle), add it to
+  "objects" with the features that make it recognisable (e.g. "goldfish": "round orange-gold fish with shiny scales,
+  big flowing double tail, large eyes") and use that name as the prop - even if the library has a generic animal.
 - SHOW WHAT HAPPENS TO THINGS, literally and realistically: set a prop's "state" when the line says so -
   "glow" (shining, alive, powered), "off" (gone dark, dead, switched off), "dying" (fading out), "wilted" (plants
   dying), "broken" (it breaks, cracks, shatters, collapses, sinks - it splits apart on screen), "frozen", "burning",
@@ -450,7 +453,7 @@ def screen_text(sc: dict) -> str:
 
 
 # Words most 13-year-olds wouldn't know. If any survive the writer and the check, those lines get one quick rewrite.
-HARD_WORDS = ("quantum", "molecule", "molecular", "atom", "magnetic field", "electromagnetic", "neuron", "photon",
+HARD_WORDS = ("trilateration", "satellite constellation", "algorithm", "quantum", "molecule", "molecular", "atom", "magnetic field", "electromagnetic", "neuron", "photon",
               "enzyme", "metabolism", "wavelength", "particle", "radiation", "thermodynamic", "kinetic", "velocity",
               "gravitational", "atmospheric", "cellular", "hormone", "isotope", "frequency", "momentum", "orbital",
               "equilibrium", "hypothesis", "phenomenon", "spectrum", "magnetoreception", "circadian", "neural")

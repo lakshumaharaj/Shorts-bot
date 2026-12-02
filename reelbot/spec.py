@@ -469,6 +469,13 @@ def prune_undrawn(script: dict, drawn: dict) -> dict:
     missing = set(script.get("objects", {})) - set(drawn)
     if not missing:
         return script
+    # a species that couldn't be drawn falls back to the closest library animal (goldfish -> fish, male_lion -> lion)
+    near = {m: next((a for a in sorted(READY, key=len, reverse=True) if len(a) >= 3 and a in m), None) for m in missing}
+    for sc in script["scenes"]:
+        for p in sc["props"]:
+            if near.get(p["name"]):
+                p["name"] = near[p["name"]]
+    missing = {m for m in missing if not near[m]}
     for sc in script["scenes"]:
         sc["props"] = [p for p in sc["props"] if p["name"] not in missing]
         sc["symbols"] = [x for x in sc.get("symbols", []) if x not in missing]
@@ -507,7 +514,13 @@ def plan_shots(scenes: list[dict], star: str | None = None) -> list[dict]:
         closeup = sc.get("shot") == "closeup"
         subj = ((sc.get("props") or [{}])[0].get("name") if sc.get("props") else None) or ((sc.get("symbols") or [None])[0]) or star
         seen_runs = hero_runs.setdefault(subj, set())
-        has_subject = bool(subj) and (key in seen_runs or len(seen_runs) < 2)
+        # close-ups only of what the line actually talks about: no zooming into a speaker on a line about "sound"
+        said = re.sub(r"[^a-z ]", " ", sc.get("narration", "").lower())
+        named = bool(subj) and any(w[:5] in said for w in re.split(r"[_ ]", str(subj)) if len(w) >= 3)
+        has_subject = named and (key in seen_runs or len(seen_runs) < 2)
+        # the extreme "detail" crop only when the line is about a part of it; otherwise the whole subject stays in frame
+        part = bool(re.search(r"\b(eyes?|head|face|teeth|mouth|fins?|tail|paws?|claws?|skin|scales?|surface|inside|"
+                              r"close|tiny|wings?|brain|core|screen|chip)\b", said))
         starred = bool(star) and any(p.get("name") == star for p in sc.get("props") or [])
         # a line that explains with a gauge/list/chart, or has a change keyed to a word, stays on its scene:
         # cutting away would hide the very thing being said (variety comes from camera framing inside it)
@@ -523,7 +536,8 @@ def plan_shots(scenes: list[dict], star: str | None = None) -> list[dict]:
             elif j == 0 and (key != prev_key or i == 0):
                 kind = "hero" if starred and has_subject and i > 0 and prev_kind != "hero" else "base"
             else:
-                order = (["hero", "detail", "base"] if has_subject else ["base"]) + (["react"] if can_react else [])
+                order = ((["hero", "detail", "base"] if part else ["hero", "base"]) if has_subject else ["base"]) + \
+                    (["react"] if can_react else [])
                 if closeup:  # a close-up's own shot already is a reaction: cut to the subject or an extreme close-up
                     order = (["hero"] if has_subject else []) + ["tight", "base"]
                 kind = next((k for k in order if k != prev_kind), "base")

@@ -16,3 +16,10 @@
 14. Text never overlaps text, the subject or the label; subtitles are small, white, low on the screen.
 15. Strong opening frame (complete on frame 1), loop ending, 35-50 s, facts checked, no figures of speech taken literally
     ("break a law" does not break anything).
+16. Animals are the EXACT species named and look like it (a goldfish is an orange-gold fish with a flowing double tail,
+    a lion has a big dark mane) - semi-realistic, recognisable at a glance, never a generic fish/cat shape.
+17. Zoom in only on what the line talks about. No close-up of a speaker on a line about "sound"; extreme close-ups
+    only when the line is about a part (eyes, teeth, fins, surface, inside). Otherwise the whole subject stays in frame.
+18. Plain everyday words a 12-year-old gets; topics people actually search for. Too technical ("high IQ", like the GPS
+    video) loses viewers. Topic mix per day: 2 what-if, 2 rare once-in-history events, 1 simple how-it-works,
+    1 animal superpower.

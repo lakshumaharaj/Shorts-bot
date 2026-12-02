@@ -63,24 +63,20 @@ MUSIC_VOLUME = float(env("MUSIC_VOLUME", "0.12"))
 
 # Everyday topics that work for anyone aged 13-50 (no niche science, nothing childish).
 CATEGORIES = [
-    "space & the universe (big 'what if' questions everyone wonders about)",
-    "famous history everyone knows (pyramids, dinosaurs, Titanic, ancient Rome...)",
-    "your body (why do we..., what happens to you when...)",
-    "food & drink everyone eats (why it tastes/works that way)",
-    "planet Earth & weather (why is the sky..., what if the ocean...)",
-    "'what would happen if...' scenarios about everyday life",
-    "how everyday things really work (phones, money, planes, sleep...)",
-    "common animals people love (cats, dogs, sharks, birds... why do they...)",
-    "the mind & everyday habits (why do we..., why does it feel like...)",
-    "great inventions that changed daily life",
+    "rare events that happened once (or almost never) in human history (the year without a summer, the dancing plague...)",
+    "what if Earth or nature were different (no Moon, Earth spinning faster, all ice melting, no oxygen for 5 seconds...)",
+    "what if something everyday changed (drinking water, sleep, money, phones, the internet, food...)",
+    "how everyday things actually work, the simple version people search on YouTube (fridge, plane, microwave, Wi-Fi...)",
+    "animals with unbelievable real abilities (mantis shrimp punch, octopus brains, tardigrades...)",
+    "your body & health awareness that is genuinely useful (what really happens when you skip sleep, drink soda...)",
 ]
 
 # Series formats rotate so the channel never feels template-made (YouTube penalises repetitive mass-produced content).
 FORMATS = {
-    "what_if": "WHAT IF: a big 'what if...?' lived step by step (Day 1 -> Year 1 -> 100 years, or small -> huge).",
-    "survive": "COULD YOU SURVIVE: put 'you' in an extreme situation; each step is a new danger and what keeps you alive (or not).",
-    "myth": "MYTH OR FACT: open with a thing everyone believes, reveal the twist, then the real reason with proof.",
-    "why": "WHY DOES...: an everyday mystery ('Why do we yawn?'); start from the weirdest part, peel it back layer by layer.",
-    "versus": "WHO WINS / WHICH IS BIGGER: two famous things go head to head in 3 rounds; a surprising winner.",
-    "how_it_was": "HOW DID THEY...: how people did something before modern tech (pyramids, ice, light); show the clever trick.",
+    "what_if": "WHAT IF: a big 'what if...?' about Earth, nature or everyday life, lived step by step (Day 1 -> Year 1 -> 100 years, or small -> huge).",
+    "rare_history": "ONCE IN HUMAN HISTORY: a real event that happened once or almost never; told as a story - where and when, what happened step by step, the strange twist, why it still matters.",
+    "how_it_works": "HOW IT ACTUALLY WORKS: a simple everyday thing explained in plain words a 12-year-old gets instantly; no science terms, one clear 'aha' shown inside the object.",
+    "animal_power": "ANIMAL SUPERPOWER: one real animal's unbelievable ability, shown with the real-looking animal and compared side by side with something human.",
 }
+# the daily batch of 6: history and what-if most often (owner's request, 2 Dec 2026)
+FORMAT_MIX = ["what_if", "rare_history", "how_it_works", "what_if", "rare_history", "animal_power"]

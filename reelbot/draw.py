@@ -17,7 +17,13 @@ Draw each object below as a RICH, believable 2D illustration in SVG - not a gene
 thing at a glance (a stomach is a real stomach shape with folds, a tooth has roots, an engine has parts):
 - 15-40 shapes: a base shape, shading (a darker shape on one side), highlights (light shapes/arcs), and details.
 - Gradients are encouraged (define them in <defs>, give them ids). Colours that glow on a dark navy background.
-- No text, no letters, no faces, outlines at most 6 wide.
+- No text, no letters, outlines at most 6 wide. Objects get no faces; ANIMALS get their real eyes (dark eye + white
+  highlight), never cartoon smiles.
+- ANIMALS are the EXACT species named, side view facing right, semi-realistic (believable proportions, fur/scale/feather
+  texture strokes, shading) with the features that make it recognisable at a glance, e.g. goldfish: round orange-gold
+  body with scales, big flowing double tail and fins, large eyes; lion: tawny body, thick dark-brown mane framing the
+  face, tufted tail tip; shark: grey torpedo body, tall dorsal fin, gill slits, white belly. Put the tail/fins/wings
+  in class="move" so they swim/flap.
 - ANIMATED LAYERS: wrap the parts that should move in <g class="..."> so they come alive:
     class="liquid"  - fluids/contents that slosh (acid in a stomach, water in a glass, lava). Clip them inside the
                       container with a <clipPath> so they move INSIDE it. Add a lighter surface line on top.
@@ -39,16 +45,17 @@ Return ONLY JSON: {{"name": "<svg elements only (defs, g, path, rect, circle, el
 def _sanitize(markup: str, prefix: str = "o") -> str | None:
     markup = re.sub(r"<\?xml.*?\?>|<!--.*?-->", "", markup or "", flags=re.S).strip()
     markup = re.sub(r"^<svg[^>]*>|</svg>$", "", markup.strip()).strip()
-    if not markup or len(markup) > 30000:
+    if not markup or len(markup) > 60000:
         return None
     try:
         root = ET.fromstring(f"<g>{markup}</g>")
     except ET.ParseError:
         return None
+    for parent in list(root.iter()):  # drop elements we don't allow (text, filters, images...) but keep the drawing
+        for ch in list(parent):
+            if ch.tag.split("}")[-1] not in ALLOWED:
+                parent.remove(ch)
     for el in root.iter():
-        tag = el.tag.split("}")[-1]
-        if tag not in ALLOWED:
-            return None
         for a in list(el.attrib):
             if a.split("}")[-1] not in ATTRS or "url(" in el.attrib[a] and not re.fullmatch(r"url\(#[\w-]+\)", el.attrib[a]):
                 del el.attrib[a]
@@ -71,16 +78,22 @@ def draw_objects(objects: dict) -> dict:
                for k, v in list((objects or {}).items())[:10] if k}
     if not objects:
         return {}
-    try:
-        res = script_gen._gemini(PROMPT.format(objects="\n".join(f"- {k}: {v}" for k, v in objects.items())), 0.4,
-                                 tag="draw", light=True)
-    except Exception as e:  # noqa: BLE001
-        print(f"[draw] failed: {e}")
-        return {}
     out = {}
-    for k in objects:
-        svg = _sanitize(res.get(k, "") if isinstance(res, dict) else "", prefix=k)
-        if svg:
-            out[k] = svg
+    for attempt in range(2):  # one retry for whatever didn't come back usable (a goldfish must not become a blob)
+        todo = {k: v for k, v in objects.items() if k not in out}
+        if not todo:
+            break
+        try:
+            res = script_gen._gemini(PROMPT.format(objects="\n".join(f"- {k}: {v}" for k, v in todo.items())), 0.4,
+                                     tag="draw", light=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"[draw] failed: {e}")
+            break
+        for k in todo:
+            svg = _sanitize(res.get(k, "") if isinstance(res, dict) else "", prefix=k)
+            if svg:
+                out[k] = svg
+            elif attempt == 0:
+                print(f"[draw] {k}: unusable drawing, retrying once")
     print(f"[draw] drew {len(out)}/{len(objects)} objects: {list(out)}")
     return out
