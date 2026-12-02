@@ -202,6 +202,9 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         if not offline and not _rs.need_new():
             print(f"[main] spare stock: {len(_rs.stock())}/{_rs.STOCK} (one per day); nothing to make today")
             return 0
+        if not offline and _rs.slot_busy():
+            print("[main] a slot's video is still in progress; the spare waits (second chance at 1:00 PM IST)")
+            return 0
         upload = False
     if not reserve and _is_slot_run() and upload and not offline and slot_has_video(load_history()):
         print(f"[main] this slot ({slot_start(datetime.now(timezone.utc)):%H:%M} UTC) already has its video; skipping")

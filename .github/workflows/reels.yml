@@ -11,16 +11,12 @@ on:
     - cron: "7 12 * * *"
     - cron: "7 16 * * *"
     - cron: "7 20 * * *"
-    # Backup for each slot ~1h20m later: GitHub sometimes drops a scheduled run.
-    # If the slot's video was already uploaded, the backup run stops at once (no Gemini calls).
-    - cron: "27 1,5,9,13,17,21 * * *"
-    # Watchdog (no Claude needed): a last automatic try ~2h40m after each slot's start. Like the backup, it stops at
-    # once if the slot already has its video; otherwise it makes one or posts the spare video.
-    - cron: "47 2,6,10,14,18,22 * * *"
-    # The day's spare video (kept, not posted; used only if a slot fails),
-    # made at 11:00 IST, just BEFORE the 1:30 PM quota reset, from the day's leftover quota (never the 6 videos' share)
-    - cron: "30 5 * * *"
-    - cron: "30 6 * * *"   # second chance at 12:00 IST (does nothing if a spare is already waiting)
+    # (No backup/watchdog crons here any more: they could push a waiting 22-min retry out of the queue.
+    #  watchdog.yml checks 45 min after each slot start, in its own queue, and only starts a slot GitHub never started.)
+    # The day's spare short (kept, not posted; used when a video can't be made): 12:15 IST, second chance 13:00 IST,
+    # from the day's leftover quota just before the 1:30 PM reset; skipped while a slot's video is still in progress.
+    - cron: "45 6 * * *"
+    - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
       upload:
@@ -51,7 +47,8 @@ permissions:
 
 concurrency:
   # slot runs (main) queue together; test-branch runs have their own queue and never delay a slot
-  group: reel-bot-${{ github.ref_name }}
+  # the spare short has its own queue, so it can never push a slot's waiting retry out (and vice versa)
+  group: ${{ (github.event.schedule == '45 6 * * *' || github.event.schedule == '30 7 * * *' || inputs.mode == 'reserve') && format('spare-{0}', github.ref_name) || format('reel-bot-{0}', github.ref_name) }}
   cancel-in-progress: false
 
 jobs:
@@ -114,9 +111,9 @@ jobs:
           SLOT_RUN: ${{ inputs.slot == true }}
           RETRY: ${{ inputs.retry || '0' }}
           GH_TOKEN: ${{ github.token }}   # the spare-shorts stock lives in a private draft release
-          RESERVE: ${{ github.event.schedule == '30 5 * * *' || github.event.schedule == '30 6 * * *' || inputs.mode == 'reserve' }}
+          RESERVE: ${{ github.event.schedule == '45 6 * * *' || github.event.schedule == '30 7 * * *' || inputs.mode == 'reserve' }}
           # spare video only: the test key is the last fallback after main and backup (owner's rule, 3 Dec)
-          GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '30 5 * * *' || github.event.schedule == '30 6 * * *' || inputs.mode == 'reserve') && secrets.GEMINI_TEST_API_KEY) || '' }}
+          GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '45 6 * * *' || github.event.schedule == '30 7 * * *' || inputs.mode == 'reserve') && secrets.GEMINI_TEST_API_KEY) || '' }}
         run: |
           set -o pipefail
           if [ "$RESERVE" = "true" ]; then
@@ -196,7 +193,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RETRY: ${{ inputs.retry || '0' }}
-          SPARE: ${{ github.event.schedule == '30 5 * * *' || github.event.schedule == '30 6 * * *' || inputs.mode == 'reserve' }}
+          SPARE: ${{ github.event.schedule == '45 6 * * *' || github.event.schedule == '30 7 * * *' || inputs.mode == 'reserve' }}
         run: python scripts/retry.py
 
       - name: Save history

@@ -1,0 +1,29 @@
+name: Slot watchdog
+
+# 45 min after each slot's start (6:52, 10:52 AM, 2:52, 6:52, 10:52 PM, 2:52 AM IST): if GitHub never started that
+# slot's video, start it. Own queue, ~1 minute, no installs - it can never push a waiting retry out of the video queue.
+on:
+  schedule:
+    - cron: "52 0,4,8,12,16,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Start the slot's video if GitHub never did
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/watchdog.py

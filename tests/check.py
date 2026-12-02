@@ -329,7 +329,7 @@ assert _nt.slot_label(_d2(2026, 12, 2, 22, 47, tzinfo=_tz2.utc)) == "2:07 AM, 3 
 assert _nt.slot_label(_d2(2026, 12, 2, 16, 9, tzinfo=_tz2.utc)) == "10:07 PM, 2 Dec"
 assert "LOGIN" in _nt.cause("x YOUTUBE LOGIN EXPIRED y").upper() and "limit" in _nt.cause("HTTP 429")
 _wf2 = open(".github/workflows/reels.yml").read()
-assert '"47 2,6,10,14,18,22 * * *"' in _wf2 and "notify.py" not in _wf2   # owner wants no GitHub emails/issues
+assert "notify.py" not in _wf2   # owner wants no GitHub emails/issues
 print("watchdog + notify ok")
 
 # library drawings must move (tail, wheels, fins...) or they never pass
@@ -413,7 +413,7 @@ print("busy retries ok")
 
 # 3 Dec owner's answers: spare made at 11:00 IST from leftovers; quality steps never skipped; library runs on GitHub
 _wf4 = open(".github/workflows/reels.yml").read()
-assert '"30 5 * * *"' in _wf4 and '"41 8 * * *"' not in _wf4
+assert '"45 6 * * *"' in _wf4 and '"41 8 * * *"' not in _wf4
 _lw = open(".github/workflows/library.yml").read()
 assert "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _lw and "GEMINI_BACKUP" not in _lw and "group: library" in _lw
 assert "spare() <" not in open("reelbot/main.py").read()
@@ -431,7 +431,7 @@ _sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg.USAGE.clear(); _sg.USA
 from datetime import datetime as _d3, timezone as _tz3  # noqa: E402
 assert _bl.spare_window(_d3(2026, 12, 3, 5, 30, tzinfo=_tz3.utc)) and not _bl.spare_window(_d3(2026, 12, 3, 8, 23, tzinfo=_tz3.utc))
 _wf5 = open(".github/workflows/reels.yml").read()
-assert "GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '30 5" in _wf5
+assert "GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '45 6" in _wf5
 assert "inputs.mode == 'reserve')\n        env:\n          GH_TOKEN" in _wf5        # retry step also covers the spare
 # spare-video run that fails because Google is busy -> retried like any video
 _mb2 = (_m2._make,)
@@ -483,3 +483,17 @@ _rsv.stock = lambda: [f"202612{d:02d}" for d in range(1, 13)]
 assert not _rsv.need_new(_d3(2026, 12, 20, 5, 30, tzinfo=_tz3.utc))     # stock full (12)
 _rsv.stock = _rsb
 print("carry-over + 12 spare shorts ok")
+
+# 3 Dec timetable: no backup/watchdog crons in the video queue (they could push out a waiting retry); a 1-minute
+# watchdog in its own queue 45 min after each slot; spare at 12:15/13:00 IST in its own queue; library <= 80% of test key
+_wf6 = open(".github/workflows/reels.yml").read()
+assert "27 1,5,9" not in _wf6 and "47 2,6,10" not in _wf6 and "format('spare-{0}'" in _wf6
+_wd = open(".github/workflows/watchdog.yml").read()
+assert '"52 0,4,8,12,16,20 * * *"' in _wd and "group: watchdog" in _wd
+import watchdog as _wdg  # noqa: E402
+_k, _st = _wdg.slot_key(_d3(2026, 12, 3, 8, 52, tzinfo=_tz3.utc))
+assert _k == "20261203-0807"
+assert _wdg.has_video([{"date": "20261203-083000", "video_id": "x"}], _st)
+assert not _wdg.has_video([{"date": "20261203-043000", "video_id": "x"}], _st)
+assert _bl.library_cap({"capacity": 100}) == 80 and _bl.library_cap({"capacity": None}) is None
+print("timetable ok")
