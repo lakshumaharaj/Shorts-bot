@@ -319,5 +319,5 @@ assert _nt.slot_label(_d2(2026, 12, 2, 22, 47, tzinfo=_tz2.utc)) == "2:07 AM, 3 
 assert _nt.slot_label(_d2(2026, 12, 2, 16, 9, tzinfo=_tz2.utc)) == "10:07 PM, 2 Dec"
 assert "LOGIN" in _nt.cause("x YOUTUBE LOGIN EXPIRED y").upper() and "limit" in _nt.cause("HTTP 429")
 _wf2 = open(".github/workflows/reels.yml").read()
-assert '"47 2,6,10,14,18,22 * * *"' in _wf2 and "issues: write" in _wf2 and "notify.py failed" in _wf2
+assert '"47 2,6,10,14,18,22 * * *"' in _wf2 and "notify.py" not in _wf2   # owner wants no GitHub emails/issues
 print("watchdog + notify ok")
