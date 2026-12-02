@@ -350,62 +350,74 @@
 "jellyfish": {
 "svg": "<g><defs><linearGradient id=\"jellyfish-jelG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#81e6d9\" stop-opacity=\"0.8\" /><stop offset=\"100%\" stop-color=\"#319795\" stop-opacity=\"0.2\" /></linearGradient><clipPath id=\"jellyfish-jelC\"><path d=\"M-100 -200 A100 100 0 0 1 100 -200 L100 -180 Q0 -150 -100 -180 Z\" /></clipPath></defs><g class=\"part-pulse\"><path d=\"M-100 -200 A100 100 0 0 1 100 -200 L100 -180 Q0 -150 -100 -180 Z\" fill=\"url(#jellyfish-jelG)\" /></g><g clip-path=\"url(#jellyfish-jelC)\"><g class=\"part-liquid\"><rect x=\"-100\" y=\"-220\" width=\"200\" height=\"100\" fill=\"#4fd1c5\" opacity=\"0.3\" /><path d=\"M-100 -190 Q-50 -210 0 -190 T100 -190\" stroke=\"#fff\" fill=\"none\" stroke-width=\"2\" /></g></g><g class=\"part-glow\"><path d=\"M-30 -200 Q0 -250 30 -200\" stroke=\"#e6fffa\" stroke-width=\"4\" fill=\"none\" /></g><g class=\"part-move\"><path d=\"M-60 -170 L-80 0 M-20 -160 L-30 20 M20 -160 L30 20 M60 -170 L80 0\" stroke=\"#81e6d9\" stroke-width=\"3\" /><path d=\"M-10 -160 L-10 40 M10 -160 L10 40\" stroke=\"#fff\" stroke-width=\"2\" opacity=\"0.5\" /></g><g class=\"part-bubbles\"><circle cx=\"0\" cy=\"-220\" r=\"3\" fill=\"#fff\" opacity=\"0.5\" /></g></g>",
 "cat": "animals",
-"desc": "glowing translucent jellyfish with bell and long trailing tentacles"
+"desc": "glowing translucent jellyfish with bell and long trailing tentacles",
+"score": 8
 },
 "crab": {
 "svg": "<g><defs><linearGradient id=\"crab-crbG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#f56565\" /><stop offset=\"100%\" stop-color=\"#9b2c2c\" /></linearGradient></defs><g class=\"part-move\"><path d=\"M-100 -60 L-160 -120 L-140 -140 L-120 -120\" fill=\"#c53030\" /><path d=\"M100 -60 L160 -120 L140 -140 L120 -120\" fill=\"#c53030\" /><path d=\"M-80 -40 L-130 -20 M-70 -30 L-120 0 M70 -30 L120 0 M80 -40 L130 -20\" stroke=\"#9b2c2c\" stroke-width=\"8\" stroke-linecap=\"round\" /></g><path d=\"M-110 -60 C-110 -140 110 -140 110 -60 L110 -40 C110 -20 -110 -20 -110 -40 Z\" fill=\"url(#crab-crbG)\" /><path d=\"M-90 -70 C-90 -110 90 -110 90 -70\" fill=\"none\" stroke=\"#feb2b2\" stroke-width=\"4\" opacity=\"0.3\" /><g class=\"part-glow\"><circle cx=\"0\" cy=\"-70\" r=\"15\" fill=\"#fff5f5\" opacity=\"0.4\" /></g><line x1=\"-30\" y1=\"-110\" x2=\"-30\" y2=\"-140\" stroke=\"#9b2c2c\" stroke-width=\"4\" /><line x1=\"30\" y1=\"-110\" x2=\"30\" y2=\"-140\" stroke=\"#9b2c2c\" stroke-width=\"4\" /><circle cx=\"-30\" cy=\"-145\" r=\"5\" fill=\"#000\" /><circle cx=\"30\" cy=\"-145\" r=\"5\" fill=\"#000\" /><circle cx=\"-28\" cy=\"-147\" r=\"2\" fill=\"#fff\" /><circle cx=\"32\" cy=\"-147\" r=\"2\" fill=\"#fff\" /></g>",
 "cat": "animals",
-"desc": "red crab with two big claws and eight legs"
+"desc": "red crab with two big claws and eight legs",
+"score": 8
 },
 "lobster": {
 "svg": "<g><defs><linearGradient id=\"lobster-lobG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0%\" stop-color=\"#822727\" /><stop offset=\"100%\" stop-color=\"#e53e3e\" /></linearGradient></defs><g class=\"part-move\"><path d=\"M-180 -60 L-220 -90 L-220 -30 Z\" fill=\"#742a2a\" /><path d=\"M-150 -60 Q-120 -80 -90 -60\" fill=\"none\" stroke=\"#822727\" stroke-width=\"15\" /><path d=\"M-90 -60 Q-60 -80 -30 -60\" fill=\"none\" stroke=\"#822727\" stroke-width=\"18\" /></g><path d=\"M-30 -100 L80 -100 L100 -60 L80 -20 L-30 -20 Z\" fill=\"url(#lobster-lobG)\" /><g class=\"part-move\"><path d=\"M80 -80 L150 -120 L170 -100 L140 -70\" fill=\"#c53030\" /><path d=\"M80 -40 L150 0 L170 -20 L140 -50\" fill=\"#c53030\" /><path d=\"M100 -80 Q180 -150 200 -180\" fill=\"none\" stroke=\"#fc8181\" stroke-width=\"2\" /><path d=\"M100 -40 Q180 30 200 60\" fill=\"none\" stroke=\"#fc8181\" stroke-width=\"2\" /></g><g class=\"part-glow\"><ellipse cx=\"40\" cy=\"-60\" rx=\"20\" ry=\"10\" fill=\"#fff5f5\" opacity=\"0.5\" /></g><circle cx=\"90\" cy=\"-75\" r=\"4\" fill=\"#000\" /><circle cx=\"92\" cy=\"-77\" r=\"1.5\" fill=\"#fff\" /></g>",
 "cat": "animals",
-"desc": "dark red lobster with big claws and long antennae"
+"desc": "dark red lobster with big claws and long antennae",
+"score": 3
 },
 "shrimp": {
 "svg": "<g><defs><linearGradient id=\"shrimp-shmG\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"#feb2b2\" /><stop offset=\"100%\" stop-color=\"#f687b3\" /></linearGradient></defs><g class=\"part-move\"><path d=\"M-100 -20 L-130 -40 L-130 0 Z\" fill=\"#fbb6ce\" /></g><path d=\"M-100 -40 Q-80 -100 0 -100 Q80 -100 100 -40 L80 -20 Q0 -60 -80 -20 Z\" fill=\"url(#shrimp-shmG)\" /><path d=\"M-60 -45 L-60 -85 M-30 -55 L-30 -95 M0 -60 L0 -100\" stroke=\"#fff\" stroke-width=\"1\" opacity=\"0.4\" /><g class=\"part-glow\"><circle cx=\"40\" cy=\"-70\" r=\"10\" fill=\"#fff\" opacity=\"0.3\" /></g><g class=\"part-move\"><path d=\"M90 -60 Q150 -100 180 -120\" fill=\"none\" stroke=\"#feb2b2\" stroke-width=\"1\" /><path d=\"M90 -50 Q150 0 180 20\" fill=\"none\" stroke=\"#feb2b2\" stroke-width=\"1\" /></g><circle cx=\"85\" cy=\"-70\" r=\"3\" fill=\"#000\" /><circle cx=\"86\" cy=\"-71\" r=\"1\" fill=\"#fff\" /></g>",
 "cat": "animals",
-"desc": "pink curled shrimp with long antennae"
+"desc": "pink curled shrimp with long antennae",
+"score": 5
 },
 "mantis_shrimp": {
 "svg": "<g><defs><linearGradient id=\"mantis_shrimp-shrimpGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" /><stop offset=\"25%\" /><stop offset=\"50%\" /><stop offset=\"75%\" /><stop offset=\"100%\" /></linearGradient><radialGradient id=\"mantis_shrimp-eyeGlow\"><stop offset=\"10%\" /><stop offset=\"90%\" /></radialGradient></defs><g transform=\"translate(0,-50)\"><path d=\"M-120 20 Q-140 0 -120 -20 L-80 -30 L-40 -35 L0 -30 L40 -20 L80 0 L100 30\" fill=\"none\" stroke=\"url(#mantis_shrimp-shrimpGrad)\" stroke-width=\"40\" stroke-linecap=\"round\" /><g class=\"part-move\"><path d=\"M-120 20 Q-150 40 -130 60\" fill=\"none\" stroke=\"#ff00ff\" stroke-width=\"10\" /><path d=\"M-100 25 Q-120 45 -100 65\" fill=\"none\" stroke=\"#0000ff\" stroke-width=\"10\" /><path d=\"M-80 30 Q-100 50 -80 70\" fill=\"none\" stroke=\"#00ff00\" stroke-width=\"10\" /></g><path d=\"M60 -10 L100 -30 L120 -10\" fill=\"none\" stroke=\"#ff0000\" stroke-width=\"15\" stroke-linecap=\"round\" /><g class=\"part-glow\"><circle cx=\"110\" cy=\"-40\" r=\"15\" fill=\"url(#mantis_shrimp-eyeGlow)\" /><circle cx=\"130\" cy=\"-35\" r=\"15\" fill=\"url(#mantis_shrimp-eyeGlow)\" /></g><g class=\"part-move\"><path d=\"M80 10 Q100 60 70 80\" fill=\"#ff4400\" stroke=\"#000\" stroke-width=\"2\" /><path d=\"M90 15 Q110 65 80 85\" fill=\"#ff4400\" stroke=\"#000\" stroke-width=\"2\" /></g><g class=\"part-glow\"><path d=\"M40 10 Q60 40 40 70 L20 65 Q40 40 20 15 Z\" fill=\"#ff0055\" /></g><circle cx=\"115\" cy=\"-45\" r=\"3\" fill=\"#000\" /><circle cx=\"135\" cy=\"-40\" r=\"3\" fill=\"#000\" /></g></g>",
 "cat": "animals",
-"desc": "rainbow-coloured mantis shrimp with big eyes and folded club arms"
+"desc": "rainbow-coloured mantis shrimp with big eyes and folded club arms",
+"score": 2
 },
 "starfish": {
 "svg": "<g><defs><radialGradient id=\"starfish-starGrad\"><stop offset=\"0%\" /><stop offset=\"100%\" /></radialGradient></defs><g class=\"part-pulse\"><path d=\"M0 -180 L20 -60 L140 -40 L40 20 L60 140 L0 60 L-60 140 L-40 20 L-140 -40 L-20 -60 Z\" fill=\"url(#starfish-starGrad)\" stroke=\"#552200\" stroke-width=\"4\" /><g class=\"part-glow\"><circle cx=\"0\" cy=\"-20\" r=\"8\" fill=\"#ffff00\" /><circle cx=\"40\" cy=\"-30\" r=\"5\" fill=\"#ffffaa\" /><circle cx=\"-40\" cy=\"-30\" r=\"5\" fill=\"#ffffaa\" /><circle cx=\"20\" cy=\"20\" r=\"5\" fill=\"#ffffaa\" /><circle cx=\"-20\" cy=\"20\" r=\"5\" fill=\"#ffffaa\" /><circle cx=\"0\" cy=\"-100\" r=\"6\" fill=\"#ffffaa\" /><circle cx=\"80\" cy=\"-35\" r=\"6\" fill=\"#ffffaa\" /><circle cx=\"-80\" cy=\"-35\" r=\"6\" fill=\"#ffffaa\" /><circle cx=\"35\" cy=\"70\" r=\"6\" fill=\"#ffffaa\" /><circle cx=\"-35\" cy=\"70\" r=\"6\" fill=\"#ffffaa\" /></g></g></g>",
 "cat": "animals",
-"desc": "orange five-armed starfish with bumpy texture"
+"desc": "orange five-armed starfish with bumpy texture",
+"score": 4
 },
 "seahorse": {
 "svg": "<g><defs><linearGradient id=\"seahorse-seaGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><g transform=\"translate(0,-150)\"><path d=\"M30 -120 Q60 -120 60 -90 Q60 -60 30 -60 L10 -60 Q-30 -60 -30 20 Q-30 100 20 100 Q50 100 50 70 Q50 50 30 50 Q10 50 10 70\" fill=\"none\" stroke=\"url(#seahorse-seaGrad)\" stroke-width=\"35\" stroke-linecap=\"round\" /><path d=\"M30 -120 L70 -110 L30 -100\" fill=\"#ffff00\" /><g class=\"part-move\"><path d=\"M-45 -20 Q-70 -20 -45 20\" fill=\"#ffee00\" opacity=\"0.7\" /></g><g class=\"part-glow\"><circle cx=\"45\" cy=\"-100\" r=\"12\" fill=\"#ffffaa\" /><circle cx=\"48\" cy=\"-102\" r=\"4\" fill=\"#000\" /><circle cx=\"50\" cy=\"-104\" r=\"1\" fill=\"#fff\" /></g><path d=\"M-15 -40 L-5 -40 M-20 -10 L-10 -10 M-20 20 L-10 20\" stroke=\"#aa7700\" stroke-width=\"3\" /></g></g>",
 "cat": "animals",
-"desc": "yellow seahorse with curled tail and long snout"
+"desc": "yellow seahorse with curled tail and long snout",
+"score": 4
 },
 "sea_turtle": {
 "svg": "<g><defs><radialGradient id=\"sea_turtle-shellGrad\"><stop offset=\"0%\" /><stop offset=\"100%\" /></radialGradient></defs><g transform=\"translate(0,-100)\"><g class=\"part-move\"><path d=\"M-100 -20 Q-150 -80 -80 -60\" fill=\"#226622\" /><path d=\"M80 -20 Q130 -80 60 -60\" fill=\"#226622\" /><path d=\"M-80 40 Q-130 90 -60 60\" fill=\"#226622\" /><path d=\"M60 40 Q110 90 40 60\" fill=\"#226622\" /></g><ellipse cx=\"0\" cy=\"0\" rx=\"110\" ry=\"80\" fill=\"url(#sea_turtle-shellGrad)\" stroke=\"#002200\" stroke-width=\"4\" /><g class=\"part-glow\"><path d=\"M-60 -20 L-20 -40 L20 -40 L60 -20 L40 20 L-40 20 Z\" fill=\"none\" stroke=\"#aaffaa\" stroke-width=\"2\" /><path d=\"M0 -40 L0 -70 M60 -20 L90 -30 M-60 -20 L-90 -30 M40 20 L60 50 M-40 20 L-60 50\" stroke=\"#aaffaa\" stroke-width=\"2\" /></g><g transform=\"translate(100,-20)\"><path d=\"M0 0 Q40 -20 60 20 Q40 50 0 30 Z\" fill=\"#338833\" /><circle cx=\"45\" cy=\"10\" r=\"4\" fill=\"#000\" /><circle cx=\"47\" cy=\"8\" r=\"1\" fill=\"#fff\" /></g></g></g>",
 "cat": "animals",
-"desc": "green sea turtle with patterned shell and flippers"
+"desc": "green sea turtle with patterned shell and flippers",
+"score": 8
 },
 "turtle": {
 "svg": "<g><defs><linearGradient id=\"turtle-tortGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><g transform=\"translate(0,-20)\"><path d=\"M-80 0 L-60 30 L-40 30 L-30 0 Z\" fill=\"#664422\" /><path d=\"M50 0 L70 30 L90 30 L80 0 Z\" fill=\"#664422\" /><path d=\"M-120 0 Q-120 -180 0 -180 Q120 -180 120 0 Z\" fill=\"url(#turtle-tortGrad)\" stroke=\"#221100\" stroke-width=\"5\" /><g class=\"part-glow\"><path d=\"M-40 -150 L40 -150 L60 -110 L0 -80 L-60 -110 Z\" fill=\"none\" stroke=\"#ccaa88\" stroke-width=\"3\" /><path d=\"M-80 -80 L-40 -80 L-20 -40 L-60 -40 Z\" fill=\"none\" stroke=\"#ccaa88\" stroke-width=\"2\" /><path d=\"M80 -80 L40 -80 L20 -40 L60 -40 Z\" fill=\"none\" stroke=\"#ccaa88\" stroke-width=\"2\" /></g><g class=\"part-move\"><path d=\"M110 -40 Q160 -40 160 -80 Q160 -110 130 -110 L110 -100\" fill=\"#886644\" stroke=\"#221100\" stroke-width=\"2\" /><circle cx=\"145\" cy=\"-90\" r=\"4\" fill=\"#000\" /><circle cx=\"147\" cy=\"-92\" r=\"1\" fill=\"#fff\" /></g></g></g>",
 "cat": "animals",
-"desc": "land tortoise with high domed brown shell"
+"desc": "land tortoise with high domed brown shell",
+"score": 7
 },
 "pufferfish": {
 "svg": "<g><defs><radialGradient id=\"pufferfish-puffGrad\"><stop offset=\"0%\" /><stop offset=\"100%\" /></radialGradient></defs><g transform=\"translate(0,-150)\" class=\"part-pulse\"><circle cx=\"0\" cy=\"0\" r=\"100\" fill=\"url(#pufferfish-puffGrad)\" stroke=\"#443311\" stroke-width=\"4\" /><g class=\"part-glow\"><polygon points=\"0,-110 -10,-130 10,-130\" fill=\"#ffff00\" /><polygon points=\"70,-70 90,-90 100,-70\" fill=\"#ffff00\" /><polygon points=\"-70,-70 -90,-90 -100,-70\" fill=\"#ffff00\" /><polygon points=\"100,0 125,10 125,-10\" fill=\"#ffff00\" /><polygon points=\"-100,0 -125,10 -125,-10\" fill=\"#ffff00\" /><polygon points=\"70,70 90,90 100,70\" fill=\"#ffff00\" /><polygon points=\"-70,70 -90,90 -100,70\" fill=\"#ffff00\" /><polygon points=\"0,110 -10,130 10,130\" fill=\"#ffff00\" /></g><g class=\"part-move\"><path d=\"M-100 -20 Q-140 0 -100 20\" fill=\"#aa8844\" /><path d=\"M20 -30 Q40 -50 60 -30\" fill=\"#aa8844\" /></g><circle cx=\"60\" cy=\"-40\" r=\"15\" fill=\"#fff\" /><circle cx=\"65\" cy=\"-42\" r=\"6\" fill=\"#000\" /><circle cx=\"67\" cy=\"-44\" r=\"2\" fill=\"#fff\" /><g class=\"part-bubbles\"><circle cx=\"120\" cy=\"-100\" r=\"5\" fill=\"#ffffff\" opacity=\"0.4\" /><circle cx=\"140\" cy=\"-150\" r=\"8\" fill=\"#ffffff\" opacity=\"0.3\" /></g></g></g>",
 "cat": "animals",
-"desc": "round spiky pufferfish puffed up, yellow-brown"
+"desc": "round spiky pufferfish puffed up, yellow-brown",
+"score": 5
 },
 "clownfish": {
 "svg": "<g><defs><linearGradient id=\"clownfish-clownGrad\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><g transform=\"translate(0,-100)\"><path d=\"M-100 0 Q-100 -80 0 -80 Q100 -80 120 0 Q100 80 0 80 Q-100 80 -100 0\" fill=\"url(#clownfish-clownGrad)\" /><g class=\"part-glow\"><path d=\"M-30 -78 Q-10 -78 -10 0 Q-10 78 -30 78 L-50 78 Q-30 78 -30 0 Q-30 -78 -50 -78 Z\" fill=\"#ffffff\" stroke=\"#000\" stroke-width=\"2\" /><path d=\"M40 -75 Q60 -75 60 0 Q60 75 40 75 L20 75 Q40 75 40 0 Q40 -75 20 -75 Z\" fill=\"#ffffff\" stroke=\"#000\" stroke-width=\"2\" /><path d=\"M100 -40 Q115 -40 115 0 Q115 40 100 40 L90 40 Q105 40 105 0 Q105 -40 90 -40 Z\" fill=\"#ffffff\" stroke=\"#000\" stroke-width=\"2\" /></g><g class=\"part-move\"><path d=\"M-100 0 L-140 -50 L-140 50 Z\" fill=\"#ff8800\" stroke=\"#000\" stroke-width=\"3\" /><path d=\"M0 -80 Q20 -110 40 -80\" fill=\"#ff8800\" stroke=\"#000\" stroke-width=\"2\" /><path d=\"M0 80 Q20 110 40 80\" fill=\"#ff8800\" stroke=\"#000\" stroke-width=\"2\" /></g><circle cx=\"80\" cy=\"-20\" r=\"8\" fill=\"#fff\" /><circle cx=\"82\" cy=\"-22\" r=\"3\" fill=\"#000\" /></g></g>",
 "cat": "animals",
-"desc": "orange clownfish with three white stripes edged in black"
+"desc": "orange clownfish with three white stripes edged in black",
+"score": 7
 },
 "salmon": {
 "svg": "<g><defs><linearGradient id=\"salmon-salmGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" /><stop offset=\"50%\" /><stop offset=\"100%\" /></linearGradient></defs><g transform=\"translate(0,-150)\"><path d=\"M-150 100 Q-50 -150 150 -50\" fill=\"none\" stroke=\"url(#salmon-salmGrad)\" stroke-width=\"50\" stroke-linecap=\"round\" /><g class=\"part-move\"><path d=\"M-150 100 L-190 70 L-190 130 Z\" fill=\"#888888\" /><path d=\"M20 -60 L40 -90 L60 -55\" fill=\"#888888\" /></g><g class=\"part-glow\"><path d=\"M-100 30 Q-20 -80 100 -30\" fill=\"none\" stroke=\"#ffcccc\" stroke-width=\"2\" /></g><g transform=\"translate(140,-60)\"><circle cx=\"0\" cy=\"0\" r=\"6\" fill=\"#fff\" /><circle cx=\"2\" cy=\"-2\" r=\"2\" fill=\"#000\" /></g><g class=\"part-bubbles\"><circle cx=\"160\" cy=\"0\" r=\"4\" fill=\"#fff\" opacity=\"0.5\" /><circle cx=\"180\" cy=\"20\" r=\"6\" fill=\"#fff\" opacity=\"0.3\" /></g></g></g>",
 "cat": "animals",
-"desc": "silver-pink salmon jumping"
+"desc": "silver-pink salmon jumping",
+"score": 3
 },
 "piranha": {
 "svg": "<g><defs><linearGradient id=\"piranha-pirGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#a0a0a0\" /><stop offset=\"60%\" stop-color=\"#808080\" /><stop offset=\"100%\" stop-color=\"#ff3300\" /></linearGradient><linearGradient id=\"piranha-finGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#ff3300\" stop-opacity=\"0.8\" /><stop offset=\"100%\" stop-color=\"#ff6600\" stop-opacity=\"0.4\" /></linearGradient></defs><g transform=\"translate(0,-100)\"><path d=\"M-120,0 C-120,-80 20,-100 100,-40 C130,-10 130,10 100,40 C20,100 -120,80 -120,0\" fill=\"url(#piranha-pirGrad)\" /><path d=\"M-110,-10 C-60,-50 20,-60 80,-30\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-opacity=\"0.3\" /><g class=\"part-move\"><path d=\"M100,-40 L160,-80 L140,0 L160,80 L100,40 Z\" fill=\"url(#piranha-finGrad)\" /><path d=\"M-20,-85 L20,-110 L40,-80 Z\" fill=\"url(#piranha-finGrad)\" /><path d=\"M-20,85 L20,110 L40,80 Z\" fill=\"url(#piranha-finGrad)\" /></g><g class=\"part-glow\"><path d=\"M-120,0 L-100,-15 L-90,-5 L-80,-15 L-70,-5 L-60,-15 L-50,0 Z\" fill=\"#ffffff\" /><circle cx=\"-70\" cy=\"-30\" r=\"12\" fill=\"#111\" /><circle cx=\"-66\" cy=\"-34\" r=\"4\" fill=\"#fff\" /></g><g class=\"part-bubbles\"><circle cx=\"120\" cy=\"-20\" r=\"3\" fill=\"#fff\" opacity=\"0.5\" /><circle cx=\"140\" cy=\"-50\" r=\"5\" fill=\"#fff\" opacity=\"0.3\" /><circle cx=\"110\" cy=\"10\" r=\"2\" fill=\"#fff\" opacity=\"0.6\" /></g></g></g>",
@@ -530,81 +542,97 @@
 "cobra": {
 "svg": "<g><defs><linearGradient id=\"cobra-cobraGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient><radialGradient id=\"cobra-hoodGlow\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0%\" /><stop offset=\"100%\" /></radialGradient></defs><path d=\"M-30,0 Q-40,-50 20,-80 T40,-150 Q40,-220 0,-260\" fill=\"none\" stroke=\"url(#cobra-cobraGrad)\" stroke-width=\"45\" stroke-linecap=\"round\" /><g class=\"part-move\"><path d=\"M0,-260 Q-80,-260 -90,-320 Q-90,-380 0,-380 Q90,-380 90,-320 Q80,-260 0,-260\" fill=\"url(#cobra-cobraGrad)\" /><path d=\"M-50,-320 Q-30,-340 -10,-320 M50,-320 Q30,-340 10,-320\" fill=\"none\" stroke=\"#221100\" stroke-width=\"4\" class=\"part-glow\" /><circle cx=\"-25\" cy=\"-345\" r=\"5\" fill=\"#111\" /><circle cx=\"-23\" cy=\"-347\" r=\"2\" fill=\"#fff\" /><circle cx=\"25\" cy=\"-345\" r=\"5\" fill=\"#111\" /><circle cx=\"27\" cy=\"-347\" r=\"2\" fill=\"#fff\" /><path d=\"M0,-310 L0,-290\" stroke=\"#ff4444\" stroke-width=\"2\" class=\"part-move\" /></g><path d=\"M-20,-50 Q-10,-60 20,-60\" fill=\"none\" stroke=\"#5d2e0c\" stroke-width=\"10\" opacity=\"0.5\" /></g>",
 "cat": "animals",
-"desc": "brown cobra rearing up with spread hood"
+"desc": "brown cobra rearing up with spread hood",
+"score": 2
 },
 "chameleon": {
 "svg": "<g><defs><linearGradient id=\"chameleon-chamGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><path d=\"M-180,-20 L180,-40\" stroke=\"#4d2902\" stroke-width=\"12\" stroke-linecap=\"round\" /><g class=\"part-move\"><path d=\"M-100,-40 Q-120,-150 0,-160 Q100,-160 120,-80\" fill=\"url(#chameleon-chamGrad)\" /><g class=\"part-move\"><path d=\"M120,-80 Q160,-40 140,0 Q110,10 100,-30 Q100,-60 125,-55\" fill=\"none\" stroke=\"#27ae60\" stroke-width=\"15\" stroke-linecap=\"round\" /></g><ellipse cx=\"40\" cy=\"-130\" r=\"15\" fill=\"#2ecc71\" stroke=\"#1e8449\" stroke-width=\"2\" /><g class=\"part-spin\"><circle cx=\"40\" cy=\"-130\" r=\"4\" fill=\"#111\" /><circle cx=\"42\" cy=\"-132\" r=\"1.5\" fill=\"#fff\" /></g><path d=\"M-60,-80 L-70,-40 M-20,-80 L-25,-40 M60,-80 L65,-40\" stroke=\"#27ae60\" stroke-width=\"8\" stroke-linecap=\"round\" /><path d=\"M-40,-140 Q0,-155 40,-140\" fill=\"none\" stroke=\"#f1c40f\" stroke-width=\"3\" class=\"part-glow\" /></g></g>",
 "cat": "animals",
-"desc": "green chameleon with curled tail and rotating eyes on a branch"
+"desc": "green chameleon with curled tail and rotating eyes on a branch",
+"score": 4
 },
 "lizard": {
 "svg": "<g><defs><linearGradient id=\"lizard-lizGrad\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><g class=\"part-move\"><path d=\"M-150,-20 Q-50,-30 0,-80 Q50,-130 150,-140\" fill=\"none\" stroke=\"url(#lizard-lizGrad)\" stroke-width=\"20\" stroke-linecap=\"round\" /><ellipse cx=\"0\" cy=\"-80\" rx=\"40\" ry=\"25\" fill=\"url(#lizard-lizGrad)\" transform=\"rotate(-30, 0, -80)\" /><g class=\"part-pulse\"><path d=\"M-10,-70 Q0,-60 10,-70\" fill=\"none\" stroke=\"#58d68d\" stroke-width=\"2\" /></g><circle cx=\"25\" cy=\"-100\" r=\"4\" fill=\"#111\" /><circle cx=\"27\" cy=\"-102\" r=\"1.5\" fill=\"#fff\" /><path d=\"M-30,-70 L-50,-30 M10,-60 L20,-20\" stroke=\"#145a32\" stroke-width=\"6\" stroke-linecap=\"round\" /></g><path d=\"M25,-100 Q40,-105 50,-100\" fill=\"none\" stroke=\"#2ecc71\" stroke-width=\"2\" class=\"part-glow\" /></g>",
 "cat": "animals",
-"desc": "small green lizard with long tail"
+"desc": "small green lizard with long tail",
+"score": 2
 },
 "komodo_dragon": {
 "svg": "<g><defs><linearGradient id=\"komodo_dragon-komodoGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><path d=\"M-180,-10 Q-100,-120 50,-100 Q150,-80 190,-20\" fill=\"none\" stroke=\"url(#komodo_dragon-komodoGrad)\" stroke-width=\"60\" stroke-linecap=\"round\" /><path d=\"M-120,-40 L-130,0 M-40,-40 L-45,0 M80,-40 L85,0\" stroke=\"#2c3e50\" stroke-width=\"18\" stroke-linecap=\"round\" /><path d=\"M-180,-10 Q-210,-15 -230,-40\" fill=\"none\" stroke=\"#5d6d7e\" stroke-width=\"35\" stroke-linecap=\"round\" /><g class=\"part-move\"><path d=\"M-230,-40 L-260,-45 L-270,-35 M-260,-45 L-275,-55\" fill=\"none\" stroke=\"#ffb3b3\" stroke-width=\"3\" class=\"part-glow\" /></g><circle cx=\"-210\" cy=\"-55\" r=\"4\" fill=\"#111\" /><circle cx=\"-208\" cy=\"-57\" r=\"1.5\" fill=\"#fff\" /><path d=\"M-150,-60 Q-100,-80 0,-70\" fill=\"none\" stroke=\"#1c2833\" stroke-width=\"2\" opacity=\"0.3\" /></g>",
 "cat": "animals",
-"desc": "large grey komodo dragon with forked tongue"
+"desc": "large grey komodo dragon with forked tongue",
+"score": 2
 },
 "frog": {
 "svg": "<g><defs><radialGradient id=\"frog-eyeRed\"><stop offset=\"40%\" /><stop offset=\"100%\" /></radialGradient></defs><g class=\"part-move\"><path d=\"M-80,-20 Q-100,-150 0,-150 Q100,-150 120,-60\" fill=\"#2ecc71\" /><path d=\"M-60,-20 Q-40,-80 0,-80 Q40,-80 60,-20\" fill=\"#abebc6\" /><g class=\"part-pulse\"><path d=\"M-30,-80 Q0,-60 30,-80\" fill=\"#abebc6\" opacity=\"0.6\" /></g><path d=\"M-90,-20 L-110,-10 M110,-20 L130,-10\" stroke=\"#27ae60\" stroke-width=\"12\" stroke-linecap=\"round\" /><circle cx=\"-115\" cy=\"-10\" r=\"8\" fill=\"#27ae60\" /><circle cx=\"135\" cy=\"-10\" r=\"8\" fill=\"#27ae60\" /><g class=\"part-glow\"><circle cx=\"-40\" cy=\"-150\" r=\"22\" fill=\"url(#frog-eyeRed)\" /><circle cx=\"40\" cy=\"-150\" r=\"22\" fill=\"url(#frog-eyeRed)\" /></g><circle cx=\"-40\" cy=\"-150\" r=\"8\" fill=\"#111\" /><circle cx=\"-36\" cy=\"-154\" r=\"4\" fill=\"#fff\" /><circle cx=\"40\" cy=\"-150\" r=\"8\" fill=\"#111\" /><circle cx=\"44\" cy=\"-154\" r=\"4\" fill=\"#fff\" /></g></g>",
 "cat": "animals",
-"desc": "green tree frog with big red eyes and sticky toes"
+"desc": "green tree frog with big red eyes and sticky toes",
+"score": 7
 },
 "poison_dart_frog": {
 "svg": "<g><defs><linearGradient id=\"poison_dart_frog-blueGrad\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><g class=\"part-move\"><path d=\"M-60,-10 Q-80,-100 0,-100 Q80,-100 100,-40\" fill=\"url(#poison_dart_frog-blueGrad)\" /><g class=\"part-glow\"><circle cx=\"-30\" cy=\"-60\" r=\"6\" fill=\"#111\" /><circle cx=\"10\" cy=\"-80\" r=\"8\" fill=\"#111\" /><circle cx=\"50\" cy=\"-50\" r=\"5\" fill=\"#111\" /><circle cx=\"-10\" cy=\"-30\" r=\"7\" fill=\"#111\" /><circle cx=\"40\" cy=\"-85\" r=\"4\" fill=\"#111\" /></g><circle cx=\"70\" cy=\"-90\" r=\"12\" fill=\"#111\" /><circle cx=\"72\" cy=\"-94\" r=\"4\" fill=\"#fff\" /><path d=\"M-70,-10 L-90,0 M90,-10 L110,0\" stroke=\"#2980b9\" stroke-width=\"10\" stroke-linecap=\"round\" /><g class=\"part-pulse\"><path d=\"M-20,-40 Q10,-30 40,-40\" fill=\"none\" stroke=\"#5dade2\" stroke-width=\"3\" /></g></g></g>",
 "cat": "animals",
-"desc": "small bright blue poison dart frog with black spots"
+"desc": "small bright blue poison dart frog with black spots",
+"score": 3
 },
 "axolotl": {
 "svg": "<g><defs><linearGradient id=\"axolotl-pinkGrad\"><stop offset=\"0%\" /><stop offset=\"100%\" /></linearGradient></defs><g class=\"part-move\"><path d=\"M-150,-50 Q-50,-60 50,-60 Q150,-60 180,-20\" fill=\"none\" stroke=\"url(#axolotl-pinkGrad)\" stroke-width=\"40\" stroke-linecap=\"round\" /><path d=\"M100,-60 Q180,-80 200,-20 Q180,0 100,-40\" fill=\"url(#axolotl-pinkGrad)\" opacity=\"0.4\" /><ellipse cx=\"-100\" cy=\"-70\" rx=\"60\" ry=\"45\" fill=\"url(#axolotl-pinkGrad)\" /><g class=\"part-move\"><path d=\"M-60,-90 L-20,-120 M-50,-70 L-10,-80 M-60,-50 L-20,-30\" stroke=\"#ff1493\" stroke-width=\"6\" stroke-linecap=\"round\" /><path d=\"M-140,-90 L-180,-120 M-150,-70 L-190,-80 M-140,-50 L-180,-30\" stroke=\"#ff1493\" stroke-width=\"6\" stroke-linecap=\"round\" /></g><circle cx=\"-130\" cy=\"-80\" r=\"5\" fill=\"#111\" /><circle cx=\"-128\" cy=\"-82\" r=\"2\" fill=\"#fff\" /><circle cx=\"-70\" cy=\"-80\" r=\"5\" fill=\"#111\" /><circle cx=\"-68\" cy=\"-82\" r=\"2\" fill=\"#fff\" /><path d=\"M-110,-55 Q-100,-45 -90,-55\" fill=\"none\" stroke=\"#ff1493\" stroke-width=\"2\" /><g class=\"part-glow\"><ellipse cx=\"-100\" cy=\"-70\" rx=\"10\" ry=\"15\" fill=\"#fff\" opacity=\"0.3\" /></g></g></g>",
 "cat": "animals",
-"desc": "pink axolotl with feathery gills and smiling face"
+"desc": "pink axolotl with feathery gills and smiling face",
+"score": 4
 },
 "tardigrade": {
 "svg": "<g><defs><radialGradient id=\"tardigrade-tardiGlow\"><stop offset=\"0%\" /><stop offset=\"100%\" /></radialGradient></defs><g class=\"part-move\"><ellipse cx=\"-80\" cy=\"-100\" rx=\"40\" ry=\"50\" fill=\"url(#tardigrade-tardiGlow)\" /><ellipse cx=\"-30\" cy=\"-105\" rx=\"45\" ry=\"55\" fill=\"url(#tardigrade-tardiGlow)\" /><ellipse cx=\"30\" cy=\"-105\" rx=\"45\" ry=\"55\" fill=\"url(#tardigrade-tardiGlow)\" /><ellipse cx=\"80\" cy=\"-100\" rx=\"40\" ry=\"50\" fill=\"url(#tardigrade-tardiGlow)\" /><g class=\"part-move\"><path d=\"M-100,-60 L-110,-20 M-40,-60 L-50,-20 M40,-60 L50,-20 M100,-60 L110,-20\" stroke=\"#808080\" stroke-width=\"15\" stroke-linecap=\"round\" /><path d=\"M-110,-20 L-115,-10 M-110,-20 L-105,-10\" stroke=\"#333\" stroke-width=\"2\" /></g><g class=\"part-glow\"><ellipse cx=\"0\" cy=\"-105\" rx=\"60\" ry=\"20\" fill=\"#fff\" opacity=\"0.2\" /></g><circle cx=\"-130\" cy=\"-100\" r=\"15\" fill=\"#d0d0d0\" /><circle cx=\"-145\" cy=\"-100\" r=\"8\" fill=\"#111\" /><g class=\"part-bubbles\"><circle cx=\"50\" cy=\"-200\" r=\"3\" fill=\"#fff\" opacity=\"0.4\" /><circle cx=\"-80\" cy=\"-250\" r=\"5\" fill=\"#fff\" opacity=\"0.2\" /></g></g></g>",
 "cat": "animals",
-"desc": "chubby segmented water bear with 8 stubby clawed legs, microscopic look"
+"desc": "chubby segmented water bear with 8 stubby clawed legs, microscopic look",
+"score": 4
 },
 "ant": {
 "svg": "<g><defs><linearGradient id=\"ant-antG\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#333\" /><stop offset=\"100%\" stop-color=\"#000\" /></linearGradient><linearGradient id=\"ant-acidG\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#00ffcc\" /><stop offset=\"100%\" stop-color=\"#004433\" /></linearGradient><clipPath id=\"ant-antAb\"><ellipse cx=\"-60\" cy=\"-40\" rx=\"55\" ry=\"35\" /></clipPath></defs><g transform=\"translate(0,0)\"><path d=\"M40,-45 L60,-55 M40,-35 L60,-25\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\" /><ellipse cx=\"60\" cy=\"-40\" rx=\"22\" ry=\"18\" fill=\"url(#ant-antG)\" /><ellipse cx=\"70\" cy=\"-45\" rx=\"3\" ry=\"3\" fill=\"#fff\" opacity=\"0.6\" /><ellipse cx=\"20\" cy=\"-35\" rx=\"28\" ry=\"22\" fill=\"url(#ant-antG)\" /><g class=\"part-glow\"><ellipse cx=\"-60\" cy=\"-40\" rx=\"55\" ry=\"35\" fill=\"url(#ant-antG)\" /></g><g class=\"part-liquid\" clip-path=\"url(#ant-antAb)\"><rect x=\"-120\" y=\"-40\" width=\"120\" height=\"40\" fill=\"url(#ant-acidG)\" opacity=\"0.5\" /><line x1=\"-120\" y1=\"-40\" x2=\"0\" y2=\"-40\" stroke=\"#00ffcc\" stroke-width=\"2\" /></g><g class=\"part-move\"><path d=\"M65,-55 Q80,-80 100,-75\" stroke=\"#222\" stroke-width=\"2\" fill=\"none\" /><path d=\"M65,-25 Q80,0 100,-5\" stroke=\"#222\" stroke-width=\"2\" fill=\"none\" /></g><path d=\"M20,-35 L40,0 M20,-35 L0,0 M-10,-35 L-30,0 M-10,-35 L10,0 M-60,-40 L-80,0 M-60,-40 L-40,0\" stroke=\"#111\" stroke-width=\"3\" fill=\"none\" /><circle cx=\"70\" cy=\"-42\" r=\"2\" fill=\"#000\" /><circle cx=\"71\" cy=\"-43\" r=\"0.5\" fill=\"#fff\" /></g></g>",
 "cat": "animals",
-"desc": "black ant with three body segments and antennae"
+"desc": "black ant with three body segments and antennae",
+"score": 3
 },
 "bee": {
 "svg": "<g><defs><linearGradient id=\"bee-beeG\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#ffcc00\" /><stop offset=\"100%\" stop-color=\"#cc9900\" /></linearGradient><radialGradient id=\"bee-wingG\"><stop offset=\"0%\" stop-color=\"#ffffff\" stop-opacity=\"0.6\" /><stop offset=\"100%\" stop-color=\"#cccccc\" stop-opacity=\"0.2\" /></radialGradient></defs><g transform=\"translate(0,0)\"><ellipse cx=\"0\" cy=\"-80\" rx=\"65\" ry=\"45\" fill=\"#1a1a1a\" /><g class=\"part-glow\"><path d=\"M-40,-40 A65,45 0 0,0 40,-40 L40,-120 A65,45 0 0,0 -40,-120 Z\" fill=\"url(#bee-beeG)\" clip-path=\"inset(0 20% 0 20%)\" /><rect x=\"-35\" y=\"-120\" width=\"15\" height=\"80\" fill=\"url(#bee-beeG)\" /><rect x=\"5\" y=\"-125\" width=\"15\" height=\"90\" fill=\"url(#bee-beeG)\" /><rect x=\"45\" y=\"-110\" width=\"10\" height=\"60\" fill=\"url(#bee-beeG)\" /></g><ellipse cx=\"60\" cy=\"-90\" rx=\"25\" ry=\"22\" fill=\"#111\" /><circle cx=\"75\" cy=\"-95\" r=\"4\" fill=\"#000\" /><circle cx=\"77\" cy=\"-97\" r=\"1.5\" fill=\"#fff\" /><g class=\"part-move\"><path d=\"M10,-120 Q50,-200 120,-150 Q80,-100 10,-120\" fill=\"url(#bee-wingG)\" stroke=\"#fff\" stroke-width=\"1\" /><path d=\"M0,-115 Q-40,-180 -100,-130 Q-60,-90 0,-115\" fill=\"url(#bee-wingG)\" stroke=\"#fff\" stroke-width=\"1\" /></g><path d=\"M-60,-80 L-85,-80 L-95,-75\" stroke=\"#000\" stroke-width=\"3\" fill=\"none\" /><g stroke=\"#222\" stroke-width=\"2\"><line x1=\"30\" y1=\"-60\" x2=\"40\" y2=\"-20\" /><line x1=\"10\" y1=\"-50\" x2=\"15\" y2=\"-10\" /><line x1=\"-20\" y1=\"-50\" x2=\"-25\" y2=\"-10\" /></g></g></g>",
 "cat": "animals",
-"desc": "fuzzy honeybee with yellow and black stripes and wings"
+"desc": "fuzzy honeybee with yellow and black stripes and wings",
+"score": 7
 },
 "butterfly": {
 "svg": "<g><defs><linearGradient id=\"butterfly-monG\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#ff8c00\" /><stop offset=\"100%\" stop-color=\"#e31e24\" /></linearGradient></defs><g transform=\"translate(0,0)\"><ellipse cx=\"0\" cy=\"-100\" rx=\"10\" ry=\"60\" fill=\"#111\" /><g class=\"part-move\"><path class=\"part-glow\" d=\"M5,-100 C80,-250 200,-150 180,-50 C150,20 50,-50 5,-100\" fill=\"url(#butterfly-monG)\" stroke=\"#000\" stroke-width=\"8\" /><path d=\"M5,-100 C80,-250 200,-150 180,-50 Z\" fill=\"none\" stroke=\"#000\" stroke-width=\"2\" opacity=\"0.5\" /><path d=\"M10,-100 L150,-100 M10,-100 L120,-150 M10,-100 L130,-50\" stroke=\"#000\" stroke-width=\"2\" /><circle cx=\"170\" cy=\"-60\" r=\"3\" fill=\"#fff\" /><circle cx=\"160\" cy=\"-40\" r=\"2\" fill=\"#fff\" /><path class=\"part-glow\" d=\"M-5,-100 C-80,-250 -200,-150 -180,-50 C-150,20 -50,-50 -5,-100\" fill=\"url(#butterfly-monG)\" stroke=\"#000\" stroke-width=\"8\" /></g><g class=\"part-move\"><path d=\"M5,-110 Q40,-160 60,-155\" stroke=\"#000\" stroke-width=\"2\" fill=\"none\" /><path d=\"M-5,-110 Q-40,-160 -60,-155\" stroke=\"#000\" stroke-width=\"2\" fill=\"none\" /></g><circle cx=\"0\" cy=\"-155\" r=\"4\" fill=\"#111\" /><circle cx=\"2\" cy=\"-157\" r=\"1\" fill=\"#fff\" /></g></g>",
 "cat": "animals",
-"desc": "monarch butterfly with orange and black wings"
+"desc": "monarch butterfly with orange and black wings",
+"score": 8
 },
 "spider": {
 "svg": "<g><defs><radialGradient id=\"spider-spidG\"><stop offset=\"0%\" stop-color=\"#222\" /><stop offset=\"100%\" stop-color=\"#000\" /></radialGradient></defs><g transform=\"translate(0,0)\"><ellipse cx=\"-40\" cy=\"-60\" rx=\"50\" ry=\"45\" fill=\"url(#spider-spidG)\" /><ellipse cx=\"20\" cy=\"-50\" rx=\"25\" ry=\"20\" fill=\"url(#spider-spidG)\" /><g class=\"part-pulse\"><path class=\"part-glow\" d=\"M-50,-80 L-30,-80 L-50,-40 L-30,-40 Z\" fill=\"#ff0000\" opacity=\"0.8\" /></g><g class=\"part-move\"><path d=\"M25,-60 Q60,-120 120,-20\" stroke=\"#111\" stroke-width=\"5\" fill=\"none\" /><path d=\"M20,-55 Q80,-100 130,0\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\" /><path d=\"M15,-50 Q90,-60 110,20\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\" /><path d=\"M10,-45 Q70,-20 80,40\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\" /><path d=\"M-20,-60 Q-80,-120 -140,-20\" stroke=\"#111\" stroke-width=\"5\" fill=\"none\" /><path d=\"M-25,-55 Q-100,-100 -150,0\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\" /><path d=\"M-30,-50 Q-110,-60 -130,20\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\" /><path d=\"M-35,-45 Q-90,-20 -100,40\" stroke=\"#111\" stroke-width=\"4\" fill=\"none\" /></g><circle cx=\"35\" cy=\"-55\" r=\"2\" fill=\"#ff0000\" /><circle cx=\"42\" cy=\"-55\" r=\"2\" fill=\"#ff0000\" /><circle cx=\"38\" cy=\"-48\" r=\"1.5\" fill=\"#ff0000\" /></g></g>",
 "cat": "animals",
-"desc": "black spider with eight long legs"
+"desc": "black spider with eight long legs",
+"score": 7
 },
 "scorpion": {
 "svg": "<g><defs><linearGradient id=\"scorpion-scorpG\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#d2b48c\" /><stop offset=\"100%\" stop-color=\"#8b4513\" /></linearGradient><clipPath id=\"scorpion-venomC\"><path d=\"M-130,-140 Q-150,-180 -120,-200 L-110,-180 Z\" /></clipPath></defs><g transform=\"translate(0,0)\"><path d=\"M-40,-20 Q0,-15 50,-25 L45,-45 Q0,-35 -40,-40 Z\" fill=\"url(#scorpion-scorpG)\" /><g class=\"part-move\"><path d=\"M-40,-30 Q-120,-30 -130,-80 Q-140,-130 -100,-160 Q-60,-190 -120,-210\" fill=\"none\" stroke=\"url(#scorpion-scorpG)\" stroke-width=\"18\" stroke-linecap=\"round\" /><path class=\"part-glow\" d=\"M-120,-210 L-135,-240\" stroke=\"#ffcc00\" stroke-width=\"4\" stroke-linecap=\"round\" /><g class=\"part-liquid\" clip-path=\"url(#scorpion-venomC)\"><rect x=\"-160\" y=\"-220\" width=\"60\" height=\"60\" fill=\"#00ff00\" opacity=\"0.4\" /></g></g><g class=\"part-move\"><path d=\"M40,-35 Q80,-60 100,-40 L110,-50 Q120,-30 100,-20 Z\" fill=\"url(#scorpion-scorpG)\" /><path d=\"M40,-25 Q80,10 100,-10 L110,0 Q120,20 100,30 Z\" fill=\"url(#scorpion-scorpG)\" /></g><g stroke=\"#8b4513\" stroke-width=\"3\" fill=\"none\"><path d=\"M10,-20 L20,10\" /><path d=\"M-10,-20 L-5,15\" /><path d=\"M-30,-20 L-35,10\" /></g><circle cx=\"40\" cy=\"-35\" r=\"2\" fill=\"#000\" /></g></g>",
 "cat": "animals",
-"desc": "tan scorpion with pincers and curled stinger tail"
+"desc": "tan scorpion with pincers and curled stinger tail",
+"score": 3
 },
 "mosquito": {
 "svg": "<g><defs><linearGradient id=\"mosquito-bloodG\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#ff0000\" /><stop offset=\"100%\" stop-color=\"#660000\" /></linearGradient><clipPath id=\"mosquito-mosqAb\"><ellipse cx=\"-50\" cy=\"-150\" rx=\"45\" ry=\"18\" /></clipPath></defs><g transform=\"translate(0,0)\"><ellipse cx=\"10\" cy=\"-155\" rx=\"15\" ry=\"15\" fill=\"#444\" /><g class=\"part-glow\"><ellipse cx=\"-50\" cy=\"-150\" rx=\"45\" ry=\"18\" fill=\"#333\" stroke=\"#555\" stroke-width=\"1\" /><g class=\"part-liquid\" clip-path=\"url(#mosquito-mosqAb)\"><rect x=\"-100\" y=\"-155\" width=\"100\" height=\"30\" fill=\"url(#mosquito-bloodG)\" /><line x1=\"-100\" y1=\"-155\" x2=\"0\" y2=\"-155\" stroke=\"#ff6666\" stroke-width=\"2\" /></g></g><g class=\"part-bubbles\"><circle cx=\"-60\" cy=\"-145\" r=\"2\" fill=\"#fff\" opacity=\"0.4\" /><circle cx=\"-40\" cy=\"-148\" r=\"1.5\" fill=\"#fff\" opacity=\"0.3\" /></g><path d=\"M25,-155 L80,-155\" stroke=\"#222\" stroke-width=\"2\" /><g class=\"part-move\"><path d=\"M0,-165 Q-50,-250 -120,-200 Q-70,-160 0,-165\" fill=\"rgba(200,200,255,0.3)\" stroke=\"#fff\" stroke-width=\"0.5\" /><path d=\"M5,-165 Q50,-250 120,-200 Q70,-160 5,-165\" fill=\"rgba(200,200,255,0.3)\" stroke=\"#fff\" stroke-width=\"0.5\" /></g><g stroke=\"#333\" stroke-width=\"2\" fill=\"none\"><path d=\"M10,-150 L30,-80 L50,-40\" /><path d=\"M0,-150 L-10,-80 L-20,-40\" /><path d=\"M-20,-150 L-40,-80 L-60,-40\" /></g><circle cx=\"18\" cy=\"-160\" r=\"4\" fill=\"#000\" /><circle cx=\"20\" cy=\"-162\" r=\"1.5\" fill=\"#fff\" /></g></g>",
 "cat": "animals",
-"desc": "thin mosquito with long legs and needle mouth"
+"desc": "thin mosquito with long legs and needle mouth",
+"score": 7
 },
 "ladybug": {
 "svg": "<g><defs><radialGradient id=\"ladybug-ladyG\" cx=\"30%\" cy=\"30%\" r=\"70%\"><stop offset=\"0%\" stop-color=\"#ff3333\" /><stop offset=\"100%\" stop-color=\"#880000\" /></radialGradient></defs><g transform=\"translate(0,0)\"><ellipse cx=\"35\" cy=\"-25\" rx=\"20\" ry=\"15\" fill=\"#111\" /><g class=\"part-glow\"><path d=\"M-50,-10 A60,65 0 0,1 50,-10 Z\" fill=\"url(#ladybug-ladyG)\" /></g><path d=\"M0,-75 L0,-10\" stroke=\"#000\" stroke-width=\"3\" opacity=\"0.8\" /><g fill=\"#000\"><circle cx=\"0\" cy=\"-50\" r=\"8\" /><circle cx=\"30\" cy=\"-35\" r=\"7\" /><circle cx=\"-30\" cy=\"-35\" r=\"7\" /><circle cx=\"25\" cy=\"-65\" r=\"6\" /><circle cx=\"-25\" cy=\"-65\" r=\"6\" /></g><g class=\"part-move\"><path d=\"M40,-10 L55,10\" stroke=\"#000\" stroke-width=\"4\" /><path d=\"M10,-10 L15,15\" stroke=\"#000\" stroke-width=\"4\" /><path d=\"M-20,-10 L-25,15\" stroke=\"#000\" stroke-width=\"4\" /><path d=\"M-45,-10 L-60,10\" stroke=\"#000\" stroke-width=\"4\" /></g><circle cx=\"45\" cy=\"-30\" r=\"3\" fill=\"#000\" /><circle cx=\"47\" cy=\"-32\" r=\"1\" fill=\"#fff\" /></g></g>",
 "cat": "animals",
-"desc": "red ladybug with black spots"
+"desc": "red ladybug with black spots",
+"score": 4
 },
 "dragonfly": {
 "svg": "<g><defs><linearGradient id=\"dragonfly-dragG\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#003366\" /><stop offset=\"100%\" stop-color=\"#00ccff\" /></linearGradient></defs><g transform=\"translate(0,0)\"><g class=\"part-glow\"><path d=\"M-150,-100 L50,-100\" stroke=\"url(#dragonfly-dragG)\" stroke-width=\"12\" stroke-linecap=\"round\" /><path d=\"M-150,-100 C-120,-105 -80,-105 -40,-100\" stroke=\"#00ffff\" stroke-width=\"2\" fill=\"none\" opacity=\"0.5\" /></g><ellipse cx=\"65\" cy=\"-105\" rx=\"20\" ry=\"18\" fill=\"#002244\" /><circle cx=\"75\" cy=\"-110\" r=\"5\" fill=\"#000\" /><circle cx=\"78\" cy=\"-113\" r=\"2\" fill=\"#fff\" /><g class=\"part-move\"><path d=\"M20,-105 Q80,-180 160,-140 Q100,-90 20,-105\" fill=\"rgba(150,255,255,0.2)\" stroke=\"#fff\" stroke-width=\"0.5\" /><path d=\"M10,-100 Q70,-160 140,-120 Q80,-80 10,-100\" fill=\"rgba(150,255,255,0.2)\" stroke=\"#fff\" stroke-width=\"0.5\" /><path d=\"M20,-105 Q-40,-180 -120,-140 Q-60,-90 20,-105\" fill=\"rgba(150,255,255,0.2)\" stroke=\"#fff\" stroke-width=\"0.5\" /><path d=\"M10,-100 Q-30,-160 -100,-120 Q-40,-80 10,-100\" fill=\"rgba(150,255,255,0.2)\" stroke=\"#fff\" stroke-width=\"0.5\" /></g><g stroke=\"#111\" stroke-width=\"2\" fill=\"none\"><path d=\"M40,-95 L50,-70\" /><path d=\"M30,-95 L35,-70\" /><path d=\"M20,-95 L20,-70\" /></g></g></g>",
 "cat": "animals",
-"desc": "blue dragonfly with four long clear wings"
+"desc": "blue dragonfly with four long clear wings",
+"score": 5
 }
 }
