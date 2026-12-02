@@ -1,24 +1,38 @@
 """Builds the drawing library (data/library/drawings.json) from scripts/library_list.txt, a batch at a time.
 
 Runs ONLY on the test key (the workflow passes GEMINI_TEST_API_KEY): the main key is reserved for the 6 daily videos.
-Resumable: already-drawn names are skipped, progress is saved after every batch, and it stops cleanly when the key's
-daily quota runs out or the time budget is used up. Run it again the next day to continue.
+Every drawing passes a vision check: a batch is laid out on one picture, Gemini scores each 1-10 on "does this clearly
+look like a <name>?", and only drawings scoring 7+ are used by the videos (spec.LIBRARY). Low scores are redrawn
+(up to 3 tries). Resumable: progress is saved after every batch; it stops cleanly when the daily quota runs out.
 Hand-made library art (sun, black hole, cars...) is kept and not redrawn; animals are redrawn as the exact species.
 """
+import base64
 import json
+import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from reelbot import draw  # noqa: E402
+from reelbot.script_gen import call_gemini  # noqa: E402
 from reelbot.spec import CINE_PEOPLE, FURNITURE_NAMES, OBJECT_NAMES, PROPS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "scripts" / "library_list.txt"
 OUT = ROOT / "data" / "library" / "drawings.json"
-BATCH = 8
+BATCH = 4          # fewer per request = more detail per drawing
+PASS = 7           # minimum score for a drawing to be used in videos
+TRIES = 3
 BUDGET_MIN = float(sys.argv[1]) if len(sys.argv) > 1 else 45
+
+SCORE_PROMPT = """These are drawings for an animated explainer channel, each labelled with what it is meant to be.
+For each, score 1-10: would a viewer instantly recognise it as exactly that thing (right shape, proportions, colours,
+key features), and does it look polished rather than blocky or broken (no boxes for bodies, no all-black blobs)?
+7 = clearly recognisable and decent; 9-10 = excellent. Be strict.
+Return ONLY JSON: {{"scores": {{"<name>": <1-10>, ...}}, "notes": {{"<name>": "what is wrong (only if below 7)"}}}}
+Names: {names}"""
 
 
 def wanted() -> dict:
@@ -43,26 +57,82 @@ def load() -> dict:
         return {}
 
 
+def save(lib: dict) -> None:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(lib, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+
+
+def score(items: dict) -> dict:
+    """{name: entry} -> {name: score}; one vision request for the whole batch. {} if it can't be checked."""
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "lib.json").write_text(json.dumps({k: {"svg": v["svg"], "cat": ""} for k, v in items.items()}))
+        r = subprocess.run(["node", "scripts/library_sheet.mjs", d, "60"], cwd=ROOT, capture_output=True, text=True,
+                           env={**__import__("os").environ, "LIB_FILE": str(Path(d) / "lib.json")}, timeout=120)
+        png = Path(d) / "library-1.png"
+        if r.returncode or not png.exists():
+            print(f"[library] sheet failed: {r.stderr[-300:]}")
+            return {}
+        img = base64.b64encode(png.read_bytes()).decode()
+    try:
+        res = call_gemini([{"text": SCORE_PROMPT.format(names=", ".join(items))},
+                           {"inline_data": {"mime_type": "image/png", "data": img}}], 0.2, tag="score", light=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"[library] scoring failed: {e}")
+        return {}
+    sc = res.get("scores") if isinstance(res, dict) else None
+    notes = res.get("notes") or {} if isinstance(res, dict) else {}
+    out = {}
+    for k in items:
+        try:
+            out[k] = max(1, min(10, int((sc or {}).get(k))))
+        except (TypeError, ValueError):
+            continue
+        if out[k] < PASS and notes.get(k):
+            print(f"[library]   {k}: {out[k]}/10 - {str(notes[k])[:120]}")
+    return out
+
+
 def main() -> int:
     want, lib = wanted(), load()
-    todo = [n for n in want if n not in lib]
-    print(f"[library] {len(lib)} drawn, {len(todo)} to go")
     t0, empty = time.time(), 0
+    over = lambda: (time.time() - t0) / 60 > BUDGET_MIN  # noqa: E731
+    # 1) score drawings that were never checked (12 per vision request)
+    unscored = [n for n in lib if "score" not in lib[n]]
+    for i in range(0, len(unscored), 12):
+        if over():
+            break
+        got = score({n: lib[n] for n in unscored[i:i + 12]})
+        for n, v in got.items():
+            lib[n]["score"] = v
+        save(lib)
+    # 2) draw what is missing or failed the check (best model, 4 per request), then check the new ones
+    todo = [n for n in want if n not in lib or (lib[n].get("score", 10) < PASS and lib[n].get("tries", 1) < TRIES)]
+    print(f"[library] {sum(v.get('score', 0) >= PASS for v in lib.values())} passed, {len(todo)} to draw")
     for i in range(0, len(todo), BATCH):
-        if (time.time() - t0) / 60 > BUDGET_MIN:
+        if over():
             print("[library] time budget used; continue next run")
             break
-        batch = {n: want[n]["desc"] for n in todo[i:i + BATCH]}
-        got = draw.draw_objects(batch, retry=False)
+        names = todo[i:i + BATCH]
+        got = draw.draw_objects({n: want[n]["desc"] for n in names}, retry=False, best=True)
+        new = {}
         for n, svg in got.items():
-            lib[n] = {"svg": svg, "cat": want[n]["cat"], "desc": want[n]["desc"]}
-        OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps(lib, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+            new[n] = {"svg": svg, "cat": want[n]["cat"], "desc": want[n]["desc"],
+                      "tries": lib.get(n, {}).get("tries", 1) + (1 if n in lib else 0)}
+        if new:
+            for n, v in score(new).items():
+                new[n]["score"] = v
+            for n, e in new.items():   # keep the better of the old and new drawing
+                if n not in lib or e.get("score", 0) >= lib[n].get("score", 0):
+                    lib[n] = e
+                else:
+                    lib[n]["tries"] = e["tries"]
+            save(lib)
         empty = 0 if got else empty + 1
         if empty >= 2:
             print("[library] two empty batches in a row (daily quota likely used up); continue next run")
             break
-    print(f"[library] now {len(lib)}/{len(want)} drawings")
+    ok = sum(v.get("score", 0) >= PASS for v in lib.values())
+    print(f"[library] now {ok}/{len(want)} passed ({len(lib)} drawn)")
     return 0
 
 
