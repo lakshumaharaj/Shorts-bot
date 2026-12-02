@@ -90,19 +90,66 @@ def _latest_remote_history() -> list[dict]:
 REVIEW_BUDGET_MIN = 24  # the picture fix + re-render only happens if the run is younger than this (videos stay on time)
 
 
+MAX_RETRIES = 2   # owner's rule: if Google is busy, retry the same video 2 times, 22 min apart, then leave the slot
+
+
+def _retry_no() -> int:
+    import os
+    try:
+        return int(os.environ.get("RETRY") or 0)
+    except ValueError:
+        return 0
+
+
+def fail_reason(e: Exception) -> str:
+    msg = f"{type(e).__name__}: {e}"
+    if "429" in msg and "503" not in msg:
+        return "quota"      # both keys used up: waiting 22 min won't help (resets 1:30 PM IST)
+    return "busy" if ("503" in msg or "busy" in msg.lower() or "Timeout" in msg) else "other"
+
+
 def run(upload: bool, offline: bool, reserve: bool = False) -> int:
-    """Make (and post) this slot's video. If that fails for any reason, post the spare video instead."""
+    """Make (and post) this slot's video. If that fails: post the spare video, or - if Google was only busy -
+    ask the workflow to try the same (saved) video again in 22 minutes, at most twice; then leave the slot."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    slot_run = upload and not offline and not reserve and _is_slot_run()
+    if slot_run and not _claim_slot():
+        return 0
     try:
         return _make(upload, offline, reserve, stamp)
     except Exception as e:  # noqa: BLE001
         from .agents.publish import LoginExpired
-        if isinstance(e, LoginExpired) or offline or reserve or not upload or not _is_slot_run():
+        if isinstance(e, LoginExpired) or not slot_run:
             raise
         print(f"[main] couldn't make this slot's video ({type(e).__name__}: {str(e)[:200]}); posting the spare video")
         if _post_reserve(stamp):
             return 0
+        reason, n = fail_reason(e), _retry_no()
+        again = reason != "quota" and n < MAX_RETRIES
+        (config.OUT_DIR).mkdir(parents=True, exist_ok=True)
+        (config.OUT_DIR / "fail.json").write_text(json.dumps({"reason": reason, "retry": n, "again": again}))
+        print(f"[main] reason: {reason}; " + (f"the same video will be tried again in 22 min (retry {n + 1} of {MAX_RETRIES})"
+                                                if again else "leaving this slot; the next slot carries on"))
         raise
+
+
+def _claim_slot() -> bool:
+    """One chain of attempts per slot: the first run claims the slot; later automatic runs (GitHub's own timer, backup,
+    watchdog) only step in if nobody claimed it (e.g. the first run was dropped). Retries (RETRY=1,2) always go."""
+    from .reserve import fetch_file, push_files
+    key = slot_start(datetime.now(timezone.utc)).strftime("%Y%m%d-%H%M")
+    if _retry_no() > 0:
+        return True
+    try:
+        claimed = json.loads(fetch_file("slotstate", "slot.json") or b"{}").get("slot") == key
+    except ValueError:
+        claimed = False
+    if claimed and not slot_has_video(_latest_remote_history()):
+        print(f"[main] slot {key} UTC is already being handled (or was left after its retries); not starting another try")
+        return False
+    if not claimed:
+        push_files("slotstate", {"slot.json": json.dumps({"slot": key}).encode()}, f"slot {key} claimed")
+    return True
 
 
 def _post_reserve(stamp: str) -> bool:
@@ -150,12 +197,19 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     # 1) Topic & Hook  +  2) Script & Statement Audit (max 2 rewrites, never loops)
     t0 = time.time()
     audit_notes: list[str] = []
+    from . import checkpoint
+    cp = checkpoint.load() if (upload and not offline and not reserve) else None
+    stage = (cp or {}).get("stage")
     if offline:
         script = normalize_script(json.loads(json.dumps(SAMPLE_SCRIPT)))
         script["music"] = "warm"
+    elif stage in ("script", "media"):
+        script, audit_notes = cp["script"], cp.get("audit_notes") or []   # saved work: no requests spent again
     else:
-        idea = ideation.next_idea(titles)
+        idea = cp["idea"] if stage == "idea" else ideation.next_idea(titles)
         print(f"[main] idea: {idea.get('title') or idea['topic']} ({idea['format']}) | hook: {idea['hook']}")
+        if not cp and upload and not reserve:
+            checkpoint.save("idea", idea=idea)
         script = ideation.write(idea, titles)
         for attempt in range(3):
             report = audit.audit(script)
@@ -181,9 +235,21 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
                 break
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
     print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} lines, music={script.get('music')})")
+    if upload and not offline and not reserve and stage not in ("script", "media"):
+        checkpoint.save("script", script=script, audit_notes=audit_notes)
 
     # 3) Asset & Voice
-    media = assets.make(script, work, offline=offline)
+    if stage == "media":
+        import base64
+        voice = work / "voice.wav"
+        voice.write_bytes(base64.b64decode(cp["voice_bytes"]))
+        media = assets.finish(script, work, str(voice), cp["words"], cp["durations"])
+        media.update(voice=str(voice), words=cp["words"], durations=cp["durations"])
+    else:
+        media = assets.make(script, work, offline=offline)
+        if upload and not offline and not reserve:
+            checkpoint.save("media", script=script, audit_notes=audit_notes, words=media["words"],
+                            durations=media["durations"], voice_path=media["voice"])
     spec = media["spec"]
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))  # now with drawings
 
@@ -256,6 +322,7 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     if upload and not offline:
         entry["video_id"] = publish.upload(final, script)
         print(f"[main] uploaded: https://youtube.com/shorts/{entry['video_id']}")
+        checkpoint.clear()   # posted: the saved work is done
     if not offline:
         save_history(history + [entry])
     return 0

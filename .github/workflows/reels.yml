@@ -35,6 +35,10 @@ on:
         description: "Scheduled slot run (skips if this slot already has its video)"
         type: boolean
         default: false
+      retry:
+        description: "Retry number for a busy-Google retry (set by the bot itself; leave 0)"
+        type: string
+        default: "0"
       publish_demo:
         description: "Also copy the result to the 'demos' branch (for previewing)"
         type: boolean
@@ -42,6 +46,7 @@ on:
 
 permissions:
   contents: write   # to save data/history.json so topics don't repeat
+  actions: write    # a run that failed because Google was busy starts the same video again 22 min later (max 2x)
 
 concurrency:
   # slot runs (main) queue together; test-branch runs have their own queue and never delay a slot
@@ -51,7 +56,7 @@ concurrency:
 jobs:
   reel:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110   # make (<=55) + an optional 22-min wait before starting a busy-Google retry
     steps:
       - uses: actions/checkout@v4
 
@@ -106,6 +111,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           DO_UPLOAD: ${{ inputs.upload }}
           SLOT_RUN: ${{ inputs.slot == true }}
+          RETRY: ${{ inputs.retry || '0' }}
           RESERVE: ${{ github.event.schedule == '41 8 * * *' || github.event.schedule == '41 10 * * *' || inputs.mode == 'reserve' }}
         run: |
           set -o pipefail
@@ -180,6 +186,13 @@ jobs:
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" demos
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: If Google was busy, try the same video again in 22 min (max 2 retries, then leave the slot)
+        if: failure() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETRY: ${{ inputs.retry || '0' }}
+        run: python scripts/retry.py
 
       - name: Save history
         if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true || inputs.mode == 'reserve')

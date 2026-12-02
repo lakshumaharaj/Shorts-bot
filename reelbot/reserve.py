@@ -5,7 +5,6 @@ Made once a day right after the quota resets (14:11 IST). If a slot run can't ma
 The spare only ever replaces a missing video, so the channel never gets more than 6 a day.
 """
 import json
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -26,28 +25,50 @@ def exists() -> bool:
         return False
 
 
-def store(video: Path, script: dict) -> bool:
-    """Push the finished video + its script to the reserve branch (replaces any older spare)."""
+def push_files(branch: str, files: dict, message: str) -> bool:
+    """Replace `branch` with a single commit holding `files` ({name: bytes})."""
     try:
         url = _git("remote", "get-url", "origin").stdout.decode().strip()
         hdr = _git("config", "--get", "http.https://github.com/.extraheader", check=False).stdout.decode().strip()
         cfg = ["-c", f"http.https://github.com/.extraheader={hdr}"] if hdr else []
-        keep = {k: script[k] for k in ("title", "description", "tags", "scenes", "category", "format") if k in script}
         with tempfile.TemporaryDirectory() as d:
-            shutil.copy(video, Path(d) / "reserve.mp4")
-            (Path(d) / "script.json").write_text(json.dumps(keep, ensure_ascii=False))
+            for name, data in files.items():
+                (Path(d) / name).write_bytes(data)
             g = lambda *a: subprocess.run(["git", *cfg, *a], cwd=d, capture_output=True, check=True, timeout=300)  # noqa: E731
-            g("init", "-q", "-b", BRANCH)
+            g("init", "-q", "-b", branch)
             g("add", "-A")
-            g("-c", "user.name=reel-bot", "-c", "user.email=reel-bot@users.noreply.github.com", "commit", "-qm",
-              f"spare video: {keep.get('title', '')}")
-            g("push", "-q", "-f", url, f"{BRANCH}:{BRANCH}")
-        print(f"[reserve] spare video stored: {keep.get('title')}")
+            g("-c", "user.name=reel-bot", "-c", "user.email=reel-bot@users.noreply.github.com", "commit", "-qm", message)
+            g("push", "-q", "-f", url, f"{branch}:{branch}")
         return True
     except Exception as e:  # noqa: BLE001
         err = getattr(e, "stderr", b"") or b""
-        print(f"[reserve] couldn't store the spare video: {e} {err[-300:]!r}")
+        print(f"[git] couldn't save to '{branch}': {e} {err[-300:]!r}")
         return False
+
+
+def fetch_file(branch: str, name: str) -> bytes | None:
+    try:
+        if not _git("ls-remote", "--heads", "origin", branch, check=False).stdout.strip():
+            return None
+        _git("fetch", "-q", "origin", branch)
+        return _git("show", f"FETCH_HEAD:{name}").stdout
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def delete_branch(branch: str) -> None:
+    _git("push", "-q", "origin", "--delete", branch, check=False)
+
+
+def store(video: Path, script: dict) -> bool:
+    """Push the finished video + its script to the reserve branch (replaces any older spare)."""
+    keep = {k: script[k] for k in ("title", "description", "tags", "scenes", "category", "format") if k in script}
+    ok = push_files(BRANCH, {"reserve.mp4": Path(video).read_bytes(),
+                             "script.json": json.dumps(keep, ensure_ascii=False).encode()},
+                    f"spare video: {keep.get('title', '')}")
+    if ok:
+        print(f"[reserve] spare video stored: {keep.get('title')}")
+    return ok
 
 
 def take(work: Path) -> tuple[Path, dict] | None:
@@ -67,4 +88,4 @@ def take(work: Path) -> tuple[Path, dict] | None:
 
 def clear() -> None:
     """The spare was posted: remove it so tomorrow's reserve run makes a fresh one."""
-    _git("push", "-q", "origin", "--delete", BRANCH, check=False)
+    delete_branch(BRANCH)
