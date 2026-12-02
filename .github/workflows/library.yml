@@ -43,10 +43,10 @@ jobs:
           git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com
           for round in 1 2 3 4 5 6; do   # save every ~14 min so passing drawings reach the videos quickly
             python scripts/build_library.py 14 | tee /tmp/lib.log
-            git add data/library/drawings.json
+            git add data/library/drawings.json data/library/usage.json
             if ! git diff --cached --quiet; then
               git commit -qm "library: more drawings [skip ci]"
               for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
             fi
-            grep -q "quota likely used up\|now \([0-9]*\)/\1 " /tmp/lib.log && break
+            grep -q "quota likely used up\|80% cap\|kept free for the spare\|now \([0-9]*\)/\1 " /tmp/lib.log && break
           done

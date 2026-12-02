@@ -43,6 +43,18 @@ def exists() -> bool:
     return bool(stock())
 
 
+def slot_busy() -> bool:
+    """Is a slot's video run still going (or waiting)? The spare must not take quota a slot's retries still need."""
+    import os
+    me = os.environ.get("GITHUB_RUN_ID", "")
+    for status in ("in_progress", "queued", "waiting"):
+        r = _gh("run", "list", "--workflow", "reels.yml", "--branch", "main", "--status", status,
+                "--json", "databaseId,displayTitle", "--jq", ".[].databaseId")
+        if any(x and x != me for x in r.stdout.split()):
+            return True
+    return False
+
+
 def need_new(now=None) -> bool:
     """Make a spare today? Only if none was made today and the stock has room (12 from 12 different days)."""
     days = stock()

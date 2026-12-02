@@ -35,6 +35,28 @@ Return ONLY JSON: {{"scores": {{"<name>": <1-10>, ...}}, "notes": {{"<name>": "w
 Names: {names}"""
 
 
+USAGE_FILE = ROOT / "data" / "library" / "usage.json"
+SHARE = 0.8   # the library uses at most 80% of the test key's day; the rest is left for the spare short
+
+
+def _qday(now=None) -> str:
+    from datetime import datetime, timedelta, timezone
+    return ((now or datetime.now(timezone.utc)) - timedelta(hours=8)).strftime("%Y%m%d")   # quota day (resets 08:00 UTC)
+
+
+def load_usage() -> dict:
+    try:
+        return json.loads(USAGE_FILE.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {"days": {}, "capacity": None}
+
+
+def library_cap(u: dict) -> int | None:
+    """Requests the library may use per quota day: 80% of the test key's learned daily capacity (None = not learned
+    yet; the first full day runs until the key says 'limit reached' and records how many requests that took)."""
+    return int(u["capacity"] * SHARE) if u.get("capacity") else None
+
+
 def spare_window(now=None) -> bool:
     """10:30 AM - 1:30 PM IST (05:00-08:00 UTC): the spare video is made then and may use the test key's leftovers."""
     from datetime import datetime, timezone
@@ -110,8 +132,27 @@ NOTES: dict = {}   # why a drawing failed the check (fed into its redraw)
 
 def main() -> int:
     want, lib = wanted(), load()
+    from reelbot.script_gen import USAGE
+    u, day = load_usage(), _qday()
+    u["days"] = {k: v for k, v in u.get("days", {}).items() if k >= _qday() [:6]}   # keep this month only
+    start_used = int(u["days"].get(day, 0))
+    cap = library_cap(u)
+
+    def record():
+        u["days"][day] = start_used + USAGE["attempts"]
+        USAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        USAGE_FILE.write_text(json.dumps(u, indent=1) + "\n")
+
+    def capped() -> bool:
+        if cap and start_used + USAGE["attempts"] >= cap:
+            print(f"[library] used {start_used + USAGE['attempts']} of the test key's ~{u['capacity']} today "
+                  f"(80% cap); the rest is kept for the spare short")
+            return True
+        return False
+    if capped():
+        return 0
     t0, empty = time.time(), 0
-    over = lambda: (time.time() - t0) / 60 > BUDGET_MIN or spare_window()  # noqa: E731
+    over = lambda: (time.time() - t0) / 60 > BUDGET_MIN or spare_window() or capped()  # noqa: E731
     if spare_window():
         print("[library] 10:30 AM - 1:30 PM IST is kept free for the spare video; not drawing now")
         return 0
@@ -157,10 +198,16 @@ def main() -> int:
                 else:
                     lib[n]["tries"] = e["tries"]
             save(lib)
+        record()
         empty = 0 if got else empty + 1
         if empty >= 2:
             print("[library] two empty batches in a row (daily quota likely used up); continue next run")
+            if not u.get("capacity") or start_used + USAGE["attempts"] > u["capacity"]:
+                u["capacity"] = start_used + USAGE["attempts"]   # learn the test key's daily capacity
+                print(f"[library] learned: the test key allows about {u['capacity']} requests a day")
+            record()
             break
+    record()
     ok = sum(v.get("score", 0) >= PASS for v in lib.values())
     print(f"[library] now {ok}/{len(want)} passed ({len(lib)} drawn)")
     return 0
