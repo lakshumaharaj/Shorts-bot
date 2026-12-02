@@ -497,3 +497,8 @@ assert _wdg.has_video([{"date": "20261203-083000", "video_id": "x"}], _st)
 assert not _wdg.has_video([{"date": "20261203-043000", "video_id": "x"}], _st)
 assert _bl.library_cap({"capacity": 100}) == 80 and _bl.library_cap({"capacity": None}) is None
 print("timetable ok")
+
+# spare short must fit its 1h20m window (12:15 - 1:35 PM IST = 06:45 - 08:05 UTC)
+assert _rsv.minutes_left(_d3(2026, 12, 3, 6, 45, tzinfo=_tz3.utc)) == 80
+assert _rsv.minutes_left(_d3(2026, 12, 3, 7, 40, tzinfo=_tz3.utc)) == 25 < _rsv.NEEDS_MIN   # too late: wait for tomorrow
+print("spare window ok")

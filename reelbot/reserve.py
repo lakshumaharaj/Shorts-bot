@@ -43,6 +43,17 @@ def exists() -> bool:
     return bool(stock())
 
 
+WINDOW_END_UTC = (8, 5)   # the spare's whole window: 12:15 PM - 1:35 PM IST (06:45 - 08:05 UTC), 1h20m
+NEEDS_MIN = 30            # a spare run needs about this long (with saved work it is often faster)
+
+
+def minutes_left(now=None) -> float:
+    """Minutes until the spare window closes today (negative once it has closed)."""
+    now = now or datetime.now(timezone.utc)
+    end = now.replace(hour=WINDOW_END_UTC[0], minute=WINDOW_END_UTC[1], second=0, microsecond=0)
+    return (end - now).total_seconds() / 60
+
+
 def slot_busy() -> bool:
     """Is a slot's video run still going (or waiting)? The spare must not take quota a slot's retries still need."""
     import os

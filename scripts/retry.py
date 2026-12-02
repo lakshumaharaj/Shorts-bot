@@ -24,6 +24,12 @@ def main() -> int:
         print(f"[retry] not retrying ({info.get('reason')}, retry {info.get('retry')}); leaving this slot")
         return 0
     n = int(info.get("retry", 0)) + 1
+    if os.environ.get("SPARE") == "true":   # the spare short must finish inside 12:15-1:35 PM IST (1h20m)
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        from reelbot.reserve import NEEDS_MIN, minutes_left
+        if minutes_left() < WAIT_MIN + NEEDS_MIN:
+            print(f"[retry] only {minutes_left():.0f} min left of the spare's window; no retry, trying again tomorrow")
+            return 0
     print(f"[retry] Google was busy; waiting {WAIT_MIN} min, then trying the same video again (retry {n} of 2)")
     time.sleep(WAIT_MIN * 60)
     spare = os.environ.get("SPARE") == "true"   # the spare video follows the same 22-min x2 rule
