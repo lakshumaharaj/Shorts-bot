@@ -63,7 +63,7 @@ print("slot guard ok")
 # formats rotate: never the same as either of the last two
 from reelbot.script_gen import pick_format  # noqa: E402
 for _ in range(50):
-    assert pick_format(["what_if", "myth"]) not in ("what_if", "myth")
+    assert pick_format(["what_if", "rare_history"]) not in ("what_if", "rare_history")
 print("formats ok")
 
 # a new picture at least every ~2.4 s, and two shots in a row are never the same kind
@@ -73,7 +73,10 @@ _sc = [{"start": 0, "end": 3.4, "props": [{"name": "cat"}], "background": "a"},
        {"start": 7.0, "end": 12.0, "shot": "closeup", "background": "b"}]
 _sh = plan_shots(_sc)
 assert all(x["end"] - x["start"] <= 2.6 for x in _sh), _sh
-assert all(a["kind"] != b["kind"] for a, b in zip(_sh, _sh[1:]) if a["scene"] == b["scene"] or True), _sh
+# two "base" shots in a row are fine: each new base shot gets a new camera framing + rack focus
+assert all(a["kind"] != b["kind"] or a["kind"] == "base" for a, b in zip(_sh, _sh[1:])), _sh
+_scn = [dict(x, narration="the cat stretched its paws") for x in _sc]
+assert any(x["kind"] in ("hero", "detail") for x in plan_shots(_scn)), plan_shots(_scn)  # named subject still gets close-ups
 print("shots ok")
 
 # agent pipeline: ideation dedupe, audit code checks, metadata
@@ -140,3 +143,27 @@ print("beats ok")
 from reelbot.script_gen import lessons as _lessons  # noqa: E402
 assert "SIDE BY SIDE" in _lessons() and "LITERAL" in _lessons()
 print("lessons ok")
+
+# 2 Dec: new topic mix, exact species, close-ups only of what the line names
+from reelbot import config as _cfg  # noqa: E402
+from reelbot.agents.ideation import OLD_FORMATS, BATCH_PROMPT  # noqa: E402
+assert all(f in _cfg.FORMATS for f in _cfg.FORMAT_MIX) and len(_cfg.FORMAT_MIX) == 6
+assert _cfg.FORMAT_MIX.count("what_if") == 2 and _cfg.FORMAT_MIX.count("rare_history") == 2
+assert all(v in _cfg.FORMATS for v in OLD_FORMATS.values())
+BATCH_PROMPT.format(n=6, previous="- a", themes="t", formats="f", mix="m")
+from reelbot.spec import prune_undrawn  # noqa: E402
+_s = {"objects": {"goldfish": "orange fish", "maze_x9": "a maze"},
+      "scenes": [{"props": [{"name": "goldfish"}, {"name": "maze_x9"}], "symbols": [], "card": {"type": "none"}}]}
+prune_undrawn(_s, {})
+_names = [p["name"] for p in _s["scenes"][0]["props"]]
+assert "maze_x9" not in _names and "goldfish" not in _names, _names
+_sc2 = [{"start": 0, "end": 4.5, "narration": "Researchers played a sound before feeding them.", "background": "lab",
+         "card": {"type": "none"}, "props": [{"name": "speaker"}], "character": {"expression": "neutral"}},
+        {"start": 4.5, "end": 9, "narration": "The speaker blasted the sound again.", "background": "lab",
+         "card": {"type": "none"}, "props": [{"name": "speaker"}], "character": {"expression": "neutral"}}]
+_k = [(s["scene"], s["kind"]) for s in plan_shots(_sc2)]
+assert all(k not in ("hero", "detail") for i, k in _k if i == 0), _k   # line doesn't name the speaker: no zoom
+assert all(k != "detail" for i, k in _k), _k                          # no part named: whole speaker stays in frame
+from reelbot.draw import _sanitize  # noqa: E402
+assert _sanitize('<circle r="5"/><text>hi</text><ellipse rx="3" ry="2"/>') and "text" not in _sanitize('<circle r="5"/><text>hi</text>')
+print("species/close-up/topics ok")

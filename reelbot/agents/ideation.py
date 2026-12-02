@@ -21,12 +21,15 @@ BATCH_PROMPT = """You are the head of ideas for a hit animated YouTube Shorts ch
 by SYNAPTIC, a cartoon guy in a yellow hoodie). Plan the next {n} videos.
 
 Rules:
-- Each is a BIG everyday question a 13-year-old and a 50-year-old would both click. Not niche, not childish.
+- Each is something people genuinely search and click on YouTube: a 13-year-old and a 50-year-old would both watch it.
+  Not niche, not childish, not "high IQ": plain everyday words only (the GPS video was too technical).
+- Real, checkable facts only; awareness topics must be genuinely useful.
 - All {n} must be clearly different: different themes and different formats; no two about the same subject.
 - None may repeat or closely resemble these earlier videos:
 {previous}
 - Themes to spread across: {themes}
-- Formats (use each at most once): {formats}
+- Formats, use EXACTLY this mix in this order: {mix}
+  where: {formats}
 - "hook": the spoken first line, max 10 words, drops the viewer into the most surprising moment or the question.
 - "hook_card": the same idea in 1-4 BIG words for the screen (readable in 1 second).
 - "angle": in one sentence, the surprising angle/twist that makes this better than a normal explainer.
@@ -74,7 +77,8 @@ def save_plan(plan: dict) -> None:
 def plan_batch(previous_titles: list[str]) -> list[dict]:
     prev = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
     res = _gemini(BATCH_PROMPT.format(n=BATCH, previous=prev, themes="; ".join(config.CATEGORIES),
-                                      formats="; ".join(f"{k} = {v}" for k, v in config.FORMATS.items())), 1.0,
+                                      formats="; ".join(f"{k} = {v}" for k, v in config.FORMATS.items()),
+                                      mix=", ".join(config.FORMAT_MIX)), 1.0,
                   tag="ideas", light=True)
     ideas, seen = [], list(previous_titles)
     for it in (res.get("ideas") or []) if isinstance(res, dict) else []:
@@ -84,7 +88,8 @@ def plan_batch(previous_titles: list[str]) -> list[dict]:
         if is_duplicate(name, seen) or is_duplicate(str(it["topic"]), seen):
             print(f"[ideas] dropped (too close to an earlier video): {name}")
             continue
-        it["format"] = it.get("format") if it.get("format") in config.FORMATS else next(iter(config.FORMATS))
+        it["format"] = it.get("format") if it.get("format") in config.FORMATS else \
+            config.FORMAT_MIX[len(ideas) % len(config.FORMAT_MIX)]
         it["hook"] = " ".join(str(it["hook"]).split()[:12])
         it["hook_card"] = " ".join(str(it.get("hook_card") or "").split()[:4]).upper()
         ideas.append(it)
@@ -111,7 +116,8 @@ def next_idea(previous_titles: list[str]) -> dict:
 
 
 # formats that no longer exist (e.g. saved in an older idea batch) map to the closest current one
-OLD_FORMATS = {"science": "why", "how_it_works": "why", "history": "how_it_was", "what_happens": "what_if"}
+OLD_FORMATS = {"science": "how_it_works", "why": "how_it_works", "myth": "how_it_works", "history": "rare_history",
+               "how_it_was": "rare_history", "what_happens": "what_if", "survive": "what_if", "versus": "animal_power"}
 
 
 def _format(idea: dict) -> str:
