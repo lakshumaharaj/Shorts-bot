@@ -202,6 +202,9 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         if not offline and not _rs.need_new():
             print(f"[main] spare stock: {len(_rs.stock())}/{_rs.STOCK} (one per day); nothing to make today")
             return 0
+        if not offline and _rs.minutes_left() < _rs.NEEDS_MIN:
+            print(f"[main] only {_rs.minutes_left():.0f} min left of the spare's 12:15-1:35 PM window; trying tomorrow")
+            return 0
         if not offline and _rs.slot_busy():
             print("[main] a slot's video is still in progress; the spare waits (second chance at 1:00 PM IST)")
             return 0
@@ -224,6 +227,9 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     audit_notes: list[str] = []
     from . import checkpoint
     checkpoint.BRANCH = "checkpoint-spare" if reserve else "checkpoint"   # the spare video keeps its own saved work
+    if reserve and not offline:   # the spare must fit its 1h20m window: shorter waits when Google is busy
+        from . import reserve as _rs2, script_gen as _sg2
+        _sg2.PATIENCE = max(4 * 60, min(_sg2.PATIENCE, int(_rs2.minutes_left() * 60 * 0.3)))
     use_cp = not offline and (upload or reserve)
     cp = checkpoint.load() if use_cp else None
     stage = (cp or {}).get("stage")
