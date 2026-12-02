@@ -335,3 +335,26 @@ import build_library as _bl  # noqa: E402
 assert _bl.moves('<g class="part-move"><path d="M0 0"/></g>') and _bl.moves('<g class="part-spin"/>')
 assert not _bl.moves('<g class="part-glow"><circle r="4"/></g>')
 print("library animation + mention rule ok")
+
+# owner's rule: when Google is busy, the bot keeps waiting/retrying for the full 15 minutes before giving up,
+# even when some models also said "limit reached" (2:07 AM, 3 Dec: a retry cap made it quit after 6 minutes)
+_slept = []
+_sg.time.sleep = lambda s: _slept.append(s)
+_sg._models = lambda: ["m1", "m2", "m3", "m4", "m5"]
+_sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY = "MAIN", ""
+_codes = {"m1": 429, "m2": 429}
+_sg.requests.post = lambda url, **k: _R(_codes.get(url.split("/models/")[1].split(":")[0], 503))
+_sg._limited.clear(); _sg.USAGE.update(attempts=0, ok=0)
+_clock = [0.0]
+_real_time = _sg.time.time
+_sg.time.time = lambda: _clock[0]
+_sg.time.sleep = lambda s: (_slept.append(s), _clock.__setitem__(0, _clock[0] + s))[0]
+try:
+    _sg.call_gemini([{"text": "x"}], 0.5)
+except _sg.ScriptError:
+    pass
+_sg.time.time = _real_time
+assert sum(_slept) >= 12 * 60, f"gave up after {sum(_slept) / 60:.0f} min of waiting; the owner's rule is 15 minutes"
+_sg.requests.post, _sg.time.sleep, _sg._models, _sg.config.GEMINI_API_KEY = _orig_post, _orig_sleep, _orig_models, _orig_key
+_sg._limited.clear(); _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
+print("15-minute patience ok")
