@@ -58,7 +58,8 @@ def _load_library() -> dict:
     try:
         lib = json.loads((config.DATA_DIR / "library" / "drawings.json").read_text(encoding="utf-8"))
         # only drawings that passed the vision check (score 8+/10) are used in videos
-        return {k: v["svg"] for k, v in lib.items() if isinstance(v, dict) and v.get("svg") and v.get("score", 0) >= 8}
+        return {k: v["svg"] for k, v in lib.items() if isinstance(v, dict) and v.get("svg") and v.get("score", 0) >= 8
+                and ("part-move" in v["svg"] or "part-spin" in v["svg"])}   # only drawings that pass AND move
     except (FileNotFoundError, ValueError):
         return {}
 
@@ -66,15 +67,24 @@ def _load_library() -> dict:
 LIBRARY = _load_library()
 
 
+def named_in(name: str, text: str) -> bool:
+    """Does the narration actually name this thing? ('sea_turtle' -> 'sea turtle(s)'; 'goldfish' -> 'goldfish')."""
+    words = [w for w in str(name).lower().split("_") if len(w) >= 3]
+    text = re.sub(r"[^a-z ]", " ", text.lower())
+    return bool(words) and all(re.search(rf"\b{re.escape(w[:max(4, len(w) - 2)])}", text) for w in words)
+
+
 def library_for(scenes: list[dict]) -> dict:
-    """Library drawings for every name the scenes use (props, symbols, comparison cards)."""
+    """Library drawings for things the script's words actually name (props, symbols, comparison cards).
+    A library drawing never appears just because the writer picked it: the narration must say that thing."""
+    said = " ".join(sc.get("narration", "") for sc in scenes)
     used = set()
     for sc in scenes:
         used.update(p.get("name") for p in sc.get("props") or [])
         used.update(sc.get("symbols") or [])
         c = sc.get("card") or {}
         used.update(c.get(k) for k in ("left", "right", "icon"))
-    return {n: LIBRARY[n] for n in used if n in LIBRARY}
+    return {n: LIBRARY[n] for n in used if n in LIBRARY and named_in(n, said)}
 
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
          "sky_left", "sky_center", "sky_right"]
@@ -622,9 +632,15 @@ def build_render_spec(script: dict, words: list[dict], durations: list[float], a
             k = next((n for n, p in enumerate(ps) if p.get("name") == star), None)
             if k and _mentioned(star, (sc.get("narration") or "").lower()):
                 ps.insert(0, ps.pop(k))
+    lib = library_for(scenes)
+    drawn = script.get("drawn", {}) or {}
+    has_art = lambda n: n in lib or n in drawn or n in READY or n in PROPS or n in CINE_PEOPLE or n in _EXTRA_NAMES  # noqa: E731
+    for sc in scenes:   # a library-only thing the narration never names is not shown (no blanks, no random pictures)
+        sc["props"] = [p for p in sc.get("props") or [] if has_art(p.get("name"))]
+        sc["symbols"] = [x for x in sc.get("symbols") or [] if has_art(x)]
     return {"shots": plan_shots(scenes, star), "star": star, "fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
             "style": config.STYLE, "captions": config.CAPTIONS, "cast": script.get("cast", {}),
-            "objects": {**library_for(scenes), **script.get("drawn", {})},
+            "objects": {**lib, **drawn},
             "scenes": scenes, "words": words, "audio": audio}
 
 
@@ -638,8 +654,8 @@ def prompt_catalog() -> str:
             f"character positions: {', '.join(POSITIONS)}\n"
             f"costumes (one per video): {', '.join(COSTUMES)}\n"
             f"ready-made characters: {', '.join(CINE_PEOPLE)}\n"
-            + (f"REALISTIC DRAWN LIBRARY (exact animal species, landmarks, people, historic things, places; use the name "
-               f"directly as a prop - no need to add it to \"objects\"; prefer these over generic ones): "
+            + (f"REALISTIC DRAWN LIBRARY (exact animal species, landmarks, people, historic things, places; use one ONLY when "
+               f"the narration names that thing, then use the name directly as a prop - no need to add it to \"objects\"): "
                f"{', '.join(sorted(LIBRARY))}\n" if LIBRARY else "") +
             f"ANIMATED ANIMALS (use as props; they walk/run/jump/sit/sleep/fall via \"action\"; \"size\" 0.3-6): {', '.join(ANIMAL_NAMES)}\n"
             f"furniture & home: {', '.join(FURNITURE_NAMES)}\n"

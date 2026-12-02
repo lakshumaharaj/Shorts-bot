@@ -54,6 +54,11 @@ QUALITY BAR (this drawing goes into a permanent library and is reused in many vi
 - People: a natural figure with clothes of their era; simple face (eyes, nose, mouth). Buildings and machines:
   real structure (windows, columns, wheels, rivets).
 - Use colours you write as attributes (fill="#E8A040", stop-color="#..."), never style="...".
+- IT MUST MOVE (required, or the drawing is rejected): put the part that naturally moves in class="move" or "spin":
+  animals: tail (dog's tail wags, cat's tail sways), fins, wings, trunk, ears; fish: tail fin and fins;
+  vehicles: wheels/propellers/rotors in class="spin" (cars and trains also get exhaust/steam puffs in class="move");
+  machines: gears and fans in class="spin"; people: an arm or the head; fire/flags/water: flames, cloth, waves in
+  class="move"; buildings/landmarks: a flag, smoke, birds, lit windows (class="glow") or clouds drifting (class="move").
 """
 
 
