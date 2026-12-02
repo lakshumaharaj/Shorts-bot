@@ -31,8 +31,11 @@ EMOTION_WORDS = {
 }
 
 
+_KEY = {"override": None}  # set to the backup key once the main key's voice quota is used up (daily videos only)
+
+
 def _hdr():
-    return {"x-goog-api-key": config.GEMINI_API_KEY}
+    return {"x-goog-api-key": _KEY["override"] or config.GEMINI_API_KEY}
 
 
 def models() -> list[str]:
@@ -79,9 +82,14 @@ def speak(text: str, voice: str | None = None, direction: str = DIRECTION) -> tu
                 print(f"[gemini-tts] {model} / {voice}: {len(pcm) / rate:.1f}s")
                 return pcm, rate
             last = f"{model}: HTTP {r.status_code} {r.text[:200]}"
-            if r.status_code == 429 and "limit: 0" not in r.text and attempt < 2:
-                time.sleep(25 * (attempt + 1))
+            if r.status_code == 429 and "limit: 0" not in r.text and attempt < 1:   # one wait for a per-minute limit
+                time.sleep(30)
                 continue
             break
         print(f"[gemini-tts] {last}")
+    backup = config.GEMINI_BACKUP_API_KEY
+    if "HTTP 429" in last and backup and not _KEY["override"] and backup != config.GEMINI_API_KEY:
+        print("[gemini-tts] main key's voice quota is used up; this voice-over uses the backup key")
+        _KEY["override"] = backup
+        return speak(text, voice, direction)
     raise RuntimeError(last)

@@ -311,6 +311,59 @@ def _thinking(model: str) -> dict:
 
 
 PATIENCE = 15 * 60  # when Google is overloaded, keep waiting and retrying for up to 15 minutes
+MAX_TRIES_PER_CALL = 8  # hard cap on requests one step may send (busy answers may still count against the daily limit)
+# Requests one video may spend on the main key. 6 videos x RUN_BUDGET must stay well inside the key's daily limit.
+# Essential steps (idea, script, audit, drawings) always run; extras (2nd rewrite, picture review + fix) only run
+# while spare() says there is room, so the 6 daily videos never run the key dry.
+RUN_BUDGET = 9
+DAILY_BUDGET = 54   # the main key's share for 6 videos per quota day (Google resets it at 1:30 PM IST)
+USAGE = {"attempts": 0, "ok": 0}
+
+
+def plan_budget(history: list[dict], now=None) -> int:
+    """This video's request allowance: what is left of today's main-key budget, shared fairly among the videos still
+    to come before the quota resets (08:00 UTC = 1:30 PM IST). Never below 5 (a plain video), never above 12."""
+    from datetime import datetime, timedelta, timezone
+    global RUN_BUDGET
+    now = now or datetime.now(timezone.utc)
+    day = now.replace(hour=8, minute=0, second=0, microsecond=0)
+    if now < day:
+        day -= timedelta(days=1)
+    used = 0
+    for h in history:
+        try:
+            t = datetime.strptime(h["date"], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
+        except (KeyError, ValueError):
+            continue
+        g = h.get("gemini") or {}
+        if t >= day and not g.get("backup"):
+            used += int(g.get("attempts") or 0)
+    slots_left = max(1, 6 - int((now - day).total_seconds() // (4 * 3600)))
+    RUN_BUDGET = max(5, min(12, (DAILY_BUDGET - used) // slots_left))
+    print(f"[budget] main key today: {used} of {DAILY_BUDGET} requests used, {slots_left} video(s) left "
+          f"-> this video may use {RUN_BUDGET}")
+    return RUN_BUDGET
+
+
+_ON_BACKUP = {"on": False}
+
+
+def _use_backup(tag: str) -> bool:
+    """Every model on the main key said "limit reached" (daily quota used up): switch this run to the backup key,
+    once. Busy servers never trigger this, and the backup is never used for anything but the daily videos."""
+    if _ON_BACKUP["on"] or not config.GEMINI_BACKUP_API_KEY or config.GEMINI_BACKUP_API_KEY == config.GEMINI_API_KEY:
+        return False
+    print(f"[{tag}] main key's daily quota is used up; switching this video to the backup key")
+    config.GEMINI_API_KEY = config.GEMINI_BACKUP_API_KEY
+    _ON_BACKUP["on"] = True
+    USAGE["backup"] = True
+    _limited.clear()
+    return True
+
+
+def spare() -> int:
+    """Requests this video can still spend on optional extras."""
+    return RUN_BUDGET - USAGE["attempts"]
 
 
 def _try_model(model: str, parts: list[dict], temperature: float, timeout: int, tag: str, quick: bool, t_all: float):
@@ -323,6 +376,7 @@ def _try_model(model: str, parts: list[dict], temperature: float, timeout: int, 
     for attempt in range(3):
         body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": gen}
         t0 = time.time()
+        USAGE["attempts"] += 1
         try:
             r = requests.post(url, json=body, timeout=timeout, headers={"x-goog-api-key": config.GEMINI_API_KEY})
         except requests.RequestException as e:
@@ -346,19 +400,17 @@ def _try_model(model: str, parts: list[dict], temperature: float, timeout: int, 
             print(f"[{tag}] {err} (limit reached), trying another model")
             return None, err, "quota"
         if r.status_code in (500, 502, 503, 504):
+            # busy: never hammer it (every try may count against the key's daily limit); move on, come back later
             err = ScriptError(f"{model}: HTTP {r.status_code}")
-            if attempt >= 1:
-                print(f"[{tag}] {err}, trying another model")
-                return None, err, "busy"
-            print(f"[{tag}] {err}, retrying in 10s")
-            time.sleep(10)
-            continue
+            print(f"[{tag}] {err}, trying another model later")
+            return None, err, "busy"
         try:
             out = _parse_json(r.json()["candidates"][0]["content"]["parts"][0]["text"])
         except (KeyError, IndexError, ValueError) as e:
             err = ScriptError(f"{model}: bad response {e}")
             print(f"[{tag}] {err}")
             continue
+        USAGE["ok"] += 1
         print(f"[{tag}] {model} answered in {time.time() - t0:.0f}s (total {time.time() - t_all:.0f}s)")
         return out, None, "ok"
     return None, err, kind
@@ -380,11 +432,15 @@ def call_gemini(parts: list[dict], temperature: float, timeout: int = 300, tag: 
     last_err, t_all, dead = None, time.time(), set()
     from . import llm_fallback
     paused_for_quota = False
+    tries = 0
     while True:
         kinds = []
         for model in order:
-            if model in dead:
+            if model in dead or model in _limited and kinds:
                 continue
+            if tries >= MAX_TRIES_PER_CALL:
+                break
+            tries += 1
             out, err, kind = _try_model(model, parts, temperature, timeout, tag, quick, t_all)
             if kind == "ok":
                 return out
@@ -394,15 +450,21 @@ def call_gemini(parts: list[dict], temperature: float, timeout: int = 300, tag: 
             kinds.append(kind)
             if kind == "skip":
                 dead.add(model)
-        if llm_fallback.available():
+            if kinds.count("busy") >= 2:   # Google is overloaded: stop this round, wait, then try again
+                break
+        main_out = bool(kinds) and kinds[-1] == "quota" and all(m in _limited or m in dead for m in order)
+        if main_out and _use_backup(tag):   # every model on the key said "limit reached": the day's quota is gone
+            tries, paused_for_quota, dead = 0, False, set()
+            continue
+        if llm_fallback.available() or tries >= MAX_TRIES_PER_CALL:
             break
         waited = time.time() - t_all
         if "busy" in kinds and waited < PATIENCE:
-            # Google is overloaded (busy answers don't use up the daily limit): take a real break, then go round again
+            # Google is overloaded: take a real break (no hammering), then go round again
             print(f"[{tag}] all models busy; waiting 3 min and trying again ({waited / 60:.0f} of {PATIENCE // 60} min used)")
             time.sleep(180)
             continue
-        if kinds and all(k == "quota" for k in kinds) and not paused_for_quota:
+        if kinds and all(k == "quota" for k in kinds) and not paused_for_quota and len(kinds) < 3:
             print(f"[{tag}] all models at their per-minute limit; waiting 65s")  # per-minute limits reset quickly
             paused_for_quota = True
             time.sleep(65)
