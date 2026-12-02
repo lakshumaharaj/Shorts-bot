@@ -72,14 +72,14 @@ def _sanitize(markup: str, prefix: str = "o") -> str | None:
     return out if out.count("<") >= 2 else None
 
 
-def draw_objects(objects: dict) -> dict:
+def draw_objects(objects: dict, retry: bool = True) -> dict:
     """objects: {name: description} -> {name: safe svg markup}. Never raises."""
     objects = {re.sub(r"[^a-z0-9_]", "", k.lower().replace(" ", "_"))[:30]: str(v)[:200]
                for k, v in list((objects or {}).items())[:10] if k}
     if not objects:
         return {}
     out = {}
-    for attempt in range(2):  # one retry for whatever didn't come back usable (a goldfish must not become a blob)
+    for attempt in range(2 if retry else 1):  # one retry for whatever didn't come back usable (a goldfish must not become a blob)
         todo = {k: v for k, v in objects.items() if k not in out}
         if not todo:
             break

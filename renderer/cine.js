@@ -399,6 +399,9 @@
     closeupOf(name, o) { const p = this.lookup(name); return p ? closeup({ ...p, ...o }) : closeup({ ...SYNAPTIC, ...o }); },
     personProp(name, t, extra) {
       const L = window.ANIMALS_LIB;   // animated animals + furniture
+      // a realistic library/story drawing wins (exact species), unless the animal has to walk/run/jump/sit/sleep/fall
+      const moving = extra && ["walk", "run", "jump", "sit", "sleep", "fall"].includes(extra.action);
+      if (window.CUSTOM_OBJ && window.CUSTOM_OBJ[name] && !moving) return window.CUSTOM_OBJ[name];
       if (L && L.ANIMALS[name]) {
         const ex = Object.fromEntries(Object.entries(extra || {}).filter(([, v]) => v != null));
         return L.animal({ kind: name, ...ex, t });

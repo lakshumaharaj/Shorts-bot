@@ -167,3 +167,17 @@ assert all(k != "detail" for i, k in _k), _k                          # no part 
 from reelbot.draw import _sanitize  # noqa: E402
 assert _sanitize('<circle r="5"/><text>hi</text><ellipse rx="3" ry="2"/>') and "text" not in _sanitize('<circle r="5"/><text>hi</text>')
 print("species/close-up/topics ok")
+
+# drawing library: names used in scenes get their realistic drawing; list parses; builder only uses the test key
+import reelbot.spec as _spec  # noqa: E402
+_spec.LIBRARY["zz_goldfish"] = "<circle r='3'/>"
+assert _spec.library_for([{"props": [{"name": "zz_goldfish"}], "symbols": [], "card": {"type": "none"}}]) == {"zz_goldfish": "<circle r='3'/>"}
+assert _spec._prop_name("zz_goldfish") == "zz_goldfish"
+del _spec.LIBRARY["zz_goldfish"]
+import sys  # noqa: E402
+sys.path.insert(0, "scripts")
+import build_library  # noqa: E402
+assert len(build_library.wanted()) >= 500
+_wf = open(".github/workflows/reels.yml").read()
+assert "build_library.py" in _wf and "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _wf
+print("library ok")
