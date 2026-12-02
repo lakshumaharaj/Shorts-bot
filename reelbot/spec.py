@@ -56,7 +56,7 @@ SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", 
          "sky_left", "sky_center", "sky_right"]
 ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "fly_in", "orbit", "zoom_in", "none"]
 EFFECTS = ["flood", "rain", "snow", "explosion", "fire_glow", "spotlight", "sparkles", "shake", "shockwave", "impact",
-           "speed_lines", "dust", "light_rays", "stars", "smell", "steam"]
+           "speed_lines", "dust", "light_rays", "stars", "smell", "steam", "sound_waves"]
 # atmospheric effects only appear on lines that are actually about them (no random sand storms or hiss)
 EFFECT_NEEDS = {"dust": r"sand|dust|desert|storm|wind|dirt|dry", "rain": r"rain|storm|flood|wet|monsoon|downpour",
                 "snow": r"snow|cold|ice|freez|winter|frost|blizzard", "flood": r"flood|water|ocean|sea|wave|drown|rain",
@@ -67,7 +67,7 @@ STEAM_RX = r"\b(boil\w*|steam\w*|simmer\w*)\b"
 SHOTS = ["wide", "closeup"]
 PEOPLE = ["person", "man", "woman", "child", "scientist", "elder", "worker", "soldier", "farmer", "king"]
 CARDS = ["headline", "stat", "quote", "big_text", "pair", "pie", "calendar", "timeline", "bars", "icon_grid", "equation",
-         "gauge", "clock", "thermometer", "none"]
+         "gauge", "clock", "thermometer", "list", "none"]
 POSITIONS = ["center", "left", "right", "corner", "hidden"]
 MOODS = ["day", "dusk", "night"]
 POPUP_COLORS = ["red", "yellow", "white", "dark"]
@@ -111,6 +111,11 @@ def _prop_name(name) -> str | None:
 
 def _text(v, n=80) -> str:
     return re.sub(r"\s+", " ", str(v or "")).strip()[:n]
+
+
+def _word(w) -> str:
+    """A spoken trigger word, normalised for matching ('Mutes.' -> 'mutes')."""
+    return re.sub(r"[^a-z0-9%']", "", str(w or "").split()[0].lower()) if str(w or "").strip() else ""
 
 
 def normalize_scene(s: dict, idx: int) -> dict:
@@ -189,6 +194,15 @@ def normalize_scene(s: dict, idx: int) -> dict:
     elif ctype == "pair":
         clean_card.update(title=_text(card.get("title"), 30).upper(),
                           left=_text(card.get("left"), 24).upper(), right=_text(card.get("right"), 24).upper())
+    elif ctype == "list":   # words that appear one by one as they're spoken, and get struck through on a word
+        items = [{"label": _text(i.get("label"), 20).upper(), "on": _word(i.get("on") or i.get("label")),
+                  "strike_on": _word(i.get("strike_on"))}
+                 for i in (card.get("items") or []) if isinstance(i, dict) and i.get("label")][:5]
+        clean_card.update(title=_text(card.get("title"), 26).upper(), items=items)
+        if not items:
+            clean_card = {"type": "none"}
+    if clean_card.get("type") != "none" and _word(card.get("on")):
+        clean_card["on"] = _word(card.get("on"))   # the card slams in on this spoken word
 
     props = []
     for p in (s.get("props") or [])[:4]:
@@ -212,6 +226,10 @@ def normalize_scene(s: dict, idx: int) -> dict:
             pass
         if re.fullmatch(r"#[0-9a-fA-F]{6}", str(p.get("cover", ""))):
             item["cover"] = p["cover"]
+        if _word(p.get("on")):
+            item["on"] = _word(p.get("on"))              # appears exactly when this word is spoken
+        if _word(p.get("state_on")):
+            item["state_on"] = _word(p.get("state_on"))  # its state change starts on this word
         props.append(item)
 
     ch = s.get("character") or {}
@@ -228,6 +246,8 @@ def normalize_scene(s: dict, idx: int) -> dict:
     popup = None
     if isinstance(pop, dict) and _text(pop.get("text"), 24):
         popup = {"text": _text(pop.get("text"), 24), "color": _pick(pop.get("color"), POPUP_COLORS, "red")}
+        if _word(pop.get("on")):
+            popup["on"] = _word(pop.get("on"))
 
     symbols = [n for n in (_prop_name(x) for x in (s.get("symbols") or [])[:5]) if n]
     return {
@@ -257,7 +277,8 @@ def normalize_scene(s: dict, idx: int) -> dict:
 VISUAL_KEYS = ("background", "mood", "light", "label", "card", "props", "effect", "symbols", "shot")
 
 # --- what the line SAYS must show on screen: light and object states follow the narration ---
-OBJECT_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin", "flip"]
+OBJECT_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin",
+                 "flip", "muted", "checked"]
 LIGHTS = ["sunny", "normal", "dim", "dark"]
 PLANTS = {"crops", "corn_plant", "grass", "tree", "palm_tree", "pine_tree", "flower", "bush", "cactus"}
 MENTION = {"crops": r"crops?|wheat|harvests?|farms?|fields?|plants?|food", "corn_plant": r"corn|crops?|plants?",
@@ -476,23 +497,40 @@ def plan_shots(scenes: list[dict], star: str | None = None) -> list[dict]:
     tight - (close-up lines only) an extreme close-up of the same face (eyes and expression fill the screen)
     Consecutive shots are always different kinds, and a new visual always opens on its base shot."""
     shots, prev_kind, prev_key = [], None, None
+    hero_runs: dict = {}   # subject -> visuals it already had a close-up in (max 2, so no object is repeated everywhere)
+    last_react = -9        # host face close-ups only on big emotional moments, about one every 3 lines
+    STRONG = {"shocked", "scared", "excited", "sad", "worried", "angry", "laugh"}
     for i, sc in enumerate(scenes):
         d = sc["end"] - sc["start"]
         n = max(1, math.ceil(d / MAX_SHOT - 0.15))
         key = _visual_key(sc)
-        has_subject = bool(sc.get("props") or sc.get("symbols") or star)  # the star can always be cut to
         closeup = sc.get("shot") == "closeup"
-        # the video's STAR (one main subject, like the Sun) owns the screen: its lines open on its hero shot
+        subj = ((sc.get("props") or [{}])[0].get("name") if sc.get("props") else None) or ((sc.get("symbols") or [None])[0]) or star
+        seen_runs = hero_runs.setdefault(subj, set())
+        has_subject = bool(subj) and (key in seen_runs or len(seen_runs) < 2)
         starred = bool(star) and any(p.get("name") == star for p in sc.get("props") or [])
+        # a line that explains with a gauge/list/chart, or has a change keyed to a word, stays on its scene:
+        # cutting away would hide the very thing being said (variety comes from camera framing inside it)
+        card = sc.get("card") or {}
+        explains = card.get("type") not in (None, "none", "headline") or bool(card.get("on")) or \
+            any(p.get("on") or p.get("state_on") for p in sc.get("props") or [])
+        emo = (sc.get("character") or {}).get("expression")
+        can_react = emo in STRONG and i - last_react >= 3
         for j in range(n):
             a, b = sc["start"] + d * j / n, sc["start"] + d * (j + 1) / n
-            if j == 0 and (key != prev_key or i == 0):
-                kind = "hero" if starred and i > 0 and prev_kind != "hero" else "base"
+            if explains and not closeup:
+                kind = "base"
+            elif j == 0 and (key != prev_key or i == 0):
+                kind = "hero" if starred and has_subject and i > 0 and prev_kind != "hero" else "base"
             else:
-                order = (["hero", "detail", "base", "react"] if has_subject else ["react", "base"])
-                if closeup:  # a close-up's own shot already is a reaction: cut to the subject or pull back wide
+                order = (["hero", "detail", "base"] if has_subject else ["base"]) + (["react"] if can_react else [])
+                if closeup:  # a close-up's own shot already is a reaction: cut to the subject or an extreme close-up
                     order = (["hero"] if has_subject else []) + ["tight", "base"]
                 kind = next((k for k in order if k != prev_kind), "base")
+            if kind == "react":
+                last_react, can_react = i, False
+            if kind in ("hero", "detail"):
+                seen_runs.add(key)
             shots.append({"scene": i, "start": round(a, 3), "end": round(b, 3), "kind": kind})
             prev_kind = kind
         prev_key = key
@@ -504,20 +542,46 @@ def build_render_spec(script: dict, words: list[dict], durations: list[float], a
     for sc, d in zip(script["scenes"], durations):
         scenes.append({**sc, "start": round(t, 3), "end": round(t + d, 3)})
         t += d
+    def when(word: str, a: float, b: float) -> float | None:
+        """Time the trigger word is spoken inside [a, b] (prefix match: 'absorb' matches 'absorbed')."""
+        if not word:
+            return None
+        for w in words:
+            if a - 0.05 <= w["start"] <= b:
+                ww = re.sub(r"[^a-z0-9%']", "", w["word"].lower())
+                if ww and (ww.startswith(word[:6]) or word.startswith(ww[:6])) and min(len(ww), len(word)) >= 2:
+                    return round(w["start"], 3)
+        return None
+    for sc in scenes:   # everything keyed to a spoken word happens exactly on that word
+        a, b = sc["start"], sc["end"]
+        for p in sc.get("props") or []:
+            if p.get("on") and (tw := when(p["on"], a, b)) is not None:
+                p["appear_t"] = tw
+        card = sc.get("card") or {}
+        if card.get("on") and (tw := when(card["on"], a, b)) is not None:
+            sc["card"] = {**card, "at": tw}
+        for it in (sc.get("card") or {}).get("items") or []:
+            if isinstance(it, dict) and it.get("on") is not None:
+                it["at"] = when(it.get("on"), a, b)
+                it["strike_at"] = when(it.get("strike_on"), a, b)
+        pop = sc.get("popup") or {}
+        if pop.get("on") and (tw := when(pop["on"], a, b)) is not None:
+            sc["popup"] = {**pop, "delay": round(tw - a, 3)}
     since: dict = {}  # when each object's current state began, so animations (breaking, wilting) play once
     for sc in scenes:
         sc["props"] = [dict(p) for p in sc.get("props") or []]
         for p in sc["props"]:
             if p.get("state"):
                 key = (p["name"], p["state"])
-                since.setdefault(key, sc["start"])
+                trig = when(p.get("state_on"), sc["start"], sc["end"]) if p.get("state_on") else None
+                since.setdefault(key, trig if trig is not None else sc["start"])
                 p["state_t0"] = since[key]
     star = script.get("star")
-    if star:  # the star leads each visual it appears in, so the hero shot shows it
+    if star:  # the star leads a visual only when its line is about it; otherwise the line's own subject gets the close-up
         for sc in scenes:
             ps = sc.get("props") or []
             k = next((n for n, p in enumerate(ps) if p.get("name") == star), None)
-            if k:
+            if k and _mentioned(star, (sc.get("narration") or "").lower()):
                 ps.insert(0, ps.pop(k))
     return {"shots": plan_shots(scenes, star), "star": star, "fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
             "style": config.STYLE, "captions": config.CAPTIONS, "cast": script.get("cast", {}),

@@ -87,7 +87,11 @@ def _latest_remote_history() -> list[dict]:
         return load_history()
 
 
+REVIEW_BUDGET_MIN = 24  # the picture fix + re-render only happens if the run is younger than this (videos stay on time)
+
+
 def run(upload: bool, offline: bool) -> int:
+    t_run = time.time()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     if _is_slot_run() and upload and not offline and slot_has_video(load_history()):
         print(f"[main] this slot ({slot_start(datetime.now(timezone.utc)):%H:%M} UTC) already has its video; skipping")
@@ -138,6 +142,34 @@ def run(upload: bool, offline: bool) -> int:
     final, manifest = assembly.build(spec, work, stamp, {"title": script["title"], "format": script.get("format"),
                                                          "audit_notes": audit_notes})
     print(f"[main] video: {final}")
+
+    # 4b) Visual review: does every frame show what is being said? Fix the pictures once and re-render if not.
+    if not offline:
+        try:
+            from .agents import review
+            bad = review.review(final, spec, work)
+            mins = (time.time() - t_run) / 60
+            if bad and mins < REVIEW_BUDGET_MIN:
+                fixed = review.fix_pictures(script, bad)
+                if fixed:
+                    new_objs = {k: v for k, v in (fixed.get("objects") or {}).items() if k not in (script.get("drawn") or {})}
+                    if new_objs:
+                        from .draw import draw_objects
+                        fixed["drawn"] = {**(script.get("drawn") or {}), **draw_objects(new_objs)}
+                    from .spec import prune_undrawn
+                    prune_undrawn(fixed, fixed.get("drawn") or {})
+                    media2 = assets.finish(fixed, work, media["voice"], media["words"], media["durations"])
+                    final2, _ = assembly.build(media2["spec"], work, stamp + "-v2", {"title": fixed["title"],
+                                                                                   "format": fixed.get("format"),
+                                                                                   "audit_notes": audit_notes})
+                    if qa.check(final2, media2["spec"], quarantine=False)["ok"]:
+                        print(f"[main] using the visually fixed video ({len(bad)} line(s) redrawn)")
+                        script, spec, final = fixed, media2["spec"], final2
+                        (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
+            elif bad:
+                print(f"[main] {len(bad)} weak frame(s) noted, but the run is {mins:.0f} min old; posting on time instead")
+        except Exception as e:  # noqa: BLE001 - the review must never cost the slot its video
+            print(f"[main] visual review skipped: {type(e).__name__}: {str(e)[:160]}")
 
     # 5) Pre-publish QA (broken renders are quarantined, never uploaded)
     report = qa.check(final, spec, quarantine=not offline)

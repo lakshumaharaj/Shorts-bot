@@ -85,15 +85,19 @@
       card.className = "bigtext";
       card.innerHTML = `<div class="btitle">${esc(c.title)}</div>` + (c.lines || []).slice(0, 4).map((l) => `<div class="bline">${esc(l)}</div>`).join("");
       fitText(card.querySelector(".btitle"), 940, 220, 104, 50);
+    } else if (type === "list") {
+      card.className = "infocard listcard";
+      card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") +
+        (c.items || []).map((it, k) => `<div class="litem" id="li${k}"><span>${esc(it.label)}</span><i class="strike" id="ls${k}"></i></div>`).join("");
     } else if (type === "gauge") {
       card.className = "infocard gauge";
       const v = Math.max(0, Math.min(100, parseFloat(c.value) || 0)), a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, a = a0 + (a1 - a0) * v / 100;
       const pt = (ang, r) => `${(260 + r * Math.cos(ang)).toFixed(1)},${(260 + r * Math.sin(ang)).toFixed(1)}`;
       card.innerHTML = `<svg width="520" height="440" viewBox="0 0 520 440"><path d="M${pt(a0, 220)} A220,220 0 1,1 ${pt(a1, 220)}" stroke="#2A3360" stroke-width="22" fill="none" stroke-linecap="round"/>` +
-        `<path d="M${pt(a0, 220)} A220,220 0 ${v > 62.5 ? 1 : 0},1 ${pt(a, 220)}" stroke="#F6C96B" stroke-width="22" fill="none" stroke-linecap="round" filter="drop-shadow(0 0 12px #F6C96B)"/>` +
-        `<line x1="260" y1="260" x2="${pt(a, 170).split(",")[0]}" y2="${pt(a, 170).split(",")[1]}" stroke="#F2EEE3" stroke-width="8" stroke-linecap="round"/><circle cx="260" cy="260" r="14" fill="#F2EEE3"/>` +
+        `<path id="gArc" d="M${pt(a0, 220)} A220,220 0 ${v > 62.5 ? 1 : 0},1 ${pt(a, 220)}" stroke="#F6C96B" stroke-width="22" fill="none" stroke-linecap="round"/>` +
+        `<line id="gNeedle" x1="260" y1="260" x2="${pt(a, 170).split(",")[0]}" y2="${pt(a, 170).split(",")[1]}" stroke="#F2EEE3" stroke-width="8" stroke-linecap="round"/><circle cx="260" cy="260" r="14" fill="#F2EEE3"/>` +
         `<text x="260" y="330" text-anchor="middle" font-family="Inter" font-weight="800" font-size="30" letter-spacing="4" fill="#CFE0FF">${esc((c.label || "").toUpperCase())}</text></svg>` +
-        `<div class="glowbig">${esc(c.display || v + "%")}</div>`;
+        `<div class="glowbig" id="gNum">${esc(c.display || v + "%")}</div>`;
     } else if (type === "clock") {
       card.className = "infocard clockcard";
       card.innerHTML = `<svg width="440" height="440" viewBox="-220 -220 440 440"><circle r="200" fill="#F2EEE3" stroke="#1E2547" stroke-width="22"/>` +
@@ -180,7 +184,11 @@
     if (p.slot === "center" && charX != null) { x = charX <= 540 ? 860 : 220; sc *= 0.8; }  // never cover the host
     const count = Math.max(1, Math.min(14, p.count || 1));
     const anim = HOOK_RUN && ["pop", "rise", "fall", "fly_in", "zoom_in"].includes(p.anim || "pop") ? "none" : (p.anim || "pop");
-    const delay = HOOK_RUN ? 0 : (p.delay ?? 0.15 + i * 0.25);   // the opening shot is complete on frame 1
+    let delay = HOOK_RUN ? 0 : (p.delay ?? 0.15 + i * 0.25);   // the opening shot is complete on frame 1
+    if (p.appear_t != null) {   // appears exactly when its word is spoken
+      if (CUR_T < p.appear_t) return "";
+      delay = local - (CUR_T - p.appear_t);
+    }
     const lt = local - delay;
     if (lt < 0 && anim !== "none" && anim !== "float") return "";
     let out = "";
@@ -243,6 +251,16 @@
     const color = (typeof e === "object" && e.color) || "#5B3A1E";
     let out = "";
     if (!front) return "";
+    if (type === "sound_waves") {   // sound: arcs that travel outwards and fade (from the first prop, or the centre)
+      const p0 = (s.props || [])[0], sl = p0 ? (SLOTS[p0.slot] || SLOTS.back_right) : [540, 1150];
+      const ox = sl[0], oy = sl[1] - 180;
+      for (let k = 0; k < 5; k++) {
+        const ph = (local * 0.9 + k / 5) % 1, r = 60 + ph * 420;
+        out += `<path d="M${ox + r * Math.cos(-0.7)},${oy + r * Math.sin(-0.7)} A${r},${r} 0 0,1 ${ox + r * Math.cos(0.7)},${oy + r * Math.sin(0.7)}" stroke="#FFE08A" stroke-width="10" fill="none" stroke-linecap="round" opacity="${(0.85 * (1 - ph)).toFixed(2)}"/>`;
+        out += `<path d="M${ox - r * Math.cos(-0.7)},${oy + r * Math.sin(-0.7)} A${r},${r} 0 0,0 ${ox - r * Math.cos(0.7)},${oy + r * Math.sin(0.7)}" stroke="#FFE08A" stroke-width="10" fill="none" stroke-linecap="round" opacity="${(0.85 * (1 - ph)).toFixed(2)}"/>`;
+      }
+      return out;
+    }
     if (type === "smell" || type === "steam") {   // smell: wavy green-yellow stink lines rising; steam: soft white wisps
       const col = type === "smell" ? ["#9ACD32", "#C8D84A", "#7FB03A"] : ["#F2F4F8", "#DDE3EC", "#FFFFFF"];
       for (let k = 0; k < 9; k++) {
@@ -317,7 +335,7 @@
     switch (state) {
       case "glow": {   // a pulsing light halo behind it (one shared gradient defined in the page: fast to render)
         const q = 0.75 + 0.25 * Math.sin(st * 3);
-        return [340, 260, 190, 140].map((r, i) => `<circle cx="0" cy="-200" r="${(r * (0.95 + 0.05 * q)).toFixed(0)}" fill="${["#FF9A2A", "#FFB43C", "#FFC94A", "#FFE08A"][i]}" opacity="${(0.07 + i * 0.05).toFixed(2)}"/>`).join("") + svg;
+        return [340, 260, 190, 140].map((r, i) => `<circle cx="0" cy="-200" r="${(r * (0.95 + 0.05 * q)).toFixed(0)}" fill="${["#FF9A2A", "#FFB43C", "#FFC94A", "#FFE08A"][i]}" opacity="${(0.07 + i * 0.05).toFixed(2)}"/>`).join("") + `<g class="pbody">${svg}</g>`;
       }
       case "off": return `<g style="filter: grayscale(.55) brightness(.55) sepia(.5) hue-rotate(-12deg)">${svg}</g>`;   // a dead sun: dull red-brown, still readable
       case "dying": return `<g style="filter: grayscale(${(0.85 * ek).toFixed(2)}) brightness(${(1 - 0.5 * ek).toFixed(2)})">${svg}</g>`;
@@ -334,6 +352,12 @@
       case "stretch": return `<g transform="translate(0,${(-60 * ek).toFixed(1)}) scale(${(1 - 0.45 * ek).toFixed(3)},${(1 + 0.9 * ek).toFixed(3)})">${svg}</g>`;
       case "shake": return `<g transform="translate(${(Math.sin(st * 47) * 10).toFixed(1)},${(Math.cos(st * 39) * 6).toFixed(1)}) rotate(${(Math.sin(st * 31) * 2.5).toFixed(2)})">${svg}</g>`;
       case "spin": return `<g transform="rotate(${((st * 70) % 360).toFixed(1)},0,-200)">${svg}</g>`;
+      case "muted": case "checked": {   // a red X (muted, stopped, banned) or a green tick slams on, with a little punch
+        const p = easeOutBack(clamp(st / 0.3)), sz = 110 * p, col = state === "muted" ? "#E8483C" : "#3FC46B";
+        const mark = state === "muted" ? `<path d="M${-sz},${-sz} L${sz},${sz} M${sz},${-sz} L${-sz},${sz}" stroke="${col}" stroke-width="30" stroke-linecap="round"/>`
+                                       : `<path d="M${-sz},0 L${-sz * 0.3},${sz * 0.7} L${sz},${-sz * 0.8}" stroke="${col}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+        return `<g style="filter: ${state === "muted" ? "grayscale(.5) brightness(.8)" : "none"}">${svg}</g><g transform="translate(120,-300)" opacity="${clamp(st / 0.1).toFixed(2)}">${mark}</g>`;
+      }
       case "flip": {   // a full mid-air flip, then a landing, every 2 s (twisting, rotating, landing on its feet)
         const c = st % 2.0, p = clamp(c / 1.1), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         const lift = Math.sin(Math.PI * p) * 140, squash = c > 1.1 && c < 1.3 ? 1 - 0.12 * Math.sin(Math.PI * (c - 1.1) / 0.2) : 1;
@@ -370,10 +394,10 @@
     return "";
   }
 
-  const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin", "flip"];
+  const OBJ_STATES = ["glow", "off", "dying", "wilted", "broken", "frozen", "burning", "grow", "shrink", "stretch", "shake", "spin", "flip", "muted", "checked"];
   let CUR_T = 0;
   function rimmed(svg, p) {   // a soft rim of light behind the video's star, so it separates from the background
-    return CINE_ON && spec.star && p.name === spec.star ? `<circle cx="0" cy="-200" r="320" fill="url(#halo)" opacity="${(0.45 + 0.1 * Math.sin(CUR_T * 2)).toFixed(2)}"/>${svg}` : svg;
+    return CINE_ON && spec.star && p.name === spec.star ? `<circle cx="0" cy="-200" r="320" fill="url(#halo)" opacity="${(0.45 + 0.1 * Math.sin(CUR_T * 2)).toFixed(2)}"/><g class="pbody">${svg}</g>` : svg;
   }
   function stated(svg, p) {   // state time counts from when the state first appeared (so a broken boat stays broken)
     return OBJ_STATES.includes(p.state) ? withState(svg, p.state, CUR_T - (p.state_t0 ?? CUR_T)) : svg;
@@ -409,20 +433,32 @@
   // never let a title card sit on top of the picture: if the subject reaches up into it, lift the card, then shrink it
   function dodgeCard() {
     const card = $("card");
-    card.style.top = ""; card.style.zoom = "";
+    card.style.top = ""; card.style.transformOrigin = "";
     if (!card.textContent.trim() || parseFloat(card.style.opacity || "1") < 0.05) return;
     const c = card.getBoundingClientRect();
     let top = Infinity;
     document.querySelectorAll("#propsBack > g, #propsFront > g, #char > g").forEach((el) => {
-      const r = el.getBoundingClientRect();
+      const r = (el.querySelector(".pbody") || el).getBoundingClientRect();   // the object itself, not its glow
       if (r.width > 1000 || r.height < 20) return;                 // full-screen overlays aren't subjects
       if (r.right < c.left + 20 || r.left > c.right - 20) return;  // not under the card
       top = Math.min(top, r.top);
     });
     if (top >= c.bottom + 16) return;
-    const lifted = Math.max(70, top - c.height - 16);
+    // lift the card, but never above the section label; if there still isn't room, shrink it to fit
+    const lab = $("label"), lb = lab.style.display !== "none" && lab.textContent.trim() ? lab.getBoundingClientRect().bottom + 10 : 70;
+    const lifted = Math.max(lb, top - c.height - 16);
     card.style.top = lifted + "px";
-    if (lifted === 70 && top < 70 + c.height + 16) card.style.zoom = String(Math.max(0.6, (top - 86) / c.height));
+    if (lifted === lb && top < lb + c.height + 16) {   // shrink from its top edge so it stays below the label
+      card.style.transformOrigin = "50% 0";
+      card.style.transform += ` scale(${Math.max(0.5, (top - lb - 16) / c.height).toFixed(3)})`;
+    }
+  }
+  function dodgePopup() {   // a popup never covers the title card
+    const pop = $("popup"), card = $("card");
+    if (pop.style.display === "none" || !card.textContent.trim() || parseFloat(card.style.opacity || "1") < 0.05) return;
+    const a = pop.getBoundingClientRect(), b = card.getBoundingClientRect();
+    if (a.bottom < b.top || a.top > b.bottom || a.right < b.left || a.left > b.right) return;
+    pop.style.top = (b.bottom + a.height / 2 + 24) + "px";
   }
 
   function shotAt(t) {
@@ -606,7 +642,7 @@
       // rack focus: the backdrop starts soft and pulls into focus over 0.7 s
       $("bg").setAttribute("filter", `url(#${segT < 0.25 ? "rf1" : segT < 0.48 ? "rf2" : "rf3"})`);
     } else $("bg").removeAttribute("filter");
-    const hideCard = CINE_ON && ["hero", "detail", "react", "tight"].includes(kind) && shotIdx !== 0;
+    const hideCard = CINE_ON && ["react", "tight"].includes(kind) && shotIdx !== 0;   // close-ups of the subject keep the headline
     const hb = document.getElementById("heroBody");
     if (hb) {   // fit the star to the frame whatever its drawn size, and keep it clear of a visible title card
       try {
@@ -625,6 +661,33 @@
     const card = $("card");
     card.style.transform = `translateX(-50%) scale(${((first ? 1 + 0.04 * Math.sin(t * 3) : 0.6 + 0.4 * cardIn)).toFixed(3)})`;
     card.style.opacity = hideCard ? "0" : first ? "1" : clamp(local / 0.2).toFixed(2);
+    const cAt = s.card && s.card.at;
+    if (cAt != null && !first) {   // the card slams in exactly on its word
+      const ct = t - cAt;
+      card.style.opacity = hideCard || ct < 0 ? "0" : clamp(ct / 0.12).toFixed(2);
+      card.style.transform = `translateX(-50%) scale(${(ct < 0 ? 0.6 : 0.6 + 0.4 * easeOutBack(clamp(ct / 0.3))).toFixed(3)})`;
+    }
+    const cStart = cAt != null ? cAt : r0.start;
+    if (s.card?.type === "gauge") {   // the gauge rolls up to its value, the number counts with it
+      const v = Math.max(0, Math.min(100, parseFloat(s.card.value) || 0)), k = easeOut(clamp((t - cStart - 0.15) / 1.3));
+      const vv = v * k, a0 = Math.PI * 0.8, a1 = Math.PI * 2.2, a = a0 + (a1 - a0) * vv / 100;
+      const pt = (ang, r) => [(260 + r * Math.cos(ang)).toFixed(1), (260 + r * Math.sin(ang)).toFixed(1)];
+      const arc = document.getElementById("gArc"), nd = document.getElementById("gNeedle"), num = document.getElementById("gNum");
+      if (arc) arc.setAttribute("d", `M${pt(a0, 220).join(",")} A220,220 0 ${vv > 62.5 ? 1 : 0},1 ${pt(a, 220).join(",")}`);
+      if (nd) { const q = pt(a, 170); nd.setAttribute("x2", q[0]); nd.setAttribute("y2", q[1]); }
+      if (num && /^\d/.test(String(s.card.display || ""))) { const m = String(s.card.display).match(/^([\d.]+)(.*)$/); if (m) num.textContent = (k < 1 ? Math.round(parseFloat(m[1]) * k) : m[1]) + m[2]; }
+    }
+    if (s.card?.type === "list") {   // each word appears as it is spoken and is struck through on its word
+      (s.card.items || []).forEach((it, k) => {
+        const el = document.getElementById("li" + k), st = document.getElementById("ls" + k);
+        if (!el) return;
+        const at = it.at != null ? it.at : cStart + 0.2 + k * 0.35;
+        el.style.opacity = t < at ? "0" : clamp((t - at) / 0.15).toFixed(2);
+        el.style.transform = `translateX(${t < at ? -30 : (-30 * (1 - easeOut(clamp((t - at) / 0.25)))).toFixed(1)}px)`;
+        if (st) st.style.width = it.strike_at != null && t >= it.strike_at ? (100 * easeOut(clamp((t - it.strike_at) / 0.3))).toFixed(0) + "%" : "0%";
+        el.classList.toggle("struck", it.strike_at != null && t >= it.strike_at + 0.3);
+      });
+    }
     $("label").style.opacity = first ? "1" : clamp(local / 0.2).toFixed(2);
 
     const pop = $("popup");
@@ -661,7 +724,7 @@
       if (CINE_ON) cap.style.top = "1515px";   // always low, below everything, clear of cards
     } else cap.innerHTML = "";
 
-    if (CINE_ON) dodgeCard();
+    if (CINE_ON) { dodgeCard(); dodgePopup(); }
     $("progress").style.width = (clamp(t / spec.duration) * 100).toFixed(2) + "%";
 
     // soft dip between visuals (cinematic)

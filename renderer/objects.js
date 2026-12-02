@@ -104,6 +104,10 @@
     wave: (o) => P(`M-300,0 Q-150,${-140 + Math.sin(o.t * 2) * 20} 0,-60 Q120,-240 260,-160 Q180,-120 200,-60 Q260,-40 300,0 Z`, "#3B8EDB") + P("M120,-240 Q220,-250 260,-160 Q200,-190 160,-200 Z", "#E8F4FF"),
     iceberg: () => P("M-200,0 L-140,-200 L-40,-260 L60,-180 L160,-220 L220,0 Z", "#E8F4FF") + P("M-40,-260 L60,-180 L20,0 L-60,0 Z", "#C9E2F5"),
     cactus: () => R(-30, -300, 60, 300, "#3FA34D", 30) + R(-110, -220, 40, 120, "#3FA34D", 20) + R(-110, -120, 100, 36, "#3FA34D", 18) + R(70, -260, 40, 110, "#3FA34D", 20) + R(10, -170, 100, 36, "#3FA34D", 18),
+    // a loudspeaker with sound waves pulsing out (sound, noise, music; add state "muted" for a red X)
+    speaker: (o) => R(-110, -330, 120, 160, "#2A2F45", 18) + P("M10,-330 L130,-420 L130,-80 L10,-170 Z", "#3A4160") + C(-50, -250, 34, "#6A7390") + C(-50, -250, 14, "#1B1E2B") +
+      (o.state === "muted" ? "" : [0, 1, 2].map((k) => { const r = 70 + k * 55 + ((o.t * 60) % 55); return `<path d="M${160 + r * 0.3},${-250 - r * 0.8} A${r},${r} 0 0,1 ${160 + r * 0.3},${-250 + r * 0.8}" stroke="#FFE08A" stroke-width="12" fill="none" stroke-linecap="round" opacity="${(0.9 - k * 0.25).toFixed(2)}"/>`; }).join("")),
+    ear: () => P("M-60,-300 Q40,-380 90,-260 Q120,-170 40,-120 Q10,-100 20,-50 Q0,0 -40,-20 Q-20,-80 -60,-90 Q-120,-180 -60,-300 Z", "#E0A57A") + P("M-20,-260 Q40,-300 60,-240 Q70,-200 20,-180", "none", 'stroke="#B97A52" stroke-width="14" stroke-linecap="round"'),
     // crops (a row of wheat stalks with heavy ears that sway), corn, grass: real farm plants, never trees
     crops: (o) => Array.from({ length: 9 }, (_, i) => { const x = -200 + i * 50, h = 230 + ((i * 37) % 60), sw = Math.sin(o.t * 1.8 + i * 0.7) * 6;
       return `<g transform="rotate(${sw.toFixed(1)},${x},0)">` + P(`M${x - 3},0 Q${x + 6},${-h / 2} ${x},${-h} L${x + 4},${-h} Q${x + 10},${-h / 2} ${x + 3},0 Z`, "#B8A040") +

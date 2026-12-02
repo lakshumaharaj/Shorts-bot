@@ -121,3 +121,17 @@ assert _st("Cats seem to break a basic law of physics.", "cat") is None
 assert _st("The boat cracks apart in the storm.", "boat") == "broken"
 assert _st("It twists in mid-air and lands on its feet.", "cat") == "flip"
 print("states ok")
+
+# word-keyed beats: props/cards/list items happen on their spoken word; explaining scenes are never cut away from
+from reelbot.spec import build_render_spec as _brs, normalize_script as _ns2  # noqa: E402
+_s = _ns2({"scenes": [{"narration": "The world suddenly mutes.", "props": [{"name": "speaker", "state": "muted", "state_on": "mutes"}],
+                       "card": {"type": "list", "items": [{"label": "TRAFFIC", "on": "world", "strike_on": "mutes"}]}}]})
+_w = [{"word": w, "start": i * 0.5, "end": i * 0.5 + 0.4} for i, w in enumerate("The world suddenly mutes.".split())]
+_sp = _brs(_s, _w, [2.0], "x.wav")
+assert _sp["scenes"][0]["props"][0]["state_t0"] == 1.5, _sp["scenes"][0]["props"]
+_it = _sp["scenes"][0]["card"]["items"][0]
+assert _it["at"] == 0.5 and _it["strike_at"] == 1.5, _it
+assert all(x["kind"] == "base" for x in _sp["shots"]), _sp["shots"]
+from reelbot.agents.audit import _digits  # noqa: E402
+assert "60" in _digits("over sixty percent")
+print("beats ok")
