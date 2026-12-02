@@ -100,6 +100,9 @@ def run(upload: bool, offline: bool) -> int:
     work.mkdir(parents=True, exist_ok=True)
     history = load_history()
     titles = [h["title"] for h in history]
+    if not offline:
+        from .script_gen import plan_budget
+        plan_budget(history)
     from .agents import assembly, assets, audit, ideation, publish, qa
 
     # 1) Topic & Hook  +  2) Script & Statement Audit (max 2 rewrites, never loops)
@@ -121,6 +124,10 @@ def run(upload: bool, offline: bool) -> int:
                 if report["fatal"]:
                     raise RuntimeError("the audit rejected the script's premise 3 times; not making this video")
                 print("[main] rewrite cap reached; going ahead with the audited script (notes kept in the manifest)")
+                break
+            from .script_gen import spare
+            if attempt >= 1 and spare() < 5 and not report["fatal"]:
+                print(f"[main] request budget is tight ({spare()} left); going ahead with the audited script")
                 break
             print(f"[main] audit sent {len(report['notes'])} note(s) back to ideation (rewrite {attempt + 1}/2)")
             try:
@@ -144,12 +151,15 @@ def run(upload: bool, offline: bool) -> int:
     print(f"[main] video: {final}")
 
     # 4b) Visual review: does every frame show what is being said? Fix the pictures once and re-render if not.
-    if not offline:
+    from .script_gen import USAGE, spare
+    if not offline and spare() < 3:
+        print(f"[main] picture review skipped: request budget used ({USAGE}); the 6 daily videos come first")
+    elif not offline:
         try:
             from .agents import review
             bad = review.review(final, spec, work)
             mins = (time.time() - t_run) / 60
-            if bad and mins < REVIEW_BUDGET_MIN:
+            if bad and mins < REVIEW_BUDGET_MIN and spare() >= 2:
                 fixed = review.fix_pictures(script, bad)
                 if fixed:
                     new_objs = {k: v for k, v in (fixed.get("objects") or {}).items() if k not in (script.get("drawn") or {})}
@@ -167,7 +177,7 @@ def run(upload: bool, offline: bool) -> int:
                         script, spec, final = fixed, media2["spec"], final2
                         (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
             elif bad:
-                print(f"[main] {len(bad)} weak frame(s) noted, but the run is {mins:.0f} min old; posting on time instead")
+                print(f"[main] {len(bad)} weak frame(s) noted; no time/request budget to redraw, posting as is")
         except Exception as e:  # noqa: BLE001 - the review must never cost the slot its video
             print(f"[main] visual review skipped: {type(e).__name__}: {str(e)[:160]}")
 
@@ -175,7 +185,7 @@ def run(upload: bool, offline: bool) -> int:
     report = qa.check(final, spec, quarantine=not offline)
     entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""),
              "format": script.get("format", ""), "video_id": None,
-             **({"quality": report["warnings"]} if report["warnings"] else {})}
+             "gemini": dict(USAGE), **({"quality": report["warnings"]} if report["warnings"] else {})}
     if not report["ok"]:
         if not offline:
             save_history(history + [{**entry, "quarantined": report["fatal"]}])
@@ -186,6 +196,9 @@ def run(upload: bool, offline: bool) -> int:
         print("[main] another run already posted this slot's video; not uploading a duplicate")
         upload = False
         entry["skipped_duplicate"] = True
+    from . import script_gen as _sg
+    print(f"[main] Gemini requests this video: {USAGE['ok']} answered, {USAGE['attempts']} sent (budget {_sg.RUN_BUDGET})"
+          + (" - main key was out, used the backup key" if USAGE.get("backup") else ""))
     if upload and not offline:
         entry["video_id"] = publish.upload(final, script)
         print(f"[main] uploaded: https://youtube.com/shorts/{entry['video_id']}")

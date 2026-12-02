@@ -111,7 +111,8 @@ def _run(codes, **kw):
     _g.requests.post = lambda url, **k: (calls.append(url.split("/models/")[1].split(":")[0]), _R(next(it)))[1]
     assert _g.call_gemini([{"text": "x"}], 0.5, **kw) == {"ok": 1}
     return calls
-assert _run([503] * 6 + [200]) == ["m-3.8-flash"] * 2 + ["m-3.6-flash"] * 2 + ["m-3-flash"] * 2 + ["m-3.8-flash"]
+# busy: one try per model, at most 2 models per round, then a pause (no 10 s hammering that eats the daily limit)
+assert _run([503, 503, 200]) == ["m-3.8-flash", "m-3.6-flash", "m-3.8-flash"]
 assert _run([200], light=True) == ["m-3-flash"]
 assert _run([429, 200]) == ["m-3.8-flash", "m-3.6-flash"] and _run([200]) == ["m-3.6-flash"]
 _g.time.sleep, _g.requests.post, _g._models_cache, _g._limited = _sleep, _post, None, set()
@@ -181,3 +182,77 @@ assert len(build_library.wanted()) >= 500
 _wf = open(".github/workflows/reels.yml").read()
 assert "build_library.py" in _wf and "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _wf
 print("library ok")
+
+# 2 Dec quota incident: busy/limit answers must never burn the main key's daily quota
+import reelbot.script_gen as _sg  # noqa: E402
+class _R:  # fake HTTP response
+    def __init__(self, code, text=""):
+        self.status_code, self.text = code, text
+    def json(self):
+        return {"candidates": [{"content": {"parts": [{"text": '{"ok": 1}'}]}}]}
+_orig_post, _orig_sleep, _orig_models, _orig_key = _sg.requests.post, _sg.time.sleep, _sg._models, _sg.config.GEMINI_API_KEY
+_sg.time.sleep = lambda s: None
+_sg._models = lambda: ["m1", "m2", "m3", "m4", "m5"]
+_sg.config.GEMINI_API_KEY = "test"
+import os  # noqa: E402
+_saved_fb = {k: os.environ.pop(k, None) for k in ("GROQ_API_KEY", "OPENROUTER_API_KEY")}
+def _run(code):
+    _sg.USAGE.update(attempts=0, ok=0); _sg._limited.clear()
+    _sg.requests.post = lambda *a, **k: _R(code)
+    try:
+        _sg.call_gemini([{"text": "x"}], 0.5, tag="t")
+    except _sg.ScriptError:
+        pass
+    return _sg.USAGE["attempts"]
+assert _run(503) <= _sg.MAX_TRIES_PER_CALL, _sg.USAGE          # Google busy: capped, no hammering
+assert _run(429) <= 5, _sg.USAGE                               # daily limit: one quick look at each model, then stop
+_sg.USAGE.update(attempts=0, ok=0); _sg._limited.clear()
+_sg.requests.post = lambda *a, **k: _R(200)
+assert _sg.call_gemini([{"text": "x"}], 0.5) == {"ok": 1} and _sg.USAGE == {"attempts": 1, "ok": 1}
+# 6 videos x budget must fit comfortably in the key's daily limit (observed ~45-60 requests incl. busy answers)
+assert 6 * _sg.RUN_BUDGET <= 54, _sg.RUN_BUDGET
+_sg.USAGE.update(attempts=_sg.RUN_BUDGET - 1); assert _sg.spare() == 1   # extras are skipped when spare() is low
+_sg.USAGE.update(attempts=0, ok=0)
+_sg.requests.post, _sg.time.sleep, _sg._models, _sg.config.GEMINI_API_KEY = _orig_post, _orig_sleep, _orig_models, _orig_key
+for k, v in _saved_fb.items():
+    if v is not None:
+        os.environ[k] = v
+print("quota guard ok")
+
+# backup key: used ONLY when every model on the main key says "limit reached"; never for busy servers
+_sg.time.sleep = lambda s: None
+_sg._models = lambda: ["m1", "m2", "m3", "m4", "m5"]
+_sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY = "MAIN", "BACKUP"
+_seen = []
+def _post(url, **k):
+    key = k["headers"]["x-goog-api-key"]; _seen.append(key)
+    return _R(429) if key == "MAIN" else _R(200)
+_sg.requests.post = _post
+_sg.USAGE.update(attempts=0, ok=0); _sg._limited.clear(); _sg._ON_BACKUP["on"] = False
+assert _sg.call_gemini([{"text": "x"}], 0.5) == {"ok": 1}
+assert _seen[:5] == ["MAIN"] * 5 and _seen[5:] == ["BACKUP"] and _sg.USAGE.get("backup"), _seen
+# busy main key never switches to the backup
+_sg.config.GEMINI_API_KEY = "MAIN"; _sg._ON_BACKUP["on"] = False; _sg.USAGE.pop("backup", None); _seen.clear()
+_sg.requests.post = lambda url, **k: (_seen.append(k["headers"]["x-goog-api-key"]), _R(503))[1]
+_sg._limited.clear()
+try:
+    _sg.call_gemini([{"text": "x"}], 0.5)
+except _sg.ScriptError:
+    pass
+assert set(_seen) == {"MAIN"} and len(_seen) <= _sg.MAX_TRIES_PER_CALL, _seen
+# no backup configured -> main key only, fails cleanly
+_sg.config.GEMINI_BACKUP_API_KEY = ""
+# daily budget: shared fairly among the videos left before the 08:00 UTC reset
+from datetime import datetime as _dt, timezone as _tz  # noqa: E402
+_h = [{"date": "20261202-081000", "gemini": {"attempts": 20}}, {"date": "20261202-121000", "gemini": {"attempts": 10}},
+      {"date": "20261202-051000", "gemini": {"attempts": 99}}, {"date": "20261202-141000", "gemini": {"attempts": 9, "backup": True}}]
+assert _sg.plan_budget(_h, _dt(2026, 12, 2, 16, 7, tzinfo=_tz.utc)) == 6       # (54-30)//4
+assert _sg.plan_budget([], _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 9         # fresh day: 54//6
+assert _sg.plan_budget([], _dt(2026, 12, 3, 4, 7, tzinfo=_tz.utc)) == 12        # last video of the day, all left
+assert _sg.plan_budget(_h * 3, _dt(2026, 12, 2, 20, 7, tzinfo=_tz.utc)) == 5    # overspent: plain video, no extras
+_sg.RUN_BUDGET = 9
+_sg.requests.post, _sg.time.sleep, _sg._models, _sg.config.GEMINI_API_KEY = _orig_post, _orig_sleep, _orig_models, _orig_key
+_sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0); _sg._ON_BACKUP["on"] = False; _sg._limited.clear()
+_wf = open(".github/workflows/reels.yml").read()
+assert "GEMINI_BACKUP_API_KEY: ${{ (github.ref_name == 'main' &&" in _wf and "secrets.GEMINI_TEST_API_KEY || secrets.GEMINI_API_KEY" not in _wf
+print("backup key + daily budget ok")
