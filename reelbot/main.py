@@ -90,10 +90,51 @@ def _latest_remote_history() -> list[dict]:
 REVIEW_BUDGET_MIN = 24  # the picture fix + re-render only happens if the run is younger than this (videos stay on time)
 
 
-def run(upload: bool, offline: bool) -> int:
-    t_run = time.time()
+def run(upload: bool, offline: bool, reserve: bool = False) -> int:
+    """Make (and post) this slot's video. If that fails for any reason, post the spare video instead."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    if _is_slot_run() and upload and not offline and slot_has_video(load_history()):
+    try:
+        return _make(upload, offline, reserve, stamp)
+    except Exception as e:  # noqa: BLE001
+        from .agents.publish import LoginExpired
+        if isinstance(e, LoginExpired) or offline or reserve or not upload or not _is_slot_run():
+            raise
+        print(f"[main] couldn't make this slot's video ({type(e).__name__}: {str(e)[:200]}); posting the spare video")
+        if _post_reserve(stamp):
+            return 0
+        raise
+
+
+def _post_reserve(stamp: str) -> bool:
+    from . import reserve
+    from .agents import publish
+    if slot_has_video(_latest_remote_history()):
+        print("[main] this slot already has its video; the spare stays for another day")
+        return True
+    work = config.OUT_DIR / f"{stamp}-reserve"
+    work.mkdir(parents=True, exist_ok=True)
+    got = reserve.take(work)
+    if not got:
+        print("[main] no spare video available")
+        return False
+    video, script = got
+    vid = publish.upload(video, script)
+    print(f"[main] uploaded the spare video: https://youtube.com/shorts/{vid}")
+    save_history(load_history() + [{"date": stamp, "title": script.get("title", ""), "category": script.get("category", ""),
+                                    "format": script.get("format", ""), "video_id": vid, "from_reserve": True}])
+    reserve.clear()
+    return True
+
+
+def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
+    t_run = time.time()
+    if reserve:
+        from . import reserve as _rs
+        if not offline and _rs.exists():
+            print("[main] a spare video is already waiting; nothing to make")
+            return 0
+        upload = False
+    if not reserve and _is_slot_run() and upload and not offline and slot_has_video(load_history()):
         print(f"[main] this slot ({slot_start(datetime.now(timezone.utc)):%H:%M} UTC) already has its video; skipping")
         return 0
     work = config.OUT_DIR / stamp
@@ -101,8 +142,9 @@ def run(upload: bool, offline: bool) -> int:
     history = load_history()
     titles = [h["title"] for h in history]
     if not offline:
+        from . import reserve as _rs
         from .script_gen import plan_budget
-        plan_budget(history)
+        plan_budget(history, extra=0 if _rs.exists() else 1)   # the day's spare video needs its share too
     from .agents import assembly, assets, audit, ideation, publish, qa
 
     # 1) Topic & Hook  +  2) Script & Statement Audit (max 2 rewrites, never loops)
@@ -189,7 +231,19 @@ def run(upload: bool, offline: bool) -> int:
     if not report["ok"]:
         if not offline:
             save_history(history + [{**entry, "quarantined": report["fatal"]}])
+        if upload and not offline and not reserve:
+            raise RuntimeError(f"the video failed the quality check: {report['fatal']}")
         return 0 if offline else 1
+    if reserve:
+        from . import reserve as _rs
+        import os
+        if not offline and os.environ.get("GITHUB_REF_NAME", "main") == "main":   # only main's spare can be posted
+            _rs.store(final, script)
+            save_history(history + [{**entry, "reserve": True}])
+        elif not offline:
+            print("[main] test-branch spare video: made for checking only, not stored")
+        print(f"[main] spare video made ({USAGE['attempts']} Gemini requests)")
+        return 0
 
     # 6) Metadata & Upload
     if upload and not offline and _is_slot_run() and slot_has_video(_latest_remote_history()):
@@ -211,8 +265,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-upload", action="store_true", help="make the video but don't post it")
     ap.add_argument("--offline", action="store_true", help="test the pipeline without any network")
+    ap.add_argument("--reserve", action="store_true", help="make the day's spare video (kept, not posted)")
     a = ap.parse_args()
-    sys.exit(run(upload=not a.no_upload, offline=a.offline))
+    sys.exit(run(upload=not a.no_upload, offline=a.offline, reserve=a.reserve))
 
 
 if __name__ == "__main__":

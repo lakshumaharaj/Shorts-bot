@@ -14,6 +14,8 @@ on:
     # Backup for each slot ~1h20m later: GitHub sometimes drops a scheduled run.
     # If the slot's video was already uploaded, the backup run stops at once (no Gemini calls).
     - cron: "27 1,5,9,13,17,21 * * *"
+    # The day's spare video (kept, not posted; used only if a slot fails), right after the quota resets at 08:00 UTC
+    - cron: "41 8 * * *"
   workflow_dispatch:
     inputs:
       upload:
@@ -23,7 +25,7 @@ on:
       mode:
         description: "What to make"
         type: choice
-        options: [reel, voice_samples, build_library]
+        options: [reel, reserve, voice_samples, build_library]
         default: reel
       slot:
         description: "Scheduled slot run (skips if this slot already has its video)"
@@ -79,15 +81,15 @@ jobs:
         run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
 
       - name: Make reel
-        if: github.event_name == 'schedule' || inputs.mode == 'reel'
+        if: github.event_name == 'schedule' || inputs.mode == 'reel' || inputs.mode == 'reserve'
         timeout-minutes: 55
         env:
           PYTHONUNBUFFERED: "1"
           # test runs (manual, no upload) use a separate key when set, so they never eat the scheduled posts' quota
           # the main key is ONLY for scheduled/slot uploads from main; every other run uses the test key
-          GEMINI_API_KEY: ${{ ((github.ref_name != 'main' || (github.event_name == 'workflow_dispatch' && inputs.upload != true)) && secrets.GEMINI_TEST_API_KEY) || secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ ((github.ref_name != 'main' || (github.event_name == 'workflow_dispatch' && inputs.upload != true && inputs.mode != 'reserve')) && secrets.GEMINI_TEST_API_KEY) || secrets.GEMINI_API_KEY }}
           # backup key: only for the 6 daily videos on main, only used when the main key's daily quota is used up
-          GEMINI_BACKUP_API_KEY: ${{ (github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && inputs.upload != true) && secrets.GEMINI_BACKUP_API_KEY) || '' }}
+          GEMINI_BACKUP_API_KEY: ${{ (github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && inputs.upload != true && inputs.mode != 'reserve') && secrets.GEMINI_BACKUP_API_KEY) || '' }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -100,8 +102,11 @@ jobs:
           EVENT: ${{ github.event_name }}
           DO_UPLOAD: ${{ inputs.upload }}
           SLOT_RUN: ${{ inputs.slot == true }}
+          RESERVE: ${{ github.event.schedule == '41 8 * * *' || inputs.mode == 'reserve' }}
         run: |
-          if [ "$GITHUB_REF_NAME" != "main" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; }; then
+          if [ "$RESERVE" = "true" ]; then
+            python -m reelbot.main --reserve
+          elif [ "$GITHUB_REF_NAME" != "main" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; }; then
             python -m reelbot.main --no-upload
           else
             python -m reelbot.main
@@ -172,5 +177,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: Save history
-        if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
+        if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true || inputs.mode == 'reserve')
         run: python scripts/save_history.py

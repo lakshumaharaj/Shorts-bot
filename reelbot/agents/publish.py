@@ -27,8 +27,28 @@ def metadata(script: dict) -> dict:
     return {"title": title, "description": desc[:4500], "tags": tags}
 
 
-def upload(video: Path, script: dict) -> str:
+class LoginExpired(RuntimeError):
+    """The YouTube login (refresh token) no longer works: only the owner can fix it, retrying won't help."""
+
+
+AUTH_ERRORS = ("invalid_grant", "unauthorized_client", "invalid_client", "Token has been expired", "revoked")
+NO_RETRY = ("quotaExceeded", "uploadLimitExceeded", "forbidden")
+
+
+def upload(video: Path, script: dict, tries: int = 3, wait: float = 45) -> str:
+    """Upload with retries: a network hiccup or a busy YouTube server never costs the slot its video."""
+    import time
     from ..youtube import upload as yt_upload
     meta = metadata(script)
     print(f"[publish] title: {meta['title']} | tags: {', '.join(meta['tags'][:6])}")
-    return yt_upload(video, {**script, **meta})
+    for attempt in range(1, tries + 1):
+        try:
+            return yt_upload(video, {**script, **meta})
+        except Exception as e:  # noqa: BLE001
+            msg = f"{type(e).__name__}: {e}"
+            if any(a in msg for a in AUTH_ERRORS):
+                raise LoginExpired("YOUTUBE LOGIN EXPIRED - the YT_REFRESH_TOKEN secret must be renewed: " + msg[:200]) from e
+            if any(a in msg for a in NO_RETRY) or attempt == tries:
+                raise
+            print(f"[publish] upload try {attempt} failed ({msg[:160]}); retrying in {wait * attempt:.0f}s")
+            time.sleep(wait * attempt)
