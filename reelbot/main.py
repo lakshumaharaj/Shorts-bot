@@ -119,17 +119,20 @@ def run(upload: bool, offline: bool, reserve: bool = False) -> int:
         return _make(upload, offline, reserve, stamp)
     except Exception as e:  # noqa: BLE001
         from .agents.publish import LoginExpired
-        if isinstance(e, LoginExpired) or not slot_run:
+        if isinstance(e, LoginExpired) or not (slot_run or (reserve and not offline)):
             raise
-        print(f"[main] couldn't make this slot's video ({type(e).__name__}: {str(e)[:200]}); posting the spare video")
-        if _post_reserve(stamp):
-            return 0
+        if slot_run:
+            print(f"[main] couldn't make this slot's video ({type(e).__name__}: {str(e)[:200]}); posting the spare video")
+            if _post_reserve(stamp):
+                return 0
+        else:
+            print(f"[main] couldn't make the spare video ({type(e).__name__}: {str(e)[:200]})")
         reason, n = fail_reason(e), _retry_no()
         again = reason != "quota" and n < MAX_RETRIES
         (config.OUT_DIR).mkdir(parents=True, exist_ok=True)
         (config.OUT_DIR / "fail.json").write_text(json.dumps({"reason": reason, "retry": n, "again": again}))
         print(f"[main] reason: {reason}; " + (f"the same video will be tried again in 22 min (retry {n + 1} of {MAX_RETRIES})"
-                                                if again else "leaving this slot; the next slot carries on"))
+                                                if again else "leaving it; the next video carries on"))
         raise
 
 
@@ -198,7 +201,9 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     t0 = time.time()
     audit_notes: list[str] = []
     from . import checkpoint
-    cp = checkpoint.load() if (upload and not offline and not reserve) else None
+    checkpoint.BRANCH = "checkpoint-spare" if reserve else "checkpoint"   # the spare video keeps its own saved work
+    use_cp = not offline and (upload or reserve)
+    cp = checkpoint.load() if use_cp else None
     stage = (cp or {}).get("stage")
     if offline:
         script = normalize_script(json.loads(json.dumps(SAMPLE_SCRIPT)))
@@ -208,7 +213,7 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     else:
         idea = cp["idea"] if stage == "idea" else ideation.next_idea(titles)
         print(f"[main] idea: {idea.get('title') or idea['topic']} ({idea['format']}) | hook: {idea['hook']}")
-        if not cp and upload and not reserve:
+        if not cp and use_cp:
             checkpoint.save("idea", idea=idea)
         script = ideation.write(idea, titles)
         for attempt in range(3):
@@ -231,7 +236,7 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
                 break
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
     print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} lines, music={script.get('music')})")
-    if upload and not offline and not reserve and stage not in ("script", "media"):
+    if use_cp and stage not in ("script", "media"):
         checkpoint.save("script", script=script, audit_notes=audit_notes)
 
     # 3) Asset & Voice
@@ -243,7 +248,7 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         media.update(voice=str(voice), words=cp["words"], durations=cp["durations"])
     else:
         media = assets.make(script, work, offline=offline)
-        if upload and not offline and not reserve:
+        if use_cp:
             checkpoint.save("media", script=script, audit_notes=audit_notes, words=media["words"],
                             durations=media["durations"], voice_path=media["voice"])
     spec = media["spec"]
@@ -298,7 +303,8 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         from . import reserve as _rs
         import os
         if not offline and os.environ.get("GITHUB_REF_NAME", "main") == "main":   # only main's spare can be posted
-            _rs.store(final, script)
+            if _rs.store(final, script):
+                checkpoint.clear()   # the spare is stored: its saved work is done
             save_history(history + [{**entry, "reserve": True}])
         elif not offline:
             print("[main] test-branch spare video: made for checking only, not stored")

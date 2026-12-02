@@ -35,6 +35,13 @@ Return ONLY JSON: {{"scores": {{"<name>": <1-10>, ...}}, "notes": {{"<name>": "w
 Names: {names}"""
 
 
+def spare_window(now=None) -> bool:
+    """10:30 AM - 1:30 PM IST (05:00-08:00 UTC): the spare video is made then and may use the test key's leftovers."""
+    from datetime import datetime, timezone
+    h = (now or datetime.now(timezone.utc)).hour
+    return 5 <= h < 8
+
+
 def moves(svg: str) -> bool:
     """Every library drawing needs at least one moving part (tail, wheels, fins, flames...)."""
     return "part-move" in svg or "part-spin" in svg
@@ -104,7 +111,10 @@ NOTES: dict = {}   # why a drawing failed the check (fed into its redraw)
 def main() -> int:
     want, lib = wanted(), load()
     t0, empty = time.time(), 0
-    over = lambda: (time.time() - t0) / 60 > BUDGET_MIN  # noqa: E731
+    over = lambda: (time.time() - t0) / 60 > BUDGET_MIN or spare_window()  # noqa: E731
+    if spare_window():
+        print("[library] 10:30 AM - 1:30 PM IST is kept free for the spare video; not drawing now")
+        return 0
     # 1) score drawings that were never checked (12 per vision request)
     unscored = [n for n in lib if "score" not in lib[n]]
     for i in range(0, len(unscored), 12):

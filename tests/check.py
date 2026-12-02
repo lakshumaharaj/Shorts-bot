@@ -418,3 +418,31 @@ _lw = open(".github/workflows/library.yml").read()
 assert "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _lw and "GEMINI_BACKUP" not in _lw and "group: library" in _lw
 assert "spare() <" not in open("reelbot/main.py").read()
 print("owner answers ok")
+
+# 3 Dec: spare video may use main -> backup -> test keys; every video (slot or spare) follows the 22-min x2 rule;
+# the library never runs while the spare video is being made
+_sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY, _sg.config.GEMINI_SPARE_EXTRA_KEY = "MAIN", "BACKUP", "TEST"
+_sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False
+assert _sg._use_backup("t") and _sg.config.GEMINI_API_KEY == "BACKUP"
+assert _sg._use_backup("t") and _sg.config.GEMINI_API_KEY == "TEST"
+assert not _sg._use_backup("t")                                    # nothing left: fail cleanly
+_sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY, _sg.config.GEMINI_SPARE_EXTRA_KEY = _orig_key, "", ""
+_sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
+from datetime import datetime as _d3, timezone as _tz3  # noqa: E402
+assert _bl.spare_window(_d3(2026, 12, 3, 5, 30, tzinfo=_tz3.utc)) and not _bl.spare_window(_d3(2026, 12, 3, 8, 23, tzinfo=_tz3.utc))
+_wf5 = open(".github/workflows/reels.yml").read()
+assert "GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '30 5" in _wf5
+assert "inputs.mode == 'reserve')\n        env:\n          GH_TOKEN" in _wf5        # retry step also covers the spare
+# spare-video run that fails because Google is busy -> retried like any video
+_mb2 = (_m2._make,)
+_os2.environ["RETRY"] = "0"
+_m2._make = lambda *a: (_ for _ in ()).throw(RuntimeError("Gemini failed: HTTP 503"))
+try:
+    _m2.run(upload=False, offline=False, reserve=True)
+except RuntimeError:
+    pass
+_f2 = _json.loads((_m2.config.OUT_DIR / "fail.json").read_text())
+assert _f2["again"] is True, _f2
+(_m2.config.OUT_DIR / "fail.json").unlink(); _os2.environ.pop("RETRY", None)
+_m2._make = _mb2[0]
+print("spare keys + spare retries ok")

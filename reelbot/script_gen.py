@@ -359,18 +359,29 @@ def plan_budget(history: list[dict], now=None, extra: int = 0) -> int:
 _ON_BACKUP = {"on": False}
 
 
+def _next_keys() -> list[tuple[str, str]]:
+    """Keys to fall back to, in order: backup (daily + spare videos), then - spare video only - the test key."""
+    return [(n, k) for n, k in (("backup", config.GEMINI_BACKUP_API_KEY), ("test", config.GEMINI_SPARE_EXTRA_KEY)) if k]
+
+
 def _use_backup(tag: str) -> bool:
-    """Every model on the main key said "limit reached" (daily quota used up): switch this run to the backup key,
-    once. Busy servers never trigger this, and the backup is never used for anything but the daily videos."""
-    if _ON_BACKUP["on"] or not config.GEMINI_BACKUP_API_KEY or config.GEMINI_BACKUP_API_KEY == config.GEMINI_API_KEY:
-        return False
-    print(f"[{tag}] main key's daily quota is used up; switching this video to the backup key")
-    config.GEMINI_API_KEY = config.GEMINI_BACKUP_API_KEY
-    _ON_BACKUP["on"] = True
-    USAGE["backup"] = True
-    USAGE["main_attempts"] = USAGE["attempts"]   # what the main key took before saying "limit reached" (budget learns)
-    _limited.clear()
-    return True
+    """Every model on the current key said "limit reached" (daily quota used up): move this run to the next key.
+    Busy servers never trigger this. Order: main -> backup -> (spare video only) test."""
+    used = _ON_BACKUP.setdefault("used", [])
+    for name, key in _next_keys():
+        if name in used or key == config.GEMINI_API_KEY:
+            continue
+        print(f"[{tag}] the current key's daily quota is used up; switching this video to the {name} key")
+        if not used:
+            USAGE["main_attempts"] = USAGE["attempts"]   # what the main key took before "limit reached" (budget learns)
+        config.GEMINI_API_KEY = key
+        used.append(name)
+        _ON_BACKUP["on"] = True
+        USAGE["backup"] = True
+        USAGE["keys"] = ["main", *used]
+        _limited.clear()
+        return True
+    return False
 
 
 def spare() -> int:
