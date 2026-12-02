@@ -89,7 +89,7 @@ jobs:
 
       - name: Make reel
         if: github.event_name == 'schedule' || inputs.mode == 'reel' || inputs.mode == 'reserve'
-        timeout-minutes: 55
+        timeout-minutes: 75   # busy-Google days need it; job limit 110 still fits install + 75 + the 22-min retry wait
         env:
           PYTHONUNBUFFERED: "1"
           # test runs (manual, no upload) use a separate key when set, so they never eat the scheduled posts' quota

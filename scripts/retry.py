@@ -22,6 +22,14 @@ def main() -> int:
         info = {"reason": "cut off", "retry": done, "again": done < 2}
     if not info.get("again"):
         print(f"[retry] not retrying ({info.get('reason')}, retry {info.get('retry')}); leaving this slot")
+        if not f.exists() and os.environ.get("SPARE") != "true":
+            # the step was cut off, so the bot couldn't note it: mark the saved video as having used up this slot
+            sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+            from reelbot import checkpoint
+            n_slots = checkpoint.mark_slot_failed()
+            if n_slots:
+                print(f"[retry] the saved video has now used up {n_slots} slot(s); the next slot continues it"
+                      + (" (last chance, then a spare short)" if n_slots >= 1 else ""))
         return 0
     n = int(info.get("retry", 0)) + 1
     if os.environ.get("SPARE") == "true":   # the spare short must finish inside 12:15-1:35 PM IST (1h20m)
