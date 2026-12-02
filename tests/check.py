@@ -245,14 +245,68 @@ _sg.config.GEMINI_BACKUP_API_KEY = ""
 # daily budget: shared fairly among the videos left before the 08:00 UTC reset
 from datetime import datetime as _dt, timezone as _tz  # noqa: E402
 _h = [{"date": "20261202-081000", "gemini": {"attempts": 20}}, {"date": "20261202-121000", "gemini": {"attempts": 10}},
-      {"date": "20261202-051000", "gemini": {"attempts": 99}}, {"date": "20261202-141000", "gemini": {"attempts": 9, "backup": True}}]
+      {"date": "20261202-051000", "gemini": {"attempts": 99}}]
 assert _sg.plan_budget(_h, _dt(2026, 12, 2, 16, 7, tzinfo=_tz.utc)) == 6       # (54-30)//4
+# learning: the main key ran out at 40 requests on 2 Dec -> from then on the bot plans for 36, not 54
+_hl = [{"date": "20261202-081000", "gemini": {"attempts": 20}}, {"date": "20261202-121000", "gemini": {"attempts": 12}},
+       {"date": "20261202-161000", "gemini": {"attempts": 11, "backup": True, "main_attempts": 8}}]
+assert _sg.plan_budget(_hl, _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 6       # 36//6
 assert _sg.plan_budget([], _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 9         # fresh day: 54//6
 assert _sg.plan_budget([], _dt(2026, 12, 3, 4, 7, tzinfo=_tz.utc)) == 12        # last video of the day, all left
 assert _sg.plan_budget(_h * 3, _dt(2026, 12, 2, 20, 7, tzinfo=_tz.utc)) == 5    # overspent: plain video, no extras
+# upload: retries a hiccup, stops at once on an expired YouTube login
+import reelbot.youtube as _yt  # noqa: E402
+from reelbot.agents import publish as _pub  # noqa: E402
+_calls = []
+def _flaky(v, s):
+    _calls.append(1)
+    if len(_calls) < 2:
+        raise ConnectionError("reset")
+    return "VID"
+_yt_orig, _yt.upload = _yt.upload, _flaky
+assert _pub.upload("x.mp4", {"title": "T", "scenes": [{"narration": "a"}]}, wait=0) == "VID" and len(_calls) == 2
+_calls.clear()
+_yt.upload = lambda v, s: (_calls.append(1), (_ for _ in ()).throw(RuntimeError("invalid_grant: Token has been expired")))[1]
+try:
+    _pub.upload("x.mp4", {"title": "T", "scenes": [{"narration": "a"}]}, wait=0)
+    raise AssertionError("should have stopped")
+except _pub.LoginExpired:
+    assert len(_calls) == 1
+_yt.upload = _yt_orig
 _sg.RUN_BUDGET = 9
 _sg.requests.post, _sg.time.sleep, _sg._models, _sg.config.GEMINI_API_KEY = _orig_post, _orig_sleep, _orig_models, _orig_key
 _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0); _sg._ON_BACKUP["on"] = False; _sg._limited.clear()
 _wf = open(".github/workflows/reels.yml").read()
 assert "GEMINI_BACKUP_API_KEY: ${{ (github.ref_name == 'main' &&" in _wf and "secrets.GEMINI_TEST_API_KEY || secrets.GEMINI_API_KEY" not in _wf
 print("backup key + daily budget ok")
+
+# spare video: a slot run that can't make its own video posts the spare instead (never more than one per slot)
+import reelbot.main as _mn  # noqa: E402
+import reelbot.reserve as _rsv  # noqa: E402
+_saved, _posted = [], []
+_bk = (_mn._make, _mn.slot_has_video, _mn._latest_remote_history, _mn.load_history, _mn.save_history, _mn._is_slot_run,
+       _rsv.take, _rsv.clear, _pub.upload)
+def _boom(*a, **k):
+    raise RuntimeError("Gemini failed: HTTP 429")
+_mn._make, _mn._is_slot_run = _boom, lambda: True
+_mn._latest_remote_history, _mn.load_history = lambda: [], lambda: []
+_mn.slot_has_video = lambda h, now=None: False
+_mn.save_history = lambda items: _saved.append(items[-1])
+_rsv.take = lambda work: (work / "reserve.mp4", {"title": "Spare", "scenes": [{"narration": "a"}]})
+_rsv.clear = lambda: _posted.append("cleared")
+_pub.upload = lambda v, s, **k: (_posted.append(s["title"]), "SPAREVID")[1]
+assert _mn.run(upload=True, offline=False) == 0
+assert _posted == ["Spare", "cleared"] and _saved[-1]["video_id"] == "SPAREVID" and _saved[-1]["from_reserve"], (_posted, _saved)
+_posted.clear()
+_mn.slot_has_video = lambda h, now=None: True          # slot already has a video -> the spare is NOT posted
+assert _mn.run(upload=True, offline=False) == 0 and _posted == []
+_mn.slot_has_video = lambda h, now=None: False
+_rsv.take = lambda work: None                             # no spare available -> the original error is reported
+try:
+    _mn.run(upload=True, offline=False)
+    raise AssertionError("should have raised")
+except RuntimeError as e:
+    assert "429" in str(e)
+(_mn._make, _mn.slot_has_video, _mn._latest_remote_history, _mn.load_history, _mn.save_history, _mn._is_slot_run,
+ _rsv.take, _rsv.clear, _pub.upload) = _bk
+print("spare video ok")

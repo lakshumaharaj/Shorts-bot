@@ -320,7 +320,7 @@ DAILY_BUDGET = 54   # the main key's share for 6 videos per quota day (Google re
 USAGE = {"attempts": 0, "ok": 0}
 
 
-def plan_budget(history: list[dict], now=None) -> int:
+def plan_budget(history: list[dict], now=None, extra: int = 0) -> int:
     """This video's request allowance: what is left of today's main-key budget, shared fairly among the videos still
     to come before the quota resets (08:00 UTC = 1:30 PM IST). Never below 5 (a plain video), never above 12."""
     from datetime import datetime, timedelta, timezone
@@ -329,19 +329,29 @@ def plan_budget(history: list[dict], now=None) -> int:
     day = now.replace(hour=8, minute=0, second=0, microsecond=0)
     if now < day:
         day -= timedelta(days=1)
-    used = 0
-    for h in history:
+    used, per_day = 0, {}
+    for h in sorted(history, key=lambda x: str(x.get("date"))):
         try:
             t = datetime.strptime(h["date"], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
         except (KeyError, ValueError):
             continue
         g = h.get("gemini") or {}
-        if t >= day and not g.get("backup"):
-            used += int(g.get("attempts") or 0)
-    slots_left = max(1, 6 - int((now - day).total_seconds() // (4 * 3600)))
-    RUN_BUDGET = max(5, min(12, (DAILY_BUDGET - used) // slots_left))
-    print(f"[budget] main key today: {used} of {DAILY_BUDGET} requests used, {slots_left} video(s) left "
-          f"-> this video may use {RUN_BUDGET}")
+        main_used = int(g.get("main_attempts", 0) if g.get("backup") else g.get("attempts") or 0)
+        qday = (t - timedelta(hours=8)).date()              # the quota day this run belonged to
+        d = per_day.setdefault(qday, {"used": 0, "limit_at": None})
+        d["used"] += main_used
+        if g.get("backup") and d["limit_at"] is None:
+            d["limit_at"] = d["used"]                       # the main key said "limit reached" at this point
+        if t >= day:
+            used += main_used
+    # learn: if the main key ran out on a recent day before our budget did, the real limit is lower -> plan below it
+    recent = [v["limit_at"] for k, v in per_day.items() if v["limit_at"] and (now.date() - k).days <= 7]
+    budget = max(30, min(DAILY_BUDGET, min(recent) - 4)) if recent else DAILY_BUDGET
+    slots_left = max(1, 6 - int((now - day).total_seconds() // (4 * 3600))) + extra   # + the spare video if not made yet
+    RUN_BUDGET = max(5, min(12, (budget - used) // slots_left))
+    print(f"[budget] main key today: {used} of {budget} requests used"
+          + (f" (learned: main key ran out at {min(recent)} on a recent day)" if recent else "")
+          + f", {slots_left} video(s) left -> this video may use {RUN_BUDGET}")
     return RUN_BUDGET
 
 
@@ -357,6 +367,7 @@ def _use_backup(tag: str) -> bool:
     config.GEMINI_API_KEY = config.GEMINI_BACKUP_API_KEY
     _ON_BACKUP["on"] = True
     USAGE["backup"] = True
+    USAGE["main_attempts"] = USAGE["attempts"]   # what the main key took before saying "limit reached" (budget learns)
     _limited.clear()
     return True
 
