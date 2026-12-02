@@ -14,8 +14,12 @@ on:
     # Backup for each slot ~1h20m later: GitHub sometimes drops a scheduled run.
     # If the slot's video was already uploaded, the backup run stops at once (no Gemini calls).
     - cron: "27 1,5,9,13,17,21 * * *"
+    # Watchdog (no Claude needed): a last automatic try ~2h40m after each slot's start. Like the backup, it stops at
+    # once if the slot already has its video; otherwise it makes one or posts the spare video.
+    - cron: "47 2,6,10,14,18,22 * * *"
     # The day's spare video (kept, not posted; used only if a slot fails), right after the quota resets at 08:00 UTC
     - cron: "41 8 * * *"
+    - cron: "41 10 * * *"   # second chance for the spare video (does nothing if one is already waiting)
   workflow_dispatch:
     inputs:
       upload:
@@ -38,6 +42,7 @@ on:
 
 permissions:
   contents: write   # to save data/history.json so topics don't repeat
+  issues: write     # a slot run that fails opens a GitHub issue, so the owner is notified even with no Claude around
 
 concurrency:
   # slot runs (main) queue together; test-branch runs have their own queue and never delay a slot
@@ -102,14 +107,15 @@ jobs:
           EVENT: ${{ github.event_name }}
           DO_UPLOAD: ${{ inputs.upload }}
           SLOT_RUN: ${{ inputs.slot == true }}
-          RESERVE: ${{ github.event.schedule == '41 8 * * *' || inputs.mode == 'reserve' }}
+          RESERVE: ${{ github.event.schedule == '41 8 * * *' || github.event.schedule == '41 10 * * *' || inputs.mode == 'reserve' }}
         run: |
+          set -o pipefail
           if [ "$RESERVE" = "true" ]; then
-            python -m reelbot.main --reserve
+            python -m reelbot.main --reserve 2>&1 | tee /tmp/run.log
           elif [ "$GITHUB_REF_NAME" != "main" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; }; then
-            python -m reelbot.main --no-upload
+            python -m reelbot.main --no-upload 2>&1 | tee /tmp/run.log
           else
-            python -m reelbot.main
+            python -m reelbot.main 2>&1 | tee /tmp/run.log
           fi
 
       - name: Make voice samples
@@ -175,6 +181,18 @@ jobs:
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" demos
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Tell the owner (GitHub issue) if this slot's video failed
+        if: failure() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/notify.py failed /tmp/run.log
+
+      - name: Close the issue once the slot has its video
+        if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/notify.py ok /tmp/run.log
 
       - name: Save history
         if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true || inputs.mode == 'reserve')

@@ -310,3 +310,14 @@ except RuntimeError as e:
 (_mn._make, _mn.slot_has_video, _mn._latest_remote_history, _mn.load_history, _mn.save_history, _mn._is_slot_run,
  _rsv.take, _rsv.clear, _pub.upload) = _bk
 print("spare video ok")
+
+# self-sufficient without Claude: watchdog run + GitHub issue on failure (owner notified by GitHub itself)
+import notify as _nt  # noqa: E402
+from datetime import datetime as _d2, timezone as _tz2  # noqa: E402
+assert _nt.slot_label(_d2(2026, 12, 2, 20, 9, tzinfo=_tz2.utc)) == "2:07 AM, 3 Dec"
+assert _nt.slot_label(_d2(2026, 12, 2, 22, 47, tzinfo=_tz2.utc)) == "2:07 AM, 3 Dec"     # watchdog: same slot
+assert _nt.slot_label(_d2(2026, 12, 2, 16, 9, tzinfo=_tz2.utc)) == "10:07 PM, 2 Dec"
+assert "LOGIN" in _nt.cause("x YOUTUBE LOGIN EXPIRED y").upper() and "limit" in _nt.cause("HTTP 429")
+_wf2 = open(".github/workflows/reels.yml").read()
+assert '"47 2,6,10,14,18,22 * * *"' in _wf2 and "issues: write" in _wf2 and "notify.py failed" in _wf2
+print("watchdog + notify ok")
