@@ -125,6 +125,14 @@ jobs:
             git add data/library/drawings.json
             git commit -qm "library: more drawings [skip ci]" && \
               for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+            # copy the drawings to main too (data file only), so the daily videos can use them straight away
+            for i in 1 2 3; do
+              git fetch -q origin main && git checkout -q -B libmain origin/main && \
+              git checkout "$GITHUB_REF_NAME" -- data/library/drawings.json && \
+              { git diff --cached --quiet || git commit -qm "library: sync drawings [skip ci]"; } && \
+              git push -q origin libmain:main && break; sleep 5
+            done
+            git checkout -q "$GITHUB_REF_NAME"
             grep -q "quota likely used up\|now \([0-9]*\)/\1 " /tmp/lib.log && break
           done
 
