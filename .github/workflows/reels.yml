@@ -42,7 +42,6 @@ on:
 
 permissions:
   contents: write   # to save data/history.json so topics don't repeat
-  issues: write     # a slot run that fails opens a GitHub issue, so the owner is notified even with no Claude around
 
 concurrency:
   # slot runs (main) queue together; test-branch runs have their own queue and never delay a slot
@@ -181,18 +180,6 @@ jobs:
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" demos
         env:
           GH_TOKEN: ${{ github.token }}
-
-      - name: Tell the owner (GitHub issue) if this slot's video failed
-        if: failure() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/notify.py failed /tmp/run.log
-
-      - name: Close the issue once the slot has its video
-        if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/notify.py ok /tmp/run.log
 
       - name: Save history
         if: success() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true || inputs.mode == 'reserve')
