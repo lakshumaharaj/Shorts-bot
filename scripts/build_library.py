@@ -35,6 +35,11 @@ Return ONLY JSON: {{"scores": {{"<name>": <1-10>, ...}}, "notes": {{"<name>": "w
 Names: {names}"""
 
 
+def moves(svg: str) -> bool:
+    """Every library drawing needs at least one moving part (tail, wheels, fins, flames...)."""
+    return "part-move" in svg or "part-spin" in svg
+
+
 def wanted() -> dict:
     fixed = set(OBJECT_NAMES) | set(FURNITURE_NAMES) | set(PROPS) | set(CINE_PEOPLE)
     out, cat = {}, ""
@@ -121,6 +126,10 @@ def main() -> int:
         if new:
             for n, v in score(new).items():
                 new[n]["score"] = v
+            for n, e in new.items():   # a drawing with nothing that moves can't pass, however good it looks
+                if not moves(e["svg"]):
+                    print(f"[library]   {n}: nothing moves in it; it will be redrawn")
+                    e["score"] = min(e.get("score", 0), PASS - 1)
             for n, e in new.items():   # keep the better of the old and new drawing
                 if n not in lib or e.get("score", 0) >= lib[n].get("score", 0):
                     lib[n] = e

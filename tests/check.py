@@ -172,7 +172,13 @@ print("species/close-up/topics ok")
 # drawing library: names used in scenes get their realistic drawing; list parses; builder only uses the test key
 import reelbot.spec as _spec  # noqa: E402
 _spec.LIBRARY["zz_goldfish"] = "<circle r='3'/>"
-assert _spec.library_for([{"props": [{"name": "zz_goldfish"}], "symbols": [], "card": {"type": "none"}}]) == {"zz_goldfish": "<circle r='3'/>"}
+assert _spec.library_for([{"narration": "A zz goldfish swims.", "props": [{"name": "zz_goldfish"}], "symbols": [],
+                           "card": {"type": "none"}}]) == {"zz_goldfish": "<circle r='3'/>"}
+# only when the script names it: a library drawing the narration never mentions is not used
+assert _spec.library_for([{"narration": "Water is wet.", "props": [{"name": "zz_goldfish"}], "symbols": [],
+                           "card": {"type": "none"}}]) == {}
+assert _spec.named_in("sea_turtle", "Sea turtles swim far") and _spec.named_in("goldfish", "the goldfish forgot")
+assert not _spec.named_in("lion", "a line of people") and not _spec.named_in("crab", "he crashed")
 assert _spec._prop_name("zz_goldfish") == "zz_goldfish"
 del _spec.LIBRARY["zz_goldfish"]
 import sys  # noqa: E402
@@ -321,3 +327,9 @@ assert "LOGIN" in _nt.cause("x YOUTUBE LOGIN EXPIRED y").upper() and "limit" in 
 _wf2 = open(".github/workflows/reels.yml").read()
 assert '"47 2,6,10,14,18,22 * * *"' in _wf2 and "notify.py" not in _wf2   # owner wants no GitHub emails/issues
 print("watchdog + notify ok")
+
+# library drawings must move (tail, wheels, fins...) or they never pass
+import build_library as _bl  # noqa: E402
+assert _bl.moves('<g class="part-move"><path d="M0 0"/></g>') and _bl.moves('<g class="part-spin"/>')
+assert not _bl.moves('<g class="part-glow"><circle r="4"/></g>')
+print("library animation + mention rule ok")
