@@ -119,11 +119,14 @@ jobs:
           PYTHONUNBUFFERED: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_TEST_API_KEY }}   # no fallback to the main key, ever
         run: |
-          python scripts/build_library.py 45
           git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com
-          git add data/library/drawings.json
-          git commit -qm "library: more drawings [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+          for round in 1 2 3; do   # save progress every ~15 min so drawings show up early
+            python scripts/build_library.py 14 | tee /tmp/lib.log
+            git add data/library/drawings.json
+            git commit -qm "library: more drawings [skip ci]" && \
+              for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+            grep -q "quota likely used up\|now \([0-9]*\)/\1 " /tmp/lib.log && break
+          done
 
       - name: Make Chatterbox samples (separate environment)
         if: inputs.mode == 'voice_samples'
