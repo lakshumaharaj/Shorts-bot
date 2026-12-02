@@ -61,6 +61,31 @@ def load() -> dict | None:
     return cp
 
 
+def info() -> dict | None:
+    """The saved work's record (stage, slots it already failed in) without restoring anything."""
+    if not enabled():
+        return None
+    raw = fetch_file(BRANCH, "checkpoint.json")
+    try:
+        return json.loads(raw) if raw else None
+    except ValueError:
+        return None
+
+
+def mark_slot_failed() -> int:
+    """This saved video used up a slot's tries: note it (the next slot gives it 2 more, then it is dropped)."""
+    cp = info()
+    if not cp:
+        return 0
+    cp["slots_failed"] = int(cp.get("slots_failed") or 0) + 1
+    files = {"checkpoint.json": json.dumps(cp, ensure_ascii=False).encode()}
+    voice = fetch_file(BRANCH, "voice.wav")
+    if voice:
+        files["voice.wav"] = voice
+    push_files(BRANCH, files, f"checkpoint: failed in {cp['slots_failed']} slot(s)")
+    return cp["slots_failed"]
+
+
 def clear() -> None:
     if enabled():
         from .reserve import delete_branch
