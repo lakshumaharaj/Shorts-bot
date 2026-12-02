@@ -1,0 +1,688 @@
+# name | what it must look like   (category headers start with ##)
+## animals
+goldfish | round orange-gold fish with shiny scales, big flowing double tail and fins, large eyes
+lion | tawny big cat, thick dark-brown mane framing the face, tufted tail tip, powerful legs
+lioness | sleek tawny big cat without mane, muscular, tail with dark tuft
+tiger | orange big cat with bold black stripes, white chest and face markings
+leopard | golden big cat covered in black rosette spots, long tail
+cheetah | slim golden cat with solid black spots, black tear lines from eyes, long legs
+jaguar | stocky golden big cat with large rosettes with dots inside
+panther | sleek all-black big cat with yellow eyes
+cat | domestic orange tabby cat with stripes, pointed ears, long tail
+kitten | small fluffy grey kitten with big eyes
+dog | golden retriever dog, floppy ears, wagging feathery tail
+puppy | small beagle puppy, brown and white with long floppy ears
+wolf | grey wolf with thick fur, pointed ears, bushy tail, yellow eyes
+fox | red fox with white-tipped bushy tail, black legs, pointed ears
+bear | big brown grizzly bear with shoulder hump and claws
+polar_bear | large white bear with black nose, thick fur
+panda | giant panda, white with black eye patches, ears, legs and shoulders
+koala | grey fluffy koala with big round ears and large black nose hugging a branch
+kangaroo | brown kangaroo standing on big hind legs with thick tail and pouch
+elephant | grey African elephant with huge ears, long trunk, white tusks
+giraffe | tall giraffe with long neck, orange-brown patches, small horns
+zebra | horse-like zebra with bold black and white stripes, mane
+rhino | grey rhinoceros with two horns on the nose, thick armored skin
+hippo | big grey-pink hippopotamus with huge mouth, small ears
+gorilla | big black silverback gorilla on knuckles, silver back
+chimpanzee | dark-haired chimpanzee with pale face and big ears
+orangutan | shaggy orange-red ape with long arms
+monkey | small brown monkey with long curly tail
+sloth | brown three-toed sloth hanging from a branch, smiling face markings
+camel | tan camel with two humps, long legs, long neck
+horse | brown horse with dark mane and tail, strong legs
+cow | black and white dairy cow with pink udder and small horns
+pig | pink pig with curly tail and round snout
+sheep | fluffy white sheep with black face and legs
+goat | white goat with beard and curved horns
+deer | brown deer with antlers and white tail
+moose | large dark-brown moose with wide flat antlers and long face
+bison | huge shaggy brown bison with hump and short horns
+rabbit | grey-brown rabbit with long ears and fluffy white tail
+squirrel | red-brown squirrel with big bushy tail holding a nut
+mouse | small grey mouse with pink ears and long thin tail
+rat | brown rat with long scaly tail
+hamster | round golden hamster with puffy cheeks
+hedgehog | small brown hedgehog covered in spines, pointed snout
+bat | brown bat with wide leathery wings spread
+raccoon | grey raccoon with black eye mask and ringed tail
+skunk | black skunk with white stripe and big bushy tail
+beaver | brown beaver with flat paddle tail and big orange teeth
+otter | sleek brown sea otter floating on its back
+platypus | brown platypus with duck bill, beaver tail and webbed feet
+armadillo | grey armadillo with banded armor shell
+anteater | giant anteater with long tube snout and bushy tail
+dolphin | grey bottlenose dolphin with curved dorsal fin, smiling beak
+whale | huge blue whale, long blue-grey body, small dorsal fin, grooved throat
+humpback_whale | dark humpback whale with very long white flippers
+orca | black and white killer whale with tall dorsal fin, white eye patch
+shark | great white shark, grey torpedo body, tall dorsal fin, gill slits, white belly, teeth
+hammerhead_shark | grey shark with flat hammer-shaped head
+octopus | red-orange octopus with 8 curling tentacles with suckers, big head
+squid | long pink squid with 10 arms and two fins
+jellyfish | glowing translucent jellyfish with bell and long trailing tentacles
+crab | red crab with two big claws and eight legs
+lobster | dark red lobster with big claws and long antennae
+shrimp | pink curled shrimp with long antennae
+mantis_shrimp | rainbow-coloured mantis shrimp with big eyes and folded club arms
+starfish | orange five-armed starfish with bumpy texture
+seahorse | yellow seahorse with curled tail and long snout
+sea_turtle | green sea turtle with patterned shell and flippers
+turtle | land tortoise with high domed brown shell
+pufferfish | round spiky pufferfish puffed up, yellow-brown
+clownfish | orange clownfish with three white stripes edged in black
+salmon | silver-pink salmon jumping
+piranha | silver-red piranha with sharp triangular teeth
+electric_eel | long dark eel with glowing electric sparks
+anglerfish | dark deep-sea anglerfish with glowing lure and needle teeth
+coral | colorful coral reef cluster, pink and orange branches
+eagle | bald eagle with white head, yellow hooked beak, brown wings spread
+hawk | brown hawk with sharp talons and hooked beak
+owl | brown barn owl with heart-shaped white face and big dark eyes
+parrot | bright red macaw with blue and yellow wings, curved beak
+penguin | emperor penguin, black back, white belly, yellow-orange neck patch
+flamingo | pink flamingo standing on one leg, curved beak
+peacock | blue peacock with huge fanned tail of eye feathers
+hummingbird | tiny green hummingbird hovering with blurred wings and long beak
+crow | glossy black crow with sharp beak
+pigeon | grey city pigeon with iridescent neck
+chicken | white hen with red comb and wattle
+rooster | colorful rooster with red comb and long arching tail feathers
+duck | mallard duck with green head and yellow bill
+swan | white swan with long curved neck and orange beak
+ostrich | tall ostrich with long bare neck and legs, black and white feathers
+vulture | bald-headed vulture with dark wings
+woodpecker | red-crested woodpecker on a tree trunk
+crocodile | long green crocodile with armored back and toothy jaws
+alligator | dark green alligator with wide rounded snout
+snake | green python coiled with patterned scales and forked tongue
+cobra | brown cobra rearing up with spread hood
+chameleon | green chameleon with curled tail and rotating eyes on a branch
+lizard | small green lizard with long tail
+komodo_dragon | large grey komodo dragon with forked tongue
+frog | green tree frog with big red eyes and sticky toes
+poison_dart_frog | small bright blue poison dart frog with black spots
+axolotl | pink axolotl with feathery gills and smiling face
+tardigrade | chubby segmented water bear with 8 stubby clawed legs, microscopic look
+ant | black ant with three body segments and antennae
+bee | fuzzy honeybee with yellow and black stripes and wings
+butterfly | monarch butterfly with orange and black wings
+spider | black spider with eight long legs
+scorpion | tan scorpion with pincers and curled stinger tail
+mosquito | thin mosquito with long legs and needle mouth
+ladybug | red ladybug with black spots
+dragonfly | blue dragonfly with four long clear wings
+snail | snail with spiral brown shell and eye stalks
+worm | pink earthworm wriggling
+cockroach | brown cockroach with long antennae
+firefly | firefly with glowing yellow tail
+dinosaur | green T-rex with huge head, sharp teeth, tiny arms, strong legs
+t_rex | Tyrannosaurus rex, brown-green, massive jaws, tiny arms
+triceratops | triceratops with three horns and big bony frill
+brachiosaurus | long-necked brachiosaurus, very tall, grey-green
+stegosaurus | stegosaurus with plates on its back and spiked tail
+velociraptor | feathered velociraptor with sickle claw
+pterodactyl | pterodactyl with wide leathery wings and long crested head
+mammoth | woolly mammoth with shaggy brown fur and long curved tusks
+sabertooth | saber-toothed cat with two long fangs
+dodo | plump grey dodo bird with big hooked beak
+## people_and_characters
+roman_emperor | Roman emperor in purple toga with gold laurel crown
+roman_soldier | Roman legionary with red cape, crested helmet, rectangular shield
+gladiator | gladiator with helmet, shield and short sword
+pharaoh | Egyptian pharaoh with striped blue-gold headdress and false beard
+egyptian_worker | ancient Egyptian worker in white kilt pulling a rope
+greek_philosopher | ancient Greek philosopher with white beard and toga
+viking | viking warrior with round shield, beard, simple helmet (no horns)
+knight | medieval knight in silver armor with sword and shield
+king | medieval king with gold crown and red fur-trimmed robe
+queen | queen with crown and long royal gown
+samurai | samurai in lacquered armor with katana
+ninja | ninja dressed in black with mask
+pirate | pirate captain with tricorn hat, eye patch and coat
+caveman | caveman in fur clothing holding a club
+monk | monk in brown robe
+explorer | explorer with pith helmet, backpack and map
+cowboy | cowboy with hat, boots and lasso
+astronaut | astronaut in white spacesuit with helmet visor
+scientist | scientist in white lab coat with goggles
+doctor | doctor in white coat with stethoscope
+nurse | nurse in blue scrubs
+surgeon | surgeon in green scrubs with mask
+firefighter | firefighter in yellow-black gear with helmet
+police_officer | police officer in blue uniform and cap
+soldier | modern soldier in camouflage with helmet
+pilot | airline pilot in uniform with cap
+chef | chef in white uniform and tall hat
+farmer | farmer in overalls and straw hat
+builder | construction worker with yellow hard hat and vest
+miner | miner with helmet lamp and pickaxe
+fisherman | fisherman with yellow raincoat and fishing rod
+teacher | teacher pointing at a chalkboard
+student | student with backpack
+athlete | runner athlete in sports kit sprinting
+footballer | football player kicking a ball
+diver | scuba diver with mask, air tank and fins
+mountain_climber | climber with ropes, helmet and ice axe
+baby | baby in a diaper sitting
+child | young child playing
+old_man | elderly man with cane and grey hair
+old_woman | elderly woman with glasses and grey bun
+businessman | man in suit with briefcase
+crowd | crowd of many people seen together
+detective | detective with trench coat and magnifying glass
+wizard | wizard with long beard, pointed hat and staff
+robot | friendly humanoid robot, silver with glowing eyes
+alien | small green alien with big black eyes
+mummy | Egyptian mummy wrapped in bandages
+zombie | cartoon zombie, green skin, torn clothes
+ghost | white floating sheet ghost
+vampire | vampire with black cape and red collar
+skeleton | full human skeleton standing
+## buildings_and_landmarks
+pyramid | great Egyptian pyramid of sandstone blocks
+sphinx | Great Sphinx of Giza, lion body with human head
+colosseum | Roman Colosseum with arches in tiers, partly ruined
+eiffel_tower | Eiffel Tower, iron lattice tower
+statue_of_liberty | Statue of Liberty, green copper statue with torch
+taj_mahal | Taj Mahal, white marble dome with four minarets
+great_wall | Great Wall of China winding over hills
+big_ben | Big Ben clock tower in London
+leaning_tower | Leaning Tower of Pisa, white tilted tower
+parthenon | Greek Parthenon temple with columns
+stonehenge | Stonehenge ring of standing stones
+machu_picchu | Machu Picchu stone ruins on a mountain
+christ_redeemer | Christ the Redeemer statue with open arms on a mountain
+burj_khalifa | Burj Khalifa, extremely tall needle skyscraper
+empire_state | Empire State Building art deco skyscraper
+sydney_opera | Sydney Opera House with white sail roofs
+mount_rushmore | Mount Rushmore carved faces in rock
+castle | medieval stone castle with towers and flags
+palace | grand royal palace with dome and columns
+temple | ancient temple with stone steps
+church | church with steeple and stained glass window
+mosque | mosque with dome and minaret
+skyscraper | modern glass skyscraper
+house | family house with roof, door and windows
+apartment_building | tall apartment building with balconies
+hut | straw hut
+igloo | igloo made of ice blocks
+tent | camping tent
+cabin | wooden log cabin
+farmhouse | red barn farmhouse
+factory | factory with smokestacks
+power_plant | power plant with cooling towers and steam
+nuclear_plant | nuclear power plant with cooling towers
+wind_turbine | tall white wind turbine with three blades
+solar_panel | blue solar panel field
+dam | huge concrete dam with water flowing
+bridge | suspension bridge with cables over water
+lighthouse | red and white lighthouse with beam
+hospital | hospital building with red cross
+school | school building with clock
+bank | bank with columns and vault door
+prison | prison with bars and walls
+stadium | sports stadium oval with lights
+airport | airport terminal with control tower
+train_station | train station with platform and clock
+supermarket | supermarket store front
+library | library with tall bookshelves
+museum | museum building with columns
+lab | science laboratory with beakers
+space_station | International Space Station with solar panels
+rocket_launchpad | rocket on launch pad with tower
+windmill | old windmill with four sails
+well | old stone water well with bucket
+water_tower | tall water tower tank
+oil_rig | oil rig platform in the sea
+volcano_city | ancient Pompeii street with ruins
+ruins | ancient stone ruins with broken columns
+## vehicles
+car | red modern car
+sports_car | sleek yellow sports car
+taxi | yellow taxi car
+police_car | police car with lights
+ambulance | white ambulance with red stripes and siren
+fire_truck | red fire truck with ladder
+bus | yellow school bus
+truck | big delivery truck
+tractor | green farm tractor with big wheels
+motorcycle | motorcycle with rider seat
+bicycle | bicycle
+scooter | kick scooter
+train | modern passenger train
+steam_train | old black steam locomotive with smoke
+bullet_train | white bullet train with pointed nose
+subway | subway train in tunnel
+tram | city tram on rails
+airplane | white passenger jet airplane
+jet_fighter | grey fighter jet
+helicopter | helicopter with spinning rotor
+hot_air_balloon | colourful hot air balloon with basket
+blimp | silver blimp airship
+glider | glider plane with long wings
+drone | quadcopter drone with four rotors
+rocket | white space rocket with fire exhaust
+space_shuttle | space shuttle with orange tank and boosters
+satellite | satellite with solar panel wings
+rover | Mars rover with six wheels and camera mast
+ufo | flying saucer with lights
+ship | large ocean cargo ship with containers
+cruise_ship | white cruise ship with many decks
+titanic | Titanic ocean liner with four funnels
+sailboat | sailboat with white sails
+pirate_ship | wooden pirate ship with black sails
+viking_ship | viking longship with dragon head and round shields
+canoe | wooden canoe with paddle
+submarine | yellow submarine with periscope
+speedboat | fast speedboat with wake
+aircraft_carrier | aircraft carrier ship with planes on deck
+tank | military tank with turret
+horse_cart | horse-drawn wooden cart
+chariot | Roman chariot pulled by horses
+rickshaw | auto rickshaw
+skateboard | skateboard
+## nature_and_space
+sun | glowing yellow-orange sun with flares
+moon | grey cratered full moon
+earth | planet Earth with blue oceans, green-brown land and clouds
+mars | red planet Mars with dusty surface
+jupiter | Jupiter with stripes and great red spot
+saturn | Saturn with wide rings
+venus | yellowish cloudy Venus
+mercury | small grey cratered Mercury
+neptune | deep blue Neptune
+black_hole | black hole with glowing orange accretion disk
+galaxy | spiral galaxy with glowing core
+star | bright twinkling star
+comet | comet with glowing tail
+asteroid | rocky grey asteroid with craters
+meteor | fiery meteor streaking down
+nebula | colourful gas cloud nebula
+volcano | erupting volcano with lava and ash
+mountain | snowy mountain peak
+iceberg | iceberg mostly under water
+glacier | blue-white glacier
+desert_dune | sand dunes
+cactus | green saguaro cactus
+palm_tree | palm tree
+oak_tree | big oak tree
+pine_tree | evergreen pine tree
+rainforest | dense green rainforest trees
+flower | red flower
+rose | red rose with thorns
+sunflower | tall sunflower
+mushroom | red mushroom with white spots
+grass | patch of green grass
+crops | rows of wheat crops
+rice_field | flooded rice paddy
+river | winding river
+waterfall | tall waterfall
+ocean_wave | big ocean wave
+lake | calm lake
+cloud | fluffy white cloud
+storm_cloud | dark storm cloud with lightning
+lightning | lightning bolt
+rainbow | rainbow arc
+tornado | tornado funnel
+hurricane | hurricane spiral seen from above
+snowflake | snowflake crystal
+raindrop | water drop
+fire | campfire flames
+earthquake | cracked ground splitting
+tsunami | giant tsunami wave
+rock | grey boulder
+crystal | glowing purple crystal
+diamond | sparkling diamond
+gold_bar | shiny gold bar
+fossil | dinosaur fossil in rock
+cave | cave entrance
+island | tropical island with palm tree
+## body_and_science
+brain | pink human brain with folds
+heart | human heart, red anatomical
+lungs | pair of pink lungs
+stomach | human stomach with acid
+liver | red-brown liver
+kidney | bean-shaped kidney
+eye | human eyeball with iris
+ear | human ear
+tooth | white tooth with roots
+bone | white bone
+skull | human skull
+hand | human hand
+blood_cell | red blood cell disc
+virus | spiky virus particle
+bacteria | rod-shaped bacteria
+dna | DNA double helix
+cell | animal cell with nucleus
+neuron_cell | nerve cell with branches
+muscle | red muscle fibres
+skin_layers | cross-section of skin layers
+microscope | microscope
+telescope | telescope on tripod
+magnet | red horseshoe magnet
+battery | battery cell
+light_bulb | glowing light bulb
+atom_model | atom with orbiting electrons
+test_tube | test tube with bubbling liquid
+beaker | glass beaker with liquid
+thermometer | thermometer
+pill | medicine pill capsule
+syringe | syringe
+bandage | bandage plaster
+## everyday_objects
+phone | smartphone with glowing screen
+laptop | open laptop
+computer | desktop computer with monitor and keyboard
+tv | flat screen TV
+radio | old radio
+camera | camera
+headphones | headphones
+speaker | loudspeaker with cone
+microphone | microphone
+wifi_router | wifi router with antennas
+remote_control | TV remote
+clock | wall clock
+alarm_clock | ringing alarm clock
+watch | wrist watch
+hourglass | hourglass with sand
+calendar | wall calendar
+book | open book
+newspaper | newspaper
+pencil | yellow pencil
+pen | pen
+scissors | scissors
+key | old key
+lock | padlock
+door | wooden door
+window | window
+chair | chair
+table | table
+bed | bed
+sofa | sofa
+lamp | desk lamp
+candle | lit candle
+fridge | refrigerator
+microwave | microwave oven
+oven | kitchen oven
+stove | gas stove with flame
+kettle | kettle with steam
+toaster | toaster with toast
+washing_machine | washing machine
+fan | electric fan
+air_conditioner | wall air conditioner
+toilet | toilet
+bathtub | bathtub
+shower | shower
+mirror | mirror
+toothbrush | toothbrush with paste
+soap | soap bar with bubbles
+umbrella | umbrella
+backpack | backpack
+suitcase | suitcase
+wallet | wallet
+money | stack of banknotes
+coin | gold coin
+credit_card | credit card
+shopping_cart | shopping cart
+gift_box | gift box with ribbon
+balloon | red balloon
+ball | football
+trophy | gold trophy
+medal | gold medal
+crown | gold crown
+sword | sword
+shield | round shield
+bow_arrow | bow and arrow
+cannon | old cannon
+gun_musket | old musket
+bomb | round bomb with fuse
+dynamite | dynamite sticks
+hammer | hammer
+wrench | wrench
+saw | hand saw
+shovel | shovel
+axe | axe
+rope | coil of rope
+ladder | ladder
+bucket | bucket of water
+glass_of_water | glass of water
+bottle | plastic water bottle
+cup | coffee cup with steam
+plate | plate
+fork_knife | fork and knife
+spoon | spoon
+pot | cooking pot
+pan | frying pan
+map | old treasure map
+compass | compass
+globe | world globe
+flag | waving flag
+treasure_chest | treasure chest with gold
+anchor | ship anchor
+wheel | wooden wheel
+gear | metal gear cog
+engine | car engine
+tire | car tire
+traffic_light | traffic light
+road_sign | road sign
+fuel_pump | fuel pump
+plug | electric plug
+cable | cable wire
+chip | computer chip
+robot_arm | factory robot arm
+smoke_detector | smoke detector
+fire_extinguisher | fire extinguisher
+trash_can | trash can
+plastic_bag | plastic bag
+## food
+apple | red apple
+banana | banana
+orange | orange fruit
+grapes | bunch of grapes
+watermelon | watermelon slice
+strawberry | strawberry
+pineapple | pineapple
+mango | mango
+coconut | coconut
+lemon | lemon
+carrot | carrot
+potato | potato
+tomato | tomato
+onion | onion
+chili | red chili pepper
+corn | corn cob
+rice_bowl | bowl of rice
+bread | loaf of bread
+cheese | cheese wedge with holes
+egg | egg
+milk | glass of milk
+honey | honey jar with dipper
+chocolate | chocolate bar
+candy | wrapped candy
+ice_cream | ice cream cone
+cake | birthday cake with candles
+pizza | pizza
+burger | burger
+fries | french fries
+hotdog | hot dog
+sushi | sushi
+noodles | bowl of noodles
+soda | soda can with fizz
+coffee | coffee mug
+tea | tea cup
+salt | salt shaker
+sugar | sugar cubes
+spice | pile of spices
+meat | steak
+fish_food | cooked fish on plate
+## more_animals
+seal | grey harbor seal lying with flippers and whiskers
+walrus | brown walrus with long white tusks and whiskers
+sea_lion | brown sea lion balancing upright on flippers
+manatee | grey round manatee with paddle tail
+narwhal | grey spotted narwhal with long spiral tusk
+stingray | flat brown stingray with long tail
+swordfish | blue swordfish with long sword bill
+barracuda | silver barracuda with sharp teeth
+eel | long grey moray eel with open mouth
+catfish | brown catfish with long whiskers
+tuna | big silver-blue tuna
+blobfish | pink droopy blobfish
+lemur | ring-tailed lemur with black and white striped tail and orange eyes
+meerkat | meerkat standing upright on guard
+hyena | spotted hyena with sloped back
+warthog | warthog with tusks and mane
+llama | fluffy white llama with long neck
+alpaca | fluffy brown alpaca
+donkey | grey donkey with long ears
+yak | shaggy black yak with horns
+buffalo | black water buffalo with wide curved horns
+porcupine | porcupine with long quills raised
+mole | black mole with big digging claws
+capybara | brown capybara, giant calm rodent
+red_panda | red panda with ringed bushy tail
+snow_leopard | pale grey snow leopard with dark rosettes and thick long tail
+lynx | lynx with tufted ears and short tail
+cougar | tan cougar mountain lion
+jackal | golden jackal
+hippo_baby | small baby hippo
+toucan | toucan with huge orange beak and black body
+pelican | white pelican with big throat pouch
+seagull | white and grey seagull
+kiwi_bird | brown round kiwi bird with long thin beak
+bald_eagle_nest | eagle nest with eggs on a cliff
+albatross | albatross with very long narrow wings gliding
+falcon | peregrine falcon diving
+crane_bird | red-crowned crane, white with black neck
+puffin | puffin with orange striped beak
+cuckoo | grey cuckoo bird
+iguana | green iguana with spines along the back
+gecko | gecko clinging to a wall with sticky toes
+turtle_baby | baby sea turtle crawling to the sea
+tortoise_giant | Galapagos giant tortoise
+toad | bumpy brown toad
+salamander | black and yellow spotted salamander
+grasshopper | green grasshopper with long jumping legs
+cricket | dark cricket insect
+termite | pale termite
+termite_mound | tall termite mound of earth
+beehive | beehive with honeycomb and bees
+anthill | ant hill with ants marching
+spider_web | spider web with dew drops
+caterpillar | green caterpillar
+cocoon | butterfly cocoon hanging
+locust_swarm | dark swarm of locusts
+leech | dark leech
+## more_people_and_history
+mayan_priest | Mayan priest with feathered headdress
+aztec_warrior | Aztec eagle warrior with feathered helmet and shield
+mongol_rider | Mongol horse archer on a horse
+crusader | crusader knight with white tunic and red cross
+musketeer | musketeer with feathered hat and rapier
+roman_senator | Roman senator in white toga with purple stripe
+cleopatra | Egyptian queen with black bob hair, gold headdress
+napoleon | French emperor with bicorne hat and blue coat
+inventor | 1800s inventor with goggles and tools
+victorian_lady | Victorian lady with big dress and parasol
+plague_doctor | plague doctor with beak mask and black coat
+medieval_peasant | medieval peasant in brown tunic
+blacksmith | blacksmith with hammer at anvil
+sailor | sailor with striped shirt and cap
+lumberjack | lumberjack with axe and plaid shirt
+tribal_hunter | ancient hunter with spear
+nomad | desert nomad with camel and headscarf
+gold_miner | 1849 gold miner panning in river
+railway_worker | 1800s railway worker with sledgehammer
+factory_worker | factory worker at machine
+telephone_operator | 1900s telephone operator with headset
+paperboy | 1920s newspaper boy shouting
+moon_landing_astronaut | Apollo astronaut planting flag on the moon
+cosmonaut | soviet cosmonaut in orange suit
+weather_reporter | TV weather reporter pointing at a map
+youtuber | person talking to a camera with ring light
+gamer | person with headset playing video games
+dj | DJ with turntables
+musician | guitarist playing
+singer | singer with microphone on stage
+painter | painter at an easel
+dancer | dancer mid spin
+swimmer | swimmer in a pool
+skier | skier going downhill
+surfer | surfer riding a wave
+boxer | boxer with gloves
+## more_places_and_things
+volcano_eruption_ash | huge ash cloud rising from a volcano
+ice_age_landscape | snowy ice age landscape with glaciers
+ancient_market | ancient market with stalls
+roman_bath | Roman bath with pool and columns
+aqueduct | Roman stone aqueduct with arches
+catapult | medieval wooden catapult
+trebuchet | wooden trebuchet
+battering_ram | wooden battering ram
+printing_press | old printing press
+spinning_wheel | wooden spinning wheel
+sundial | stone sundial
+abacus | wooden abacus
+scroll | ancient papyrus scroll
+quill | feather quill and ink pot
+telegraph | old telegraph key
+gramophone | gramophone with horn
+typewriter | old typewriter
+old_telephone | rotary dial telephone
+lantern | oil lantern
+torch | flaming torch
+oil_lamp | ancient oil lamp
+steam_engine | steam engine with pistons and wheel
+loom | weaving loom
+mill_wheel | water mill wheel
+plough | ox plough
+cart_wheel | wooden cart wheel
+barrel | wooden barrel
+amphora | Greek clay amphora jar
+coin_ancient | ancient gold coin with emperor face
+throne | royal golden throne
+guillotine | guillotine
+gallows_rope | hangman noose rope frame
+pillory | wooden stocks
+bell | big bronze bell
+church_bell_tower | bell tower
+graveyard | graveyard with tombstones
+tombstone | grey tombstone
+coffin | wooden coffin
+mummy_sarcophagus | gold Egyptian sarcophagus
+hieroglyphs_wall | wall of Egyptian hieroglyphs
+cave_painting | prehistoric cave painting of animals
+totem_pole | carved totem pole
+moai | Easter Island moai stone head
+pagoda | Asian pagoda tower
+lotus_temple | lotus shaped temple
+water_filter | water filter jug
+water_tap | dripping water tap
+water_bottle_dirty | bottle of muddy water
+salt_water_glass | glass of salty sea water
+desalination_plant | desalination plant with pipes
+sewer_pipe | sewer pipe
+plastic_pollution | pile of plastic waste in sea
+oil_spill | black oil spill on water
+smog_city | city covered in grey smog
+forest_fire | forest on fire
+melting_ice | melting ice cap dripping
+flood_house | house in flood water
+drought_land | cracked dry earth
+locust_field | crops eaten by locusts
+eclipse | solar eclipse with corona
+aurora | green aurora in night sky
+meteor_crater | big meteor crater
+lava_flow | glowing lava flow
+geyser | erupting geyser
+hot_spring | steaming hot spring
+quicksand | quicksand pit
+whirlpool | spinning whirlpool
+sinkhole | giant sinkhole in road
+avalanche | snow avalanche down a mountain
+sandstorm | sand storm wall
+hailstone | big hailstones
+fog | foggy street
+dust_storm_mars | dust storm on Mars

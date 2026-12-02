@@ -84,12 +84,12 @@
   const EMOJI_FONT = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
   window.PROPS = Object.keys(P);
   window.drawProp = function (name) {
+    if (window.CUSTOM_OBJ && window.CUSTOM_OBJ[name]) return window.CUSTOM_OBJ[name];  // realistic drawing (story or library)
     if (P[name]) return P[name]();
     const OB = window.OBJECTS_LIB, AN = window.ANIMALS_LIB;   // ready-made objects/animals (comparison cards use these too)
     if (OB && OB.O[name]) return OB.O[name]({ t: window.__t || 0 });
     if (AN && AN.ANIMALS[name]) return AN.animal({ kind: name, t: window.__t || 0 });
     if (AN && AN.FURNITURE[name]) return AN.FURNITURE[name]();
-    if (window.CUSTOM_OBJ && window.CUSTOM_OBJ[name]) return window.CUSTOM_OBJ[name];  // drawn for this story
     if (/^[a-z_0-9]+$/.test(String(name))) return "";  // unknown object: draw nothing rather than an emoji
     // emoji fallback: name may be an emoji itself
     const txt = String(name || "❓").slice(0, 8).replace(/[<&>]/g, "");

@@ -52,6 +52,29 @@ _om = re.search(r"const O = \{(.*?)\n  \};", (R / "objects.js").read_text(encodi
 OBJECT_NAMES = re.findall(r"^\s{4}(\w+):", _om.group(1), re.M) if _om else []
 READY = set(ANIMAL_NAMES) | set(FURNITURE_NAMES) | set(OBJECT_NAMES)
 
+
+def _load_library() -> dict:
+    """Realistic drawings made ahead of time (scripts/build_library.py): exact species, landmarks, people, things."""
+    try:
+        lib = json.loads((config.DATA_DIR / "library" / "drawings.json").read_text(encoding="utf-8"))
+        return {k: v["svg"] for k, v in lib.items() if isinstance(v, dict) and v.get("svg")}
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+LIBRARY = _load_library()
+
+
+def library_for(scenes: list[dict]) -> dict:
+    """Library drawings for every name the scenes use (props, symbols, comparison cards)."""
+    used = set()
+    for sc in scenes:
+        used.update(p.get("name") for p in sc.get("props") or [])
+        used.update(sc.get("symbols") or [])
+        c = sc.get("card") or {}
+        used.update(c.get(k) for k in ("left", "right", "icon"))
+    return {n: LIBRARY[n] for n in used if n in LIBRARY}
+
 SLOTS = ["back_left", "back_center", "back_right", "front_left", "front_right", "center",
          "sky_left", "sky_center", "sky_right"]
 ANIMS = ["pop", "rise", "fall", "float", "shake", "spin", "grow", "pulse", "march", "flash", "fly_in", "orbit", "zoom_in", "none"]
@@ -99,7 +122,7 @@ def _prop_name(name) -> str | None:
     if _is_emoji(raw):
         return None  # no emoji: objects are drawn (library, characters, or newly drawn "objects")
     key = raw.lower().replace(" ", "_").replace("-", "_")
-    if key in PROPS or key in CINE_PEOPLE or key in READY or key in _EXTRA_NAMES:
+    if key in PROPS or key in CINE_PEOPLE or key in READY or key in _EXTRA_NAMES or key in LIBRARY:
         return key
     if key in SYNONYMS:
         return SYNONYMS[key]
@@ -417,7 +440,8 @@ def _obj_key(k) -> str:
 def normalize_script(script: dict) -> dict:
     script["cast"] = normalize_cast(script.get("cast"))
     objs = script.get("objects") if isinstance(script.get("objects"), dict) else {}
-    script["objects"] = {_obj_key(k): str(v)[:200] for k, v in list(objs.items())[:10] if _obj_key(k) and _obj_key(k) not in PROPS and _obj_key(k) not in READY}
+    script["objects"] = {_obj_key(k): str(v)[:200] for k, v in list(objs.items())[:10] if _obj_key(k) and _obj_key(k) not in PROPS and _obj_key(k) not in READY
+                         and _obj_key(k) not in LIBRARY}
     _EXTRA_NAMES.clear()
     _EXTRA_NAMES.update(script["cast"].keys())
     _EXTRA_NAMES.update(script["objects"].keys())
@@ -599,7 +623,7 @@ def build_render_spec(script: dict, words: list[dict], durations: list[float], a
                 ps.insert(0, ps.pop(k))
     return {"shots": plan_shots(scenes, star), "star": star, "fps": config.FPS, "duration": round(t + 0.6, 3), "costume": script.get("costume", "none"),
             "style": config.STYLE, "captions": config.CAPTIONS, "cast": script.get("cast", {}),
-            "objects": script.get("drawn", {}),
+            "objects": {**library_for(scenes), **script.get("drawn", {})},
             "scenes": scenes, "words": words, "audio": audio}
 
 
@@ -613,6 +637,9 @@ def prompt_catalog() -> str:
             f"character positions: {', '.join(POSITIONS)}\n"
             f"costumes (one per video): {', '.join(COSTUMES)}\n"
             f"ready-made characters: {', '.join(CINE_PEOPLE)}\n"
+            + (f"REALISTIC DRAWN LIBRARY (exact animal species, landmarks, people, historic things, places; use the name "
+               f"directly as a prop - no need to add it to \"objects\"; prefer these over generic ones): "
+               f"{', '.join(sorted(LIBRARY))}\n" if LIBRARY else "") +
             f"ANIMATED ANIMALS (use as props; they walk/run/jump/sit/sleep/fall via \"action\"; \"size\" 0.3-6): {', '.join(ANIMAL_NAMES)}\n"
             f"furniture & home: {', '.join(FURNITURE_NAMES)}\n"
             f"READY-MADE OBJECTS (sky & space, buildings, vehicles, nature, food, everyday; animated; "
