@@ -87,9 +87,12 @@ def speak(text: str, voice: str | None = None, direction: str = DIRECTION) -> tu
                 continue
             break
         print(f"[gemini-tts] {last}")
-    backup = config.GEMINI_BACKUP_API_KEY
-    if "HTTP 429" in last and backup and not _KEY["override"] and backup != config.GEMINI_API_KEY:
-        print("[gemini-tts] main key's voice quota is used up; this voice-over uses the backup key")
-        _KEY["override"] = backup
-        return speak(text, voice, direction)
+    if "HTTP 429" in last:   # voice quota used up on this key: next key (backup, then test for the spare video)
+        tried = _KEY.setdefault("tried", [])
+        for key in (config.GEMINI_BACKUP_API_KEY, config.GEMINI_SPARE_EXTRA_KEY):
+            if key and key not in tried and key != (_KEY["override"] or config.GEMINI_API_KEY):
+                tried.append(key)
+                print("[gemini-tts] this key's voice quota is used up; trying the next key")
+                _KEY["override"] = key
+                return speak(text, voice, direction)
     raise RuntimeError(last)

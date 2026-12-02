@@ -26,9 +26,10 @@ def main() -> int:
     n = int(info.get("retry", 0)) + 1
     print(f"[retry] Google was busy; waiting {WAIT_MIN} min, then trying the same video again (retry {n} of 2)")
     time.sleep(WAIT_MIN * 60)
+    spare = os.environ.get("SPARE") == "true"   # the spare video follows the same 22-min x2 rule
+    args = ["-f", "mode=reserve", "-f", "upload=false"] if spare else ["-f", "upload=true", "-f", "mode=reel", "-f", "slot=true"]
     r = subprocess.run(["gh", "workflow", "run", "reels.yml", "-R", os.environ["GITHUB_REPOSITORY"], "--ref", "main",
-                        "-f", "upload=true", "-f", "mode=reel", "-f", "slot=true", "-f", f"retry={n}"],
-                       capture_output=True, text=True)
+                        *args, "-f", f"retry={n}"], capture_output=True, text=True)
     print(f"[retry] started retry {n}: {r.returncode} {r.stdout.strip()} {r.stderr.strip()[:300]}")
     return 0
 

@@ -114,6 +114,8 @@ jobs:
           SLOT_RUN: ${{ inputs.slot == true }}
           RETRY: ${{ inputs.retry || '0' }}
           RESERVE: ${{ github.event.schedule == '30 5 * * *' || github.event.schedule == '30 6 * * *' || inputs.mode == 'reserve' }}
+          # spare video only: the test key is the last fallback after main and backup (owner's rule, 3 Dec)
+          GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '30 5 * * *' || github.event.schedule == '30 6 * * *' || inputs.mode == 'reserve') && secrets.GEMINI_TEST_API_KEY) || '' }}
         run: |
           set -o pipefail
           if [ "$RESERVE" = "true" ]; then
@@ -189,10 +191,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - name: If Google was busy, try the same video again in 22 min (max 2 retries, then leave the slot)
-        if: failure() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true)
+        if: failure() && github.ref_name == 'main' && (github.event_name == 'schedule' || inputs.upload == true || inputs.mode == 'reserve')
         env:
           GH_TOKEN: ${{ github.token }}
           RETRY: ${{ inputs.retry || '0' }}
+          SPARE: ${{ github.event.schedule == '30 5 * * *' || github.event.schedule == '30 6 * * *' || inputs.mode == 'reserve' }}
         run: python scripts/retry.py
 
       - name: Save history
