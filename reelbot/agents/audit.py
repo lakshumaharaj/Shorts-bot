@@ -11,7 +11,7 @@ import json
 import re
 from collections import Counter
 
-from ..script_gen import HARD_WORDS, _gemini, screen_text
+from ..script_gen import HARD_WORDS, _gemini, lessons, screen_text
 
 MOODS = ("mysterious", "epic", "warm", "tense")
 STOP = set("""a an the and or but so of to in on at for with by from as is are was were be been it its this that these
@@ -41,6 +41,8 @@ Check:
    ("workers boiled shells in huge vats" -> workers + a big vat with steam/fire + shells). Smells, sounds and
    feelings are shown as effects, never as a random object ("smelled like rotting fish" -> the "smell" effect,
    not a fish). Nothing on screen that the line doesn't mention (no random sand, rain or animals).
+   A line that compares two things must show BOTH side by side (equation card); a line about a hidden mechanism
+   (air trapped inside, sound bouncing) must show the inside (cross-section, bubbles, waves).
    On-screen labels use the narration's own words ("absorbed", not "trapped") and its exact numbers.
    The same close-up object should not carry more than 2 different lines; each line shows ITS literal thing.
    Any mismatch -> rewrite_needed = true with a note naming the line and exactly what must be on screen.
@@ -149,6 +151,11 @@ def code_checks(d: dict) -> list[str]:
         if bad:
             notes.append(f"line {i}: on-screen number(s) {bad} are not said in the narration; on-screen numbers must match "
                          f"the words exactly (same number, same wording)")
+    # comparisons must be shown side by side
+    for i, s_ in enumerate(sc):
+        if re.search(r"\b(turns?|turned|becomes?|acts? (as|like)|works? like|is like|as \w+ as|versus|vs|compared (to|with)|same as)\b", lines[i].lower()) \
+                and (s_.get("card") or {}).get("type") != "equation" and len(s_.get("props") or []) < 2:
+            notes.append(f"line {i} compares two things; show BOTH side by side with an equation card (left = right with labels)")
     # monotony: the same background for 4+ visuals in a row
     bgs = [s_.get("background") for s_ in sc]
     for i in range(3, len(bgs)):
@@ -201,7 +208,9 @@ def audit(d: dict) -> dict:
     cast = "; ".join(f"{k}: {v}" for k, v in (d.get("cast") or {}).items())
     lines = "\n".join(f"{i}: {s['narration']}   {shown(s)}" for i, s in enumerate(d["scenes"])) + (f"\nCast: {cast}" if cast else "")
     r = _gemini(AUDIT_PROMPT.format(title=d["title"], lines=lines,
-                                    claims=json.dumps(d.get("claims", []), ensure_ascii=False)), 0.1, tag="audit")
+                                    claims=json.dumps(d.get("claims", []), ensure_ascii=False))
+                + "\n\nAlso enforce these rules learned from the channel owner (a broken rule -> rewrite_needed with a note):\n"
+                + lessons(), 0.1, tag="audit")
     _apply(d, r)
     d["fact_check"] = r.get("verdicts", [])
     if r.get("rewrite_needed"):  # notes describing fixes already applied are not problems

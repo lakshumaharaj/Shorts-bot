@@ -135,3 +135,8 @@ assert all(x["kind"] == "base" for x in _sp["shots"]), _sp["shots"]
 from reelbot.agents.audit import _digits  # noqa: E402
 assert "60" in _digits("over sixty percent")
 print("beats ok")
+
+# the owner's lessons are fed to every writer/audit/review prompt
+from reelbot.script_gen import lessons as _lessons  # noqa: E402
+assert "SIDE BY SIDE" in _lessons() and "LITERAL" in _lessons()
+print("lessons ok")

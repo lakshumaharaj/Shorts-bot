@@ -9,7 +9,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from ..script_gen import ScriptError, _validate, call_gemini, screen_text
+from ..script_gen import ScriptError, _validate, call_gemini, lessons, screen_text
 from ..spec import prompt_catalog
 
 REVIEW_PROMPT = """You are the visual editor of a hit animated YouTube Shorts channel. The image is a contact sheet of
@@ -69,7 +69,7 @@ def review(video: Path, spec: dict, work: Path) -> list[dict]:
     lines = "\n".join(f"{i}: {s['narration']}   [planned on screen: {screen_text(s)}; shows {', '.join(p['name'] for p in s.get('props') or []) or 'host only'}]"
                       for i, s in enumerate(spec["scenes"]))
     img = base64.b64encode(sheet.read_bytes()).decode()
-    res = call_gemini([{"text": REVIEW_PROMPT.format(lines=lines)}, {"inline_data": {"mime_type": "image/png", "data": img}}],
+    res = call_gemini([{"text": REVIEW_PROMPT.format(lines=lines) + "\n\nJudge against these owner rules too:\n" + lessons()}, {"inline_data": {"mime_type": "image/png", "data": img}}],
                       0.1, tag="review", light=True)
     bad = [f for f in (res.get("frames") or []) if isinstance(f, dict) and f.get("ok") is False]
     print(f"[review] {len(spec['scenes']) - len(bad)}/{len(spec['scenes'])} frames show their line"
@@ -82,7 +82,8 @@ def fix_pictures(script: dict, bad: list[dict]) -> dict | None:
     core = {k: script[k] for k in ("title", "star", "scenes", "cast", "objects", "costume", "music") if k in script}
     try:
         new = _validate(call_gemini([{"text": FIX_PROMPT.format(notes=notes, script=json.dumps(core, ensure_ascii=False),
-                                                                catalog=prompt_catalog())}], 0.5, tag="review-fix"))
+                                                                catalog=prompt_catalog()) + "\n\nOwner rules:\n" + lessons()}],
+                                    0.5, tag="review-fix"))
     except (ScriptError, ValueError, KeyError) as e:
         print(f"[review] fix failed: {e}")
         return None

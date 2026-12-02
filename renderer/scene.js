@@ -113,7 +113,7 @@
         (c.title ? `<div class="glowmid">${esc(c.title)}</div>` : "");
     } else if (type === "equation") {
       card.className = "infocard equation";
-      const pic = (n) => `<svg class="eqpic" viewBox="-190 -270 380 290" width="380" height="290">${drawProp(n)}</svg>`;
+      const pic = (n) => `<svg class="eqpic" data-n="${esc(n)}" viewBox="-230 -440 460 460" width="380" height="380">${drawProp(n)}</svg>`;
       card.innerHTML = (c.title ? `<div class="itag">${esc(c.title)}</div>` : "") +
         `<div class="eqrow"><div class="eqcell">${pic(c.left)}<div class="eqlab">${esc(c.left_label || "")}</div></div>` +
         `<div class="eqop">${esc(c.op || "=")}</div>` +
@@ -537,7 +537,7 @@
   };
 
   window.renderAt = function (t) {
-    CUR_T = t; stateUid = 0;
+    CUR_T = t; stateUid = 0; window.__t = t;
     const i = sceneAt(t);
     if (i !== curScene) enterScene(i);
     const s = spec.scenes[i];
@@ -676,6 +676,9 @@
       if (arc) arc.setAttribute("d", `M${pt(a0, 220).join(",")} A220,220 0 ${vv > 62.5 ? 1 : 0},1 ${pt(a, 220).join(",")}`);
       if (nd) { const q = pt(a, 170); nd.setAttribute("x2", q[0]); nd.setAttribute("y2", q[1]); }
       if (num && /^\d/.test(String(s.card.display || ""))) { const m = String(s.card.display).match(/^([\d.]+)(.*)$/); if (m) num.textContent = (k < 1 ? Math.round(parseFloat(m[1]) * k) : m[1]) + m[2]; }
+    }
+    if (s.card?.type === "equation") {   // the two compared things keep moving (bubbles rise, waves pulse)
+      document.querySelectorAll("#card .eqpic").forEach((el) => { el.innerHTML = drawProp(el.dataset.n); });
     }
     if (s.card?.type === "list") {   // each word appears as it is spoken and is struck through on its word
       (s.card.items || []).forEach((it, k) => {

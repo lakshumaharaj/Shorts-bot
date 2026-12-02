@@ -149,6 +149,12 @@ Do NOT repeat or closely resemble any of these previous videos:
   absorbed -> a gauge filling up with the label "absorbed" while waves fade; ice -> a hard blue sheet with waves
   bouncing off it; "the world mutes" -> a "speaker" with state "muted" and state_on "mutes"; noises vanishing ->
   a "list" card of the noises, each struck through on "vanish"; sound -> effect "sound_waves".
+- COMPARISONS ARE SHOWN SIDE BY SIDE: whenever a line compares or equates two things ("turns the snow into
+  natural acoustic foam", "as big as", "like a", "versus", "X is to Y"), use an "equation" card with BOTH objects
+  ("left": "snow_layer", "op": "=", "right": "acoustic_foam", with short labels) so the viewer sees the link.
+- MECHANISMS ARE SHOWN INSIDE: "trapped air" -> "snow_layer" (snow cut open, full of air pockets) and/or
+  "air_bubbles"; "packed into ice" -> "ice_block"; sound -> "speaker" + effect "sound_waves". Every line must give
+  the viewer context: the thing, where it is, and what is happening to it.
 - KEY THE CHANGE TO THE WORD: use "on" (appear) and "state_on" (change) on props, and "on" on cards/popups, so the
   thing happens exactly when its word is said ("on": "mutes", "on": "shatters", "on": "absorbed").
 - VARIETY: the same close-up object may appear in at most 2 visuals; change background/place every 2-3 visuals.
@@ -238,6 +244,14 @@ Catalog:
 {catalog}
 
 Return ONLY the full revised script JSON (same keys, with "scenes")."""
+
+
+def lessons() -> str:
+    """Everything the channel owner has taught us so far (data/lessons.md); fed to every writer/audit/review prompt."""
+    try:
+        return (config.DATA_DIR / "lessons.md").read_text(encoding="utf-8").strip()
+    except FileNotFoundError:
+        return ""
 
 
 class ScriptError(RuntimeError):

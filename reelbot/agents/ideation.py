@@ -11,7 +11,7 @@ import re
 from datetime import datetime, timezone
 
 from .. import config
-from ..script_gen import (SCHEMA_HINT, WRITER_PROMPT, ScriptError, _gemini, _validate)
+from ..script_gen import (SCHEMA_HINT, WRITER_PROMPT, ScriptError, _gemini, _validate, lessons)
 from ..spec import prompt_catalog
 
 PLAN_FILE = config.DATA_DIR / "plan.json"
@@ -135,7 +135,7 @@ def write(idea: dict, previous_titles: list[str]) -> dict:
     prev = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
     draft = _validate(_gemini(WRITER_PROMPT.format(
         category=_brief(idea), previous=prev, format=config.FORMATS[_format(idea)], catalog=prompt_catalog(),
-        schema=SCHEMA_HINT), 1.0))
+        schema=SCHEMA_HINT) + "\n\nRULES LEARNED FROM THE CHANNEL OWNER (follow every one):\n" + lessons(), 1.0))
     # no separate length request: if the draft is too short/long, the audit sends it back with the other notes
     draft["category"], draft["format"], draft["idea"] = idea.get("theme", ""), idea["format"], idea
     return draft
@@ -149,7 +149,7 @@ def _core(d: dict) -> dict:
 def rewrite(draft: dict, notes: list[str]) -> dict:
     new = _validate(_gemini(REWRITE_PROMPT.format(notes="\n".join(f"- {n}" for n in notes),
                                                   script=json.dumps(_core(draft), ensure_ascii=False),
-                                                  catalog=prompt_catalog()), 0.6))
+                                                  catalog=prompt_catalog()) + "\n\nRULES LEARNED FROM THE CHANNEL OWNER:\n" + lessons(), 0.6))
     for k in ("category", "format", "idea"):
         new[k] = draft.get(k)
     return new
