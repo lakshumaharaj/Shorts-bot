@@ -57,8 +57,8 @@ def _load_library() -> dict:
     """Realistic drawings made ahead of time (scripts/build_library.py): exact species, landmarks, people, things."""
     try:
         lib = json.loads((config.DATA_DIR / "library" / "drawings.json").read_text(encoding="utf-8"))
-        # only drawings that passed the vision check (score 7+/10) are used in videos
-        return {k: v["svg"] for k, v in lib.items() if isinstance(v, dict) and v.get("svg") and v.get("score", 0) >= 7}
+        # only drawings that passed the vision check (score 8+/10) are used in videos
+        return {k: v["svg"] for k, v in lib.items() if isinstance(v, dict) and v.get("svg") and v.get("score", 0) >= 8}
     except (FileNotFoundError, ValueError):
         return {}
 
