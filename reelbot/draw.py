@@ -115,7 +115,7 @@ def draw_objects(objects: dict, retry: bool = True, best: bool = False) -> dict:
             svg = _sanitize(res.get(k, "") if isinstance(res, dict) else "", prefix=k)
             if svg:
                 out[k] = svg
-            elif attempt == 0:
+            elif attempt == 0 and retry:
                 print(f"[draw] {k}: unusable drawing, retrying once")
     print(f"[draw] drew {len(out)}/{len(objects)} objects: {list(out)}")
     return out

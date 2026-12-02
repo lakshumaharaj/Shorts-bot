@@ -2,7 +2,7 @@
 
 Runs ONLY on the test key (the workflow passes GEMINI_TEST_API_KEY): the main key is reserved for the 6 daily videos.
 Every drawing passes a vision check: a batch is laid out on one picture, Gemini scores each 1-10 on "does this clearly
-look like a <name>?", and only drawings scoring 7+ are used by the videos (spec.LIBRARY). Low scores are redrawn
+look like a <name>?", and only drawings scoring 8+ are used by the videos (spec.LIBRARY). Low scores are redrawn
 (up to 3 tries). Resumable: progress is saved after every batch; it stops cleanly when the daily quota runs out.
 Hand-made library art (sun, black hole, cars...) is kept and not redrawn; animals are redrawn as the exact species.
 """
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "scripts" / "library_list.txt"
 OUT = ROOT / "data" / "library" / "drawings.json"
 BATCH = 4          # fewer per request = more detail per drawing
-PASS = 7           # minimum score for a drawing to be used in videos
+PASS = 8           # minimum score for a drawing to be used in videos
 TRIES = 3
 BUDGET_MIN = float(sys.argv[1]) if len(sys.argv) > 1 else 45
 
