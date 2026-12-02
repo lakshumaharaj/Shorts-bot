@@ -150,12 +150,19 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     # 1) Topic & Hook  +  2) Script & Statement Audit (max 2 rewrites, never loops)
     t0 = time.time()
     audit_notes: list[str] = []
+    from . import checkpoint
+    cp = checkpoint.load() if (upload and not offline and not reserve) else None
+    stage = (cp or {}).get("stage")
     if offline:
         script = normalize_script(json.loads(json.dumps(SAMPLE_SCRIPT)))
         script["music"] = "warm"
+    elif stage in ("script", "media"):
+        script, audit_notes = cp["script"], cp.get("audit_notes") or []   # saved work: no requests spent again
     else:
-        idea = ideation.next_idea(titles)
+        idea = cp["idea"] if stage == "idea" else ideation.next_idea(titles)
         print(f"[main] idea: {idea.get('title') or idea['topic']} ({idea['format']}) | hook: {idea['hook']}")
+        if not cp and upload and not reserve:
+            checkpoint.save("idea", idea=idea)
         script = ideation.write(idea, titles)
         for attempt in range(3):
             report = audit.audit(script)
@@ -181,9 +188,21 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
                 break
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
     print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} lines, music={script.get('music')})")
+    if upload and not offline and not reserve and stage not in ("script", "media"):
+        checkpoint.save("script", script=script, audit_notes=audit_notes)
 
     # 3) Asset & Voice
-    media = assets.make(script, work, offline=offline)
+    if stage == "media":
+        import base64
+        voice = work / "voice.wav"
+        voice.write_bytes(base64.b64decode(cp["voice_bytes"]))
+        media = assets.finish(script, work, str(voice), cp["words"], cp["durations"])
+        media.update(voice=str(voice), words=cp["words"], durations=cp["durations"])
+    else:
+        media = assets.make(script, work, offline=offline)
+        if upload and not offline and not reserve:
+            checkpoint.save("media", script=script, audit_notes=audit_notes, words=media["words"],
+                            durations=media["durations"], voice_path=media["voice"])
     spec = media["spec"]
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))  # now with drawings
 
@@ -256,6 +275,7 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     if upload and not offline:
         entry["video_id"] = publish.upload(final, script)
         print(f"[main] uploaded: https://youtube.com/shorts/{entry['video_id']}")
+        checkpoint.clear()   # posted: the saved work is done
     if not offline:
         save_history(history + [entry])
     return 0

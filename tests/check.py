@@ -358,3 +358,26 @@ assert sum(_slept) >= 12 * 60, f"gave up after {sum(_slept) / 60:.0f} min of wai
 _sg.requests.post, _sg.time.sleep, _sg._models, _sg.config.GEMINI_API_KEY = _orig_post, _orig_sleep, _orig_models, _orig_key
 _sg._limited.clear(); _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
 print("15-minute patience ok")
+
+# checkpoints: a failed run's finished work (idea, script, voice) is picked up by the next run, never redone
+import reelbot.checkpoint as _cp  # noqa: E402
+import tempfile as _tf  # noqa: E402
+_store = {}
+_cp_bk = (_cp.push_files, _cp.fetch_file, _cp.enabled)
+_cp.push_files = lambda branch, files, msg: (_store.update({(branch, k): v for k, v in files.items()}), True)[1]
+_cp.fetch_file = lambda branch, name: _store.get((branch, name))
+_cp.enabled = lambda: True
+_wav = __import__("pathlib").Path(_tf.mkdtemp()) / "v.wav"
+_wav.write_bytes(b"RIFF-fake-voice")
+_cp.save("media", script={"title": "Saved", "scenes": []}, audit_notes=["n"], words=[{"word": "a"}], durations=[1.0],
+         voice_path=str(_wav))
+_got = _cp.load()
+assert _got["stage"] == "media" and _got["script"]["title"] == "Saved" and _got["durations"] == [1.0]
+assert __import__("base64").b64decode(_got["voice_bytes"]) == b"RIFF-fake-voice"
+_old = _json.loads(_store[("checkpoint", "checkpoint.json")])
+_old["saved_at"] = "2020-01-01T00:00:00+00:00"
+_store[("checkpoint", "checkpoint.json")] = _json.dumps(_old).encode()
+assert _cp.load() is None                                         # too old: start fresh
+_cp.push_files, _cp.fetch_file, _cp.enabled = _cp_bk
+assert not _cp.enabled() or __import__("os").environ.get("GITHUB_ACTIONS")   # off outside GitHub Actions runs
+print("checkpoints ok")
