@@ -90,19 +90,66 @@ def _latest_remote_history() -> list[dict]:
 REVIEW_BUDGET_MIN = 24  # the picture fix + re-render only happens if the run is younger than this (videos stay on time)
 
 
+MAX_RETRIES = 2   # owner's rule: if Google is busy, retry the same video 2 times, 22 min apart, then leave the slot
+
+
+def _retry_no() -> int:
+    import os
+    try:
+        return int(os.environ.get("RETRY") or 0)
+    except ValueError:
+        return 0
+
+
+def fail_reason(e: Exception) -> str:
+    msg = f"{type(e).__name__}: {e}"
+    if "429" in msg and "503" not in msg:
+        return "quota"      # both keys used up: waiting 22 min won't help (resets 1:30 PM IST)
+    return "busy" if ("503" in msg or "busy" in msg.lower() or "Timeout" in msg) else "other"
+
+
 def run(upload: bool, offline: bool, reserve: bool = False) -> int:
-    """Make (and post) this slot's video. If that fails for any reason, post the spare video instead."""
+    """Make (and post) this slot's video. If that fails: post the spare video, or - if Google was only busy -
+    ask the workflow to try the same (saved) video again in 22 minutes, at most twice; then leave the slot."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    slot_run = upload and not offline and not reserve and _is_slot_run()
+    if slot_run and not _claim_slot():
+        return 0
     try:
         return _make(upload, offline, reserve, stamp)
     except Exception as e:  # noqa: BLE001
         from .agents.publish import LoginExpired
-        if isinstance(e, LoginExpired) or offline or reserve or not upload or not _is_slot_run():
+        if isinstance(e, LoginExpired) or not slot_run:
             raise
         print(f"[main] couldn't make this slot's video ({type(e).__name__}: {str(e)[:200]}); posting the spare video")
         if _post_reserve(stamp):
             return 0
+        reason, n = fail_reason(e), _retry_no()
+        again = reason != "quota" and n < MAX_RETRIES
+        (config.OUT_DIR).mkdir(parents=True, exist_ok=True)
+        (config.OUT_DIR / "fail.json").write_text(json.dumps({"reason": reason, "retry": n, "again": again}))
+        print(f"[main] reason: {reason}; " + (f"the same video will be tried again in 22 min (retry {n + 1} of {MAX_RETRIES})"
+                                                if again else "leaving this slot; the next slot carries on"))
         raise
+
+
+def _claim_slot() -> bool:
+    """One chain of attempts per slot: the first run claims the slot; later automatic runs (GitHub's own timer, backup,
+    watchdog) only step in if nobody claimed it (e.g. the first run was dropped). Retries (RETRY=1,2) always go."""
+    from .reserve import fetch_file, push_files
+    key = slot_start(datetime.now(timezone.utc)).strftime("%Y%m%d-%H%M")
+    if _retry_no() > 0:
+        return True
+    try:
+        claimed = json.loads(fetch_file("slotstate", "slot.json") or b"{}").get("slot") == key
+    except ValueError:
+        claimed = False
+    if claimed and not slot_has_video(_latest_remote_history()):
+        print(f"[main] slot {key} UTC is already being handled (or was left after its retries); not starting another try")
+        return False
+    if not claimed:
+        push_files("slotstate", {"slot.json": json.dumps({"slot": key}).encode()}, f"slot {key} claimed")
+    return True
 
 
 def _post_reserve(stamp: str) -> bool:

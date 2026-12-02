@@ -1,0 +1,37 @@
+"""After a failed slot run: if Google was only busy, wait 22 minutes and start the same video again (at most twice).
+
+Reads output/fail.json written by reelbot.main. Uses the `gh` CLI and GITHUB_TOKEN that GitHub provides.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+WAIT_MIN = 22
+
+
+def main() -> int:
+    f = Path("output/fail.json")
+    done = int(os.environ.get("RETRY") or 0)
+    if f.exists():
+        info = json.loads(f.read_text())
+    else:   # the step was cut off (e.g. its time limit) before the bot could say why: treat as busy
+        print("[retry] no failure record (the step was cut off); treating it as Google being busy")
+        info = {"reason": "cut off", "retry": done, "again": done < 2}
+    if not info.get("again"):
+        print(f"[retry] not retrying ({info.get('reason')}, retry {info.get('retry')}); leaving this slot")
+        return 0
+    n = int(info.get("retry", 0)) + 1
+    print(f"[retry] Google was busy; waiting {WAIT_MIN} min, then trying the same video again (retry {n} of 2)")
+    time.sleep(WAIT_MIN * 60)
+    r = subprocess.run(["gh", "workflow", "run", "reels.yml", "-R", os.environ["GITHUB_REPOSITORY"], "--ref", "main",
+                        "-f", "upload=true", "-f", "mode=reel", "-f", "slot=true", "-f", f"retry={n}"],
+                       capture_output=True, text=True)
+    print(f"[retry] started retry {n}: {r.returncode} {r.stdout.strip()} {r.stderr.strip()[:300]}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

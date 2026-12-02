@@ -296,7 +296,8 @@ _bk = (_mn._make, _mn.slot_has_video, _mn._latest_remote_history, _mn.load_histo
        _rsv.take, _rsv.clear, _pub.upload)
 def _boom(*a, **k):
     raise RuntimeError("Gemini failed: HTTP 429")
-_mn._make, _mn._is_slot_run = _boom, lambda: True
+_claim_bk = _mn._claim_slot
+_mn._make, _mn._is_slot_run, _mn._claim_slot = _boom, (lambda: True), (lambda: True)
 _mn._latest_remote_history, _mn.load_history = lambda: [], lambda: []
 _mn.slot_has_video = lambda h, now=None: False
 _mn.save_history = lambda items: _saved.append(items[-1])
@@ -317,6 +318,7 @@ except RuntimeError as e:
     assert "429" in str(e)
 (_mn._make, _mn.slot_has_video, _mn._latest_remote_history, _mn.load_history, _mn.save_history, _mn._is_slot_run,
  _rsv.take, _rsv.clear, _pub.upload) = _bk
+_mn._claim_slot = _claim_bk
 print("spare video ok")
 
 # self-sufficient without Claude: watchdog run + GitHub issue on failure (owner notified by GitHub itself)
@@ -381,3 +383,30 @@ assert _cp.load() is None                                         # too old: sta
 _cp.push_files, _cp.fetch_file, _cp.enabled = _cp_bk
 assert not _cp.enabled() or __import__("os").environ.get("GITHUB_ACTIONS")   # off outside GitHub Actions runs
 print("checkpoints ok")
+
+# owner's rule (3 Dec): Google busy -> same video again 22 min later, at most 2 times, then leave the slot;
+# both keys used up -> leave at once; other automatic runs don't jump into a slot that is being handled
+from reelbot import main as _m2  # noqa: E402
+assert _m2.fail_reason(RuntimeError("Gemini failed after 760s: gemini-3.7-flash: HTTP 503")) == "busy"
+assert _m2.fail_reason(RuntimeError("Gemini failed after 11s: gemini-3-flash-preview: HTTP 429")) == "quota"
+assert _m2.MAX_RETRIES == 2
+import retry as _rt  # noqa: E402
+assert _rt.WAIT_MIN == 22
+_wf3 = open(".github/workflows/reels.yml").read()
+assert "actions: write" in _wf3 and "scripts/retry.py" in _wf3 and "timeout-minutes: 110" in _wf3
+_mb = (_m2._make, _m2._is_slot_run, _m2._post_reserve, _m2._claim_slot)
+_m2._is_slot_run, _m2._post_reserve, _m2._claim_slot = (lambda: True), (lambda st: False), (lambda: True)
+import os as _os2  # noqa: E402
+for _n, _err, _again in ((0, "HTTP 503", True), (1, "HTTP 503", True), (2, "HTTP 503", False), (0, "HTTP 429", False)):
+    _os2.environ["RETRY"] = str(_n)
+    _m2._make = lambda *a, _e=_err: (_ for _ in ()).throw(RuntimeError(f"Gemini failed: {_e}"))
+    try:
+        _m2.run(upload=True, offline=False)
+    except RuntimeError:
+        pass
+    _f = _json.loads((_m2.config.OUT_DIR / "fail.json").read_text())
+    assert _f["again"] is _again and _f["retry"] == _n, (_n, _err, _f)
+_os2.environ.pop("RETRY", None)
+(_m2._make, _m2._is_slot_run, _m2._post_reserve, _m2._claim_slot) = _mb
+(_m2.config.OUT_DIR / "fail.json").unlink()
+print("busy retries ok")
