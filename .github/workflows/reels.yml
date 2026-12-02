@@ -129,6 +129,7 @@ jobs:
           path: |
             output/*.mp4
             output/*/script.json
+            output/*/contact_sheet.png
             output/voice-samples/*.mp3
           retention-days: 7
           if-no-files-found: ignore
@@ -137,7 +138,7 @@ jobs:
         if: success() && inputs.publish_demo
         run: |
           mkdir -p /tmp/demo && cp output/*.mp4 output/voice-samples/*.mp3 /tmp/demo/ 2>/dev/null || true
-          cp output/*/script.json /tmp/demo/ 2>/dev/null || true
+          cp output/*/script.json output/*/contact_sheet.png /tmp/demo/ 2>/dev/null || true
           cd /tmp/demo && git init -q -b demos && git add -A
           git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -qm "demo $GITHUB_RUN_ID"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" demos

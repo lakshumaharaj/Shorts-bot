@@ -29,7 +29,7 @@ SCHEMA_HINT = """Return ONLY JSON in this exact shape:
       "light": "sunny | normal | dim | dark (follows the story)",
       "label": "2-3 word section tag, e.g. THE PROBLEM",
       "card": {"type": "headline", "title": "BIG SHORT TEXT, a date/number/name (max 22 chars)", "subtitle": "small line"},
-      "props": [{"name": "an animal, ready-made object, library prop or character (up to 4)", "slot": "back_right", "count": 1, "anim": "pop", "size": 1, "label": "optional sign text, e.g. HORSE SHOE BREWERY"}],
+      "props": [{"name": "an animal, ready-made object, library prop or character (up to 4)", "slot": "back_right", "count": 1, "anim": "pop", "size": 1, "label": "optional sign text, e.g. HORSE SHOE BREWERY", "on": "optional: the spoken word it appears on", "state": "optional", "state_on": "optional: the word its state change happens on, e.g. mutes"}],
       "effect": null,
       "symbols": ["0-3 library props or drawn objects that fill empty space and match the idea"],
       "lines": [
@@ -62,6 +62,8 @@ Other card shapes you may use instead of headline:
   {"type": "clock", "title": "YEAR 2", "speed": 20}
   {"type": "thermometer", "value": 20, "title": "-10°C"}
   {"type": "icon_grid", "title": "OUT OF 100 PEOPLE", "icon": "person", "total": 100, "highlight": 3, "subtitle": "would notice"}
+  {"type": "list", "title": "VANISHING NOISE", "items": [{"label": "TRAFFIC", "on": "traffic", "strike_on": "vanish"}, {"label": "FOOTSTEPS", "on": "footsteps", "strike_on": "vanish"}]}
+  Any card may add "on": "word" so it slams in exactly when that word is spoken.
   {"type": "none"}"""
 
 WRITER_PROMPT = """You write viral, genuinely educational vertical explainer videos hosted by SYNAPTIC, a friendly
@@ -142,6 +144,17 @@ Do NOT repeat or closely resemble any of these previous videos:
   real subject first (the stomach, the battery, the cat), never a generic filler. Describe drawn objects so they look
   REAL and specific (shape, parts, what is inside, what moves), e.g. "a human stomach, curved bean shape with folds,
   half full of glowing yellow-green acid that sloshes, bubbles rising".
+- BEAT SHEET THINKING (what makes great explainers): for EVERY line, ask "what does the viewer literally see that
+  shows this?" and draw the literal nouns and verbs. Foam -> acoustic foam panels; trapped air -> bubbles/pores;
+  absorbed -> a gauge filling up with the label "absorbed" while waves fade; ice -> a hard blue sheet with waves
+  bouncing off it; "the world mutes" -> a "speaker" with state "muted" and state_on "mutes"; noises vanishing ->
+  a "list" card of the noises, each struck through on "vanish"; sound -> effect "sound_waves".
+- KEY THE CHANGE TO THE WORD: use "on" (appear) and "state_on" (change) on props, and "on" on cards/popups, so the
+  thing happens exactly when its word is said ("on": "mutes", "on": "shatters", "on": "absorbed").
+- VARIETY: the same close-up object may appear in at most 2 visuals; change background/place every 2-3 visuals.
+- LABELS USE THE NARRATION'S OWN WORDS AND NUMBERS: if the line says "sixty percent ... absorbed", the card says
+  "60%" and "absorbed" (never "trapped"); never two labels with the same number on screen.
+- SYNAPTIC ACTS THE LINE in most visuals: listening (hand at ear), covering ears, shivering, pointing, shocked.
 - PEOPLE AS DESCRIBED: a named person is on screen and looks the part ("only emperors could wear purple" -> an
   emperor in a PURPLE robe: create him in "cast" with color "#6B2A8A" and a crown). People doing work are shown
   doing it ("workers boiled shells in huge vats" -> workers + a big vat with steam/fire_glow + shells).

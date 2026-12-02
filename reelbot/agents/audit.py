@@ -41,6 +41,8 @@ Check:
    ("workers boiled shells in huge vats" -> workers + a big vat with steam/fire + shells). Smells, sounds and
    feelings are shown as effects, never as a random object ("smelled like rotting fish" -> the "smell" effect,
    not a fish). Nothing on screen that the line doesn't mention (no random sand, rain or animals).
+   On-screen labels use the narration's own words ("absorbed", not "trapped") and its exact numbers.
+   The same close-up object should not carry more than 2 different lines; each line shows ITS literal thing.
    Any mismatch -> rewrite_needed = true with a note naming the line and exactly what must be on screen.
 
 Return ONLY JSON:
@@ -59,6 +61,34 @@ Return ONLY JSON:
 
 def _content(text: str) -> list[str]:
     return [w for w in re.findall(r"[a-z']+", text.lower()) if w not in STOP and len(w) > 3]
+
+
+_UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                    "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "_"}
+
+
+def _digits(text: str) -> str:
+    """'over sixty percent' -> 'over 60 percent', so spoken numbers can be compared with on-screen ones."""
+    out, words = [], re.findall(r"[A-Za-z]+|\S", text.lower())
+    i = 0
+    while i < len(words):
+        w = words[i]
+        if w in _TENS:
+            v = _TENS[w]
+            if i + 1 < len(words) and words[i + 1] in _UNITS and _UNITS[words[i + 1]] < 10:
+                v += _UNITS[words[i + 1]]; i += 1
+            out.append(str(v))
+        elif w in _UNITS:
+            out.append(str(_UNITS[w]))
+        elif w == "hundred" and out and out[-1].isdigit():
+            out[-1] = str(int(out[-1]) * 100)
+        elif w in ("thousand", "million", "billion") and out and out[-1].isdigit():
+            out[-1] = str(int(out[-1]) * {"thousand": 1000, "million": 10**6, "billion": 10**9}[w]); out.append(w)
+        else:
+            out.append(w)
+        i += 1
+    return " ".join(out) + " " + text
 
 
 def code_checks(d: dict) -> list[str]:
@@ -108,6 +138,23 @@ def code_checks(d: dict) -> list[str]:
                              f"visibly (state: glow/off/dying/broken/frozen/burning/grow/shrink/stretch/shake/spin, size, "
                              f"a new card with its new number)")
                 break
+    # on-screen numbers must be said in the narration (same line or its neighbours), with the same meaning
+    def nums(x):
+        return set(re.findall(r"\d+(?:[.,]\d+)?", str(x).replace(",", "")))
+    said = [nums(_digits(l)) for l in lines]
+    for i, s_ in enumerate(sc):
+        shown = nums(screen_text(s_))
+        near = set().union(*said[max(0, i - 1):i + 2])
+        bad = sorted(n for n in shown if n not in near and len(n) <= 6)
+        if bad:
+            notes.append(f"line {i}: on-screen number(s) {bad} are not said in the narration; on-screen numbers must match "
+                         f"the words exactly (same number, same wording)")
+    # monotony: the same background for 4+ visuals in a row
+    bgs = [s_.get("background") for s_ in sc]
+    for i in range(3, len(bgs)):
+        if bgs[i] and bgs[i] == bgs[i - 1] == bgs[i - 2] == bgs[i - 3] and len({json.dumps(sc[j].get("props"), default=str) for j in range(i - 3, i + 1)}) > 2:
+            notes.append(f"lines {i - 3}-{i} all use background '{bgs[i]}'; change the place/background every 2-3 visuals")
+            break
     hard = sorted({w for l in lines for w in HARD_WORDS if re.search(rf"\b{re.escape(w)}", l.lower())})
     if hard:
         notes.append(f"replace hard words {hard} with everyday words")
