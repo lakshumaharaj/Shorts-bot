@@ -311,7 +311,8 @@ def _thinking(model: str) -> dict:
 
 
 PATIENCE = 15 * 60  # when Google is overloaded, keep waiting and retrying for up to 15 minutes
-MAX_TRIES_PER_CALL = 8  # hard cap on requests one step may send (busy answers may still count against the daily limit)
+MAX_TRIES_PER_CALL = 10  # cap on BUSY answers one step may collect (~15 min of patience at 2 per 3-min round);
+# "limit reached" answers don't count here: each model says it once and is then skipped
 # Requests one video may spend on the main key. 6 videos x RUN_BUDGET must stay well inside the key's daily limit.
 # Essential steps (idea, script, audit, drawings) always run; extras (2nd rewrite, picture review + fix) only run
 # while spare() says there is room, so the 6 daily videos never run the key dry.
@@ -451,8 +452,9 @@ def call_gemini(parts: list[dict], temperature: float, timeout: int = 300, tag: 
                 continue
             if tries >= MAX_TRIES_PER_CALL:
                 break
-            tries += 1
             out, err, kind = _try_model(model, parts, temperature, timeout, tag, quick, t_all)
+            if kind == "busy":
+                tries += 1
             if kind == "ok":
                 return out
             if kind == "quota":

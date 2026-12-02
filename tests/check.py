@@ -211,7 +211,7 @@ def _run(code):
         pass
     return _sg.USAGE["attempts"]
 assert _run(503) <= _sg.MAX_TRIES_PER_CALL, _sg.USAGE          # Google busy: capped, no hammering
-assert _run(429) <= 5, _sg.USAGE                               # daily limit: one quick look at each model, then stop
+assert _run(429) <= 6, _sg.USAGE                               # daily limit: one quick look at each model, then stop
 _sg.USAGE.update(attempts=0, ok=0); _sg._limited.clear()
 _sg.requests.post = lambda *a, **k: _R(200)
 assert _sg.call_gemini([{"text": "x"}], 0.5) == {"ok": 1} and _sg.USAGE == {"attempts": 1, "ok": 1}
@@ -261,7 +261,9 @@ assert _sg.plan_budget([], _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 9         
 assert _sg.plan_budget([], _dt(2026, 12, 3, 4, 7, tzinfo=_tz.utc)) == 12        # last video of the day, all left
 assert _sg.plan_budget(_h * 3, _dt(2026, 12, 2, 20, 7, tzinfo=_tz.utc)) == 5    # overspent: plain video, no extras
 # upload: retries a hiccup, stops at once on an expired YouTube login
-import reelbot.youtube as _yt  # noqa: E402
+import types as _types  # noqa: E402
+_yt = sys.modules.setdefault("reelbot.youtube", _types.ModuleType("reelbot.youtube"))   # CI has no Google libs
+_yt.upload = getattr(_yt, "upload", None)
 from reelbot.agents import publish as _pub  # noqa: E402
 _calls = []
 def _flaky(v, s):
