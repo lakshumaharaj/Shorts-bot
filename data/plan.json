@@ -38,7 +38,8 @@
       "hook": "Your phone knows your location using only four clocks.",
       "hook_card": "SATELLITE TRICK",
       "angle": "GPS doesn't 'track' you; your phone just listens to synchronized atomic clocks.",
-      "title": "How Your Phone Actually Finds You"
+      "title": "How Your Phone Actually Finds You",
+      "used": "20261202-041758"
     },
     {
       "topic": "The 3-Second Goldfish Memory Myth",
