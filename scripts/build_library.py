@@ -93,8 +93,12 @@ def score(items: dict) -> dict:
         except (TypeError, ValueError):
             continue
         if out[k] < PASS and notes.get(k):
-            print(f"[library]   {k}: {out[k]}/10 - {str(notes[k])[:120]}")
+            NOTES[k] = str(notes[k])[:160]
+            print(f"[library]   {k}: {out[k]}/10 - {NOTES[k][:120]}")
     return out
+
+
+NOTES: dict = {}   # why a drawing failed the check (fed into its redraw)
 
 
 def main() -> int:
@@ -109,6 +113,8 @@ def main() -> int:
         got = score({n: lib[n] for n in unscored[i:i + 12]})
         for n, v in got.items():
             lib[n]["score"] = v
+            if n in NOTES:
+                lib[n]["note"] = NOTES[n]
         save(lib)
     # 2) draw what is missing or failed the check (best model, 4 per request), then check the new ones
     todo = [n for n in want if n not in lib or (lib[n].get("score", 10) < PASS and lib[n].get("tries", 1) < TRIES)]
@@ -118,7 +124,10 @@ def main() -> int:
             print("[library] time budget used; continue next run")
             break
         names = todo[i:i + BATCH]
-        got = draw.draw_objects({n: want[n]["desc"] for n in names}, retry=False, best=True)
+        def brief(n):   # the failed attempt's problem goes into the redraw, so the same mistake isn't made twice
+            note = NOTES.get(n) or lib.get(n, {}).get("note")
+            return want[n]["desc"] + (f". FIX THE LAST ATTEMPT'S PROBLEM: {note}" if note else "")
+        got = draw.draw_objects({n: brief(n) for n in names}, retry=False, best=True)
         new = {}
         for n, svg in got.items():
             new[n] = {"svg": svg, "cat": want[n]["cat"], "desc": want[n]["desc"],
@@ -126,6 +135,8 @@ def main() -> int:
         if new:
             for n, v in score(new).items():
                 new[n]["score"] = v
+                if n in NOTES:
+                    new[n]["note"] = NOTES[n]
             for n, e in new.items():   # a drawing with nothing that moves can't pass, however good it looks
                 if not moves(e["svg"]):
                     print(f"[library]   {n}: nothing moves in it; it will be redrawn")

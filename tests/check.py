@@ -410,3 +410,11 @@ _os2.environ.pop("RETRY", None)
 (_m2._make, _m2._is_slot_run, _m2._post_reserve, _m2._claim_slot) = _mb
 (_m2.config.OUT_DIR / "fail.json").unlink()
 print("busy retries ok")
+
+# 3 Dec owner's answers: spare made at 11:00 IST from leftovers; quality steps never skipped; library runs on GitHub
+_wf4 = open(".github/workflows/reels.yml").read()
+assert '"30 5 * * *"' in _wf4 and '"41 8 * * *"' not in _wf4
+_lw = open(".github/workflows/library.yml").read()
+assert "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _lw and "GEMINI_BACKUP" not in _lw and "group: library" in _lw
+assert "spare() <" not in open("reelbot/main.py").read()
+print("owner answers ok")

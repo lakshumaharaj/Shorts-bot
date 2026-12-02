@@ -191,7 +191,7 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     if not offline:
         from . import reserve as _rs
         from .script_gen import plan_budget
-        plan_budget(history, extra=0 if _rs.exists() else 1)   # the day's spare video needs its share too
+        plan_budget(history)   # the spare video is made from the day's leftovers at 11:00 IST, so it takes no share
     from .agents import assembly, assets, audit, ideation, publish, qa
 
     # 1) Topic & Hook  +  2) Script & Statement Audit (max 2 rewrites, never loops)
@@ -220,10 +220,6 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
                 if report["fatal"]:
                     raise RuntimeError("the audit rejected the script's premise 3 times; not making this video")
                 print("[main] rewrite cap reached; going ahead with the audited script (notes kept in the manifest)")
-                break
-            from .script_gen import spare
-            if attempt >= 1 and spare() < 5 and not report["fatal"]:
-                print(f"[main] request budget is tight ({spare()} left); going ahead with the audited script")
                 break
             print(f"[main] audit sent {len(report['notes'])} note(s) back to ideation (rewrite {attempt + 1}/2)")
             try:
@@ -260,14 +256,12 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
 
     # 4b) Visual review: does every frame show what is being said? Fix the pictures once and re-render if not.
     from .script_gen import USAGE, spare
-    if not offline and spare() < 3:
-        print(f"[main] picture review skipped: request budget used ({USAGE}); the 6 daily videos come first")
-    elif not offline:
+    if not offline:   # owner's rule: quality steps always run (2 keys + reused saved work keep the budget safe)
         try:
             from .agents import review
             bad = review.review(final, spec, work)
             mins = (time.time() - t_run) / 60
-            if bad and mins < REVIEW_BUDGET_MIN and spare() >= 2:
+            if bad and mins < REVIEW_BUDGET_MIN:
                 fixed = review.fix_pictures(script, bad)
                 if fixed:
                     new_objs = {k: v for k, v in (fixed.get("objects") or {}).items() if k not in (script.get("drawn") or {})}

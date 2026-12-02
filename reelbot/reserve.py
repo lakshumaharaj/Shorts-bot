@@ -1,6 +1,6 @@
 """The spare video: one finished video kept ready on the `reserve` branch.
 
-Made once a day right after the quota resets (14:11 IST). If a slot run can't make its own video for any reason
+Made once a day at 11:00 IST, just before the 1:30 PM quota reset, from the day's leftover quota. If a slot run can't make its own video for any reason
 (Google down, quota gone, a bug, a failed quality check), it posts the spare instead, so the slot never stays empty.
 The spare only ever replaces a missing video, so the channel never gets more than 6 a day.
 """
