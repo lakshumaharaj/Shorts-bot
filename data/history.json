@@ -264,5 +264,22 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261203-204029",
+    "title": "What If You Only Drank Soda?",
+    "category": "What if something everyday changed",
+    "format": "what_if",
+    "video_id": "bMpKE6nXK9U",
+    "gemini": {
+      "attempts": 29,
+      "ok": 6,
+      "main_attempts": 11,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]
