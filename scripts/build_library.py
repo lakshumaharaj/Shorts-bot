@@ -69,7 +69,7 @@ def moves(svg: str) -> bool:
     return "part-move" in svg or "part-spin" in svg
 
 
-def wanted() -> dict:
+def wanted(part: str | None = "shorts") -> dict:
     fixed = set(OBJECT_NAMES) | set(FURNITURE_NAMES) | set(PROPS) | set(CINE_PEOPLE)
     out, cat = {}, ""
     for line in LIST.read_text(encoding="utf-8").splitlines():
@@ -81,7 +81,13 @@ def wanted() -> dict:
         name, desc = (x.strip() for x in line.split("|", 1))
         if name not in fixed or "animal" in cat:
             out[name] = {"desc": desc, "cat": cat}
+    if part:   # owner's split (3 Dec): this bot draws only its own 250; the Reels bot draws the other 250
+        mine = set(json.loads(SPLIT.read_text())[part])
+        out = {n: v for n, v in out.items() if n in mine}
     return out
+
+
+SPLIT = ROOT / "scripts" / "library_split.json"
 
 
 def load() -> dict:

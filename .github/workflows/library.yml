@@ -5,8 +5,15 @@ name: Build drawing library
 # saving progress every ~14 min. Drawings that pass the 8/10 picture check (and move) are used by the videos.
 on:
   schedule:
+    # full power (owner, 3 Dec): a run every 3 hours until 80% of the test key's day is used (20% kept for the
+    # spare short); never 10:30 AM - 1:30 PM IST, when the spare short is made
     - cron: "23 8 * * *"    # 1:53 PM IST, right after the quota reset
-    - cron: "23 14 * * *"   # 7:53 PM IST, continues if the first run stopped on time, not on quota
+    - cron: "23 11 * * *"   # 4:53 PM IST
+    - cron: "23 14 * * *"   # 7:53 PM IST
+    - cron: "23 17 * * *"   # 10:53 PM IST
+    - cron: "23 20 * * *"   # 1:53 AM IST
+    - cron: "23 23 * * *"   # 4:53 AM IST
+    - cron: "23 2 * * *"    # 7:53 AM IST (stops by 10:30 AM IST)
   workflow_dispatch:
 
 permissions:

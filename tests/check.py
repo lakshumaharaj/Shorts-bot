@@ -184,7 +184,7 @@ del _spec.LIBRARY["zz_goldfish"]
 import sys  # noqa: E402
 sys.path.insert(0, "scripts")
 import build_library  # noqa: E402
-assert len(build_library.wanted()) >= 500
+assert len(build_library.wanted(None)) >= 500 and len(build_library.wanted()) == 250   # owner: 250 Shorts + 250 Reels
 _wf = open(".github/workflows/reels.yml").read()
 assert "build_library.py" in _wf and "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _wf
 print("library ok")
@@ -518,3 +518,40 @@ assert _sg.call_gemini([{"text": "x"}], 0.5, tag="t") == {"ok": 1} and _sg.confi
 (_sg._models, _sg._try_model, _sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY) = _mm
 _sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg._limited.clear(); _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
 print("backup switch with retired model ok")
+
+# 3 Dec owner's rule: when main AND backup are used up, the test key may run ONLY the quality steps; afterwards the
+# run goes back to its own key, and outside a quality step the test key is never used for a daily video
+_qq = (_sg._models, _sg._try_model, _sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY, _sg.config.GEMINI_QUALITY_EXTRA_KEY)
+_sg._models = lambda: ["m1"]
+_sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY, _sg.config.GEMINI_QUALITY_EXTRA_KEY = "MAIN", "BACKUP", "TEST"
+_sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg._limited.clear()
+_sg._try_model = lambda m, *a: ({"ok": 1}, None, "ok") if _sg.config.GEMINI_API_KEY == "TEST" else (None, "HTTP 429", "quota")
+try:
+    _sg.call_gemini([{"text": "x"}], 0.5, tag="t")                   # not a quality step: main -> backup -> fail
+    raise AssertionError("test key used outside a quality step")
+except _sg.ScriptError:
+    pass
+assert _sg.config.GEMINI_API_KEY == "BACKUP"
+with _sg.quality_step():
+    assert _sg.call_gemini([{"text": "x"}], 0.5, tag="audit") == {"ok": 1} and _sg.config.GEMINI_API_KEY == "TEST"
+assert _sg.config.GEMINI_API_KEY == "BACKUP" and not _sg._QUALITY["on"]   # back to the video's own key
+_wf6 = open(".github/workflows/reels.yml").read()
+assert "GEMINI_QUALITY_EXTRA_KEY: ${{ (github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && inputs.upload != true" in _wf6
+assert open("reelbot/main.py").read().count("with quality_step():") == 2
+(_sg._models, _sg._try_model, _sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY, _sg.config.GEMINI_QUALITY_EXTRA_KEY) = _qq
+_sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg._limited.clear(); _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
+print("quality steps on test key (last resort only) ok")
+
+# 3 Dec owner's split: 250 Shorts + 250 Reels drawings, no overlap; Reels hand-over keeps only passing, moving drawings
+_split = _json.loads(open("scripts/library_split.json").read())
+assert len(_split["shorts"]) == 250 and len(_split["reels"]) == 250 and not set(_split["shorts"]) & set(_split["reels"])
+import scripts.import_library as _il  # noqa: E402
+_saved_lib = (_il.load, _il.save)
+_box = {}
+_il.load, _il.save = (lambda: {}), (lambda d: _box.update(d))
+_r0 = _split["reels"][0]
+_a, _s = _il.merge({_r0: {"svg": '<g class="part-move"/>', "score": 9}, _split["reels"][1]: {"svg": "<g/>", "score": 9},
+                    _split["shorts"][0]: {"svg": '<g class="part-move"/>', "score": 9}})
+assert (_a, _s) == (1, 2) and list(_box) == [_r0] and _box[_r0]["from"] == "reels"
+_il.load, _il.save = _saved_lib
+print("library split + reels hand-over ok")

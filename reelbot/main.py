@@ -221,6 +221,7 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         from .script_gen import plan_budget
         plan_budget(history)   # the spare video is made from the day's leftovers at 11:00 IST, so it takes no share
     from .agents import assembly, assets, audit, ideation, publish, qa
+    from .script_gen import quality_step
 
     # 1) Topic & Hook  +  2) Script & Statement Audit (max 2 rewrites, never loops)
     t0 = time.time()
@@ -244,24 +245,25 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         if not cp and use_cp:
             checkpoint.save("idea", idea=idea)
         script = ideation.write(idea, titles)
-        for attempt in range(3):
-            report = audit.audit(script)
-            audit_notes = report["notes"]
-            if report["approved"]:
-                break
-            if attempt == 2:
-                if report["fatal"]:
-                    raise RuntimeError("the audit rejected the script's premise 3 times; not making this video")
-                print("[main] rewrite cap reached; going ahead with the audited script (notes kept in the manifest)")
-                break
-            print(f"[main] audit sent {len(report['notes'])} note(s) back to ideation (rewrite {attempt + 1}/2)")
-            try:
-                script = ideation.rewrite(script, report["notes"])
-            except Exception as e:  # noqa: BLE001 - never lose the slot over a failed rewrite
-                if report["fatal"]:
-                    raise
-                print(f"[main] rewrite failed ({type(e).__name__}: {str(e)[:120]}); going ahead with the audited script")
-                break
+        with quality_step():   # owner's rule: never skipped (test key as last resort)
+            for attempt in range(3):
+                report = audit.audit(script)
+                audit_notes = report["notes"]
+                if report["approved"]:
+                    break
+                if attempt == 2:
+                    if report["fatal"]:
+                        raise RuntimeError("the audit rejected the script's premise 3 times; not making this video")
+                    print("[main] rewrite cap reached; going ahead with the audited script (notes kept in the manifest)")
+                    break
+                print(f"[main] audit sent {len(report['notes'])} note(s) back to ideation (rewrite {attempt + 1}/2)")
+                try:
+                    script = ideation.rewrite(script, report["notes"])
+                except Exception as e:  # noqa: BLE001 - never lose the slot over a failed rewrite
+                    if report["fatal"]:
+                        raise
+                    print(f"[main] rewrite failed ({type(e).__name__}: {str(e)[:120]}); going ahead with the audited script")
+                    break
     (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
     print(f"[main] script ({time.time() - t0:.0f}s): {script['title']} ({len(script['scenes'])} lines, music={script.get('music')})")
     if use_cp and stage not in ("script", "media"):
@@ -289,30 +291,31 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
 
     # 4b) Visual review: does every frame show what is being said? Fix the pictures once and re-render if not.
     from .script_gen import USAGE, spare
-    if not offline:   # owner's rule: quality steps always run (2 keys + reused saved work keep the budget safe)
+    if not offline:   # owner's rule: quality steps always run (test key as last resort when main + backup are out)
         try:
-            from .agents import review
-            bad = review.review(final, spec, work)
-            mins = (time.time() - t_run) / 60
-            if bad and mins < REVIEW_BUDGET_MIN:
-                fixed = review.fix_pictures(script, bad)
-                if fixed:
-                    new_objs = {k: v for k, v in (fixed.get("objects") or {}).items() if k not in (script.get("drawn") or {})}
-                    if new_objs:
-                        from .draw import draw_objects
-                        fixed["drawn"] = {**(script.get("drawn") or {}), **draw_objects(new_objs)}
-                    from .spec import prune_undrawn
-                    prune_undrawn(fixed, fixed.get("drawn") or {})
-                    media2 = assets.finish(fixed, work, media["voice"], media["words"], media["durations"])
-                    final2, _ = assembly.build(media2["spec"], work, stamp + "-v2", {"title": fixed["title"],
-                                                                                   "format": fixed.get("format"),
-                                                                                   "audit_notes": audit_notes})
-                    if qa.check(final2, media2["spec"], quarantine=False)["ok"]:
-                        print(f"[main] using the visually fixed video ({len(bad)} line(s) redrawn)")
-                        script, spec, final = fixed, media2["spec"], final2
-                        (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
-            elif bad:
-                print(f"[main] {len(bad)} weak frame(s) noted; no time/request budget to redraw, posting as is")
+            with quality_step():
+                from .agents import review
+                bad = review.review(final, spec, work)
+                mins = (time.time() - t_run) / 60
+                if bad and mins < REVIEW_BUDGET_MIN:
+                    fixed = review.fix_pictures(script, bad)
+                    if fixed:
+                        new_objs = {k: v for k, v in (fixed.get("objects") or {}).items() if k not in (script.get("drawn") or {})}
+                        if new_objs:
+                            from .draw import draw_objects
+                            fixed["drawn"] = {**(script.get("drawn") or {}), **draw_objects(new_objs)}
+                        from .spec import prune_undrawn
+                        prune_undrawn(fixed, fixed.get("drawn") or {})
+                        media2 = assets.finish(fixed, work, media["voice"], media["words"], media["durations"])
+                        final2, _ = assembly.build(media2["spec"], work, stamp + "-v2", {"title": fixed["title"],
+                                                                                       "format": fixed.get("format"),
+                                                                                       "audit_notes": audit_notes})
+                        if qa.check(final2, media2["spec"], quarantine=False)["ok"]:
+                            print(f"[main] using the visually fixed video ({len(bad)} line(s) redrawn)")
+                            script, spec, final = fixed, media2["spec"], final2
+                            (work / "script.json").write_text(json.dumps(script, indent=2, ensure_ascii=False))
+                elif bad:
+                    print(f"[main] {len(bad)} weak frame(s) noted; no time/request budget to redraw, posting as is")
         except Exception as e:  # noqa: BLE001 - the review must never cost the slot its video
             print(f"[main] visual review skipped: {type(e).__name__}: {str(e)[:160]}")
 
