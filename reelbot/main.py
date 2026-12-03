@@ -1,6 +1,7 @@
 """Make one reel end-to-end:  python -m reelbot.main [--no-upload] [--offline]"""
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -117,7 +118,10 @@ def run(upload: bool, offline: bool, reserve: bool = False) -> int:
     if slot_run and not _claim_slot():
         return 0
     try:
-        return _make(upload, offline, reserve, stamp)
+        out = _make(upload, offline, reserve, stamp)
+        if slot_run:
+            _close_slot("posted")
+        return out
     except Exception as e:  # noqa: BLE001
         from .agents.publish import LoginExpired
         if isinstance(e, LoginExpired) or not (slot_run or (reserve and not offline)):
@@ -129,6 +133,7 @@ def run(upload: bool, offline: bool, reserve: bool = False) -> int:
         if slot_run and reason == "quota":
             print("[main] every key's quota is used up: posting a spare short instead")
             if _post_reserve(stamp):
+                _close_slot("spare posted")
                 return 0
         elif slot_run and not again:
             # this slot's 2 retries are used up: carry the finished video to the next slot once, then drop it
@@ -149,6 +154,8 @@ def run(upload: bool, offline: bool, reserve: bool = False) -> int:
                     return 0
         (config.OUT_DIR).mkdir(parents=True, exist_ok=True)
         (config.OUT_DIR / "fail.json").write_text(json.dumps({"reason": reason, "retry": n, "again": again}))
+        if slot_run and not again:
+            _close_slot("left after its tries")
         if again:
             print(f"[main] the same video will be tried again in 22 min (retry {n + 1} of {MAX_RETRIES})")
         raise
@@ -172,6 +179,20 @@ def _claim_slot() -> bool:
     if not claimed:
         push_files("slotstate", {"slot.json": json.dumps({"slot": key}).encode()}, f"slot {key} claimed")
     return True
+
+
+def _close_slot(why: str) -> None:
+    """This slot's chain of tries has ended on purpose (posted, spare posted, or left after its retries). The watchdog
+    only revives a slot whose chain died without ending (e.g. GitHub killed the runner mid-run)."""
+    import os
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    from .reserve import push_files
+    key = slot_start(datetime.now(timezone.utc)).strftime("%Y%m%d-%H%M")
+    try:
+        push_files("slotstate", {"slot.json": json.dumps({"slot": key, "closed": why}).encode()}, f"slot {key}: {why}")
+    except Exception as e:  # noqa: BLE001
+        print(f"[main] couldn't mark the slot closed: {e}")
 
 
 def _post_reserve(stamp: str) -> bool:
@@ -351,7 +372,15 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
     print(f"[main] Gemini requests this video: {USAGE['ok']} answered, {USAGE['attempts']} sent (budget {_sg.RUN_BUDGET})"
           + (" - main key was out, used the backup key" if USAGE.get("backup") else ""))
     if upload and not offline:
-        entry["video_id"] = publish.upload(final, script)
+        try:
+            entry["video_id"] = publish.upload(final, script)
+        except publish.LoginExpired:
+            if os.environ.get("GITHUB_REF_NAME") == "main":
+                from . import reserve as _rs
+                if _rs.store(final, script):
+                    print("[main] YouTube login expired: the finished video is kept in the spare stock, so it is "
+                          "posted once the login is renewed")
+            raise
         print(f"[main] uploaded: https://youtube.com/shorts/{entry['video_id']}")
         checkpoint.clear()   # posted: the saved work is done
     if not offline:

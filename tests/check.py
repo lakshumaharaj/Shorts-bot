@@ -555,3 +555,42 @@ _a, _s = _il.merge({_r0: {"svg": '<g class="part-move"/>', "score": 9}, _split["
 assert (_a, _s) == (1, 2) and list(_box) == [_r0] and _box[_r0]["from"] == "reels"
 _il.load, _il.save = _saved_lib
 print("library split + reels hand-over ok")
+
+# 3 Dec "fully automated": the watchdog revives a claimed slot whose run died without ending its tries, never a slot
+# whose tries ended on purpose, and never while a run is active
+import scripts.watchdog as _wd  # noqa: E402
+from datetime import datetime as _d4, timezone as _tz4  # noqa: E402
+def _wd_try(state, active=False):
+    calls = []
+    def _sh(*a):
+        calls.append(a)
+        class R:  # noqa: N801
+            returncode, stderr = 0, ""
+            stdout = ""
+        r = R()
+        if a[:3] == ("git", "ls-remote", "--heads"):
+            r.stdout = "x refs/heads/slotstate"
+        elif a[:2] == ("git", "show"):
+            r.stdout = _json.dumps(state)
+        elif a[:3] == ("gh", "run", "list"):
+            r.stdout = "123" if active else ""
+        return r
+    _wd.sh = _sh
+    _os2.environ["GITHUB_REPOSITORY"] = "o/r"
+    _wd.main()
+    return [c for c in calls if c[:3] == ("gh", "workflow", "run")]
+_k = _wd.slot_key(_d4.now(_tz4.utc))[0]
+_hp = _wd.Path("data/history.json")
+assert _wd_try({"slot": _k, "closed": "left after its tries"}) == [] or _wd.has_video(_json.loads(_hp.read_text()), _wd.slot_key(_d4.now(_tz4.utc))[1])
+if not _wd.has_video(_json.loads(_hp.read_text()) if _hp.exists() else [], _wd.slot_key(_d4.now(_tz4.utc))[1]):
+    assert _wd_try({"slot": _k, "closed": "posted"}) == []
+    assert _wd_try({"slot": _k}, active=True) == []
+    _rv = _wd_try({"slot": _k})
+    assert len(_rv) == 1 and "retry=1" in _rv[0]                     # died mid-run: revived as a retry
+    _nv = _wd_try({"slot": "other"})
+    assert len(_nv) == 1 and "retry=1" not in _nv[0]                 # never started: normal start
+assert '"37 2,6,10,14,18,22 * * *"' in open(".github/workflows/watchdog.yml").read()
+assert "-c constraints.txt" in open(".github/workflows/reels.yml").read() and "kokoro==" in open("constraints.txt").read()
+_mm2 = open("reelbot/main.py").read()
+assert _mm2.count("_close_slot(") >= 4 and "except publish.LoginExpired:" in _mm2
+print("watchdog revival + pinned packages + slot closing ok")
