@@ -118,6 +118,11 @@ jobs:
           GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '45 6 * * *' || github.event.schedule == '30 7 * * *' || inputs.mode == 'reserve') && secrets.GEMINI_TEST_API_KEY) || '' }}
         run: |
           set -o pipefail
+          # owner, 3 Dec: no videos before Google's reset at 13:30 IST (08:00 UTC); full work after it
+          if [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-03T08:00:00Z' +%s)" ]; then
+            echo "[main] paused until 08:00 UTC (13:30 IST) on 3 Dec by the owner; nothing to do"
+            exit 0
+          fi
           if [ "$RESERVE" = "true" ]; then
             python -m reelbot.main --reserve 2>&1 | tee /tmp/run.log
           elif [ "$GITHUB_REF_NAME" != "main" ] || { [ "$EVENT" = "workflow_dispatch" ] && [ "$DO_UPLOAD" != "true" ]; }; then
