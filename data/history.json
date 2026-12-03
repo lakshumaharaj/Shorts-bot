@@ -219,5 +219,22 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261203-054019",
+    "title": "Why July Froze in 1816",
+    "category": "Rare historical events",
+    "format": "rare_history",
+    "video_id": "qe4P9tnDBJ4",
+    "gemini": {
+      "attempts": 16,
+      "ok": 2,
+      "main_attempts": 6,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]
