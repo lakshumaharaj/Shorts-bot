@@ -202,5 +202,22 @@
     "category": "The Body",
     "format": "how_it_works",
     "video_id": "XY3YImpQpp0"
+  },
+  {
+    "date": "20261203-001242",
+    "title": "What If All Mosquitoes Disappeared?",
+    "category": "What if Earth or nature were different",
+    "format": "what_if",
+    "video_id": "trhMgv9euxw",
+    "gemini": {
+      "attempts": 34,
+      "ok": 6,
+      "main_attempts": 25,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]

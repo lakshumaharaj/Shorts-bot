@@ -1,65 +1,60 @@
 {
-  "created": "20261201-175704",
+  "created": "20261202-230410",
   "ideas": [
     {
-      "topic": "The Royal History of Purple Dye",
-      "theme": "History & Inventions",
-      "format": "history",
-      "hook": "For centuries, wearing this color could get you arrested.",
-      "hook_card": "FORBIDDEN COLOR",
-      "angle": "It took 10,000 crushed sea snails to make just one gram of this dye.",
-      "title": "Why Only Kings Could Wear Purple",
-      "used": "20261201-175704"
+      "topic": "Mosquito Extinction Impact",
+      "theme": "What if Earth or nature were different",
+      "format": "what_if",
+      "hook": "What if every mosquito on Earth vanished right now?",
+      "hook_card": "NO MORE MOSQUITOES?",
+      "angle": "While humanity celebrates, major food chains collapse and chocolate could permanently disappear.",
+      "title": "What If Every Mosquito Vanished?",
+      "used": "20261202-230410"
     },
     {
-      "topic": "The Physics of Cat Landings",
-      "theme": "Animals",
-      "format": "science",
-      "hook": "Cats possess a built-in gyroscope that defies physics.",
-      "hook_card": "FALLING PHYSICS",
-      "angle": "They use a 'righting reflex' to twist their spine in two directions simultaneously.",
-      "title": "How Cats Always Land on Their Feet",
-      "used": "20261201-202723"
+      "topic": "The Year Without a Summer (1816)",
+      "theme": "Rare historical events",
+      "format": "rare_history",
+      "hook": "In 1816, summer simply never arrived.",
+      "hook_card": "THE MISSING SUMMER",
+      "angle": "A hidden volcanic explosion caused July snowstorms, global starvation, and accidentally led to the invention of the bicycle.",
+      "title": "The Year Summer Never Came"
     },
     {
-      "topic": "The Sound of Falling Snow",
-      "theme": "Planet Earth & Weather",
-      "format": "what_happens",
-      "hook": "Have you noticed how eerily quiet it gets during snow?",
-      "hook_card": "SILENT SNOW",
-      "angle": "Fresh snow acts like professional acoustic foam, trapping sound waves in air pockets.",
-      "title": "Why It Gets So Quiet When It Snows",
-      "used": "20261202-001058"
-    },
-    {
-      "topic": "How GPS Actually Works",
-      "theme": "Everyday Technology",
+      "topic": "Noise-Canceling Headphones",
+      "theme": "How everyday things work",
       "format": "how_it_works",
-      "hook": "Your phone knows your location using only four clocks.",
-      "hook_card": "SATELLITE TRICK",
-      "angle": "GPS doesn't 'track' you; your phone just listens to synchronized atomic clocks.",
-      "title": "How Your Phone Actually Finds You",
-      "used": "20261202-041758"
+      "hook": "Noise-canceling headphones don't block sound—they create sound.",
+      "hook_card": "CANCELLING SOUND WITH SOUND",
+      "angle": "Tiny microphones catch incoming noise and immediately fire an upside-down sound wave to erase it in midair.",
+      "title": "How Noise Canceling Headphones Work"
     },
     {
-      "topic": "The 3-Second Goldfish Memory Myth",
-      "theme": "Mind & Everyday Habits",
-      "format": "myth",
-      "hook": "Goldfish are actually way smarter than you were told.",
-      "hook_card": "MEMORY MYTH",
-      "angle": "Scientific studies prove they can remember information for months, not seconds.",
-      "title": "The Truth About Goldfish Memory",
-      "used": "20261202-081044"
+      "topic": "Drinking Only Soda",
+      "theme": "What if something everyday changed",
+      "format": "what_if",
+      "hook": "What happens if you swap all water for soda?",
+      "hook_card": "ONLY SODA FOR WATER",
+      "angle": "Tracking the step-by-step destruction of your kidneys, teeth, and energy levels when plain water is completely removed.",
+      "title": "What If You Drank Only Soda?"
     },
     {
-      "topic": "The Science of Your Recorded Voice",
-      "theme": "The Body",
-      "format": "why",
-      "hook": "Ever wonder why you hate the sound of your voice?",
-      "hook_card": "THAT'S NOT ME",
-      "angle": "You hear yourself through bone conduction, while others hear air vibration.",
-      "title": "Why Your Recorded Voice Sounds Weird",
-      "used": "20261202-121027"
+      "topic": "The Dancing Plague of 1518",
+      "theme": "Rare historical events",
+      "format": "rare_history",
+      "hook": "In 1518, hundreds of people danced until they collapsed.",
+      "hook_card": "DANCING TO DEATH",
+      "angle": "Hundreds danced uncontrollably for weeks, and city leaders made it worse by hiring musicians to force them to keep moving.",
+      "title": "The Mysterious 1518 Dancing Plague"
+    },
+    {
+      "topic": "Electric Eel Shock Power",
+      "theme": "Animals with unbelievable real abilities",
+      "format": "animal_power",
+      "hook": "This fish generates enough electricity to power a toaster.",
+      "hook_card": "LIVING HIGH VOLTAGE",
+      "angle": "Electric eels use thousands of biological battery cells to remotely hijack their prey's nervous system like a wireless Taser.",
+      "title": "The Fish That Shocks Like a Taser"
     }
   ]
 }
