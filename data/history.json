@@ -236,5 +236,16 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261203-125230",
+    "title": "How Noise-Canceling Headphones ACTUALLY Work",
+    "category": "How everyday things work",
+    "format": "how_it_works",
+    "video_id": "56g8woy7xvs",
+    "gemini": {
+      "attempts": 27,
+      "ok": 6
+    }
   }
 ]
