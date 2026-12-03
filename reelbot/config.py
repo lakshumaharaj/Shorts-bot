@@ -19,6 +19,9 @@ GEMINI_API_KEY = env("GEMINI_API_KEY")
 GEMINI_BACKUP_API_KEY = env("GEMINI_BACKUP_API_KEY")
 # owner's rule (3 Dec): the SPARE video may also use the test key as a last resort (set only on spare-video runs)
 GEMINI_SPARE_EXTRA_KEY = env("GEMINI_SPARE_EXTRA_KEY")
+# owner's rule (3 Dec): when main AND backup are both used up, the test key may run ONLY a daily video's quality
+# steps (audit/rewrite, visual review + its redraw) so they are never skipped (set only on main upload runs)
+GEMINI_QUALITY_EXTRA_KEY = env("GEMINI_QUALITY_EXTRA_KEY")
 # extra models to try; normally empty because the newest models are discovered from Google automatically
 GEMINI_MODELS = [m for m in env("GEMINI_MODELS", "").split(",") if m]
 

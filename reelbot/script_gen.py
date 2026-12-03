@@ -1,5 +1,6 @@
 """Writes and fact-checks the reel script with Gemini (free tier)."""
 import json
+from contextlib import contextmanager
 import random
 import re
 import time
@@ -359,9 +360,32 @@ def plan_budget(history: list[dict], now=None, extra: int = 0) -> int:
 _ON_BACKUP = {"on": False}
 
 
+_QUALITY = {"on": False}
+
+
 def _next_keys() -> list[tuple[str, str]]:
-    """Keys to fall back to, in order: backup (daily + spare videos), then - spare video only - the test key."""
-    return [(n, k) for n, k in (("backup", config.GEMINI_BACKUP_API_KEY), ("test", config.GEMINI_SPARE_EXTRA_KEY)) if k]
+    """Keys to fall back to, in order: backup (daily + spare videos), then the test key - for the spare video, or
+    for a daily video's quality steps only (inside quality_step())."""
+    test = config.GEMINI_SPARE_EXTRA_KEY or (config.GEMINI_QUALITY_EXTRA_KEY if _QUALITY["on"] else "")
+    return [(n, k) for n, k in (("backup", config.GEMINI_BACKUP_API_KEY), ("test", test)) if k]
+
+
+@contextmanager
+def quality_step():
+    """Audit/rewrite and visual review: may fall back to the test key when main and backup are both used up, so these
+    steps are never skipped. Afterwards the run goes back to its own key (the test key is never used for anything else)."""
+    key, used, limited = config.GEMINI_API_KEY, list(_ON_BACKUP.get("used", [])), set(_limited)
+    _QUALITY["on"] = True
+    try:
+        yield
+    finally:
+        _QUALITY["on"] = False
+        if config.GEMINI_API_KEY != key and config.GEMINI_API_KEY == config.GEMINI_QUALITY_EXTRA_KEY:
+            print("[quality] quality step done on the test key; back to this video's own key")
+            config.GEMINI_API_KEY = key
+            _ON_BACKUP["used"] = used
+            _limited.clear()
+            _limited.update(limited)
 
 
 def _use_backup(tag: str) -> bool:

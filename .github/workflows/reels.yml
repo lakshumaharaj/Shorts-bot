@@ -113,6 +113,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}   # the spare-shorts stock lives in a private draft release
           RESERVE: ${{ github.event.schedule == '45 6 * * *' || github.event.schedule == '30 7 * * *' || inputs.mode == 'reserve' }}
           # spare video only: the test key is the last fallback after main and backup (owner's rule, 3 Dec)
+          # daily videos on main: the test key may run ONLY the quality steps when main + backup are both used up
+          GEMINI_QUALITY_EXTRA_KEY: ${{ (github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && inputs.upload != true && inputs.mode != 'reserve') && secrets.GEMINI_TEST_API_KEY) || '' }}
           GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '45 6 * * *' || github.event.schedule == '30 7 * * *' || inputs.mode == 'reserve') && secrets.GEMINI_TEST_API_KEY) || '' }}
         run: |
           set -o pipefail
