@@ -502,3 +502,19 @@ print("timetable ok")
 assert _rsv.minutes_left(_d3(2026, 12, 3, 6, 45, tzinfo=_tz3.utc)) == 80
 assert _rsv.minutes_left(_d3(2026, 12, 3, 7, 40, tzinfo=_tz3.utc)) == 25 < _rsv.NEEDS_MIN   # too late: wait for tomorrow
 print("spare window ok")
+
+# 3 Dec 10:07 AM bug: every main model said "limit reached" but the LAST model tried was a retired one (HTTP 404),
+# so the bot never switched to the backup key. Any mix of quota + retired models (no busy) must switch.
+_mm = (_sg._models, _sg._try_model, _sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY)
+_sg._models = lambda: ["m-new", "m-old"]
+_sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY = "MAIN", "BACKUP"
+_sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg._limited.clear()
+def _fake_try(model, *a):
+    if _sg.config.GEMINI_API_KEY == "BACKUP" and model == "m-new":
+        return {"ok": 1}, None, "ok"
+    return (None, "HTTP 429", "quota") if model == "m-new" else (None, "HTTP 404 no longer available", "skip")
+_sg._try_model = _fake_try
+assert _sg.call_gemini([{"text": "x"}], 0.5, tag="t") == {"ok": 1} and _sg.config.GEMINI_API_KEY == "BACKUP"
+(_sg._models, _sg._try_model, _sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY) = _mm
+_sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg._limited.clear(); _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
+print("backup switch with retired model ok")

@@ -476,7 +476,7 @@ def call_gemini(parts: list[dict], temperature: float, timeout: int = 300, tag: 
                 dead.add(model)
             if kinds.count("busy") >= 2:   # Google is overloaded: stop this round, wait, then try again
                 break
-        main_out = bool(kinds) and kinds[-1] == "quota" and all(m in _limited or m in dead for m in order)
+        main_out = "quota" in kinds and "busy" not in kinds and all(m in _limited or m in dead for m in order)
         if main_out and _use_backup(tag):   # every model on the key said "limit reached": the day's quota is gone
             tries, paused_for_quota, dead = 0, False, set()
             continue
