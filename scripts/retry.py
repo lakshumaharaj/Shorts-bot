@@ -27,6 +27,8 @@ def main() -> int:
             sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
             from reelbot import checkpoint
             n_slots = checkpoint.mark_slot_failed()
+            from reelbot.main import _close_slot
+            _close_slot("left after its tries (cut off)")
             if n_slots:
                 print(f"[retry] the saved video has now used up {n_slots} slot(s); the next slot continues it"
                       + (" (last chance, then a spare short)" if n_slots >= 1 else ""))

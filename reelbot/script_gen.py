@@ -358,6 +358,7 @@ def plan_budget(history: list[dict], now=None, extra: int = 0) -> int:
 
 
 _ON_BACKUP = {"on": False}
+_GONE: set = set()   # models Google has retired (HTTP 404)
 
 
 _QUALITY = {"on": False}
@@ -475,6 +476,7 @@ def call_gemini(parts: list[dict], temperature: float, timeout: int = 300, tag: 
         main = [m for m in order if "lite" not in m]
         order = list(reversed(main)) + [m for m in order if m not in main]
     # models that hit their limit earlier in this run go to the back; otherwise the best model is always tried first
+    order = [m for m in order if m not in _GONE] or order   # retired models (404) are never asked again this run
     order = [m for m in order if m not in _limited] + [m for m in order if m in _limited]
     last_err, t_all, dead = None, time.time(), set()
     from . import llm_fallback
@@ -498,6 +500,8 @@ def call_gemini(parts: list[dict], temperature: float, timeout: int = 300, tag: 
             kinds.append(kind)
             if kind == "skip":
                 dead.add(model)
+                if "404" in str(err):
+                    _GONE.add(model)
             if kinds.count("busy") >= 2:   # Google is overloaded: stop this round, wait, then try again
                 break
         main_out = "quota" in kinds and "busy" not in kinds and all(m in _limited or m in dead for m in order)

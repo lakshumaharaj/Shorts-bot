@@ -38,24 +38,28 @@ def main() -> int:
     if has_video(history, start):
         print(f"[watchdog] slot {key}: video is up")
         return 0
-    claim = sh("git", "ls-remote", "--heads", "origin", "slotstate").stdout.strip()
-    if claim:
+    state = {}
+    if sh("git", "ls-remote", "--heads", "origin", "slotstate").stdout.strip():
         sh("git", "fetch", "-q", "origin", "slotstate")
         try:
-            if json.loads(sh("git", "show", "FETCH_HEAD:slot.json").stdout or "{}").get("slot") == key:
-                print(f"[watchdog] slot {key}: already being handled (its own tries/retries); not touching it")
-                return 0
+            state = json.loads(sh("git", "show", "FETCH_HEAD:slot.json").stdout or "{}")
         except ValueError:
-            pass
+            state = {}
+    claimed = state.get("slot") == key
+    if claimed and state.get("closed"):
+        print(f"[watchdog] slot {key}: its tries ended ({state['closed']}); not touching it")
+        return 0
     repo = os.environ["GITHUB_REPOSITORY"]
-    for status in ("in_progress", "queued", "waiting"):
+    for status in ("in_progress", "queued", "waiting", "requested", "pending"):
         if sh("gh", "run", "list", "-R", repo, "--workflow", "reels.yml", "--branch", "main", "--status", status,
               "--json", "databaseId", "--jq", ".[].databaseId").stdout.strip():
             print(f"[watchdog] slot {key}: a video run is {status}; not starting another")
             return 0
+    extra = ["-f", "retry=1"] if claimed else []   # claimed but nothing running and never ended: its run died
     r = sh("gh", "workflow", "run", "reels.yml", "-R", repo, "--ref", "main",
-           "-f", "upload=true", "-f", "mode=reel", "-f", "slot=true")
-    print(f"[watchdog] slot {key}: GitHub never started it - started it now ({r.returncode} {r.stderr.strip()[:200]})")
+           "-f", "upload=true", "-f", "mode=reel", "-f", "slot=true", *extra)
+    why = "its run died before finishing (runner lost/cancelled)" if claimed else "GitHub never started it"
+    print(f"[watchdog] slot {key}: {why} - started it now ({r.returncode} {r.stderr.strip()[:200]})")
     return 0
 
 
