@@ -326,5 +326,16 @@
       "attempts": 16,
       "ok": 8
     }
+  },
+  {
+    "date": "20261204-132834",
+    "title": "The Lethal 35 MPH Molasses Tsunami",
+    "category": "rare events that happened once in human history",
+    "format": "rare_history",
+    "video_id": "dYBpgUv4pTA",
+    "gemini": {
+      "attempts": 17,
+      "ok": 9
+    }
   }
 ]
