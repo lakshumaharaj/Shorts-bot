@@ -1,65 +1,60 @@
 {
-  "created": "20261202-230410",
+  "created": "20261204-091544",
   "ideas": [
     {
-      "topic": "Mosquito Extinction Impact",
-      "theme": "What if Earth or nature were different",
+      "topic": "The physiological effects of total sleep deprivation",
+      "theme": "your body & health awareness",
       "format": "what_if",
-      "hook": "What if every mosquito on Earth vanished right now?",
-      "hook_card": "NO MORE MOSQUITOES?",
-      "angle": "While humanity celebrates, major food chains collapse and chocolate could permanently disappear.",
-      "title": "What If Every Mosquito Vanished?",
-      "used": "20261202-230410"
+      "hook": "After three days without sleep, your brain starts eating itself.",
+      "hook_card": "NO SLEEP",
+      "angle": "While you think you just get tired, your brain cells actually begin to digest their own connections to stay alive.",
+      "title": "What Happens If You Never Sleep Again?",
+      "used": "20261204-091544"
     },
     {
-      "topic": "The Year Without a Summer (1816)",
-      "theme": "Rare historical events",
+      "topic": "The 1919 Great Molasses Flood in Boston",
+      "theme": "rare events that happened once in human history",
       "format": "rare_history",
-      "hook": "In 1816, summer simply never arrived.",
-      "hook_card": "THE MISSING SUMMER",
-      "angle": "A hidden volcanic explosion caused July snowstorms, global starvation, and accidentally led to the invention of the bicycle.",
-      "title": "The Year Summer Never Came",
-      "used": "20261203-041037"
+      "hook": "A 25-foot wave of sticky syrup is crushing everything.",
+      "hook_card": "THE SYRUP WAVE",
+      "angle": "It wasn't a slow sticky mess; because of the heat, it moved at 35 mph like a lethal tsunami.",
+      "title": "The Day a Wave of Syrup Destroyed a City"
     },
     {
-      "topic": "Noise-Canceling Headphones",
-      "theme": "How everyday things work",
+      "topic": "The mechanism of a pop-up toaster",
+      "theme": "how everyday things actually work",
       "format": "how_it_works",
-      "hook": "Noise-canceling headphones don't block sound—they create sound.",
-      "hook_card": "CANCELLING SOUND WITH SOUND",
-      "angle": "Tiny microphones catch incoming noise and immediately fire an upside-down sound wave to erase it in midair.",
-      "title": "How Noise Canceling Headphones Work",
-      "used": "20261203-081107"
+      "hook": "Your toaster doesn't actually have a clock inside it.",
+      "hook_card": "TOASTER SECRET",
+      "angle": "Instead of a timer, it uses a tiny metal brain that bends when it gets hot to trigger the spring.",
+      "title": "How Your Toaster Knows When to Pop"
     },
     {
-      "topic": "Drinking Only Soda",
-      "theme": "What if something everyday changed",
+      "topic": "The biological result of stopping all hygiene",
+      "theme": "your body & health awareness",
       "format": "what_if",
-      "hook": "What happens if you swap all water for soda?",
-      "hook_card": "ONLY SODA FOR WATER",
-      "angle": "Tracking the step-by-step destruction of your kidneys, teeth, and energy levels when plain water is completely removed.",
-      "title": "What If You Drank Only Soda?",
-      "used": "20261203-183819"
+      "hook": "If you stop showering, your skin grows a brown crust.",
+      "hook_card": "STOP SHOWERING",
+      "angle": "It’s not just about the smell; without washing, dead skin and oil create a literal second layer called a 'crust'.",
+      "title": "What If You Stopped Showering Forever?"
     },
     {
-      "topic": "The Dancing Plague of 1518",
-      "theme": "Rare historical events",
+      "topic": "The story of Tsutomu Yamaguchi surviving two nukes",
+      "theme": "rare events that happened once in human history",
       "format": "rare_history",
-      "hook": "In 1518, hundreds of people danced until they collapsed.",
-      "hook_card": "DANCING TO DEATH",
-      "angle": "Hundreds danced uncontrollably for weeks, and city leaders made it worse by hiring musicians to force them to keep moving.",
-      "title": "The Mysterious 1518 Dancing Plague",
-      "used": "20261204-005359"
+      "hook": "He survived one nuclear blast, then went to work.",
+      "hook_card": "DOUBLE SURVIVOR",
+      "angle": "After surviving the Hiroshima blast, he took a train home to Nagasaki just in time for the second bomb.",
+      "title": "The Man Who Survived Two Nuclear Blasts"
     },
     {
-      "topic": "Electric Eel Shock Power",
-      "theme": "Animals with unbelievable real abilities",
+      "topic": "The woodpecker's shock-absorbing anatomy",
+      "theme": "animals with unbelievable real abilities",
       "format": "animal_power",
-      "hook": "This fish generates enough electricity to power a toaster.",
-      "hook_card": "LIVING HIGH VOLTAGE",
-      "angle": "Electric eels use thousands of biological battery cells to remotely hijack their prey's nervous system like a wireless Taser.",
-      "title": "The Fish That Shocks Like a Taser",
-      "used": "20261204-051540"
+      "hook": "Woodpeckers hit trees with the force of a car crash.",
+      "hook_card": "BIRD VS STEEL",
+      "angle": "The bird doesn't get a concussion because its tongue acts like a seatbelt wrapped around its entire brain.",
+      "title": "Why Woodpeckers Don't Get Brain Damage"
     }
   ]
 }

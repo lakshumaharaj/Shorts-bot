@@ -315,5 +315,16 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261204-095632",
+    "title": "What If You Stopped Sleeping?",
+    "category": "your body & health awareness",
+    "format": "what_if",
+    "video_id": "u0NiZAstnOM",
+    "gemini": {
+      "attempts": 16,
+      "ok": 8
+    }
   }
 ]
