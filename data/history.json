@@ -348,5 +348,16 @@
       "attempts": 11,
       "ok": 7
     }
+  },
+  {
+    "date": "20261204-205449",
+    "title": "The Man Who Survived Two Nuclear Bombs",
+    "category": "rare events that happened once in human history",
+    "format": "rare_history",
+    "video_id": "MuTLDrjrtGM",
+    "gemini": {
+      "attempts": 14,
+      "ok": 9
+    }
   }
 ]
