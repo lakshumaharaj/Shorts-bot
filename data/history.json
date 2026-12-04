@@ -298,5 +298,22 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261204-051537",
+    "title": "The Living Wireless Taser",
+    "category": "Animals with unbelievable real abilities",
+    "format": "animal_power",
+    "video_id": "JmRDPEPMHto",
+    "gemini": {
+      "attempts": 15,
+      "ok": 7,
+      "main_attempts": 11,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]
