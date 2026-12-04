@@ -281,5 +281,22 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261204-005356",
+    "title": "The City That Danced to Death",
+    "category": "Rare historical events",
+    "format": "rare_history",
+    "video_id": "LPePbyox0MA",
+    "gemini": {
+      "attempts": 25,
+      "ok": 8,
+      "main_attempts": 8,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]
