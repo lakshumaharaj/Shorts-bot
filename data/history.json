@@ -370,5 +370,16 @@
       "attempts": 14,
       "ok": 10
     }
+  },
+  {
+    "date": "20261205-050450",
+    "title": "The Olympic Race Where The Winner Drove A Car",
+    "category": "Rare events that happened once",
+    "format": "rare_history",
+    "video_id": "1kyI7PccD40",
+    "gemini": {
+      "attempts": 15,
+      "ok": 10
+    }
   }
 ]

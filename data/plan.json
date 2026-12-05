@@ -1,64 +1,51 @@
 {
-  "created": "20261204-091544",
+  "created": "20261205-050511",
   "ideas": [
     {
-      "topic": "The physiological effects of total sleep deprivation",
-      "theme": "your body & health awareness",
-      "format": "what_if",
-      "hook": "After three days without sleep, your brain starts eating itself.",
-      "hook_card": "NO SLEEP",
-      "angle": "While you think you just get tired, your brain cells actually begin to digest their own connections to stay alive.",
-      "title": "What Happens If You Never Sleep Again?",
-      "used": "20261204-091544"
-    },
-    {
-      "topic": "The 1919 Great Molasses Flood in Boston",
-      "theme": "rare events that happened once in human history",
+      "topic": "1904 Olympic Marathon",
+      "theme": "Rare events that happened once",
       "format": "rare_history",
-      "hook": "A 25-foot wave of sticky syrup is crushing everything.",
-      "hook_card": "THE SYRUP WAVE",
-      "angle": "It wasn't a slow sticky mess; because of the heat, it moved at 35 mph like a lethal tsunami.",
-      "title": "The Day a Wave of Syrup Destroyed a City",
-      "used": "20261204-132837"
+      "hook": "The Olympic marathon where the winner drove a car.",
+      "hook_card": "CRAZIEST RACE",
+      "angle": "A 1904 race in St. Louis featured runners taking rat poison, being chased by dogs, and hitching rides.",
+      "title": "The Most Chaotic Race in Human History",
+      "used": "20261205-050511"
     },
     {
-      "topic": "The mechanism of a pop-up toaster",
-      "theme": "how everyday things actually work",
+      "topic": "How Wi-Fi works",
+      "theme": "How everyday things actually work",
       "format": "how_it_works",
-      "hook": "Your toaster doesn't actually have a clock inside it.",
-      "hook_card": "TOASTER SECRET",
-      "angle": "Instead of a timer, it uses a tiny metal brain that bends when it gets hot to trigger the spring.",
-      "title": "How Your Toaster Knows When to Pop",
-      "used": "20261204-174501"
+      "hook": "Wi-Fi is just invisible light blinking incredibly fast.",
+      "hook_card": "INVISIBLE LIGHT",
+      "angle": "Forget complex radio math; your router is essentially a super-fast lamp blinking a secret code to your phone.",
+      "title": "How Wi-Fi Actually Sends Data"
     },
     {
-      "topic": "The biological result of stopping all hygiene",
-      "theme": "your body & health awareness",
+      "topic": "The Moon vanishing",
+      "theme": "What if Earth or nature were different",
       "format": "what_if",
-      "hook": "If you stop showering, your skin grows a brown crust.",
-      "hook_card": "STOP SHOWERING",
-      "angle": "It’s not just about the smell; without washing, dead skin and oil create a literal second layer called a 'crust'.",
-      "title": "What If You Stopped Showering Forever?"
+      "hook": "Without the Moon, Earth would wobble like a top.",
+      "hook_card": "NO MOON",
+      "angle": "The Moon acts as Earth’s training wheels, keeping our planet’s tilt steady so seasons don't go haywire.",
+      "title": "What If the Moon Suddenly Disappeared?"
     },
     {
-      "topic": "The story of Tsutomu Yamaguchi surviving two nukes",
-      "theme": "rare events that happened once in human history",
+      "topic": "The Carrington Event",
+      "theme": "Rare events that happened once",
       "format": "rare_history",
-      "hook": "He survived one nuclear blast, then went to work.",
-      "hook_card": "DOUBLE SURVIVOR",
-      "angle": "After surviving the Hiroshima blast, he took a train home to Nagasaki just in time for the second bomb.",
-      "title": "The Man Who Survived Two Nuclear Blasts",
-      "used": "20261204-205452"
+      "hook": "The 1859 solar storm that made telegraphs catch fire.",
+      "hook_card": "SOLAR STORM",
+      "angle": "A massive sun flare hit Earth so hard it allowed people to read newspapers at night by the sky's light.",
+      "title": "The Day the Sun Nearly Broke the World"
     },
     {
-      "topic": "The woodpecker's shock-absorbing anatomy",
-      "theme": "animals with unbelievable real abilities",
+      "topic": "The Archerfish",
+      "theme": "Animals with unbelievable real abilities",
       "format": "animal_power",
-      "hook": "Woodpeckers hit trees with the force of a car crash.",
-      "hook_card": "BIRD VS STEEL",
-      "angle": "The bird doesn't get a concussion because its tongue acts like a seatbelt wrapped around its entire brain.",
-      "title": "Why Woodpeckers Don't Get Brain Damage",
-      "used": "20261205-012231"
+      "hook": "This fish uses water like a high-powered sniper rifle.",
+      "hook_card": "SNIPER FISH",
+      "angle": "While humans need laser scopes, this fish calculates light refraction and gravity to knock bugs off branches.",
+      "title": "The Fish with the Aim of a Sniper"
     }
   ]
 }
