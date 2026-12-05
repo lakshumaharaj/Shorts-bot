@@ -381,5 +381,16 @@
       "attempts": 15,
       "ok": 10
     }
+  },
+  {
+    "date": "20261205-085627",
+    "title": "How Wi-Fi Actually Works",
+    "category": "How everyday things actually work",
+    "format": "how_it_works",
+    "video_id": "xY-s520TK20",
+    "gemini": {
+      "attempts": 10,
+      "ok": 7
+    }
   }
 ]
