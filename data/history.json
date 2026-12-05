@@ -403,5 +403,16 @@
       "attempts": 9,
       "ok": 8
     }
+  },
+  {
+    "date": "20261205-165437",
+    "title": "The Solar Storm That Burned Telegraphs",
+    "category": "Rare events that happened once",
+    "format": "rare_history",
+    "video_id": "dJAfBZFU3JY",
+    "gemini": {
+      "attempts": 17,
+      "ok": 8
+    }
   }
 ]
