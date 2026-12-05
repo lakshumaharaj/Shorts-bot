@@ -414,5 +414,16 @@
       "attempts": 17,
       "ok": 8
     }
+  },
+  {
+    "date": "20261205-205157",
+    "title": "This Fish Shoots Bugs Down With Water",
+    "category": "Animals with unbelievable real abilities",
+    "format": "animal_power",
+    "video_id": "TTkCmxXC33Q",
+    "gemini": {
+      "attempts": 13,
+      "ok": 10
+    }
   }
 ]
