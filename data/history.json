@@ -392,5 +392,16 @@
       "attempts": 10,
       "ok": 7
     }
+  },
+  {
+    "date": "20261205-130952",
+    "title": "What If the Moon Vanished?",
+    "category": "What if Earth or nature were different",
+    "format": "what_if",
+    "video_id": "UWVWq4we0h0",
+    "gemini": {
+      "attempts": 9,
+      "ok": 8
+    }
   }
 ]
