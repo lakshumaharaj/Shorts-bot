@@ -359,5 +359,16 @@
       "attempts": 14,
       "ok": 9
     }
+  },
+  {
+    "date": "20261205-012229",
+    "title": "Why Woodpeckers Don't Get Concussions",
+    "category": "animals with unbelievable real abilities",
+    "format": "animal_power",
+    "video_id": "5ZJT4fo7QJc",
+    "gemini": {
+      "attempts": 14,
+      "ok": 10
+    }
   }
 ]
