@@ -1,55 +1,51 @@
 {
-  "created": "20261206-010708",
+  "created": "20261206-205101",
   "ideas": [
     {
-      "topic": "Gravity doubling on Earth",
-      "theme": "what if Earth or nature were different",
+      "topic": "Earth Spinning at Double Speed",
+      "theme": "Earth and nature changes",
       "format": "what_if",
-      "hook": "What if you woke up and weighed twice as much?",
-      "hook_card": "DOUBLE GRAVITY",
-      "angle": "It isn't just about heavy legs; your heart would struggle to pump blood to your brain.",
-      "title": "What If Earth Was Twice as Big?",
-      "used": "20261206-010708"
+      "hook": "What if every single day was only twelve hours long?",
+      "hook_card": "DOUBLE SPEED EARTH",
+      "angle": "Beyond just shorter days, the centrifugal force would pull the oceans toward the equator, creating a miles-high wall of water.",
+      "title": "What If the Earth Spun Twice as Fast?",
+      "used": "20261206-205101"
     },
     {
-      "topic": "The Lake Nyos gas disaster",
-      "theme": "rare events that happened once",
+      "topic": "The 1876 Kentucky Meat Shower",
+      "theme": "Rare events in human history",
       "format": "rare_history",
-      "hook": "In 1986, a silent cloud killed an entire village overnight.",
-      "hook_card": "THE SILENT LAKE",
-      "angle": "A peaceful lake suddenly released a massive, invisible cloud that smothered everyone for miles.",
-      "title": "The Lake That Stole the Air",
-      "used": "20261206-050613"
+      "hook": "In 1876, chunks of meat started falling from the sky.",
+      "hook_card": "THE MEAT RAIN",
+      "angle": "Townspeople actually tasted it before realizing it was likely 'vulture vomit' from a flock flying overhead.",
+      "title": "The Day It Rained Meat in Kentucky"
     },
     {
-      "topic": "How a refrigerator cools",
-      "theme": "how everyday things actually work",
-      "format": "how_it_works",
-      "hook": "Your fridge doesn't actually create coldness at all.",
-      "hook_card": "COLD IS A LIE",
-      "angle": "A fridge is actually a machine that steals heat and throws it out the back.",
-      "title": "How Your Fridge Actually Stays Cold",
-      "used": "20261206-085716"
+      "topic": "Life Without the Internet for a Year",
+      "theme": "What if something everyday changed",
+      "format": "what_if",
+      "hook": "Day one: your phone is now just a paperweight.",
+      "hook_card": "INTERNET GONE",
+      "angle": "It’s not just about losing social media; the global food supply chain would collapse because trucks couldn't navigate.",
+      "title": "What If the Internet Disappeared for a Year?"
     },
     {
-      "topic": "The Great Stink of London 1858",
-      "theme": "rare events that happened once",
+      "topic": "Henry Box Brown's Escape",
+      "theme": "Rare events in human history",
       "format": "rare_history",
-      "hook": "In 1858, a smell so bad it stopped a government.",
-      "hook_card": "THE GREAT STINK",
-      "angle": "The heat made the river so foul that it forced the city to build modern sewers.",
-      "title": "The Smell That Stopped London",
-      "used": "20261206-130422"
+      "hook": "This man escaped to freedom by mailing himself in a box.",
+      "hook_card": "MAILED TO FREEDOM",
+      "angle": "He survived 27 hours in a small wooden crate, including a segment where he was accidentally shipped upside down.",
+      "title": "The Man Who Mailed Himself to Freedom"
     },
     {
-      "topic": "The Lyrebird's mimicry",
-      "theme": "animals with unbelievable real abilities",
+      "topic": "The Immortal Jellyfish",
+      "theme": "Animals with unbelievable abilities",
       "format": "animal_power",
-      "hook": "This bird sounds more like a chainsaw than a bird.",
-      "hook_card": "NATURE'S RECORDER",
-      "angle": "It has the most complex voice box on Earth, capable of recording any sound it hears.",
-      "title": "The Bird That Can Mimic Any Sound",
-      "used": "20261206-165244"
+      "hook": "This creature found the secret to living forever.",
+      "hook_card": "FOREVER ALIVE",
+      "angle": "When it gets old or injured, it literally hits a 'reset button' to become a baby again.",
+      "title": "The Animal That Can Live Forever"
     }
   ]
 }

@@ -480,5 +480,16 @@
       "attempts": 9,
       "ok": 6
     }
+  },
+  {
+    "date": "20261206-205048",
+    "title": "What If Earth Spun Twice as Fast?",
+    "category": "Earth and nature changes",
+    "format": "what_if",
+    "video_id": "8h9FhBd_aUY",
+    "gemini": {
+      "attempts": 20,
+      "ok": 7
+    }
   }
 ]
