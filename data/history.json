@@ -436,5 +436,16 @@
       "attempts": 12,
       "ok": 9
     }
+  },
+  {
+    "date": "20261206-050611",
+    "title": "The Silent Lake That Smothered a Village",
+    "category": "rare events that happened once",
+    "format": "rare_history",
+    "video_id": "pdoK8Xq2GVc",
+    "gemini": {
+      "attempts": 11,
+      "ok": 7
+    }
   }
 ]
