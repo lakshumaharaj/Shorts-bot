@@ -469,5 +469,16 @@
       "attempts": 11,
       "ok": 9
     }
+  },
+  {
+    "date": "20261206-165242",
+    "title": "The Bird That Mimics Chainsaws",
+    "category": "animals with unbelievable real abilities",
+    "format": "animal_power",
+    "video_id": "-I3VhQBcWz8",
+    "gemini": {
+      "attempts": 9,
+      "ok": 6
+    }
   }
 ]
