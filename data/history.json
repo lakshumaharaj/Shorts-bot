@@ -425,5 +425,16 @@
       "attempts": 13,
       "ok": 10
     }
+  },
+  {
+    "date": "20261206-010648",
+    "title": "What If Gravity Doubled Right Now?",
+    "category": "what if Earth or nature were different",
+    "format": "what_if",
+    "video_id": "PI_-4FIXAi8",
+    "gemini": {
+      "attempts": 12,
+      "ok": 9
+    }
   }
 ]

@@ -1,55 +1,51 @@
 {
-  "created": "20261205-050511",
+  "created": "20261206-010708",
   "ideas": [
     {
-      "topic": "1904 Olympic Marathon",
-      "theme": "Rare events that happened once",
-      "format": "rare_history",
-      "hook": "The Olympic marathon where the winner drove a car.",
-      "hook_card": "CRAZIEST RACE",
-      "angle": "A 1904 race in St. Louis featured runners taking rat poison, being chased by dogs, and hitching rides.",
-      "title": "The Most Chaotic Race in Human History",
-      "used": "20261205-050511"
-    },
-    {
-      "topic": "How Wi-Fi works",
-      "theme": "How everyday things actually work",
-      "format": "how_it_works",
-      "hook": "Wi-Fi is just invisible light blinking incredibly fast.",
-      "hook_card": "INVISIBLE LIGHT",
-      "angle": "Forget complex radio math; your router is essentially a super-fast lamp blinking a secret code to your phone.",
-      "title": "How Wi-Fi Actually Sends Data",
-      "used": "20261205-085628"
-    },
-    {
-      "topic": "The Moon vanishing",
-      "theme": "What if Earth or nature were different",
+      "topic": "Gravity doubling on Earth",
+      "theme": "what if Earth or nature were different",
       "format": "what_if",
-      "hook": "Without the Moon, Earth would wobble like a top.",
-      "hook_card": "NO MOON",
-      "angle": "The Moon acts as Earth’s training wheels, keeping our planet’s tilt steady so seasons don't go haywire.",
-      "title": "What If the Moon Suddenly Disappeared?",
-      "used": "20261205-130954"
+      "hook": "What if you woke up and weighed twice as much?",
+      "hook_card": "DOUBLE GRAVITY",
+      "angle": "It isn't just about heavy legs; your heart would struggle to pump blood to your brain.",
+      "title": "What If Earth Was Twice as Big?",
+      "used": "20261206-010708"
     },
     {
-      "topic": "The Carrington Event",
-      "theme": "Rare events that happened once",
+      "topic": "The Lake Nyos gas disaster",
+      "theme": "rare events that happened once",
       "format": "rare_history",
-      "hook": "The 1859 solar storm that made telegraphs catch fire.",
-      "hook_card": "SOLAR STORM",
-      "angle": "A massive sun flare hit Earth so hard it allowed people to read newspapers at night by the sky's light.",
-      "title": "The Day the Sun Nearly Broke the World",
-      "used": "20261205-165440"
+      "hook": "In 1986, a silent cloud killed an entire village overnight.",
+      "hook_card": "THE SILENT LAKE",
+      "angle": "A peaceful lake suddenly released a massive, invisible cloud that smothered everyone for miles.",
+      "title": "The Lake That Stole the Air"
     },
     {
-      "topic": "The Archerfish",
-      "theme": "Animals with unbelievable real abilities",
+      "topic": "How a refrigerator cools",
+      "theme": "how everyday things actually work",
+      "format": "how_it_works",
+      "hook": "Your fridge doesn't actually create coldness at all.",
+      "hook_card": "COLD IS A LIE",
+      "angle": "A fridge is actually a machine that steals heat and throws it out the back.",
+      "title": "How Your Fridge Actually Stays Cold"
+    },
+    {
+      "topic": "The Great Stink of London 1858",
+      "theme": "rare events that happened once",
+      "format": "rare_history",
+      "hook": "In 1858, a smell so bad it stopped a government.",
+      "hook_card": "THE GREAT STINK",
+      "angle": "The heat made the river so foul that it forced the city to build modern sewers.",
+      "title": "The Smell That Stopped London"
+    },
+    {
+      "topic": "The Lyrebird's mimicry",
+      "theme": "animals with unbelievable real abilities",
       "format": "animal_power",
-      "hook": "This fish uses water like a high-powered sniper rifle.",
-      "hook_card": "SNIPER FISH",
-      "angle": "While humans need laser scopes, this fish calculates light refraction and gravity to knock bugs off branches.",
-      "title": "The Fish with the Aim of a Sniper",
-      "used": "20261205-205159"
+      "hook": "This bird sounds more like a chainsaw than a bird.",
+      "hook_card": "NATURE'S RECORDER",
+      "angle": "It has the most complex voice box on Earth, capable of recording any sound it hears.",
+      "title": "The Bird That Can Mimic Any Sound"
     }
   ]
 }
