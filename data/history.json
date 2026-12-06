@@ -447,5 +447,16 @@
       "attempts": 11,
       "ok": 7
     }
+  },
+  {
+    "date": "20261206-085713",
+    "title": "Your Fridge Doesn't Make Cold",
+    "category": "how everyday things actually work",
+    "format": "how_it_works",
+    "video_id": "HvLfmNF-CiE",
+    "gemini": {
+      "attempts": 9,
+      "ok": 8
+    }
   }
 ]
