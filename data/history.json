@@ -458,5 +458,16 @@
       "attempts": 9,
       "ok": 8
     }
+  },
+  {
+    "date": "20261206-130419",
+    "title": "The Smell That Shut Down London in 1858",
+    "category": "rare events that happened once",
+    "format": "rare_history",
+    "video_id": "zaSH_9io484",
+    "gemini": {
+      "attempts": 11,
+      "ok": 9
+    }
   }
 ]
