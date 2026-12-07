@@ -1,0 +1,154 @@
+{
+ "date": "20261207-193510",
+ "stats": [],
+ "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
+ "trends": {
+  "google_us": [
+   "fiorentina - cagliari (200+ searches)",
+   "sevilla vs málaga (1000+ searches)",
+   "fa cup (2000+ searches)",
+   "fiorentina vs cagliari (500+ searches)",
+   "tesla fsd 15.0.3 release notes (500+ searches)",
+   "blake baker (200+ searches)",
+   "godzilla x kong supernova (500+ searches)",
+   "today wordle hints (1000+ searches)",
+   "ap top 25 basketball (5000+ searches)",
+   "ilya nabokov (2000+ searches)"
+  ],
+  "google_in": [
+   "sevilla vs málaga (200+ searches)",
+   "fiorentina vs cagliari (200+ searches)",
+   "top (100+ searches)",
+   "fa cup (500+ searches)",
+   "vincent bolloré (100+ searches)",
+   "mahindra be 6 sporteq battery options (200+ searches)",
+   "kim ha yeon (200+ searches)",
+   "al sadd vs al-quwa al-jawiya (500+ searches)",
+   "barcelona vs man city (200+ searches)",
+   "o saathi re web series (200+ searches)"
+  ],
+  "wikipedia": [
+   "Nidal Hasan (454,166 views)",
+   "Marlyne Barrett (283,626 views)",
+   "Maatrubhumi: May War Rest in Peace (175,025 views)",
+   "Eetha (166,816 views)",
+   "Ramayana (2026 film) (155,816 views)",
+   "Amanda Seyfried (128,153 views)",
+   "2009 Fort Hood shooting (122,359 views)",
+   "Michael Caine (108,787 views)",
+   "Scene (2026 film) (108,142 views)",
+   "Chuck Schumer (106,392 views)",
+   "Elizabeth Holmes (102,226 views)",
+   "Ansel Adams (102,136 views)",
+   ".xxx (101,504 views)",
+   "Warren Buffett (93,378 views)",
+   "You Can See Everything (83,650 views)",
+   "Emma Corrin (82,654 views)",
+   ".xyz (79,084 views)",
+   "2026 Formula One World Championship (78,707 views)",
+   "Pride and Prejudice (2026 TV series) (77,118 views)",
+   "Avengers: Doomsday (76,872 views)",
+   "Israel Adesanya (71,599 views)",
+   "UEFA Euro 2028 qualifying (70,125 views)",
+   "Killing of Jacky Jie Cai Liang (68,987 views)",
+   "The Hunger Games: Sunrise on the Reaping (66,976 views)",
+   "Bigg Boss (Hindi TV series) season 20 (66,587 views)",
+   "Sharky (internet personality) (66,513 views)",
+   "Tommy DeVito (American football) (62,342 views)",
+   "Trinity (2026 TV series) (62,072 views)",
+   "Grand Theft Auto VI (60,766 views)",
+   "Jack Lowden (60,433 views)"
+  ],
+  "reddit": []
+ },
+ "brief": {
+  "working": [
+   "Because no YouTube API analytics scope was provided yet, baseline retention and click-through rate (CTR) cannot be directly read from the dashboard.",
+   "Target key performance indicators once scope is updated: 50%+ retention rate at 30s mark, 8%+ CTR on Short shelf thumbnails, and high re-watch rate."
+  ],
+  "not_working": [
+   "Unable to evaluate past script lengths or visual pacing until video scope access is granted via token.",
+   "Avoid launching scripts without verifying 13-to-50-year-old language clarity tests first."
+  ],
+  "trend_picks": [
+   {
+    "trend": "Tesla FSD 15.0.3",
+    "angle": "The transition from human driving to total autonomous traffic and how city roads would transform step-by-step."
+   },
+   {
+    "trend": "Warren Buffett",
+    "angle": "The bizarre historic spite-buy story of Berkshire Hathaway when a 12-cent dispute changed global finance."
+   },
+   {
+    "trend": "Ansel Adams",
+    "angle": "How light focusing and camera apertures physically bend photons without complex scientific jargon."
+   },
+   {
+    "trend": "Godzilla x Kong Supernova",
+    "angle": "The physics of the Square-Cube Law: what happens to bone structure and body heat if real animals scale up to skyscraper size."
+   },
+   {
+    "trend": ".xyz and .xxx web domains",
+    "angle": "The early history of the internet address gold rush when dot-coms were free and no one cared."
+   }
+  ],
+  "ideas": [
+   {
+    "title": "What If Every Car Drove Itself?",
+    "topic": "Autonomous vehicle future step-by-step",
+    "format": "what_if",
+    "hook": "What if driver licenses disappeared tomorrow morning?",
+    "hook_card": "NO DRIVERS LEFT",
+    "angle": "Traffic jams instantly disappear, but parking lots completely vanish as cars run non-stop.",
+    "why": "Rides Tesla FSD release buzz"
+   },
+   {
+    "title": "The Petty Fight That Made Billions",
+    "topic": "Warren Buffett buying Berkshire Hathaway out of spite",
+    "format": "rare_history",
+    "hook": "A 12-cent insult created history's biggest company.",
+    "hook_card": "A 12-CENT INSULT",
+    "angle": "Buffett bought a failing textile mill just to fire the manager who cheated him on 12 cents.",
+    "why": "Rides Warren Buffett trending Wikipedia read spike"
+   },
+   {
+    "title": "How Cameras Capture Light Instantly",
+    "topic": "Light bending and optics explained simply",
+    "format": "how_it_works",
+    "hook": "Your camera upside down flips the entire world.",
+    "hook_card": "INSIDE THE LENS",
+    "angle": "A curved glass disk tricks your eyes by squeezing a giant room into a tiny chip.",
+    "why": "Rides Ansel Adams nature photography surge"
+   },
+   {
+    "title": "What If Animals Were Godzilla Sized?",
+    "topic": "Square-cube law and monster biology",
+    "format": "what_if",
+    "hook": "If a spider grew huge, its legs would snap.",
+    "hook_card": "SKYSCRAPER MONSTERS",
+    "angle": "As creatures double in height, weight grows eightfold, making giant monsters collapse under heat.",
+    "why": "Rides Godzilla x Kong Supernova trend"
+   },
+   {
+    "title": "The Strange War for Internet Names",
+    "topic": "Early domain name registration boom",
+    "format": "rare_history",
+    "hook": "In 1995, nobody wanted to buy dot com.",
+    "hook_card": "INTERNET FOR SALE",
+    "angle": "Web addresses were totally free until one company realized three letters were worth millions.",
+    "why": "Rides .xyz and .xxx domain trend spikes"
+   },
+   {
+    "title": "The Shrimp With a Gun Inside Its Arm",
+    "topic": "Pistol shrimp bubble snap weapon",
+    "format": "animal_power",
+    "hook": "This tiny shrimp snaps hotter than the sun.",
+    "hook_card": "BULLET SNAP",
+    "angle": "Its claw snaps so fast it creates a hot collapsing bubble that knocks out prey from feet away.",
+    "why": "Rides high interest in extreme physical capabilities"
+   }
+  ],
+  "advice": "Keep SYNAPTIC visually interacting with clear, tangible props in every frame rather than floating in abstract space. Use simple comparisons like 'as heavy as two school buses' instead of raw technical numbers. Ensure the text on the screen matches the spoken visual beat within the first 2 seconds."
+ },
+ "brief_date": "20261207-193510"
+}
