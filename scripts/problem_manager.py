@@ -147,11 +147,12 @@ def main() -> int:
     # 3. fixes for what we know how to fix
     retired = set(_load(RETIRED, []))
     for (kind, detail), p in seen.items():
-        if kind == "retired" and detail not in retired:
-            retired.add(detail)
-            _save(RETIRED, sorted(retired))
-            actions.append(f"retired model {detail}: never asked again")
-            p["status"] = "fixed"
+        if kind == "retired":
+            if detail not in retired:
+                retired.add(detail)
+                _save(RETIRED, sorted(retired))
+                actions.append(f"retired model {detail}: never asked again")
+            p["status"] = "fixed"   # already on the list: nothing left to do
         elif kind == "code_bug" and not active:
             from reelbot import checkpoint
             os.environ.setdefault("GITHUB_ACTIONS", "true")
