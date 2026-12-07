@@ -524,5 +524,22 @@
       "attempts": 15,
       "ok": 9
     }
+  },
+  {
+    "date": "20261207-184002",
+    "title": "The Animal That Can Live Forever",
+    "category": "Animals with unbelievable abilities",
+    "format": "animal_power",
+    "video_id": "RqVg8CfV20I",
+    "gemini": {
+      "attempts": 37,
+      "ok": 6,
+      "main_attempts": 18,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]
