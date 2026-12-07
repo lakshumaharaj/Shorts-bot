@@ -5,7 +5,7 @@
   "meaning": "Google retired this model",
   "first": "20261207-193602",
   "count": 2,
-  "last": "20261207-204348",
+  "last": "20261207-223539",
   "status": "fixed"
  },
  {
@@ -13,8 +13,8 @@
   "detail": "HTTP 503",
   "meaning": "Google's servers were overloaded",
   "first": "20261207-193602",
-  "count": 7,
-  "last": "20261207-204348",
+  "count": 8,
+  "last": "20261207-223539",
   "status": "info"
  },
  {
@@ -23,7 +23,7 @@
   "meaning": "the same topic was uploaded twice",
   "first": "20261207-193602",
   "count": 2,
-  "last": "20261207-204348",
+  "last": "20261207-223539",
   "status": "info"
  }
 ]
