@@ -491,5 +491,16 @@
       "attempts": 20,
       "ok": 7
     }
+  },
+  {
+    "date": "20261207-010913",
+    "title": "The Day It Rained Meat in Kentucky",
+    "category": "Rare events in human history",
+    "format": "rare_history",
+    "video_id": "dEpcnlwCT64",
+    "gemini": {
+      "attempts": 11,
+      "ok": 7
+    }
   }
 ]
