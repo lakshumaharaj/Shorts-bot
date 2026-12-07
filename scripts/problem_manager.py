@@ -88,6 +88,22 @@ def _diagnose(kind: str, detail: str, context: str) -> str:
         return ""
 
 
+def _traceback(log: str, detail: str) -> str:
+    """The traceback that ends in this error (for the auto-fix), or ''."""
+    clean = re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z ", "", log, flags=re.M)  # drop GitHub's log prefixes
+    at = clean.find(detail[:60])
+    start = clean.rfind("Traceback (most recent call last)", 0, at if at >= 0 else len(clean))
+    return clean[start:at + 400][-4000:] if start >= 0 and at >= 0 else ""
+
+
+def _dispatch_fix(mode: str, sha: str = "") -> str:
+    if DRY:
+        print(f"[problems] (dry run) would start the auto-fix: {mode} {sha}")
+        return "dry"
+    r = sh("gh", "workflow", "run", "auto-fix.yml", "-R", REPO, "--ref", "main", "-f", f"mode={mode}", "-f", f"sha={sha}")
+    return "ok" if r.returncode == 0 else r.stderr.strip()[:120]
+
+
 def _runs() -> list[dict]:
     r = sh("gh", "run", "list", "-R", REPO, "--workflow", "reels.yml", "--branch", "main", "-L", "40", "--json",
            "databaseId,status,conclusion,createdAt,startedAt")
@@ -112,10 +128,10 @@ def main() -> int:
         created = _t(r.get("createdAt", ""))
         if r.get("conclusion") != "failure" or not created or created < day_ago:
             continue
-        log = sh("gh", "run", "view", str(r["databaseId"]), "-R", REPO, "--log-failed").stdout[-20000:]
+        log = sh("gh", "run", "view", str(r["databaseId"]), "-R", REPO, "--log-failed").stdout[-60000:]
         for kind, detail, meaning in classify(log):
             p = seen.setdefault((kind, detail), {"kind": kind, "detail": detail, "meaning": meaning, "count": 0,
-                                                 "context": log[-3000:]})
+                                                 "context": _traceback(log, detail) or log[-3000:]})
             p["count"] += 1
             p["latest"] = max(filter(None, [p.get("latest"), created]))
 
@@ -126,7 +142,7 @@ def main() -> int:
     titles = [h.get("title", "").strip().lower() for h in history[-30:] if h.get("video_id")]
     for t in {t for t in titles if t and titles.count(t) > 1}:
         seen[("duplicate", t)] = {"kind": "duplicate", "detail": t, "meaning": "the same topic was uploaded twice",
-                                  "count": titles.count(t), "context": ""}
+                                  "count": titles.count(t), "context": "", "status": "info"}
 
     # 3. fixes for what we know how to fix
     retired = set(_load(RETIRED, []))
@@ -144,8 +160,7 @@ def main() -> int:
             if ck and p.get("latest") and (not saved or saved <= p["latest"] + timedelta(minutes=5)):
                 if not DRY:
                     checkpoint.clear()
-                actions.append(f"code error '{detail[:60]}': cleared the saved half-made video so the next try starts fresh")
-                p["status"] = "fixed"
+                actions.append(f"code error '{detail[:60]}': cleared the saved half-made video so the next try starts fresh")  # stays open: the auto-fix still fixes the code
     for r in active:
         started = _t(r.get("startedAt") or r.get("createdAt") or "")
         if started and NOW - started > timedelta(minutes=150):
@@ -165,6 +180,8 @@ def main() -> int:
                 asked += 1
                 inc["diagnosis"] = _diagnose(p["kind"], p["detail"], p["context"])
             incidents.append(inc)
+        if p["kind"] == "code_bug" and "Traceback" not in inc.get("context", ""):
+            inc["context"] = p["context"]
         inc["last"], inc["count"] = NOW.strftime("%Y%m%d-%H%M%S"), max(int(inc.get("count", 0)), p["count"])
         inc["status"] = p.get("status") or ("owner" if p["kind"] == "owner" else
                                             "info" if p["kind"] in ("busy", "quota", "youtube_quota") else "open")
@@ -173,6 +190,19 @@ def main() -> int:
         if inc.get("status") in ("open", "owner", "info") and last and NOW - last > timedelta(hours=48):
             inc["status"] = "resolved"
     _save(INCIDENTS, incidents[-100:])
+
+    # 4b. auto-fix: a new code error with a traceback -> the auto-fix workflow writes, tests and merges a fix;
+    #     an auto-fix followed by NEW code errors within 24 h is reverted
+    for f in _load(DATA / "autofix.json", []):
+        applied = _t(f.get("date", ""))
+        if f.get("ok") and f.get("commit") and not f.get("reverted") and applied and NOW - applied < timedelta(hours=24):
+            if [i for i in incidents if i.get("kind") == "code_bug" and (_t(i.get("first", "")) or applied) > applied]:
+                actions.append(f"new code errors after auto-fix {f['commit'][:7]}: reverting it ({_dispatch_fix('revert', f['commit'])})")
+                break
+    else:
+        if any(i.get("kind") == "code_bug" and i.get("status") == "open" and not i.get("fix_tried")
+               and 'File "' in i.get("context", "") for i in incidents):
+            actions.append(f"a new code error: started the auto-fix (writes, tests and merges a fix) ({_dispatch_fix('fix')})")
 
     # 5. health report
     try:

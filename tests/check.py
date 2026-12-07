@@ -620,3 +620,16 @@ _sg7.RETIRED = _P7(_tf7.mkdtemp()) / "r.json"
 _sg7.RETIRED.write_text('["old-model"]')
 assert "old-model" in _sg7._retired()
 print("managers ok")
+
+# ---- auto-fix safety (7 Dec 2026) ----
+import auto_fix as _af  # noqa: E402
+_af.ROOT = _P7(_tf7.mkdtemp())
+(_af.ROOT / "reelbot").mkdir()
+(_af.ROOT / "reelbot" / "x.py").write_text("def f(d):\n    return d['scenes']\n")
+assert _af._check_and_apply([{"file": "reelbot/x.py", "old": "d['scenes']", "new": "d.get('scenes', [])"}]) == ""
+assert "outside" in _af._check_and_apply([{"file": ".github/workflows/reels.yml", "old": "a", "new": "b"}])
+assert "protected" in _af._check_and_apply([{"file": "reelbot/x.py", "old": "def f(d):", "new": "def f(d):  # YT_PRIVACY public"}])
+assert "breaks" in _af._check_and_apply([{"file": "reelbot/x.py", "old": "def f(d):", "new": "def f(d"}])
+_tb = _pm._traceback("2026-12-07T10:00:00.1Z Traceback (most recent call last):\n2026-12-07T10:00:00.3Z KeyError: 'x'\n", "KeyError: 'x'")
+assert _tb.startswith("Traceback"), _tb
+print("auto-fix safety ok")
