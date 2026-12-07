@@ -502,5 +502,16 @@
       "attempts": 11,
       "ok": 7
     }
+  },
+  {
+    "date": "20261207-052300",
+    "title": "What If the Internet Vanished for a Year?",
+    "category": "What if something everyday changed",
+    "format": "what_if",
+    "video_id": "Tf5wnvHacIc",
+    "gemini": {
+      "attempts": 11,
+      "ok": 6
+    }
   }
 ]
