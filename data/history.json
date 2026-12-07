@@ -513,5 +513,16 @@
       "attempts": 11,
       "ok": 6
     }
+  },
+  {
+    "date": "20261207-093704",
+    "title": "This Man Mailed Himself to Freedom in 1849",
+    "category": "Rare events in human history",
+    "format": "rare_history",
+    "video_id": "Gl2wvQ7c6gY",
+    "gemini": {
+      "attempts": 15,
+      "ok": 9
+    }
   }
 ]
