@@ -1,5 +1,5 @@
 {
- "updated": "20261207-193602",
+ "updated": "20261207-204348",
  "last_24h": {
   "planned": 6,
   "uploaded": 5,
@@ -13,8 +13,6 @@
  },
  "spare_shorts": 0,
  "needs_owner": [],
- "open_problems": [
-  "retired: gemini-2.5-flash"
- ],
+ "open_problems": [],
  "actions": []
 }
