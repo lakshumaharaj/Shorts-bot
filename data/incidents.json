@@ -1,0 +1,29 @@
+[
+ {
+  "kind": "retired",
+  "detail": "gemini-2.5-flash",
+  "meaning": "Google retired this model",
+  "first": "20261207-193602",
+  "count": 2,
+  "last": "20261207-193602",
+  "status": "open"
+ },
+ {
+  "kind": "busy",
+  "detail": "HTTP 503",
+  "meaning": "Google's servers were overloaded",
+  "first": "20261207-193602",
+  "count": 7,
+  "last": "20261207-193602",
+  "status": "info"
+ },
+ {
+  "kind": "duplicate",
+  "detail": "what if you only drank soda?",
+  "meaning": "the same topic was uploaded twice",
+  "first": "20261207-193602",
+  "count": 2,
+  "last": "20261207-193602",
+  "status": "info"
+ }
+]

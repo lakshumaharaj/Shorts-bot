@@ -1,0 +1,20 @@
+{
+ "updated": "20261207-193602",
+ "last_24h": {
+  "planned": 6,
+  "uploaded": 5,
+  "titles": [
+   "What If Earth Spun Twice as Fast?",
+   "The Day It Rained Meat in Kentucky",
+   "What If the Internet Vanished for a Year?",
+   "This Man Mailed Himself to Freedom in 1849",
+   "The Animal That Can Live Forever"
+  ]
+ },
+ "spare_shorts": 0,
+ "needs_owner": [],
+ "open_problems": [
+  "retired: gemini-2.5-flash"
+ ],
+ "actions": []
+}
