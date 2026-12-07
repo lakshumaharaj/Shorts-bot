@@ -1,0 +1,46 @@
+name: Problem manager
+
+# Every hour: finds the bot's problems and fixes the known ones by itself (scripts/problem_manager.py);
+# writes data/health.json and data/incidents.json. Never uploads, never uses the main key.
+on:
+  schedule:
+    - cron: "33 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # health / incident log, retired models
+  actions: write    # cancel a stuck run; clear a broken saved video
+
+concurrency:
+  group: problems
+  cancel-in-progress: false
+
+jobs:
+  manage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests google-api-python-client google-auth
+      - name: Find and fix problems
+        env:
+          PYTHONUNBUFFERED: "1"
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_TEST_API_KEY }}   # only for diagnosing a new code error
+          DRY_RUN: ${{ github.ref_name != 'main' && '1' || '' }}
+        run: python scripts/problem_manager.py
+      - name: Save
+        if: always() && github.ref_name == 'main'
+        run: |
+          git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com
+          git add data/marketing.json data/incidents.json data/health.json data/retired_models.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "problems: health check [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
+          exit 1

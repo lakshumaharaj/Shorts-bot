@@ -594,3 +594,29 @@ assert "-c constraints.txt" in open(".github/workflows/reels.yml").read() and "k
 _mm2 = open("reelbot/main.py").read()
 assert _mm2.count("_close_slot(") >= 4 and "except publish.LoginExpired:" in _mm2
 print("watchdog revival + pinned packages + slot closing ok")
+
+# ---- Problem Manager + Marketing Manager (7 Dec 2026) ----
+import sys as _sys7  # noqa: E402
+import tempfile as _tf7  # noqa: E402
+from pathlib import Path as _P7  # noqa: E402
+_sys7.path.insert(0, "scripts")
+import problem_manager as _pm  # noqa: E402
+assert [k for k, _, _ in _pm.classify("YOUTUBE LOGIN EXPIRED x\nKeyError: 'scenes'\nHTTP 503")] == ["owner", "code_bug", "busy"]
+assert _pm.classify("models/gemini-2.5-flash is no longer available")[0][:2] == ("retired", "gemini-2.5-flash")
+from reelbot.agents import marketing as _mkt, ideation as _idn  # noqa: E402
+from datetime import datetime as _dt7, timezone as _tz7  # noqa: E402
+_mkt.FILE = _P7(_tf7.mkdtemp()) / "m.json"
+_n7 = _dt7.now(_tz7.utc).strftime("%Y%m%d-%H%M%S")
+_mkt.FILE.write_text(json.dumps({"date": _n7, "brief_date": _n7, "brief": {"working": ["space"], "ideas": [
+    {"title": "What If the Moon Had Rings?", "format": "what_if", "hook": "Picture rings over the moon.", "why": "x"},
+    {"title": "The Comet Everyone Saw Twice", "format": "rare_history", "hook": "It came back.", "why": "y"},
+    {"title": "The Comet Nobody Saw Again Ever", "format": "rare_history", "hook": "Gone.", "why": "z"}]}}))
+_pl = {"ideas": []}
+assert _idn._add_marketing_ideas(_pl, []) == 1 and _pl["ideas"][0]["source"] == "marketing"
+assert _idn._add_marketing_ideas(_pl, []) == 1
+assert _idn._add_marketing_ideas(_pl, []) == 0   # at most 2 a day
+import reelbot.script_gen as _sg7  # noqa: E402
+_sg7.RETIRED = _P7(_tf7.mkdtemp()) / "r.json"
+_sg7.RETIRED.write_text('["old-model"]')
+assert "old-model" in _sg7._retired()
+print("managers ok")

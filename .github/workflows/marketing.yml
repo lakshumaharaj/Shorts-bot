@@ -1,0 +1,45 @@
+name: Marketing manager
+
+# Once a day, right after Google's daily reset (13:50 IST): today's trends + our numbers + the Reels channel's numbers
+# -> one AI brief (TEST key) -> data/marketing.json; the topic planner uses it for the next videos.
+on:
+  schedule:
+    - cron: "20 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marketing
+  cancel-in-progress: false
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests google-api-python-client google-auth
+      - name: Market research + brief (TEST key only)
+        env:
+          PYTHONUNBUFFERED: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_TEST_API_KEY }}   # never the main or backup key
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m reelbot.agents.marketing
+      - name: Save
+        if: always() && github.ref_name == 'main'
+        run: |
+          git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com
+          git add data/marketing.json data/incidents.json data/health.json data/retired_models.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "marketing: daily brief [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
+          exit 1

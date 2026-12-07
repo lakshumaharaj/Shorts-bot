@@ -289,13 +289,22 @@ def _discover_models() -> list[str]:
 
 
 _models_cache: list[str] | None = None
+RETIRED = config.DATA_DIR / "retired_models.json"   # kept up to date by the Problem Manager
+
+
+def _retired() -> set[str]:
+    try:
+        return set(json.loads(RETIRED.read_text()))
+    except (FileNotFoundError, ValueError, OSError):
+        return set()
 
 
 def _models() -> list[str]:
     global _models_cache
     if _models_cache is None:
         found = _discover_models()
-        _models_cache = list(dict.fromkeys(found + config.GEMINI_MODELS))
+        retired = _retired()   # models Google answered "no longer available" (404) in any earlier run
+        _models_cache = [m for m in dict.fromkeys(found + config.GEMINI_MODELS) if m not in retired]
     return _models_cache
 
 

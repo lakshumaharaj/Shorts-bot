@@ -76,10 +76,17 @@ def save_plan(plan: dict) -> None:
 
 def plan_batch(previous_titles: list[str]) -> list[dict]:
     prev = "\n".join(f"- {t}" for t in previous_titles[-80:]) or "- (none yet)"
-    res = _gemini(BATCH_PROMPT.format(n=BATCH, previous=prev, themes="; ".join(config.CATEGORIES),
-                                      formats="; ".join(f"{k} = {v}" for k, v in config.FORMATS.items()),
-                                      mix=", ".join(config.FORMAT_MIX)), 1.0,
-                  tag="ideas", light=True)
+    prompt = BATCH_PROMPT.format(n=BATCH, previous=prev, themes="; ".join(config.CATEGORIES),
+                                 formats="; ".join(f"{k} = {v}" for k, v in config.FORMATS.items()),
+                                 mix=", ".join(config.FORMAT_MIX))
+    try:
+        from .marketing import brief_for_planner
+        mk, _ = brief_for_planner()
+    except Exception:  # noqa: BLE001
+        mk = ""
+    if mk:
+        prompt += "\n\nTHE MARKETING MANAGER'S BRIEF (today's trends + what works; follow it):\n" + mk
+    res = _gemini(prompt, 1.0, tag="ideas", light=True)
     ideas, seen = [], list(previous_titles)
     for it in (res.get("ideas") or []) if isinstance(res, dict) else []:
         if not isinstance(it, dict) or not it.get("topic") or not it.get("hook"):
@@ -101,18 +108,50 @@ def plan_batch(previous_titles: list[str]) -> list[dict]:
 def next_idea(previous_titles: list[str]) -> dict:
     """The next unused idea from the current batch; plans a new batch of 6 when it runs out."""
     plan = load_plan()
+    _add_marketing_ideas(plan, previous_titles)
     fresh = [i for i in plan.get("ideas", []) if not i.get("used")
              and not is_duplicate(str(i.get("title") or i.get("topic")), previous_titles)]
     if not fresh:
         ideas = plan_batch(previous_titles)
         if not ideas:
             raise ScriptError("ideation produced no usable ideas")
-        plan = {"created": datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"), "ideas": ideas}
+        plan = {"created": datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S"), "ideas": ideas,
+                "marketing_taken": plan.get("marketing_taken", [])}
         fresh = ideas
     idea = fresh[0]
     idea["used"] = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     save_plan(plan)
     return idea
+
+
+def _add_marketing_ideas(plan: dict, previous_titles: list[str]) -> int:
+    """Up to 2 of the Marketing Manager's ready ideas a day (built on today's trends) go to the front of the plan,
+    each only once ever (plan["marketing_taken"]). No AI request is spent on this."""
+    try:
+        from .marketing import brief_for_planner
+        _, mk_ideas = brief_for_planner()
+    except Exception:  # noqa: BLE001
+        return 0
+    taken = plan.setdefault("marketing_taken", [])
+    today = datetime.now(timezone.utc).strftime("%Y%m%d")
+    if sum(1 for t in plan.get("marketing_days", []) if t == today) >= 2:
+        return 0
+    have = [str(i.get("title") or i.get("topic")) for i in plan.get("ideas", [])] + taken
+    for m in mk_ideas:
+        title = str(m.get("title", "")).strip()
+        if m.get("format") not in config.FORMATS or not title or is_duplicate(title, have + previous_titles):
+            continue
+        idea = {"topic": m.get("topic") or title, "title": title, "theme": m.get("why", ""), "format": m["format"],
+                "hook": " ".join(str(m["hook"]).split()[:12]),
+                "hook_card": " ".join(str(m.get("hook_card") or "").split()[:4]).upper(),
+                "angle": m.get("angle") or m.get("why", ""), "source": "marketing"}
+        plan["ideas"] = [idea] + plan.get("ideas", [])
+        taken.append(title)
+        plan.setdefault("marketing_days", []).append(today)
+        plan["marketing_days"] = plan["marketing_days"][-20:]
+        print(f"[ideas] added an idea from the marketing manager: {title}")
+        return 1   # one per video: at most 2 a day (the day's format mix still holds for the rest)
+    return 0
 
 
 # formats that no longer exist (e.g. saved in an older idea batch) map to the closest current one

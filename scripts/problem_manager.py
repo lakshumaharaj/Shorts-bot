@@ -1,0 +1,202 @@
+"""Agent - Problem Manager (owner, 7 Dec 2026): finds and fixes the Shorts bot's problems on its own, every hour.
+
+Reads the last day's video runs (failed runs' logs) and uploads, recognises each problem and applies the known fix:
+- a model Google retired (404 "no longer available") -> never asked again (data/retired_models.json);
+- a code error while continuing a saved half-made video -> the saved video is cleared, the next try starts fresh;
+- a run stuck far past its time limit                 -> cancelled, so the queue moves again.
+Missed slots are already restarted by the watchdog (scripts/watchdog.py) and busy-Google retries by retry.py.
+It also checks the owner's rules: never more than 6 uploads a day, no topic uploaded twice.
+What only the owner can fix (YouTube login expired) or a new kind of code error goes to data/incidents.json, with
+an AI diagnosis (TEST key, at most 2 requests a run, only for problems not seen before).
+data/health.json: the last 24 h at a glance. It never uploads, never changes code or secrets, never uses the main key.
+
+    python scripts/problem_manager.py
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "lakshumaharaj/Shorts-bot")
+DATA = Path(__file__).resolve().parent.parent / "data"
+INCIDENTS, HEALTH, RETIRED = DATA / "incidents.json", DATA / "health.json", DATA / "retired_models.json"
+NOW = datetime.now(timezone.utc)
+DRY = os.environ.get("DRY_RUN") == "1"
+PER_DAY = 6
+
+RULES = [
+    ("owner", r"YOUTUBE LOGIN EXPIRED[^\n]{0,120}|invalid_grant[^\n]{0,80}|Token has been expired or revoked",
+     "YouTube login expired: run scripts/get_youtube_token.py again and update YT_REFRESH_TOKEN (only the owner can)"),
+    ("youtube_quota", r"uploadLimitExceeded|quotaExceeded[^\n]{0,80}", "YouTube's daily upload quota was used up"),
+    ("retired", r"models/([\w.-]+) is no longer available", "Google retired this model"),
+    ("code_bug", r"(?:KeyError|TypeError|AttributeError|IndexError|NameError|UnboundLocalError|ZeroDivisionError|"
+                 r"JSONDecodeError)[:(][^\n\"']{0,140}", "a code error"),
+    ("quota", r"HTTP 429 \(per-day[^\n]{0,60}", "Google's daily free limit ran out"),
+    ("busy", r"HTTP 50[0234]|Google (?:stayed )?busy", "Google's servers were overloaded"),
+]
+
+
+def _load(path, default):
+    try:
+        return json.loads(path.read_text())
+    except (FileNotFoundError, ValueError):
+        return default
+
+
+def _save(path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+
+
+def sh(*a, timeout=120) -> subprocess.CompletedProcess:
+    return subprocess.run(list(a), capture_output=True, text=True, timeout=timeout)
+
+
+def _t(stamp: str):
+    for fmt in ("%Y%m%d-%H%M%S", "%Y-%m-%dT%H:%M:%SZ"):
+        try:
+            return datetime.strptime(stamp, fmt).replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            pass
+    return None
+
+
+def classify(text: str) -> list[tuple[str, str, str]]:
+    found = []
+    for kind, rx, meaning in RULES:
+        m = re.search(rx, text)
+        if m:
+            found.append((kind, (m.group(1) if m.groups() else m.group(0)).strip()[:200], meaning))
+    return found
+
+
+def _diagnose(kind: str, detail: str, context: str) -> str:
+    try:
+        from reelbot.script_gen import _gemini
+        res = _gemini("You maintain an automated Python bot that makes YouTube Shorts with Gemini and uploads them. "
+                      f"It hit this problem ({kind}): {detail}\nContext from the run log:\n{context[-3000:]}\n\n"
+                      'In plain words, give the likely cause and the fix. Return ONLY JSON: '
+                      '{"cause": "one sentence", "fix": "one or two sentences"}', 0.2, tag="problems", light=True)
+        return f"{res.get('cause', '')} Fix: {res.get('fix', '')}".strip() if isinstance(res, dict) else ""
+    except Exception as e:  # noqa: BLE001
+        print(f"[problems] no AI diagnosis: {str(e)[:120]}")
+        return ""
+
+
+def _runs() -> list[dict]:
+    r = sh("gh", "run", "list", "-R", REPO, "--workflow", "reels.yml", "--branch", "main", "-L", "40", "--json",
+           "databaseId,status,conclusion,createdAt,startedAt")
+    try:
+        return json.loads(r.stdout or "[]")
+    except ValueError:
+        return []
+
+
+def main() -> int:
+    actions: list[str] = []
+    incidents = _load(INCIDENTS, [])
+    history = _load(DATA / "history.json", [])
+    day_ago = NOW - timedelta(hours=24)
+    uploads = [h for h in history if h.get("video_id") and (_t(h.get("date")) or day_ago) > day_ago]
+
+    # 1. problems in the last day's failed video runs
+    runs = _runs()
+    active = [r for r in runs if r.get("status") in ("queued", "in_progress", "waiting", "pending", "requested")]
+    seen: dict[tuple, dict] = {}
+    for r in runs:
+        created = _t(r.get("createdAt", ""))
+        if r.get("conclusion") != "failure" or not created or created < day_ago:
+            continue
+        log = sh("gh", "run", "view", str(r["databaseId"]), "-R", REPO, "--log-failed").stdout[-20000:]
+        for kind, detail, meaning in classify(log):
+            p = seen.setdefault((kind, detail), {"kind": kind, "detail": detail, "meaning": meaning, "count": 0,
+                                                 "context": log[-3000:]})
+            p["count"] += 1
+            p["latest"] = max(filter(None, [p.get("latest"), created]))
+
+    # 2. the owner's rules: at most 6 uploads a day, never the same topic twice
+    if len(uploads) > PER_DAY:
+        seen[("too_many", str(len(uploads)))] = {"kind": "too_many", "detail": f"{len(uploads)} uploads in 24 h",
+                                                 "meaning": "more than 6 uploads in a day", "count": 1, "context": ""}
+    titles = [h.get("title", "").strip().lower() for h in history[-30:] if h.get("video_id")]
+    for t in {t for t in titles if t and titles.count(t) > 1}:
+        seen[("duplicate", t)] = {"kind": "duplicate", "detail": t, "meaning": "the same topic was uploaded twice",
+                                  "count": titles.count(t), "context": ""}
+
+    # 3. fixes for what we know how to fix
+    retired = set(_load(RETIRED, []))
+    for (kind, detail), p in seen.items():
+        if kind == "retired" and detail not in retired:
+            retired.add(detail)
+            _save(RETIRED, sorted(retired))
+            actions.append(f"retired model {detail}: never asked again")
+            p["status"] = "fixed"
+        elif kind == "code_bug" and not active:
+            from reelbot import checkpoint
+            os.environ.setdefault("GITHUB_ACTIONS", "true")
+            ck = checkpoint.info()
+            saved = _t((ck or {}).get("saved_at", "")[:19].replace("-", "").replace(":", "").replace("T", "-"))
+            if ck and p.get("latest") and (not saved or saved <= p["latest"] + timedelta(minutes=5)):
+                if not DRY:
+                    checkpoint.clear()
+                actions.append(f"code error '{detail[:60]}': cleared the saved half-made video so the next try starts fresh")
+                p["status"] = "fixed"
+    for r in active:
+        started = _t(r.get("startedAt") or r.get("createdAt") or "")
+        if started and NOW - started > timedelta(minutes=150):
+            if not DRY:
+                sh("gh", "run", "cancel", str(r["databaseId"]), "-R", REPO)
+            actions.append(f"run {r['databaseId']} was stuck for {(NOW - started).total_seconds() / 3600:.1f} h: cancelled")
+
+    # 4. incident log (AI diagnosis for new code errors, max 2 a run); not seen for 48 h -> resolved
+    known = {(i["kind"], i["detail"]): i for i in incidents}
+    asked = 0
+    for key, p in seen.items():
+        inc = known.get(key)
+        if not inc:
+            inc = {"kind": p["kind"], "detail": p["detail"], "meaning": p["meaning"],
+                   "first": NOW.strftime("%Y%m%d-%H%M%S"), "count": 0}
+            if p["kind"] == "code_bug" and asked < 2 and not DRY:
+                asked += 1
+                inc["diagnosis"] = _diagnose(p["kind"], p["detail"], p["context"])
+            incidents.append(inc)
+        inc["last"], inc["count"] = NOW.strftime("%Y%m%d-%H%M%S"), max(int(inc.get("count", 0)), p["count"])
+        inc["status"] = p.get("status") or ("owner" if p["kind"] == "owner" else
+                                            "info" if p["kind"] in ("busy", "quota", "youtube_quota") else "open")
+    for inc in incidents:
+        last = _t(inc.get("last", ""))
+        if inc.get("status") in ("open", "owner", "info") and last and NOW - last > timedelta(hours=48):
+            inc["status"] = "resolved"
+    _save(INCIDENTS, incidents[-100:])
+
+    # 5. health report
+    try:
+        from reelbot import reserve
+        spares = len(reserve.stock())
+    except Exception:  # noqa: BLE001
+        spares = -1
+    health = _load(HEALTH, {})
+    health.update({
+        "updated": NOW.strftime("%Y%m%d-%H%M%S"),
+        "last_24h": {"planned": PER_DAY, "uploaded": len(uploads), "titles": [h.get("title") for h in uploads]},
+        "spare_shorts": spares,
+        "needs_owner": [i["meaning"] for i in incidents if i.get("status") == "owner"],
+        "open_problems": [f"{i['kind']}: {i['detail'][:100]}" + (f" -> {i['diagnosis']}" if i.get("diagnosis") else "")
+                          for i in incidents if i.get("status") == "open"],
+        "actions": (health.get("actions", []) + [f"{NOW:%d %b %H:%M} UTC: {a}" for a in actions])[-30:],
+    })
+    _save(HEALTH, health)
+    print(f"[problems] last 24 h: {len(uploads)}/{PER_DAY} uploaded, {spares} spare(s); {len(seen)} problem kind(s); "
+          f"actions: {actions or 'none needed'}")
+    for need in health["needs_owner"]:
+        print(f"[problems] NEEDS THE OWNER: {need}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
