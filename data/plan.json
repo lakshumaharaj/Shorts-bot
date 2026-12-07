@@ -2,6 +2,17 @@
   "created": "20261206-205101",
   "ideas": [
     {
+      "topic": "Autonomous vehicle future step-by-step",
+      "title": "What If Every Car Drove Itself?",
+      "theme": "Rides Tesla FSD release buzz",
+      "format": "what_if",
+      "hook": "What if driver licenses disappeared tomorrow morning?",
+      "hook_card": "NO DRIVERS LEFT",
+      "angle": "Traffic jams instantly disappear, but parking lots completely vanish as cars run non-stop.",
+      "source": "marketing",
+      "used": "20261207-201003"
+    },
+    {
       "topic": "Earth Spinning at Double Speed",
       "theme": "Earth and nature changes",
       "format": "what_if",
@@ -51,5 +62,11 @@
       "title": "The Animal That Can Live Forever",
       "used": "20261207-132807"
     }
+  ],
+  "marketing_taken": [
+    "What If Every Car Drove Itself?"
+  ],
+  "marketing_days": [
+    "20261207"
   ]
 }

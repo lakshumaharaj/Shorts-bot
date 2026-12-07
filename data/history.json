@@ -541,5 +541,22 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261207-201000",
+    "title": "What If Driver Licenses Disappeared?",
+    "category": "Rides Tesla FSD release buzz",
+    "format": "what_if",
+    "video_id": "0jn58wkvWo0",
+    "gemini": {
+      "attempts": 33,
+      "ok": 8,
+      "main_attempts": 13,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]
