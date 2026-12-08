@@ -558,5 +558,16 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261208-001136",
+    "title": "What If Driver Licenses Vanished Tomorrow?",
+    "category": "Rides Tesla FSD release buzz",
+    "format": "what_if",
+    "video_id": "NcVSP-6zKms",
+    "gemini": {
+      "attempts": 5,
+      "ok": 2
+    }
   }
 ]
