@@ -49,14 +49,14 @@ print("simple words ok")
 from datetime import datetime, timezone  # noqa: E402
 from reelbot.main import slot_has_video, slot_start  # noqa: E402
 U = lambda d: datetime.strptime(d, "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)  # noqa: E731
-assert slot_start(U("20261201-0245")) == U("20261201-0007")
-assert slot_start(U("20261201-0005")) == U("20261130-2007")
-assert slot_start(U("20261201-0407")) == U("20261201-0407")
+assert slot_start(U("20261201-0345")) == U("20261201-0207")  # 4 slots: 02:07, 08:07, 14:07, 20:07 UTC
+assert slot_start(U("20261201-0205")) == U("20261130-2007")
+assert slot_start(U("20261201-0807")) == U("20261201-0807")
 hist = [{"date": "20261201-024130", "video_id": "a"}]
-assert slot_has_video(hist, U("20261201-0247"))          # 2h-late GitHub run after replacement -> skip
-assert not slot_has_video(hist, U("20261201-0410"))      # next slot still gets its video
-late_prev = [{"date": "20261201-0230" + "00", "video_id": "b"}]
-assert not slot_has_video(late_prev, U("20261201-0407")) # a late previous video never blocks the next slot
+assert slot_has_video(hist, U("20261201-0447"))          # 2h-late GitHub run after replacement -> skip
+assert not slot_has_video(hist, U("20261201-0810"))      # next slot still gets its video
+late_prev = [{"date": "20261201-0730" + "00", "video_id": "b"}]
+assert not slot_has_video(late_prev, U("20261201-0807")) # a late previous video never blocks the next slot
 assert not slot_has_video([{"date": "20261201-030000", "video_id": None}], U("20261201-0310"))
 print("slot guard ok")
 
@@ -148,8 +148,8 @@ print("lessons ok")
 # 2 Dec: new topic mix, exact species, close-ups only of what the line names
 from reelbot import config as _cfg  # noqa: E402
 from reelbot.agents.ideation import OLD_FORMATS, BATCH_PROMPT  # noqa: E402
-assert all(f in _cfg.FORMATS for f in _cfg.FORMAT_MIX) and len(_cfg.FORMAT_MIX) == 6
-assert _cfg.FORMAT_MIX.count("what_if") == 2 and _cfg.FORMAT_MIX.count("rare_history") == 2
+assert all(f in _cfg.FORMATS for f in _cfg.FORMAT_MIX) and len(_cfg.FORMAT_MIX) == 4
+assert _cfg.FORMAT_MIX.count("what_if") == 1 and _cfg.FORMAT_MIX.count("animal_power") == 1
 assert all(v in _cfg.FORMATS for v in OLD_FORMATS.values())
 BATCH_PROMPT.format(n=6, previous="- a", themes="t", formats="f", mix="m")
 from reelbot.spec import prune_undrawn  # noqa: E402
@@ -252,12 +252,12 @@ _sg.config.GEMINI_BACKUP_API_KEY = ""
 from datetime import datetime as _dt, timezone as _tz  # noqa: E402
 _h = [{"date": "20261202-081000", "gemini": {"attempts": 20}}, {"date": "20261202-121000", "gemini": {"attempts": 10}},
       {"date": "20261202-051000", "gemini": {"attempts": 99}}]
-assert _sg.plan_budget(_h, _dt(2026, 12, 2, 16, 7, tzinfo=_tz.utc)) == 6       # (54-30)//4
+assert _sg.plan_budget(_h, _dt(2026, 12, 2, 16, 7, tzinfo=_tz.utc)) == 8       # (54-30)//3 (4 videos a day)
 # learning: the main key ran out at 40 requests on 2 Dec -> from then on the bot plans for 36, not 54
 _hl = [{"date": "20261202-081000", "gemini": {"attempts": 20}}, {"date": "20261202-121000", "gemini": {"attempts": 12}},
        {"date": "20261202-161000", "gemini": {"attempts": 11, "backup": True, "main_attempts": 8}}]
-assert _sg.plan_budget(_hl, _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 6       # 36//6
-assert _sg.plan_budget([], _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 9         # fresh day: 54//6
+assert _sg.plan_budget(_hl, _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 9       # 36//4
+assert _sg.plan_budget([], _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 12        # fresh day: 54//4, capped at 12
 assert _sg.plan_budget([], _dt(2026, 12, 3, 4, 7, tzinfo=_tz.utc)) == 12        # last video of the day, all left
 assert _sg.plan_budget(_h * 3, _dt(2026, 12, 2, 20, 7, tzinfo=_tz.utc)) == 5    # overspent: plain video, no extras
 # upload: retries a hiccup, stops at once on an expired YouTube login
@@ -326,7 +326,7 @@ import notify as _nt  # noqa: E402
 from datetime import datetime as _d2, timezone as _tz2  # noqa: E402
 assert _nt.slot_label(_d2(2026, 12, 2, 20, 9, tzinfo=_tz2.utc)) == "2:07 AM, 3 Dec"
 assert _nt.slot_label(_d2(2026, 12, 2, 22, 47, tzinfo=_tz2.utc)) == "2:07 AM, 3 Dec"     # watchdog: same slot
-assert _nt.slot_label(_d2(2026, 12, 2, 16, 9, tzinfo=_tz2.utc)) == "10:07 PM, 2 Dec"
+assert _nt.slot_label(_d2(2026, 12, 2, 14, 9, tzinfo=_tz2.utc)) == "8:07 PM, 2 Dec"
 assert "LOGIN" in _nt.cause("x YOUTUBE LOGIN EXPIRED y").upper() and "limit" in _nt.cause("HTTP 429")
 _wf2 = open(".github/workflows/reels.yml").read()
 assert "notify.py" not in _wf2   # owner wants no GitHub emails/issues
@@ -489,12 +489,12 @@ print("carry-over + 12 spare shorts ok")
 _wf6 = open(".github/workflows/reels.yml").read()
 assert "27 1,5,9" not in _wf6 and "47 2,6,10" not in _wf6 and "format('spare-{0}'" in _wf6
 _wd = open(".github/workflows/watchdog.yml").read()
-assert '"52 0,4,8,12,16,20 * * *"' in _wd and "group: watchdog" in _wd
+assert '"52 2,8,14,20 * * *"' in _wd and "group: watchdog" in _wd
 import watchdog as _wdg  # noqa: E402
 _k, _st = _wdg.slot_key(_d3(2026, 12, 3, 8, 52, tzinfo=_tz3.utc))
 assert _k == "20261203-0807"
 assert _wdg.has_video([{"date": "20261203-083000", "video_id": "x"}], _st)
-assert not _wdg.has_video([{"date": "20261203-043000", "video_id": "x"}], _st)
+assert not _wdg.has_video([{"date": "20261203-073000", "video_id": "x"}], _st)
 assert _bl.library_cap({"capacity": 100}) == 80 and _bl.library_cap({"capacity": None}) is None
 print("timetable ok")
 
@@ -589,7 +589,7 @@ if not _wd.has_video(_json.loads(_hp.read_text()) if _hp.exists() else [], _wd.s
     assert len(_rv) == 1 and "retry=1" in _rv[0]                     # died mid-run: revived as a retry
     _nv = _wd_try({"slot": "other"})
     assert len(_nv) == 1 and "retry=1" not in _nv[0]                 # never started: normal start
-assert '"37 2,6,10,14,18,22 * * *"' in open(".github/workflows/watchdog.yml").read()
+assert '"37 4,10,16,22 * * *"' in open(".github/workflows/watchdog.yml").read()
 assert "-c constraints.txt" in open(".github/workflows/reels.yml").read() and "kokoro==" in open("constraints.txt").read()
 _mm2 = open("reelbot/main.py").read()
 assert _mm2.count("_close_slot(") >= 4 and "except publish.LoginExpired:" in _mm2

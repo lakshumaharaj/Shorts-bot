@@ -14,7 +14,9 @@ from pathlib import Path
 def slot_label(now: datetime) -> str:
     """'2:07 AM, 3 Dec' style label of the slot this run belongs to (IST posting time)."""
     t = now - timedelta(minutes=7)
-    start = t.replace(hour=(t.hour // 4) * 4, minute=7, second=0, microsecond=0)
+    hrs = [h for h in (2, 8, 14, 20) if h <= t.hour]
+    start = t.replace(hour=max(hrs), minute=7, second=0, microsecond=0) if hrs else \
+        (t - timedelta(days=1)).replace(hour=20, minute=7, second=0, microsecond=0)
     post = start + timedelta(hours=6)  # run start + 30 min, in IST (+5:30)
     return post.strftime("%-I:%M %p, %-d %b")
 

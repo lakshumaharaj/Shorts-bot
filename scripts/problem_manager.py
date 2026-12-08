@@ -5,7 +5,7 @@ Reads the last day's video runs (failed runs' logs) and uploads, recognises each
 - a code error while continuing a saved half-made video -> the saved video is cleared, the next try starts fresh;
 - a run stuck far past its time limit                 -> cancelled, so the queue moves again.
 Missed slots are already restarted by the watchdog (scripts/watchdog.py) and busy-Google retries by retry.py.
-It also checks the owner's rules: never more than 6 uploads a day, no topic uploaded twice.
+It also checks the owner's rules: never more than 4 uploads a day, no topic uploaded twice.
 What only the owner can fix (YouTube login expired) or a new kind of code error goes to data/incidents.json, with
 an AI diagnosis (TEST key, at most 2 requests a run, only for problems not seen before).
 data/health.json: the last 24 h at a glance. It never uploads, never changes code or secrets, never uses the main key.
@@ -27,7 +27,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 INCIDENTS, HEALTH, RETIRED = DATA / "incidents.json", DATA / "health.json", DATA / "retired_models.json"
 NOW = datetime.now(timezone.utc)
 DRY = os.environ.get("DRY_RUN") == "1"
-PER_DAY = 6
+PER_DAY = 4   # owner, 8 Dec 2026: 4 shorts a day
 
 RULES = [
     ("owner", r"YOUTUBE LOGIN EXPIRED[^\n]{0,120}|invalid_grant[^\n]{0,80}|Token has been expired or revoked",
@@ -135,10 +135,10 @@ def main() -> int:
             p["count"] += 1
             p["latest"] = max(filter(None, [p.get("latest"), created]))
 
-    # 2. the owner's rules: at most 6 uploads a day, never the same topic twice
+    # 2. the owner's rules: at most 4 uploads a day, never the same topic twice
     if len(uploads) > PER_DAY:
         seen[("too_many", str(len(uploads)))] = {"kind": "too_many", "detail": f"{len(uploads)} uploads in 24 h",
-                                                 "meaning": "more than 6 uploads in a day", "count": 1, "context": ""}
+                                                 "meaning": "more than 4 uploads in a day", "count": 1, "context": ""}
     titles = [h.get("title", "").strip().lower() for h in history[-30:] if h.get("video_id")]
     for t in {t for t in titles if t and titles.count(t) > 1}:
         seen[("duplicate", t)] = {"kind": "duplicate", "detail": t, "meaning": "the same topic was uploaded twice",

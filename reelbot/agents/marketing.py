@@ -6,7 +6,7 @@ Once a day (TEST key, one AI request):
 2. what the world is curious about today: Google Trends (US, India) and Wikipedia's most-read articles, plus the
    Reels channel's real Instagram numbers (its data/marketing.json);
 3. one AI request turns that into a brief and ready ideas in the channel's format mix
-   (2 what-if, 2 rare once-in-history events, 1 how-it-works, 1 animal superpower).
+   (1 what-if, 1 rare once-in-history event, 1 how-it-works, 1 animal superpower).
 Saved in data/marketing.json; the topic planner (ideation) uses the brief and puts up to 2 of these ideas into the
 next videos.
 
@@ -21,7 +21,7 @@ from .. import config
 FILE = config.DATA_DIR / "marketing.json"
 SISTER_URL = "https://raw.githubusercontent.com/lakshumaharaj/reels-bot/main/data/marketing.json"
 MAX_AGE_H = 72
-N_IDEAS = 6
+N_IDEAS = 4
 
 PROMPT = """You are the marketing manager of a YouTube Shorts channel: 2D cinematic explainers hosted by SYNAPTIC (a
 cartoon guy in a yellow hoodie), for a 13-year-old and a 50-year-old alike, plain everyday words, real checkable

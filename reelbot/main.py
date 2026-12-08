@@ -46,14 +46,17 @@ def save_history(items: list[dict]) -> None:
     config.HISTORY_FILE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
 
 
-SLOT_HOURS = (0, 4, 8, 12, 16, 20)  # UTC; each run starts at HH:07 (= 5:37, 9:37 ... IST) so it posts by the slot time
+SLOT_HOURS = (2, 8, 14, 20)  # UTC; 4 shorts a day (owner, 8 Dec 2026); each run starts at HH:07 (= 7:37, 1:37 PM,
+#   7:37 PM, 1:37 AM IST) so it posts by 8:07 AM, 2:07 PM, 8:07 PM and 2:07 AM IST
 
 
 def slot_start(now: datetime) -> datetime:
     """Start of the posting slot that `now` belongs to (a late run still belongs to its slot)."""
     t = now - timedelta(minutes=7)
-    t = t.replace(hour=(t.hour // 4) * 4, minute=0, second=0, microsecond=0)
-    return t + timedelta(minutes=7)
+    hrs = [h for h in SLOT_HOURS if h <= t.hour]
+    base = t.replace(hour=max(hrs), minute=0, second=0, microsecond=0) if hrs else \
+        (t - timedelta(days=1)).replace(hour=max(SLOT_HOURS), minute=0, second=0, microsecond=0)
+    return base + timedelta(minutes=7)
 
 
 def slot_has_video(history: list[dict], now: datetime | None = None) -> bool:

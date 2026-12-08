@@ -5,7 +5,7 @@ Made at 11:00 IST from the day's leftover quota (main -> backup -> test key). Us
  - Google stays busy: the same video is retried 22 min later twice, carried to the next slot and retried there twice;
    if that also fails, the video is dropped and a spare is posted instead.
 The stock lives as assets of a DRAFT GitHub release (only the repo owner can see it), oldest posted first.
-A spare only ever replaces a missing video, so the channel never gets more than 6 a day.
+A spare only ever replaces a missing video, so the channel never gets more than 4 a day.
 """
 import json
 import subprocess

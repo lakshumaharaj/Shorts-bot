@@ -86,4 +86,4 @@ FORMATS = {
     "animal_power": "ANIMAL SUPERPOWER: one real animal's unbelievable ability, shown with the real-looking animal and compared side by side with something human.",
 }
 # the daily batch of 6: history and what-if most often (owner's request, 2 Dec 2026)
-FORMAT_MIX = ["what_if", "rare_history", "how_it_works", "what_if", "rare_history", "animal_power"]
+FORMAT_MIX = ["what_if", "rare_history", "how_it_works", "animal_power"]  # 4 shorts a day (8 Dec 2026)

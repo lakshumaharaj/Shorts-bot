@@ -327,7 +327,7 @@ MAX_TRIES_PER_CALL = 10  # cap on BUSY answers one step may collect (~15 min of 
 # Essential steps (idea, script, audit, drawings) always run; extras (2nd rewrite, picture review + fix) only run
 # while spare() says there is room, so the 6 daily videos never run the key dry.
 RUN_BUDGET = 9
-DAILY_BUDGET = 54   # the main key's share for 6 videos per quota day (Google resets it at 1:30 PM IST)
+DAILY_BUDGET = 54   # the main key's share for 4 videos per quota day (Google resets it at 1:30 PM IST)
 USAGE = {"attempts": 0, "ok": 0}
 
 
@@ -358,7 +358,7 @@ def plan_budget(history: list[dict], now=None, extra: int = 0) -> int:
     # learn: if the main key ran out on a recent day before our budget did, the real limit is lower -> plan below it
     recent = [v["limit_at"] for k, v in per_day.items() if v["limit_at"] and (now.date() - k).days <= 7]
     budget = max(30, min(DAILY_BUDGET, min(recent) - 4)) if recent else DAILY_BUDGET
-    slots_left = max(1, 6 - int((now - day).total_seconds() // (4 * 3600))) + extra   # + the spare video if not made yet
+    slots_left = max(1, 4 - int((now - day).total_seconds() // (6 * 3600))) + extra   # + the spare video if not made yet
     RUN_BUDGET = max(5, min(12, (budget - used) // slots_left))
     print(f"[budget] main key today: {used} of {budget} requests used"
           + (f" (learned: main key ran out at {min(recent)} on a recent day)" if recent else "")

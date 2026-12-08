@@ -1,6 +1,6 @@
 """Agent 1 - Topic & Hook (ideation).
 
-plan_batch(): one AI call plans 6 distinct ideas (one per daily slot): different themes and formats, none close to
+plan_batch(): one AI call plans 4 distinct ideas (one per daily slot): different themes and formats, none close to
 any earlier video. The batch is saved in data/plan.json and each slot run takes the next unused idea.
 write(): turns one idea into the full structured script (hook, lines with visual cues, music mood), within the
 pacing and word limits. rewrite(): applies the audit agent's targeted notes.
@@ -15,7 +15,7 @@ from ..script_gen import (SCHEMA_HINT, WRITER_PROMPT, ScriptError, _gemini, _val
 from ..spec import prompt_catalog
 
 PLAN_FILE = config.DATA_DIR / "plan.json"
-BATCH = 6
+BATCH = 4   # one idea per daily slot (4 a day)
 
 BATCH_PROMPT = """You are the head of ideas for a hit animated YouTube Shorts channel (2D cinematic explainers hosted
 by SYNAPTIC, a cartoon guy in a yellow hoodie). Plan the next {n} videos.

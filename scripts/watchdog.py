@@ -11,10 +11,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
+SLOT_HOURS = (2, 8, 14, 20)   # UTC, same as reelbot/main.py (4 shorts a day)
+
+
 def slot_key(now: datetime) -> tuple[str, datetime]:
     t = now - timedelta(minutes=7)
-    start = t.replace(hour=(t.hour // 4) * 4, minute=7, second=0, microsecond=0)
-    return start.strftime("%Y%m%d-%H%M"), start
+    hrs = [h for h in SLOT_HOURS if h <= t.hour]
+    base = t.replace(hour=max(hrs), minute=7, second=0, microsecond=0) if hrs else \
+        (t - timedelta(days=1)).replace(hour=max(SLOT_HOURS), minute=7, second=0, microsecond=0)
+    return base.strftime("%Y%m%d-%H%M"), base
 
 
 def has_video(history: list, start: datetime) -> bool:
