@@ -608,5 +608,17 @@
       "attempts": 24,
       "ok": 8
     }
+  },
+  {
+    "date": "20261208-205639",
+    "title": "The Drill Hole That Swallowed a Lake",
+    "topic": "The 1980 Lake Peigneur drilling disaster",
+    "category": "rare events that happened once in human history",
+    "format": "rare_history",
+    "video_id": "xEzNVZLQDW4",
+    "gemini": {
+      "attempts": 19,
+      "ok": 10
+    }
   }
 ]
