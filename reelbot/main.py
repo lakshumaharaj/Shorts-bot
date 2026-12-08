@@ -257,6 +257,18 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         _sg2.PATIENCE = max(4 * 60, min(_sg2.PATIENCE, int(_rs2.minutes_left() * 60 * 0.3)))
     use_cp = not offline and (upload or reserve)
     cp = checkpoint.load() if use_cp else None
+    if cp and not offline:
+        # never continue saved work whose topic was already posted (8 Dec 2026: a retried idea went up twice)
+        from .agents.ideation import is_duplicate
+        posted = [x for h in (_latest_remote_history() if upload else history) if h.get("video_id")
+                  for x in (h.get("title"), h.get("topic"))]
+        cp_topic = [(cp.get("script") or {}).get("title"), (cp.get("idea") or {}).get("topic"),
+                    (cp.get("idea") or {}).get("title")]
+        if any(t and is_duplicate(t, posted[-240:]) for t in cp_topic):
+            print(f"[checkpoint] the saved video's topic was already posted ({[t for t in cp_topic if t][0]}); "
+                  f"dropping it and taking a new idea")
+            checkpoint.clear()
+            cp = None
     stage = (cp or {}).get("stage")
     if offline:
         script = normalize_script(json.loads(json.dumps(SAMPLE_SCRIPT)))
@@ -345,7 +357,8 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
 
     # 5) Pre-publish QA (broken renders are quarantined, never uploaded)
     report = qa.check(final, spec, quarantine=not offline)
-    entry = {"date": stamp, "title": script["title"], "category": script.get("category", ""),
+    entry = {"date": stamp, "title": script["title"], "topic": (script.get("idea") or {}).get("topic", ""),
+             "category": script.get("category", ""),
              "format": script.get("format", ""), "video_id": None,
              "gemini": dict(USAGE), **({"quality": report["warnings"]} if report["warnings"] else {})}
     if not report["ok"]:
@@ -371,6 +384,13 @@ def _make(upload: bool, offline: bool, reserve: bool, stamp: str) -> int:
         print("[main] another run already posted this slot's video; not uploading a duplicate")
         upload = False
         entry["skipped_duplicate"] = True
+    if upload and not offline:
+        from .agents.ideation import is_duplicate
+        posted = [x for h in _latest_remote_history() if h.get("video_id") for x in (h.get("title"), h.get("topic"))]
+        if is_duplicate(script["title"], posted[-240:]) or is_duplicate(entry["topic"], posted[-240:]):
+            print(f"[main] '{script['title']}' repeats a topic already posted; not uploading it")
+            checkpoint.clear()
+            raise RuntimeError("duplicate topic: this video repeats a posted topic (dropped; the retry takes a new idea)")
     from . import script_gen as _sg
     print(f"[main] Gemini requests this video: {USAGE['ok']} answered, {USAGE['attempts']} sent (budget {_sg.RUN_BUDGET})"
           + (" - main key was out, used the backup key" if USAGE.get("backup") else ""))

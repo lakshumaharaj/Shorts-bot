@@ -35,6 +35,29 @@ def save(stage: str, **data) -> None:
         print(f"[checkpoint] saved after '{stage}' - a failed run continues from here next time")
 
 
+def _merge_plan(saved: str) -> None:
+    """The saved idea batch, merged into the current one: ideas used since then STAY used and ideas already given by
+    the marketing manager stay taken (restoring the old copy re-added a topic that was already posted, 8 Dec 2026)."""
+    path = config.DATA_DIR / "plan.json"
+    try:
+        old = json.loads(saved)
+    except ValueError:
+        return
+    try:
+        cur = json.loads(path.read_text())
+    except (FileNotFoundError, ValueError):
+        cur = None
+    if not cur:
+        path.write_text(saved)
+        return
+    used = {i.get("topic") for i in cur.get("ideas", []) + old.get("ideas", []) if i.get("used")}
+    for i in cur.get("ideas", []):
+        if i.get("topic") in used and not i.get("used"):
+            i["used"] = "merged"
+    cur["marketing_taken"] = list(dict.fromkeys((old.get("marketing_taken") or []) + (cur.get("marketing_taken") or [])))
+    path.write_text(json.dumps(cur, indent=2, ensure_ascii=False) + "\n")
+
+
 def load() -> dict | None:
     if not enabled():
         return None
@@ -49,7 +72,7 @@ def load() -> dict | None:
     except (ValueError, KeyError):
         return None
     if cp.get("plan"):
-        (config.DATA_DIR / "plan.json").write_text(cp["plan"])   # the idea batch as it was (used ideas stay used)
+        _merge_plan(cp["plan"])
     if cp.get("stage") == "media":
         voice = fetch_file(BRANCH, "voice.wav")
         if not voice:

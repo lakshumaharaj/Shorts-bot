@@ -137,12 +137,17 @@ def main() -> int:
 
     # 2. the owner's rules: at most 4 uploads a day, never the same topic twice
     if len(uploads) > PER_DAY:
-        seen[("too_many", str(len(uploads)))] = {"kind": "too_many", "detail": f"{len(uploads)} uploads in 24 h",
-                                                 "meaning": "more than 4 uploads in a day", "count": 1, "context": ""}
-    titles = [h.get("title", "").strip().lower() for h in history[-30:] if h.get("video_id")]
-    for t in {t for t in titles if t and titles.count(t) > 1}:
-        seen[("duplicate", t)] = {"kind": "duplicate", "detail": t, "meaning": "the same topic was uploaded twice",
-                                  "count": titles.count(t), "context": "", "status": "info"}
+        seen[("too_many", "uploads in 24 h")] = {"kind": "too_many", "detail": "uploads in 24 h",
+                                                 "meaning": f"{len(uploads)} uploads in 24 h (the limit is {PER_DAY})",
+                                                 "count": len(uploads), "context": ""}
+    from reelbot.agents.ideation import same_topic
+    vids = [h for h in history[-40:] if h.get("video_id")]
+    for i, a in enumerate(vids):
+        for b in vids[i + 1:]:
+            if same_topic(a.get("title", ""), b.get("title", "")):
+                seen[("duplicate", b.get("title", ""))] = {
+                    "kind": "duplicate", "detail": b.get("title", ""), "count": 2, "context": "", "status": "info",
+                    "meaning": f"the same topic was uploaded twice ('{a.get('title')}' and '{b.get('title')}')"}
 
     # 3. fixes for what we know how to fix
     retired = set(_load(RETIRED, []))
@@ -170,6 +175,7 @@ def main() -> int:
             actions.append(f"run {r['databaseId']} was stuck for {(NOW - started).total_seconds() / 3600:.1f} h: cancelled")
 
     # 4. incident log (AI diagnosis for new code errors, max 2 a run); not seen for 48 h -> resolved
+    incidents = [i for i in incidents if not (i.get("kind") == "too_many" and i.get("detail") != "uploads in 24 h")]
     known = {(i["kind"], i["detail"]): i for i in incidents}
     asked = 0
     for key, p in seen.items():

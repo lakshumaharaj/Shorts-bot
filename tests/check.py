@@ -633,3 +633,19 @@ assert "breaks" in _af._check_and_apply([{"file": "reelbot/x.py", "old": "def f(
 _tb = _pm._traceback("2026-12-07T10:00:00.1Z Traceback (most recent call last):\n2026-12-07T10:00:00.3Z KeyError: 'x'\n", "KeyError: 'x'")
 assert _tb.startswith("Traceback"), _tb
 print("auto-fix safety ok")
+
+# ---- no repeated topics (8 Dec 2026) ----
+from reelbot.agents.ideation import same_topic as _same  # noqa: E402
+assert _same("What If Driver Licenses Disappeared?", "What If Driver Licenses Vanished Tomorrow?")
+assert _same("The 12-Cent Spite Buy That Built an Empire", "How a 12-Cent Insult Built a Trillion-Dollar Empire")
+assert not _same("Why This Skyscraper Has a 660-Ton Steel Ball Inside", "Your Toaster Has No Clock Inside")
+assert not _same("What If the Moon Vanished?", "What If Gravity Doubled Right Now?")
+import reelbot.checkpoint as _ck8  # noqa: E402
+_pd8 = _P7(_tf7.mkdtemp())
+_ck8.config.DATA_DIR, _old_dd = _pd8, _ck8.config.DATA_DIR
+(_pd8 / "plan.json").write_text(json.dumps({"ideas": [{"topic": "a", "used": "x"}, {"topic": "b"}], "marketing_taken": ["T"]}))
+_ck8._merge_plan(json.dumps({"ideas": [{"topic": "a"}, {"topic": "b", "used": "y"}], "marketing_taken": []}))
+_m8 = json.loads((_pd8 / "plan.json").read_text())
+assert all(i.get("used") for i in _m8["ideas"]) and _m8["marketing_taken"] == ["T"], _m8
+_ck8.config.DATA_DIR = _old_dd
+print("no repeated topics ok")
