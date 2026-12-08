@@ -1,5 +1,5 @@
 {
- "updated": "20261208-163910",
+ "updated": "20261208-182211",
  "last_24h": {
   "planned": 4,
   "uploaded": 6,
@@ -15,13 +15,7 @@
  "spare_shorts": 0,
  "needs_owner": [],
  "open_problems": [
-  "too_many: 5 uploads in 24 h",
-  "too_many: 5 uploads in 24 h",
-  "too_many: 5 uploads in 24 h",
-  "too_many: 5 uploads in 24 h",
-  "too_many: 5 uploads in 24 h",
-  "too_many: 5 uploads in 24 h",
-  "too_many: 6 uploads in 24 h"
+  "too_many: uploads in 24 h"
  ],
  "actions": []
 }

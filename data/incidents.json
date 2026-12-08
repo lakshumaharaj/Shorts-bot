@@ -14,7 +14,7 @@
   "meaning": "Google's servers were overloaded",
   "first": "20261207-193602",
   "count": 10,
-  "last": "20261208-163910",
+  "last": "20261208-182211",
   "status": "info"
  },
  {
@@ -28,65 +28,38 @@
  },
  {
   "kind": "too_many",
-  "detail": "5 uploads in 24 h",
-  "meaning": "more than 4 uploads in a day",
-  "first": "20261208-053232",
-  "count": 1,
-  "last": "20261208-053232",
+  "detail": "uploads in 24 h",
+  "meaning": "6 uploads in 24 h (the limit is 4)",
+  "first": "20261208-182211",
+  "count": 6,
+  "last": "20261208-182211",
   "status": "open"
  },
  {
-  "kind": "too_many",
-  "detail": "5 uploads in 24 h",
-  "meaning": "more than 4 uploads in a day",
-  "first": "20261208-063318",
-  "count": 1,
-  "last": "20261208-063318",
-  "status": "open"
+  "kind": "duplicate",
+  "detail": "What If You Only Drank Soda?",
+  "meaning": "the same topic was uploaded twice ('What If You Only Drank Soda?' and 'What If You Only Drank Soda?')",
+  "first": "20261208-182211",
+  "count": 2,
+  "last": "20261208-182211",
+  "status": "info"
  },
  {
-  "kind": "too_many",
-  "detail": "5 uploads in 24 h",
-  "meaning": "more than 4 uploads in a day",
-  "first": "20261208-084758",
-  "count": 1,
-  "last": "20261208-084758",
-  "status": "open"
+  "kind": "duplicate",
+  "detail": "What If Driver Licenses Vanished Tomorrow?",
+  "meaning": "the same topic was uploaded twice ('What If Driver Licenses Disappeared?' and 'What If Driver Licenses Vanished Tomorrow?')",
+  "first": "20261208-182211",
+  "count": 2,
+  "last": "20261208-182211",
+  "status": "info"
  },
  {
-  "kind": "too_many",
-  "detail": "5 uploads in 24 h",
-  "meaning": "more than 4 uploads in a day",
-  "first": "20261208-103401",
-  "count": 1,
-  "last": "20261208-103401",
-  "status": "open"
- },
- {
-  "kind": "too_many",
-  "detail": "5 uploads in 24 h",
-  "meaning": "more than 4 uploads in a day",
-  "first": "20261208-123600",
-  "count": 1,
-  "last": "20261208-123600",
-  "status": "open"
- },
- {
-  "kind": "too_many",
-  "detail": "5 uploads in 24 h",
-  "meaning": "more than 4 uploads in a day",
-  "first": "20261208-144233",
-  "count": 1,
-  "last": "20261208-144233",
-  "status": "open"
- },
- {
-  "kind": "too_many",
-  "detail": "6 uploads in 24 h",
-  "meaning": "more than 4 uploads in a day",
-  "first": "20261208-163910",
-  "count": 1,
-  "last": "20261208-163910",
-  "status": "open"
+  "kind": "duplicate",
+  "detail": "How a 12-Cent Insult Built a Trillion-Dollar Empire",
+  "meaning": "the same topic was uploaded twice ('The 12-Cent Spite Buy That Built an Empire' and 'How a 12-Cent Insult Built a Trillion-Dollar Empire')",
+  "first": "20261208-182211",
+  "count": 2,
+  "last": "20261208-182211",
+  "status": "info"
  }
 ]
