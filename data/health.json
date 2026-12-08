@@ -1,18 +1,20 @@
 {
- "updated": "20261208-033614",
+ "updated": "20261208-053232",
  "last_24h": {
-  "planned": 6,
+  "planned": 4,
   "uploaded": 5,
   "titles": [
-   "What If the Internet Vanished for a Year?",
    "This Man Mailed Himself to Freedom in 1849",
    "The Animal That Can Live Forever",
    "What If Driver Licenses Disappeared?",
-   "What If Driver Licenses Vanished Tomorrow?"
+   "What If Driver Licenses Vanished Tomorrow?",
+   "The 12-Cent Spite Buy That Built an Empire"
   ]
  },
  "spare_shorts": 0,
  "needs_owner": [],
- "open_problems": [],
+ "open_problems": [
+  "too_many: 5 uploads in 24 h"
+ ],
  "actions": []
 }
