@@ -586,5 +586,16 @@
         "backup"
       ]
     }
+  },
+  {
+    "date": "20261208-084733",
+    "title": "How a 12-Cent Insult Built a Trillion-Dollar Empire",
+    "category": "Rides Warren Buffett trending Wikipedia read spike",
+    "format": "rare_history",
+    "video_id": "SU98ot4SdkQ",
+    "gemini": {
+      "attempts": 21,
+      "ok": 9
+    }
   }
 ]
