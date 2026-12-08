@@ -2,6 +2,17 @@
   "created": "20261206-205101",
   "ideas": [
     {
+      "topic": "Warren Buffett buying Berkshire Hathaway out of spite",
+      "title": "The Petty Fight That Made Billions",
+      "theme": "Rides Warren Buffett trending Wikipedia read spike",
+      "format": "rare_history",
+      "hook": "A 12-cent insult created history's biggest company.",
+      "hook_card": "A 12-CENT INSULT",
+      "angle": "Buffett bought a failing textile mill just to fire the manager who cheated him on 12 cents.",
+      "source": "marketing",
+      "used": "20261208-002411"
+    },
+    {
       "topic": "Autonomous vehicle future step-by-step",
       "title": "What If Every Car Drove Itself?",
       "theme": "Rides Tesla FSD release buzz",
@@ -10,7 +21,7 @@
       "hook_card": "NO DRIVERS LEFT",
       "angle": "Traffic jams instantly disappear, but parking lots completely vanish as cars run non-stop.",
       "source": "marketing",
-      "used": "20261207-210158"
+      "used": "20261207-201003"
     },
     {
       "topic": "Earth Spinning at Double Speed",
@@ -64,9 +75,11 @@
     }
   ],
   "marketing_taken": [
-    "What If Every Car Drove Itself?"
+    "What If Every Car Drove Itself?",
+    "The Petty Fight That Made Billions"
   ],
   "marketing_days": [
-    "20261207"
+    "20261207",
+    "20261208"
   ]
 }

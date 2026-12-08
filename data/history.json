@@ -569,5 +569,22 @@
       "attempts": 5,
       "ok": 2
     }
+  },
+  {
+    "date": "20261208-040931",
+    "title": "The 12-Cent Spite Buy That Built an Empire",
+    "category": "Rides Warren Buffett trending Wikipedia read spike",
+    "format": "rare_history",
+    "video_id": "V_aoAs4ADg4",
+    "gemini": {
+      "attempts": 25,
+      "ok": 1,
+      "main_attempts": 6,
+      "backup": true,
+      "keys": [
+        "main",
+        "backup"
+      ]
+    }
   }
 ]
