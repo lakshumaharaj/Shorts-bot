@@ -5,7 +5,7 @@
   "meaning": "Google retired this model",
   "first": "20261207-193602",
   "count": 2,
-  "last": "20261208-144233",
+  "last": "20261208-163910",
   "status": "fixed"
  },
  {
@@ -14,7 +14,7 @@
   "meaning": "Google's servers were overloaded",
   "first": "20261207-193602",
   "count": 10,
-  "last": "20261208-144233",
+  "last": "20261208-163910",
   "status": "info"
  },
  {
@@ -23,7 +23,7 @@
   "meaning": "the same topic was uploaded twice",
   "first": "20261207-193602",
   "count": 2,
-  "last": "20261208-144233",
+  "last": "20261208-163910",
   "status": "info"
  },
  {
@@ -78,6 +78,15 @@
   "first": "20261208-144233",
   "count": 1,
   "last": "20261208-144233",
+  "status": "open"
+ },
+ {
+  "kind": "too_many",
+  "detail": "6 uploads in 24 h",
+  "meaning": "more than 4 uploads in a day",
+  "first": "20261208-163910",
+  "count": 1,
+  "last": "20261208-163910",
   "status": "open"
  }
 ]
