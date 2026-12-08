@@ -1,154 +1,129 @@
 {
- "date": "20261207-193510",
+ "date": "20261208-092907",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "fiorentina - cagliari (200+ searches)",
-   "sevilla vs málaga (1000+ searches)",
-   "fa cup (2000+ searches)",
-   "fiorentina vs cagliari (500+ searches)",
-   "tesla fsd 15.0.3 release notes (500+ searches)",
-   "blake baker (200+ searches)",
-   "godzilla x kong supernova (500+ searches)",
-   "today wordle hints (1000+ searches)",
-   "ap top 25 basketball (5000+ searches)",
-   "ilya nabokov (2000+ searches)"
+   "iren stock (100+ searches)",
+   "schd (500+ searches)",
+   "caitlin clark indiana fever contract (100+ searches)",
+   "aaron taylor johnson (100+ searches)",
+   "radio (1000+ searches)",
+   "motorcycle (100+ searches)",
+   "loans (100+ searches)",
+   "broadcom stock (100+ searches)",
+   "costco stock (200+ searches)",
+   "baltimore weather (100+ searches)"
   ],
   "google_in": [
-   "sevilla vs málaga (200+ searches)",
-   "fiorentina vs cagliari (200+ searches)",
-   "top (100+ searches)",
-   "fa cup (500+ searches)",
-   "vincent bolloré (100+ searches)",
-   "mahindra be 6 sporteq battery options (200+ searches)",
-   "kim ha yeon (200+ searches)",
-   "al sadd vs al-quwa al-jawiya (500+ searches)",
-   "barcelona vs man city (200+ searches)",
-   "o saathi re web series (200+ searches)"
+   "মাধ্যমিক পরীক্ষা (200+ searches)",
+   "संजीव गोयनका (200+ searches)",
+   "എം. ലിജു (200+ searches)",
+   "विमान (200+ searches)",
+   "ಬಿಗ್ ಬಾಸ್ ಕನ್ನಡ (1000+ searches)",
+   "एबीपी न्यूज़ (200+ searches)",
+   "mclaren f1 team (200+ searches)",
+   "अभिषेक बच्चन (200+ searches)",
+   "এবিপি আনন্দ (200+ searches)",
+   "ટેસ્ટ ક્રિકેટ (200+ searches)"
   ],
   "wikipedia": [
-   "Nidal Hasan (454,166 views)",
-   "Marlyne Barrett (283,626 views)",
-   "Maatrubhumi: May War Rest in Peace (175,025 views)",
-   "Eetha (166,816 views)",
-   "Ramayana (2026 film) (155,816 views)",
-   "Amanda Seyfried (128,153 views)",
-   "2009 Fort Hood shooting (122,359 views)",
-   "Michael Caine (108,787 views)",
-   "Scene (2026 film) (108,142 views)",
-   "Chuck Schumer (106,392 views)",
-   "Elizabeth Holmes (102,226 views)",
-   "Ansel Adams (102,136 views)",
-   ".xxx (101,504 views)",
-   "Warren Buffett (93,378 views)",
-   "You Can See Everything (83,650 views)",
-   "Emma Corrin (82,654 views)",
-   ".xyz (79,084 views)",
-   "2026 Formula One World Championship (78,707 views)",
-   "Pride and Prejudice (2026 TV series) (77,118 views)",
-   "Avengers: Doomsday (76,872 views)",
-   "Israel Adesanya (71,599 views)",
-   "UEFA Euro 2028 qualifying (70,125 views)",
-   "Killing of Jacky Jie Cai Liang (68,987 views)",
-   "The Hunger Games: Sunrise on the Reaping (66,976 views)",
-   "Bigg Boss (Hindi TV series) season 20 (66,587 views)",
-   "Sharky (internet personality) (66,513 views)",
-   "Tommy DeVito (American football) (62,342 views)",
-   "Trinity (2026 TV series) (62,072 views)",
-   "Grand Theft Auto VI (60,766 views)",
-   "Jack Lowden (60,433 views)"
+   "Killing of Jacky Jie Cai Liang (164,728 views)",
+   "Eetha (160,269 views)",
+   "Ramayana (2026 film) (146,048 views)",
+   "Maatrubhumi: May War Rest in Peace (141,419 views)",
+   "Nidal Hasan (136,427 views)",
+   ".xxx (135,078 views)",
+   "Tommy DeVito (American football) (134,079 views)",
+   "Kevin Godley (118,389 views)",
+   "Gadi Eisenkot (86,775 views)",
+   "Michael Caine (85,481 views)",
+   "Avengers: Doomsday (85,396 views)",
+   "Marlyne Barrett (85,371 views)",
+   "Missionary position (81,041 views)",
+   "Jontay Porter (79,260 views)",
+   "Jeff Bezos (78,734 views)",
+   ".xyz (78,162 views)",
+   "Elizabeth Holmes (75,137 views)",
+   "Scene (2026 film) (74,799 views)",
+   "Leigh Francis (74,094 views)",
+   "Mason Rudolph (American football) (74,058 views)",
+   "Amanda Seyfried (72,785 views)",
+   "Warren Buffett (71,400 views)",
+   "Ansel Adams (70,071 views)",
+   "You Can See Everything (69,448 views)",
+   "Kedon Slovis (69,048 views)",
+   "Emma Corrin (63,289 views)",
+   "Kalen DeBoer (62,584 views)",
+   "Chuck Schumer (62,000 views)",
+   "84th Golden Globe Awards (59,888 views)",
+   "Chloe Burrows (59,215 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Because no YouTube API analytics scope was provided yet, baseline retention and click-through rate (CTR) cannot be directly read from the dashboard.",
-   "Target key performance indicators once scope is updated: 50%+ retention rate at 30s mark, 8%+ CTR on Short shelf thumbnails, and high re-watch rate."
+   "Measure 3-second retention: Since no data is available, this is the first metric to track to see if SYNAPTIC's hook works.",
+   "Track 'Share' count: This indicates if the 'real checkable facts' are interesting enough for users to tell others.",
+   "Monitor 'Swipe-away' rate: Essential for YouTube Shorts to see if the 2D cinematic style holds attention against competitors."
   ],
   "not_working": [
-   "Unable to evaluate past script lengths or visual pacing until video scope access is granted via token.",
-   "Avoid launching scripts without verifying 13-to-50-year-old language clarity tests first."
+   "Identify 403 Error: The YouTube API token needs a 'youtube.readonly' scope refresh to pull performance metrics.",
+   "Avoid high-science jargon: If retention drops during explanations, the script is likely too complex for the 13-year-old target."
   ],
   "trend_picks": [
    {
-    "trend": "Tesla FSD 15.0.3",
-    "angle": "The transition from human driving to total autonomous traffic and how city roads would transform step-by-step."
+    "trend": "Radio",
+    "angle": "The invisible magic that allows music to travel through walls and over mountains."
    },
    {
-    "trend": "Warren Buffett",
-    "angle": "The bizarre historic spite-buy story of Berkshire Hathaway when a 12-cent dispute changed global finance."
+    "trend": "McLaren F1 Team",
+    "angle": "The extreme engineering of speed compared to the natural world."
    },
    {
     "trend": "Ansel Adams",
-    "angle": "How light focusing and camera apertures physically bend photons without complex scientific jargon."
-   },
-   {
-    "trend": "Godzilla x Kong Supernova",
-    "angle": "The physics of the Square-Cube Law: what happens to bone structure and body heat if real animals scale up to skyscraper size."
-   },
-   {
-    "trend": ".xyz and .xxx web domains",
-    "angle": "The early history of the internet address gold rush when dot-coms were free and no one cared."
+    "angle": "How a simple box and light can capture a moment forever."
    }
   ],
   "ideas": [
    {
-    "title": "What If Every Car Drove Itself?",
-    "topic": "Autonomous vehicle future step-by-step",
+    "title": "What If One Person Owned Every Dollar?",
+    "topic": "Global Wealth Scale",
     "format": "what_if",
-    "hook": "What if driver licenses disappeared tomorrow morning?",
-    "hook_card": "NO DRIVERS LEFT",
-    "angle": "Traffic jams instantly disappear, but parking lots completely vanish as cars run non-stop.",
-    "why": "Rides Tesla FSD release buzz"
+    "hook": "What if you owned every single dollar on Earth?",
+    "hook_card": "OWN EVERYTHING?",
+    "angle": "Day 1 you're a god; Year 1 money becomes worthless paper.",
+    "why": "Inspired by Jeff Bezos and Warren Buffett search trends."
    },
    {
-    "title": "The Petty Fight That Made Billions",
-    "topic": "Warren Buffett buying Berkshire Hathaway out of spite",
+    "title": "The Box That Saved The Titanic",
+    "topic": "Early Wireless Radio",
     "format": "rare_history",
-    "hook": "A 12-cent insult created history's biggest company.",
-    "hook_card": "A 12-CENT INSULT",
-    "angle": "Buffett bought a failing textile mill just to fire the manager who cheated him on 12 cents.",
-    "why": "Rides Warren Buffett trending Wikipedia read spike"
+    "hook": "In 1912, this new invention saved 700 lives.",
+    "hook_card": "712 SURVIVORS",
+    "angle": "The 'strange twist' is that the radio operators weren't even sailors.",
+    "why": "Rides the 'Radio' search trend with a historical hook."
    },
    {
-    "title": "How Cameras Capture Light Instantly",
-    "topic": "Light bending and optics explained simply",
+    "title": "How Your Car Grabs Music From Air",
+    "topic": "Radio Waves",
     "format": "how_it_works",
-    "hook": "Your camera upside down flips the entire world.",
-    "hook_card": "INSIDE THE LENS",
-    "angle": "A curved glass disk tricks your eyes by squeezing a giant room into a tiny chip.",
-    "why": "Rides Ansel Adams nature photography surge"
+    "hook": "Invisible waves are hitting your car right now.",
+    "hook_card": "INVISIBLE MUSIC",
+    "angle": "The 'aha' is that your antenna is just a lightning rod for music.",
+    "why": "Capitalizes on the 1000+ 'Radio' searches in the US."
    },
    {
-    "title": "What If Animals Were Godzilla Sized?",
-    "topic": "Square-cube law and monster biology",
-    "format": "what_if",
-    "hook": "If a spider grew huge, its legs would snap.",
-    "hook_card": "SKYSCRAPER MONSTERS",
-    "angle": "As creatures double in height, weight grows eightfold, making giant monsters collapse under heat.",
-    "why": "Rides Godzilla x Kong Supernova trend"
-   },
-   {
-    "title": "The Strange War for Internet Names",
-    "topic": "Early domain name registration boom",
-    "format": "rare_history",
-    "hook": "In 1995, nobody wanted to buy dot com.",
-    "hook_card": "INTERNET FOR SALE",
-    "angle": "Web addresses were totally free until one company realized three letters were worth millions.",
-    "why": "Rides .xyz and .xxx domain trend spikes"
-   },
-   {
-    "title": "The Shrimp With a Gun Inside Its Arm",
-    "topic": "Pistol shrimp bubble snap weapon",
+    "title": "The Bird Faster Than a Formula 1 Car",
+    "topic": "Peregrine Falcon Speed",
     "format": "animal_power",
-    "hook": "This tiny shrimp snaps hotter than the sun.",
-    "hook_card": "BULLET SNAP",
-    "angle": "Its claw snaps so fast it creates a hot collapsing bubble that knocks out prey from feet away.",
-    "why": "Rides high interest in extreme physical capabilities"
+    "hook": "This bird flies faster than a Formula 1 car.",
+    "hook_card": "FASTER THAN F1",
+    "angle": "Side-by-side dive comparison with a McLaren supercar.",
+    "why": "Connects the 'McLaren F1' trend to a nature fact."
    }
   ],
-  "advice": "Keep SYNAPTIC visually interacting with clear, tangible props in every frame rather than floating in abstract space. Use simple comparisons like 'as heavy as two school buses' instead of raw technical numbers. Ensure the text on the screen matches the spoken visual beat within the first 2 seconds."
+  "advice": "Keep SYNAPTIC's dialogue under 140 words per minute to ensure the 13-year-old and 50-year-old can both follow. Use clear sound effects for every 'step' in the what_if format to signal progress to the viewer."
  },
- "brief_date": "20261207-193510"
+ "brief_date": "20261208-092907"
 }
