@@ -597,5 +597,16 @@
       "attempts": 21,
       "ok": 9
     }
+  },
+  {
+    "date": "20261208-150849",
+    "title": "What If You Owned Every Dollar on Earth?",
+    "category": "Inspired by Jeff Bezos and Warren Buffett search trends.",
+    "format": "what_if",
+    "video_id": "AhBXJo2YvWQ",
+    "gemini": {
+      "attempts": 24,
+      "ok": 8
+    }
   }
 ]

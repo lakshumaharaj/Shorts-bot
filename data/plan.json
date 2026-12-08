@@ -2,6 +2,17 @@
   "created": "20261206-205101",
   "ideas": [
     {
+      "topic": "Global Wealth Scale",
+      "title": "What If One Person Owned Every Dollar?",
+      "theme": "Inspired by Jeff Bezos and Warren Buffett search trends.",
+      "format": "what_if",
+      "hook": "What if you owned every single dollar on Earth?",
+      "hook_card": "OWN EVERYTHING?",
+      "angle": "Day 1 you're a god; Year 1 money becomes worthless paper.",
+      "source": "marketing",
+      "used": "20261208-150853"
+    },
+    {
       "topic": "Warren Buffett buying Berkshire Hathaway out of spite",
       "title": "The Petty Fight That Made Billions",
       "theme": "Rides Warren Buffett trending Wikipedia read spike",
@@ -76,10 +87,12 @@
   ],
   "marketing_taken": [
     "What If Every Car Drove Itself?",
-    "The Petty Fight That Made Billions"
+    "The Petty Fight That Made Billions",
+    "What If One Person Owned Every Dollar?"
   ],
   "marketing_days": [
     "20261207",
+    "20261208",
     "20261208"
   ]
 }
