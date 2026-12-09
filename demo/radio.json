@@ -1,0 +1,613 @@
+{
+ "title": "How Radio Waves Pass Straight Through Solid Walls",
+ "star": "brick_wall",
+ "scenes": [
+  {
+   "narration": "How can wireless tunes pass straight through solid brick?",
+   "symbols": [],
+   "emotion": "mysterious",
+   "background": "room",
+   "shot": "wide",
+   "mood": "day",
+   "light": "normal",
+   "label": "THE PUZZLE",
+   "card": {
+    "type": "headline",
+    "title": "SOLID BRICK",
+    "subtitle": "HOW RADIO GETS INSIDE"
+   },
+   "props": [
+    {
+     "name": "brick_wall",
+     "slot": "center",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.2
+    },
+    {
+     "name": "radio",
+     "slot": "front_left",
+     "state": "glow",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "confused",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "think",
+    "position": "right"
+   },
+   "popup": {
+    "text": "SOLID BRICK?",
+    "color": "yellow"
+   },
+   "effect": "sound_waves",
+   "highlight": [
+    "straight through",
+    "solid brick"
+   ]
+  },
+  {
+   "narration": "You hear music inside a room with thick brick walls...",
+   "symbols": [],
+   "emotion": "calm",
+   "background": "interior_window",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dim",
+   "label": "DARK ROOM",
+   "card": {
+    "type": "none"
+   },
+   "props": [
+    {
+     "name": "brick_wall",
+     "slot": "center",
+     "count": 1,
+     "anim": "none",
+     "size": 1.2
+    },
+    {
+     "name": "speaker",
+     "slot": "front_left",
+     "state": "glow",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "neutral",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "idle",
+    "position": "right"
+   },
+   "popup": null,
+   "effect": "sound_waves",
+   "highlight": [
+    "thick brick"
+   ]
+  },
+  {
+   "narration": "...while bright sunlight gets blocked completely by the same wall.",
+   "symbols": [],
+   "emotion": "dramatic",
+   "background": "interior_window",
+   "shot": "wide",
+   "mood": "day",
+   "light": "sunny",
+   "label": "BLOCKED LIGHT",
+   "card": {
+    "type": "none"
+   },
+   "props": [
+    {
+     "name": "sun",
+     "slot": "sky_left",
+     "state": "glow",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.0
+    },
+    {
+     "name": "brick_wall",
+     "slot": "center",
+     "count": 1,
+     "anim": "none",
+     "size": 1.2
+    },
+    {
+     "name": "sun_ray",
+     "slot": "front_left",
+     "state": "broken",
+     "count": 1,
+     "anim": "shake",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "thinking",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "point",
+    "position": "right"
+   },
+   "popup": null,
+   "effect": "light_rays",
+   "highlight": [
+    "sunlight",
+    "blocked"
+   ]
+  },
+  {
+   "narration": "Why does brick stop light but let radio waves through?",
+   "symbols": [],
+   "emotion": "excited",
+   "background": "lab_dark",
+   "shot": "closeup",
+   "mood": "night",
+   "light": "dark",
+   "label": "THE QUESTION",
+   "card": {
+    "type": "headline",
+    "title": "LIGHT VS RADIO",
+    "subtitle": "DIFFERENT WAVELENGTHS"
+   },
+   "props": [
+    {
+     "name": "brick_wall",
+     "slot": "center",
+     "count": 1,
+     "anim": "zoom_in",
+     "size": 2.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "shocked",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "hold_up",
+    "position": "center"
+   },
+   "popup": {
+    "text": "WHY RADIO?",
+    "color": "yellow"
+   },
+   "effect": null,
+   "highlight": [
+    "stop light",
+    "radio waves"
+   ]
+  },
+  {
+   "narration": "Brick atoms absorb tiny light waves, blocking them completely.",
+   "symbols": [],
+   "emotion": "mysterious",
+   "background": "glow_dark",
+   "shot": "wide",
+   "mood": "night",
+   "light": "normal",
+   "label": "ABSORBING LIGHT",
+   "card": {
+    "type": "headline",
+    "title": "ABSORBING LIGHT",
+    "subtitle": "ATOMS BLOCK SUNLIGHT"
+   },
+   "props": [
+    {
+     "name": "atom",
+     "slot": "center",
+     "state": "glow",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.5
+    },
+    {
+     "name": "sun_ray",
+     "slot": "front_left",
+     "count": 1,
+     "anim": "shake",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "excited",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "present",
+    "position": "left"
+   },
+   "popup": null,
+   "effect": "sparkles",
+   "highlight": [
+    "absorb tiny light"
+   ]
+  },
+  {
+   "narration": "Without free electrons, brick cannot absorb low frequency radio waves.",
+   "symbols": [],
+   "emotion": "calm",
+   "background": "lab_dark",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dim",
+   "label": "NO FREE ELECTRONS",
+   "card": {
+    "type": "headline",
+    "title": "NO FREE ELECTRONS",
+    "subtitle": "CANNOT ABSORB RADIO"
+   },
+   "props": [
+    {
+     "name": "atom",
+     "slot": "center",
+     "count": 1,
+     "anim": "none",
+     "size": 1.2,
+     "state": "glow"
+    },
+    {
+     "name": "radio_wave",
+     "slot": "front_left",
+     "state": "glow",
+     "count": 1,
+     "anim": "float",
+     "size": 1.2
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "thinking",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "notepad",
+    "position": "right"
+   },
+   "popup": null,
+   "effect": null,
+   "highlight": [
+    "free electrons",
+    "cannot absorb"
+   ]
+  },
+  {
+   "narration": "Radio waves carry massive wavelengths across long distances.",
+   "symbols": [],
+   "emotion": "dramatic",
+   "background": "space_warp",
+   "shot": "wide",
+   "mood": "night",
+   "light": "normal",
+   "label": "MASSIVE WAVES",
+   "card": {
+    "type": "none"
+   },
+   "props": [
+    {
+     "name": "radio_wave",
+     "slot": "center",
+     "state": "glow",
+     "count": 1,
+     "anim": "float",
+     "size": 1.8
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "excited",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "arms_up",
+    "position": "left"
+   },
+   "popup": null,
+   "effect": "sparkles",
+   "highlight": [
+    "massive wavelengths"
+   ]
+  },
+  {
+   "narration": "One radio wave can stretch longer than a city bus!",
+   "symbols": [],
+   "emotion": "shocked",
+   "background": "glow_dark",
+   "shot": "wide",
+   "mood": "night",
+   "light": "sunny",
+   "label": "BUS SIZE",
+   "card": {
+    "type": "equation",
+    "title": "WAVELENGTH COMPARISON",
+    "left": "radio_wave",
+    "right": "bus",
+    "op": "=",
+    "left_label": "RADIO WAVE",
+    "right_label": "CITY BUS"
+   },
+   "props": [
+    {
+     "name": "radio_wave",
+     "slot": "back_center",
+     "state": "stretch",
+     "count": 1,
+     "anim": "pulse",
+     "size": 1.5
+    },
+    {
+     "name": "bus",
+     "slot": "front_right",
+     "state": "stretch",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "shocked",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "scared",
+    "position": "left"
+   },
+   "popup": {
+    "text": "WAVELENGTH = BUS",
+    "color": "red"
+   },
+   "effect": null,
+   "highlight": [
+    "city bus"
+   ]
+  },
+  {
+   "narration": "Because brick lacks free electrons, it is transparent to radio frequencies.",
+   "symbols": [],
+   "emotion": "excited",
+   "background": "room",
+   "shot": "wide",
+   "mood": "day",
+   "light": "normal",
+   "label": "TRANSPARENT BRICK",
+   "card": {
+    "type": "headline",
+    "title": "TRANSPARENT BRICK",
+    "subtitle": "RADIO PASSES THROUGH"
+   },
+   "props": [
+    {
+     "name": "brick_wall",
+     "slot": "center",
+     "count": 1,
+     "anim": "none",
+     "size": 1.4
+    },
+    {
+     "name": "radio_wave",
+     "slot": "front_left",
+     "state": "glow",
+     "count": 1,
+     "anim": "float",
+     "size": 1.4
+    },
+    {
+     "name": "radio",
+     "slot": "front_right",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "happy",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "point_left",
+    "position": "right"
+   },
+   "popup": null,
+   "effect": "sound_waves",
+   "highlight": [
+    "transparent"
+   ]
+  },
+  {
+   "narration": "Without getting absorbed or reflected, the signal emerges intact.",
+   "symbols": [],
+   "emotion": "calm",
+   "background": "room",
+   "shot": "wide",
+   "mood": "day",
+   "light": "normal",
+   "label": "SIGNAL EMERGES",
+   "card": {
+    "type": "none"
+   },
+   "props": [
+    {
+     "name": "brick_wall",
+     "slot": "center",
+     "count": 1,
+     "anim": "none",
+     "size": 1.4
+    },
+    {
+     "name": "radio_wave",
+     "slot": "front_left",
+     "state": "glow",
+     "count": 1,
+     "anim": "float",
+     "size": 1.4
+    },
+    {
+     "name": "radio",
+     "slot": "front_right",
+     "count": 1,
+     "anim": "pop",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "smug",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "hips",
+    "position": "right"
+   },
+   "popup": null,
+   "effect": "sound_waves",
+   "highlight": [
+    "emerges intact"
+   ]
+  },
+  {
+   "narration": "So music flows straight into your receiver antenna...",
+   "symbols": [],
+   "emotion": "excited",
+   "background": "room",
+   "shot": "closeup",
+   "mood": "day",
+   "light": "sunny",
+   "label": "THE REVEAL",
+   "card": {
+    "type": "none"
+   },
+   "props": [
+    {
+     "name": "radio",
+     "slot": "center",
+     "state": "glow",
+     "count": 1,
+     "anim": "pulse",
+     "size": 1.5
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "happy",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "wave",
+    "position": "center"
+   },
+   "popup": null,
+   "effect": "sparkles",
+   "highlight": [
+    "straight into"
+   ]
+  },
+  {
+   "narration": "...leaving you looking at a solid wall to wonder:",
+   "symbols": [],
+   "emotion": "mysterious",
+   "background": "room",
+   "shot": "closeup",
+   "mood": "day",
+   "light": "sunny",
+   "label": "THE REVEAL",
+   "card": {
+    "type": "none"
+   },
+   "props": [
+    {
+     "name": "radio",
+     "slot": "center",
+     "state": "glow",
+     "count": 1,
+     "anim": "pulse",
+     "size": 1.5
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "smug",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "think",
+    "position": "center"
+   },
+   "popup": null,
+   "effect": "sparkles",
+   "highlight": [
+    "wonder"
+   ]
+  }
+ ],
+ "cast": {},
+ "objects": {
+  "brick_wall": "a thick red brick wall made of rectangular clay bricks with mortar lines",
+  "radio_wave": "a long glowing cyan light wave carrying tiny yellow music notes",
+  "sun_ray": "short tight yellow light ripples bouncing off dark particles",
+  "radio": "a silver rectangular retro radio box with a metallic telescopic antenna"
+ },
+ "costume": "none",
+ "description": "How do radio waves pass through solid brick walls? Visible light is absorbed by brick atoms, but brick lacks free electrons to absorb low-frequency radio waves, making it transparent to radio signals.",
+ "tags": [
+  "radiowaves",
+  "physics",
+  "sciencefacts",
+  "howitworks",
+  "everydayphysics",
+  "lightwaves",
+  "sound",
+  "education"
+ ],
+ "claims": [
+  "Brick atoms absorb visible light wavelengths",
+  "Non-conductive brick lacks free electrons to interact with low frequency radio waves",
+  "Radio waves pass through brick because brick is transparent to radio frequencies"
+ ],
+ "music": "mysterious",
+ "topic": "How Radio Waves Pass Straight Through Solid Walls",
+ "category": "how everyday things actually work",
+ "format": "how_it_works",
+ "idea": {
+  "topic": "How radio waves carry sound through solid walls",
+  "theme": "how everyday things actually work",
+  "format": "how_it_works",
+  "hook": "How can radio music pass straight through solid brick?",
+  "hook_card": "PASSING THROUGH WALLS",
+  "angle": "Solid brick walls are mostly empty space to long invisible light waves carrying music straight to your antenna. VISUALS: this video is fully 3D animation. Every line must name concrete, visible things (objects, animals, places, actions) a 3D scene can SHOW.",
+  "title": "How Radio Waves Pass Through Solid Walls",
+  "used": "20261209-143921"
+ },
+ "fact_check": [
+  {
+   "claim": "Brick atoms absorb visible light wavelengths",
+   "ok": true,
+   "note": "Accurate physics; bound electrons in non-conductive materials absorb visible light photon frequencies."
+  },
+  {
+   "claim": "Non-conductive brick lacks free electrons to interact with low frequency radio waves",
+   "ok": true,
+   "note": "Accurate; dielectrics lack free conduction electrons required to reflect or absorb RF radiation efficiently."
+  },
+  {
+   "claim": "Radio waves pass through brick because brick is transparent to radio frequencies",
+   "ok": true,
+   "note": "Accurate; low-frequency RF passes through dielectric insulators with minimal loss."
+  }
+ ]
+}
