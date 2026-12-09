@@ -1,5 +1,6 @@
 {
   "shorts": true,
   "note": "true = every Shorts slot is made in 3D (Blender) first; the normal 2D run is the fallback",
-  "since": "2026-12-09 (owner)"
+  "since": "2026-12-09 (owner)",
+  "since_at": "2026-12-09T06:29:42Z"
 }

@@ -217,6 +217,13 @@ def main() -> int:
         spares = len(reserve.stock())
     except Exception:  # noqa: BLE001
         spares = -1
+    try:   # 3D safety switch: 3 failed 3D runs in a row -> 2D only for 24 h, then 3D tries again by itself
+        import guard3d
+        did = guard3d.check("shorts")
+        if did:
+            actions.append(did)
+    except Exception as e:  # noqa: BLE001
+        print(f"[problems] 3D check skipped: {str(e)[:120]}")
     health = _load(HEALTH, {})
     health.update({
         "updated": NOW.strftime("%Y%m%d-%H%M%S"),

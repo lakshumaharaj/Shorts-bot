@@ -39,7 +39,7 @@ jobs:
         if: always() && github.ref_name == 'main'
         run: |
           git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com
-          for f in data/marketing.json data/incidents.json data/health.json data/retired_models.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in data/marketing.json data/incidents.json data/health.json data/retired_models.json data/mode3d.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           git diff --cached --quiet && exit 0
           git commit -qm "problems: health check [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
