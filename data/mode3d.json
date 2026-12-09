@@ -1,1 +1,5 @@
-{"shorts": false, "note": "true = every Shorts slot is made in 3D (Blender) first; the normal 2D run is the fallback"}
+{
+  "shorts": true,
+  "note": "true = every Shorts slot is made in 3D (Blender) first; the normal 2D run is the fallback",
+  "since": "2026-12-09 (owner)"
+}
