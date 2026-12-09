@@ -1,129 +1,134 @@
 {
- "date": "20261208-092907",
+ "date": "20261209-100836",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "iren stock (100+ searches)",
-   "schd (500+ searches)",
-   "caitlin clark indiana fever contract (100+ searches)",
-   "aaron taylor johnson (100+ searches)",
-   "radio (1000+ searches)",
-   "motorcycle (100+ searches)",
-   "loans (100+ searches)",
-   "broadcom stock (100+ searches)",
-   "costco stock (200+ searches)",
-   "baltimore weather (100+ searches)"
+   "micron stock price (100+ searches)",
+   "swimming (100+ searches)",
+   "dc weather (200+ searches)",
+   "wheel (100+ searches)",
+   "ben shelton (100+ searches)",
+   "nasa nancy grace roman space telescope (200+ searches)",
+   "ring (100+ searches)",
+   "soccer (100+ searches)",
+   "covid symptoms (1000+ searches)",
+   "sri lanka (1000+ searches)"
   ],
   "google_in": [
-   "মাধ্যমিক পরীক্ষা (200+ searches)",
-   "संजीव गोयनका (200+ searches)",
-   "എം. ലിജു (200+ searches)",
-   "विमान (200+ searches)",
-   "ಬಿಗ್ ಬಾಸ್ ಕನ್ನಡ (1000+ searches)",
-   "एबीपी न्यूज़ (200+ searches)",
-   "mclaren f1 team (200+ searches)",
-   "अभिषेक बच्चन (200+ searches)",
-   "এবিপি আনন্দ (200+ searches)",
-   "ટેસ્ટ ક્રિકેટ (200+ searches)"
+   "മുഖ്യമന്ത്രി (2000+ searches)",
+   "delhi high court (500+ searches)",
+   "bwf world tour finals 2026 (1000+ searches)",
+   "सौरव जोशी (200+ searches)",
+   "airbus a350 (1000+ searches)",
+   "ದರ (200+ searches)",
+   "గౌతమ్ గంభీర్ (500+ searches)",
+   "सलमान खान (500+ searches)",
+   "आजचा सोन्याचा भाव (200+ searches)",
+   "ashok khemka (200+ searches)"
   ],
   "wikipedia": [
-   "Killing of Jacky Jie Cai Liang (164,728 views)",
-   "Eetha (160,269 views)",
-   "Ramayana (2026 film) (146,048 views)",
-   "Maatrubhumi: May War Rest in Peace (141,419 views)",
-   "Nidal Hasan (136,427 views)",
-   ".xxx (135,078 views)",
-   "Tommy DeVito (American football) (134,079 views)",
-   "Kevin Godley (118,389 views)",
-   "Gadi Eisenkot (86,775 views)",
-   "Michael Caine (85,481 views)",
-   "Avengers: Doomsday (85,396 views)",
-   "Marlyne Barrett (85,371 views)",
-   "Missionary position (81,041 views)",
-   "Jontay Porter (79,260 views)",
-   "Jeff Bezos (78,734 views)",
-   ".xyz (78,162 views)",
-   "Elizabeth Holmes (75,137 views)",
-   "Scene (2026 film) (74,799 views)",
-   "Leigh Francis (74,094 views)",
-   "Mason Rudolph (American football) (74,058 views)",
-   "Amanda Seyfried (72,785 views)",
-   "Warren Buffett (71,400 views)",
-   "Ansel Adams (70,071 views)",
-   "You Can See Everything (69,448 views)",
-   "Kedon Slovis (69,048 views)",
-   "Emma Corrin (63,289 views)",
-   "Kalen DeBoer (62,584 views)",
-   "Chuck Schumer (62,000 views)",
-   "84th Golden Globe Awards (59,888 views)",
-   "Chloe Burrows (59,215 views)"
+   "Primitive accumulation (329,428 views)",
+   "Frank Miller (233,380 views)",
+   "Killing of Jacky Jie Cai Liang (185,803 views)",
+   "Alexandria Ocasio-Cortez (182,299 views)",
+   ".xxx (174,320 views)",
+   "Ramayana (2026 film) (125,585 views)",
+   "Eetha (119,595 views)",
+   "Maatrubhumi: May War Rest in Peace (117,620 views)",
+   "Avengers: Doomsday (105,352 views)",
+   "Jeff Bezos (86,166 views)",
+   "Presley Gerber (83,732 views)",
+   "Ulrich Siegmund (74,056 views)",
+   ".xyz (70,221 views)",
+   "Michael Caine (69,508 views)",
+   "Ansel Adams (68,964 views)",
+   "Jun Maeda (67,962 views)",
+   "Ruby Franke (67,611 views)",
+   "Elizabeth Holmes (60,839 views)",
+   "You Can See Everything (55,182 views)",
+   "Hilda Dajč (54,149 views)",
+   "Emma Corrin (53,455 views)",
+   "Saxony-Anhalt (52,784 views)",
+   "Godzilla x Kong: Supernova (52,668 views)",
+   "Nidal Hasan (52,434 views)",
+   "Scene (2026 film) (52,063 views)",
+   "Nancy Grace Roman Space Telescope (49,950 views)",
+   "Grand Theft Auto VI (49,811 views)",
+   "Warren Buffett (49,057 views)",
+   "Harry McKirdy (48,638 views)",
+   "Alternative for Germany (47,760 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Measure 3-second retention: Since no data is available, this is the first metric to track to see if SYNAPTIC's hook works.",
-   "Track 'Share' count: This indicates if the 'real checkable facts' are interesting enough for users to tell others.",
-   "Monitor 'Swipe-away' rate: Essential for YouTube Shorts to see if the 2D cinematic style holds attention against competitors."
+   "Absurd size and scale comparisons (e.g., Dog-sized spiders)",
+   "Survival-themed hypotheticals for high watch time",
+   "Multi-part hooks that suggest a sequence or series"
   ],
   "not_working": [
-   "Identify 403 Error: The YouTube API token needs a 'youtube.readonly' scope refresh to pull performance metrics.",
-   "Avoid high-science jargon: If retention drops during explanations, the script is likely too complex for the 13-year-old target."
+   "Gross-out humor (Farting/Tears) underperforms against scale visuals",
+   "Lack of YouTube analytics visibility (need to measure CTR and 3s retention)",
+   "Niche scenarios without a clear 'visual' hook"
   ],
   "trend_picks": [
    {
-    "trend": "Radio",
-    "angle": "The invisible magic that allows music to travel through walls and over mountains."
+    "trend": "NASA Nancy Grace Roman Space Telescope",
+    "angle": "Explaining the sheer scale of what it can see compared to a human eye."
    },
    {
-    "trend": "McLaren F1 Team",
-    "angle": "The extreme engineering of speed compared to the natural world."
+    "trend": "Airbus A350",
+    "angle": "The physics of how a 300-ton metal tube stays in the sky."
    },
    {
-    "trend": "Ansel Adams",
-    "angle": "How a simple box and light can capture a moment forever."
+    "trend": "Jeff Bezos / Wealth Scale",
+    "angle": "Visualizing wealth as a physical distance or object scale."
+   },
+   {
+    "trend": "Swimming",
+    "angle": "Comparing human swimming records to the fastest underwater animals."
    }
   ],
   "ideas": [
    {
-    "title": "What If One Person Owned Every Dollar?",
-    "topic": "Global Wealth Scale",
+    "title": "What If You Spent $10,000 Every Day?",
+    "topic": "Wealth scale visualization",
     "format": "what_if",
-    "hook": "What if you owned every single dollar on Earth?",
-    "hook_card": "OWN EVERYTHING?",
-    "angle": "Day 1 you're a god; Year 1 money becomes worthless paper.",
-    "why": "Inspired by Jeff Bezos and Warren Buffett search trends."
+    "hook": "If you spent ten thousand dollars every single day...",
+    "hook_card": "$10,000 EVERY DAY",
+    "angle": "Even after 200 years, you'd barely dent a billionaire's pile.",
+    "why": "Jeff Bezos Wikipedia trend and proven 'absurd scale' success."
    },
    {
-    "title": "The Box That Saved The Titanic",
-    "topic": "Early Wireless Radio",
+    "title": "The Plane That Flew Without Engines",
+    "topic": "Air Transat Flight 236 (Glider)",
     "format": "rare_history",
-    "hook": "In 1912, this new invention saved 700 lives.",
-    "hook_card": "712 SURVIVORS",
-    "angle": "The 'strange twist' is that the radio operators weren't even sailors.",
-    "why": "Rides the 'Radio' search trend with a historical hook."
+    "hook": "Imagine being 30,000 feet up and both engines stop.",
+    "hook_card": "ZERO ENGINES",
+    "angle": "A massive jet became the world's heaviest glider for 75 miles.",
+    "why": "Airbus A350 trend and high-retention 'survival' format."
    },
    {
-    "title": "How Your Car Grabs Music From Air",
-    "topic": "Radio Waves",
+    "title": "How a Giant Plane Actually Stays Up",
+    "topic": "Aerodynamics of heavy jets",
     "format": "how_it_works",
-    "hook": "Invisible waves are hitting your car right now.",
-    "hook_card": "INVISIBLE MUSIC",
-    "angle": "The 'aha' is that your antenna is just a lightning rod for music.",
-    "why": "Capitalizes on the 1000+ 'Radio' searches in the US."
+    "hook": "How does a 300-ton metal tube stay in the air?",
+    "hook_card": "WHY IT FLIES",
+    "angle": "The wing isn't just flat; it tricks the air into pushing it up.",
+    "why": "Airbus A350 trend and simple everyday physics."
    },
    {
-    "title": "The Bird Faster Than a Formula 1 Car",
-    "topic": "Peregrine Falcon Speed",
+    "title": "The Bird That Flies Underwater",
+    "topic": "Gentoo Penguin speed",
     "format": "animal_power",
-    "hook": "This bird flies faster than a Formula 1 car.",
-    "hook_card": "FASTER THAN F1",
-    "angle": "Side-by-side dive comparison with a McLaren supercar.",
-    "why": "Connects the 'McLaren F1' trend to a nature fact."
+    "hook": "This bird swims faster than an Olympic gold medalist.",
+    "hook_card": "UNDERWATER FLIGHT",
+    "angle": "Its wings work exactly like plane propellers, just in water.",
+    "why": "Swimming Google trend and animal comparison format."
    }
   ],
-  "advice": "Keep SYNAPTIC's dialogue under 140 words per minute to ensure the 13-year-old and 50-year-old can both follow. Use clear sound effects for every 'step' in the what_if format to signal progress to the viewer."
+  "advice": "Focus heavily on the 'Scale' aspect in the first 3 seconds; use Synaptic to stand next to giant objects to show size. Avoid any technical jargon like 'lift-to-drag ratio' or 'aerodynamics'—stick to 'the air pushes it up'."
  },
- "brief_date": "20261208-092907"
+ "brief_date": "20261209-100836"
 }
