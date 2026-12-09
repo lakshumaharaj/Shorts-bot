@@ -1,7 +1,7 @@
 {
- "updated": "20261209-170723",
+ "updated": "20261209-183846",
  "last_24h": {
-  "planned": 4,
+  "planned": 3,
   "uploaded": 3,
   "titles": [
    "The Drill Hole That Swallowed a Lake",
@@ -16,7 +16,7 @@
  ],
  "actions": [],
  "3d": {
-  "on": false,
+  "on": true,
   "last_runs": [
    {
     "at": "2026-12-09T13:07:02Z",
