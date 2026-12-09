@@ -49,18 +49,18 @@ print("simple words ok")
 from datetime import datetime, timezone  # noqa: E402
 from reelbot.main import slot_has_video, slot_start  # noqa: E402
 U = lambda d: datetime.strptime(d, "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)  # noqa: E731
-assert slot_start(U("20261201-1245")) == U("20261201-1107")  # 4 slots: 11:07, 13:37, 16:07, 18:37 UTC
-assert slot_start(U("20261201-1000")) == U("20261130-1837")
-assert slot_start(U("20261201-1337")) == U("20261201-1337")
-assert slot_start(U("20261201-1333")) == U("20261201-1337")   # GitHub started it 4 min early
+assert slot_start(U("20261201-1245")) == U("20261201-1107")  # 3 slots: 11:07, 14:07, 17:07 UTC
+assert slot_start(U("20261201-1000")) == U("20261130-1707")
+assert slot_start(U("20261201-1407")) == U("20261201-1407")
+assert slot_start(U("20261201-1403")) == U("20261201-1407")   # GitHub started it 4 min early
 hist = [{"date": "20261201-111130", "video_id": "a"}]
 assert slot_has_video(hist, U("20261201-1247"))          # late GitHub run after replacement -> skip
-assert not slot_has_video(hist, U("20261201-1340"))      # next slot still gets its video
-late_prev = [{"date": "20261201-1330" + "00", "video_id": "b"}]
-assert not slot_has_video(late_prev, U("20261201-1337")) # a late previous video never blocks the next slot
+assert not slot_has_video(hist, U("20261201-1410"))      # next slot still gets its video
+late_prev = [{"date": "20261201-1400" + "00", "video_id": "b"}]
+assert not slot_has_video(late_prev, U("20261201-1407")) # a late previous video never blocks the next slot
 assert not slot_has_video([{"date": "20261201-113000", "video_id": None}], U("20261201-1140"))
-ahead = [{"date": "20261201-183700", "video_id": "c"}]   # a 3D video made ahead for the 18:37 slot
-assert not slot_has_video(ahead, U("20261201-1610")) and slot_has_video(ahead, U("20261201-1840"))
+ahead = [{"date": "20261201-170700", "video_id": "c"}]   # a 3D video made ahead for the 17:07 slot
+assert not slot_has_video(ahead, U("20261201-1410")) and slot_has_video(ahead, U("20261201-1710"))
 print("slot guard ok")
 
 # formats rotate: never the same as either of the last two
@@ -255,12 +255,12 @@ _sg.config.GEMINI_BACKUP_API_KEY = ""
 from datetime import datetime as _dt, timezone as _tz  # noqa: E402
 _h = [{"date": "20261202-081000", "gemini": {"attempts": 20}}, {"date": "20261202-121000", "gemini": {"attempts": 10}},
       {"date": "20261202-051000", "gemini": {"attempts": 99}}]
-assert _sg.plan_budget(_h, _dt(2026, 12, 2, 16, 7, tzinfo=_tz.utc)) == 8       # (54-30)//3 (4 videos a day)
+assert _sg.plan_budget(_h, _dt(2026, 12, 2, 16, 7, tzinfo=_tz.utc)) == 12      # (54-30)//2 (3 videos a day)
 # learning: the main key ran out at 40 requests on 2 Dec -> from then on the bot plans for 36, not 54
 _hl = [{"date": "20261202-081000", "gemini": {"attempts": 20}}, {"date": "20261202-121000", "gemini": {"attempts": 12}},
        {"date": "20261202-161000", "gemini": {"attempts": 11, "backup": True, "main_attempts": 8}}]
-assert _sg.plan_budget(_hl, _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 9       # 36//4
-assert _sg.plan_budget([], _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 12        # fresh day: 54//4, capped at 12
+assert _sg.plan_budget(_hl, _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 12      # 36//3
+assert _sg.plan_budget([], _dt(2026, 12, 3, 8, 7, tzinfo=_tz.utc)) == 12        # fresh day: 54//3, capped at 12
 assert _sg.plan_budget([], _dt(2026, 12, 3, 4, 7, tzinfo=_tz.utc)) == 12        # last video of the day, all left
 assert _sg.plan_budget(_h * 3, _dt(2026, 12, 2, 20, 7, tzinfo=_tz.utc)) == 5    # overspent: plain video, no extras
 # upload: retries a hiccup, stops at once on an expired YouTube login
@@ -492,7 +492,7 @@ print("carry-over + 12 spare shorts ok")
 _wf6 = open(".github/workflows/reels.yml").read()
 assert "27 1,5,9" not in _wf6 and "47 2,6,10" not in _wf6 and "format('spare-{0}'" in _wf6
 _wd = open(".github/workflows/watchdog.yml").read()
-assert '"52 11 * * *"' in _wd and '"22 19 * * *"' in _wd and "group: watchdog" in _wd
+assert '"52 11 * * *"' in _wd and '"52 17 * * *"' in _wd and "group: watchdog" in _wd
 import watchdog as _wdg  # noqa: E402
 _k, _st = _wdg.slot_key(_d3(2026, 12, 3, 11, 52, tzinfo=_tz3.utc))
 assert _k == "20261203-1107"
@@ -592,7 +592,7 @@ if not _wd.has_video(_json.loads(_hp.read_text()) if _hp.exists() else [], _wd.s
     assert len(_rv) == 1 and "retry=1" in _rv[0]                     # died mid-run: revived as a retry
     _nv = _wd_try({"slot": "other"})
     assert len(_nv) == 1 and "retry=1" not in _nv[0]                 # never started: normal start
-assert '"7 21 * * *"' in open(".github/workflows/watchdog.yml").read()   # second look 2.5 h after each slot
+assert '"37 19 * * *"' in open(".github/workflows/watchdog.yml").read()   # second look 2.5 h after each slot
 assert "-c constraints.txt" in open(".github/workflows/reels.yml").read() and "kokoro==" in open("constraints.txt").read()
 _mm2 = open("reelbot/main.py").read()
 assert _mm2.count("_close_slot(") >= 4 and "except publish.LoginExpired:" in _mm2

@@ -46,10 +46,10 @@ def save_history(items: list[dict]) -> None:
     config.HISTORY_FILE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
 
 
-# UTC slot starts; 4 shorts a day, all after Google's 1:30 PM IST reset (owner, 9 Dec 2026):
-# 4:37 PM, 7:07 PM, 9:37 PM, 12:07 AM IST. The 3D run makes each one 3 h ahead (blender3d.yml); the 2D run at the
+# UTC slot starts; 3 shorts a day, all after Google's 1:30 PM IST reset (owner, 9 Dec 2026):
+# 4:37 PM, 7:37 PM, 10:37 PM IST. The 3D run makes each one 3 h ahead (blender3d.yml); the 2D run at the
 # slot time is the fallback.
-SLOTS = ("11:07", "13:37", "16:07", "18:37")
+SLOTS = ("11:07", "14:07", "17:07")
 
 
 def slot_start(now: datetime) -> datetime:

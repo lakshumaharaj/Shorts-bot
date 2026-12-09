@@ -27,7 +27,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 INCIDENTS, HEALTH, RETIRED = DATA / "incidents.json", DATA / "health.json", DATA / "retired_models.json"
 NOW = datetime.now(timezone.utc)
 DRY = os.environ.get("DRY_RUN") == "1"
-PER_DAY = 4   # owner, 8 Dec 2026: 4 shorts a day
+PER_DAY = 3   # owner, 9 Dec 2026: 3 shorts a day
 
 RULES = [
     ("owner", r"YOUTUBE LOGIN EXPIRED[^\n]{0,120}|invalid_grant[^\n]{0,80}|Token has been expired or revoked",

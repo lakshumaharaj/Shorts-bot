@@ -1,1 +1,1 @@
-{"blender3d_utc": ["08:07", "10:37", "13:07", "15:37"], "note": "when each 3D short run starts (3 h before the 11:07, 13:37, 16:07, 18:37 UTC slots); scripts/conductor.py starts them on time"}
+{"blender3d_utc": ["08:07", "11:07", "14:07"], "note": "when each 3D short run starts (3 h before the 11:07, 14:07, 17:07 UTC slots); scripts/conductor.py starts them on time"}

@@ -21,5 +21,5 @@
 17. Zoom in only on what the line talks about. No close-up of a speaker on a line about "sound"; extreme close-ups
     only when the line is about a part (eyes, teeth, fins, surface, inside). Otherwise the whole subject stays in frame.
 18. Plain everyday words a 12-year-old gets; topics people actually search for. Too technical ("high IQ", like the GPS
-    video) loses viewers. Topic mix per day (4 shorts): 1 what-if, 1 rare once-in-history event, 1 simple how-it-works,
+    video) loses viewers. Topic mix (3 shorts a day, rotating): what-if, rare once-in-history event, simple how-it-works,
     1 animal superpower.

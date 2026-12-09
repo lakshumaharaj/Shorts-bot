@@ -358,7 +358,7 @@ def plan_budget(history: list[dict], now=None, extra: int = 0) -> int:
     # learn: if the main key ran out on a recent day before our budget did, the real limit is lower -> plan below it
     recent = [v["limit_at"] for k, v in per_day.items() if v["limit_at"] and (now.date() - k).days <= 7]
     budget = max(30, min(DAILY_BUDGET, min(recent) - 4)) if recent else DAILY_BUDGET
-    slots_left = max(1, 4 - int((now - day).total_seconds() // (6 * 3600))) + extra   # + the spare video if not made yet
+    slots_left = max(1, 3 - int((now - day).total_seconds() // (8 * 3600))) + extra   # + the spare video if not made yet
     RUN_BUDGET = max(5, min(12, (budget - used) // slots_left))
     print(f"[budget] main key today: {used} of {budget} requests used"
           + (f" (learned: main key ran out at {min(recent)} on a recent day)" if recent else "")

@@ -5,13 +5,11 @@ name: Slot watchdog
 on:
   schedule:
     - cron: "52 11 * * *"
-    - cron: "22 14 * * *"
-    - cron: "52 16 * * *"
-    - cron: "22 19 * * *"
+    - cron: "52 14 * * *"
+    - cron: "52 17 * * *"
     - cron: "37 13 * * *"           # second look 2.5 h after each start: revives a run that died later
-    - cron: "7 16 * * *"
-    - cron: "37 18 * * *"
-    - cron: "7 21 * * *"
+    - cron: "37 16 * * *"
+    - cron: "37 19 * * *"
   workflow_dispatch:
 
 permissions:

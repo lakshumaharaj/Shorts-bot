@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
-SLOTS = ("11:07", "13:37", "16:07", "18:37")   # UTC, same as reelbot/main.py (4 shorts a day)
+SLOTS = ("11:07", "14:07", "17:07")   # UTC, same as reelbot/main.py (3 shorts a day)
 
 
 def slot_key(now: datetime) -> tuple[str, datetime]:
