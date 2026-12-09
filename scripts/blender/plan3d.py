@@ -109,8 +109,9 @@ def main() -> int:
     if req.get("script_file"):   # pipeline test with a fixed script (no AI writing)
         from reelbot.spec import normalize_script
         raw = json.loads((config.ROOT / req["script_file"]).read_text())
-        script, idea = normalize_script(raw), {"topic": raw.get("topic"), "title": raw.get("title")}
+        # read the hand-planned shots first: normalize_script drops keys it does not know
         fixed_shots = {i: sc["shot3d"] for i, sc in enumerate(raw.get("scenes", [])) if sc.get("shot3d")}
+        script, idea = normalize_script(raw), {"topic": raw.get("topic"), "title": raw.get("title")}
     else:
         idea = ideation.next_idea(titles) if req.get("next_idea") else {"format": "classic", **req}
         print(f"[plan3d] idea: {idea.get('title') or idea.get('topic')}")
