@@ -18,6 +18,9 @@ from reelbot import tts  # noqa: E402
 from reelbot.agents import assets, audit, ideation  # noqa: E402
 from reelbot.script_gen import _gemini  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from catalog3d import CATALOG  # noqa: E402
+
 FPS = 24
 SHOTS = """3D shots that can be rendered (each line gets ONE; pick the one that SHOWS what the line says):
 - ship_slip: Synaptic stands on a spaceship above Saturn, slips and falls off
@@ -29,19 +32,27 @@ SHOTS = """3D shots that can be rendered (each line gets ONE; pick the one that 
 - metal_sea: he splashes into a shining silver sea of liquid metal
 - core_glow: sinking towards a blinding white-orange core, glowing sparks everywhere
 - float_tub: Saturn floating in a giant bathtub of water while Synaptic sinks
-- world: the REALISTIC 3D maker, for anything that MOVES, races, climbs, or where forces/physics matter. Real-photo
-  places + real-looking objects + glowing force arrows + a camera that follows the action.
-  params: {"place": "tunnel|road|track|kitchen|studio",
-           "actors": [{"name": "snake_case noun", "desc": "what the real thing looks like", "size": its real length
-                       in metres (an F1 car 5.6), "action": "drive|race|climb_ceiling|appear|spin|fall|still"}],
-           "host": {"where": "ride|side|none", "poses": [1-2 poses]},      (ride = Synaptic sits in/on actor 0)
-           "effects": [{"kind": "forces", "actor": 0, "forces": [{"label": "GRAVITY", "dir": "down|up|back|forward|
-                         left|right", "size": 0.5-2 (stronger = bigger), "color": "red|cyan|yellow|green|orange|purple"}]},
-                       {"kind": "speed_lines"}],
-           "camera": "chase|side|front|low|wide"}
-  Forces: gravity/weight dir "down" (always toward the ground); downforce dir "down" (presses the object into what
-  it drives on, even upside down); drag "back"; thrust/engine "forward"; lift "up". Show ONLY the forces the line
-  talks about, and make the winning force bigger. climb_ceiling = drives up the tunnel wall onto the ceiling.
+- world: the REALISTIC 3D maker. USE IT FOR EVERY LINE. Real-photo places + reliable 3D objects + a moving camera.
+  params: {"place": "studio|city|city_night|beach|forest|desert|snow|mountain|park|farm|lake|sky|stadium|factory|
+                     room|office|hospital|bathroom|garage|museum|school|paris|kitchen|road|track|tunnel|space|underwater",
+           "actors": [1-3 of {"kind": one of the CATALOG below, "name": "snake_case", "params": {...},
+                              "scale": 0.5-2.5 (1 = normal), "action": ACTION}],
+           "host": {"where": "side|ride|none", "poses": [1-2 poses]},   (Synaptic, our presenter; "none" when the
+                    subject should fill the frame)
+           "effects": [{"kind": "forces", "actor": 0, "forces": [{"label": "GRAVITY", "dir": "down|up|back|forward",
+                        "size": 0.5-2, "color": "red|cyan|yellow|green|orange|purple"}]}, {"kind": "speed_lines"}],
+           "camera": CAMERA}
+  CATALOG (the ONLY things you may use as actors; pick the closest one and set its params):
+{catalog}
+  ACTION: still|spin|grow|shrink|appear|appear_late (pops in half way: the 'after' of a before/after)|vanish (shrinks
+          away half way: the 'before')|drop_in|fall|float|sink|drive|race|climb_ceiling|ceiling_fall|crash|fly|walk|
+          orbit|explode
+  CAMERA (every shot MOVES; never repeat the previous shot's camera): push_in|pull_out|orbit|drone_rise|flyover|
+          low_hero|side_dolly|close_up|reveal|top_down
+  Rules: a person the line names (e.g. Jeff Bezos) -> kind "person" with a matching look and "label": their name.
+  Money -> cash_stack / coin_pile / money_bag / gold_bar. A before/after (dollars turned into pennies) -> the
+  'before' actor with "vanish" and the 'after' with "appear_late", both "x": 0. Numbers go on the card, not in sizes.
+  The FIRST line must show the main subject big and clear (no dark space shot to open).
 - scene: ANY other line, on any topic. A 3D set + Synaptic acting + up to 3 REAL 3D objects doing what the line says.
   params: {"set": "space|city|lab|ocean|desert|kitchen|studio|forest|sky|body",
            "poses": [1-3 of stand, point, present, think, shrug, scared, cheer, facepalm, arms_up, wave, hold, eat],
@@ -52,6 +63,7 @@ SHOTS = """3D shots that can be rendered (each line gets ONE; pick the one that 
   hold = in Synaptic's hand; eat = he eats it (bites); stack = layers drop onto a pile (bread, lettuce, cheese...)
   Every concrete thing the line names gets an object (a line about a drum -> a 3D drum; a volcano -> a volcano;
   a car on the ceiling -> a car placed "above"). Numbers and abstract words do not need objects."""
+SHOTS = SHOTS.replace("{catalog}", "\n".join(f"    - {k}: {v}" for k, v in CATALOG.items()))
 
 DIRECTOR = """You are the director of a 3D animated explainer. For EVERY line below pick the 3D shot that literally
 shows what the line says, and set its parameters so the picture changes WITH the words (thin air -> density 0.1,
@@ -63,8 +75,8 @@ exact same shot and parameters.
 Lines:
 {lines}
 
-The Saturn-fall shots only fit lines about falling into a gas planet. Lines with vehicles, motion, speed or forces
-use "world"; everything else uses "scene".
+The Saturn-fall shots only fit lines about falling into a gas planet. Use "world" for every line (the older "scene"
+template is only a last resort). Keep the same object name for the same thing across lines.
 Use the same object name every time the same thing comes back, so it looks the same across lines.
 
 Return ONLY JSON: {{"shots": [{{"line": 0, "template": "...", "params": {{...}}}}]}} (one per line, in order)."""
@@ -130,12 +142,13 @@ def main() -> int:
     lines = [sc["narration"] for sc in script["scenes"]]
     picked = {}
     if len(fixed_shots) < len(lines):
-        try:
-            res = _gemini(DIRECTOR.format(shots=SHOTS, lines="\n".join(f"{i}: {t}" for i, t in enumerate(lines))),
-                          0.4, tag="director")
-            picked = {int(s.get("line", i)): s for i, s in enumerate(res.get("shots") or []) if isinstance(s, dict)}
-        except Exception as e:  # noqa: BLE001
-            print(f"[plan3d] director AI unavailable ({e}); using the keyword fallback")
+        # no keyword guesses any more (9 Dec 2026): without the director's plan there is no 3D video
+        res = _gemini(DIRECTOR.format(shots=SHOTS, lines="\n".join(f"{i}: {t}" for i, t in enumerate(lines))),
+                      0.4, tag="director")
+        picked = {int(s.get("line", i)): s for i, s in enumerate(res.get("shots") or []) if isinstance(s, dict)}
+    bad = [i for i in range(len(lines)) if not (fixed_shots.get(i) or picked.get(i) or {}).get("template")]
+    if bad:
+        raise SystemExit(f"[plan3d] the director planned no shot for line(s) {bad}; no 3D video")
     work = out / "work"
     work.mkdir(exist_ok=True)
     voice, words, durations = tts.narrate(script["scenes"], work)
@@ -146,7 +159,10 @@ def main() -> int:
         s = fixed_shots.get(i) or picked.get(i) or {}
         if s.get("template") not in ("ship_slip", "planet_view", "freefall", "diamond_rain", "metal_sea",
                                      "core_glow", "float_tub", "scene", "world"):
-            s = _fallback(sc["narration"])
+            raise SystemExit(f"[plan3d] line {i}: unknown shot {s.get('template')!r}; no 3D video")
+        if s["template"] == "world" and not (s.get("params") or {}).get("actors"):
+            raise SystemExit(f"[plan3d] line {i}: a 3D shot with nothing in it; no 3D video")
+        s.setdefault("params", {})["_index"] = i
         frames = max(24, round((d + (0.6 if i == len(durations) - 1 else 0)) * FPS))
         card = sc.get("card") or {}
         nums = " ".join(str(x) for x in [card.get("subtitle"), card.get("left"), card.get("right")] +   # the title is shown above it
