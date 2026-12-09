@@ -1,7 +1,8 @@
 name: 3D video (Blender)
 
-# DAILY (main): every Shorts slot is made in 3D when data/mode3d.json says {"shorts": true}. It starts 2.5 h before
-#   the slot's upload time (3.5 h, so it never renders at the same time as the Reels bot's 3D runs); if it fails, the normal 2D slot run (reels.yml) makes the slot's short as usual.
+# DAILY (main): every Shorts slot is made in 3D when data/mode3d.json says {"shorts": true}. It starts 3.5 h before
+#   the slot (so it never renders at the same time as the Reels bot's 3D runs) and uploads inside the slot;
+#   if it fails, the normal 2D slot run (reels.yml) makes the slot's short as usual.
 # TEST (other branches): pushing demo3d/request.json makes a video on the TEST key, copied to 'demos'; never uploaded.
 # 1) plan: the bot writes + audits the script (MAIN key for slots), the AI director picks a 3D shot per line,
 #    voice + sound   2) models: every object gets a 3D model (real scan, library, or designed + photo-checked)
