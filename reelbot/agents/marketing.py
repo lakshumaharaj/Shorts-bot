@@ -23,7 +23,7 @@ SISTER_URL = "https://raw.githubusercontent.com/lakshumaharaj/reels-bot/main/dat
 MAX_AGE_H = 72
 N_IDEAS = 4
 
-PROMPT = """You are the marketing manager of a YouTube Shorts channel: 2D cinematic explainers hosted by SYNAPTIC (a
+PROMPT = """You are the marketing manager of a YouTube Shorts channel: 3D cinematic explainers hosted by SYNAPTIC (a
 cartoon guy in a yellow hoodie), for a 13-year-old and a 50-year-old alike, plain everyday words, real checkable
 facts. Formats: {formats}
 
@@ -41,6 +41,8 @@ Do this:
    celebrities' private lives, anything that could offend).
 3. Write {n} video ideas people would actually search and click, riding these trends, in this format mix:
    {mix}. Different subjects.
+   3D ONLY: every idea must be fully SHOWABLE with concrete things (objects, animals, people, vehicles, food, money,
+   buildings, planets, places); skip abstract or invisible topics (atoms, frequencies, laws, statistics, feelings).
 
 Return ONLY JSON: {{"working": ["..."], "not_working": ["..."], "trend_picks": [{{"trend": "...", "angle": "..."}}],
 "ideas": [{{"title": "25-50 char curiosity title", "topic": "...", "format": "<format key>", "hook": "first spoken

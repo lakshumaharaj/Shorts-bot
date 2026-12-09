@@ -17,7 +17,7 @@ from ..spec import prompt_catalog
 PLAN_FILE = config.DATA_DIR / "plan.json"
 BATCH = 4   # one idea per daily slot (4 a day)
 
-BATCH_PROMPT = """You are the head of ideas for a hit animated YouTube Shorts channel (2D cinematic explainers hosted
+BATCH_PROMPT = """You are the head of ideas for a hit animated YouTube Shorts channel (3D cinematic explainers hosted
 by SYNAPTIC, a cartoon guy in a yellow hoodie). Plan the next {n} videos.
 
 Rules:
@@ -30,6 +30,10 @@ Rules:
 - Themes to spread across: {themes}
 - Formats, use EXACTLY this mix in this order: {mix}
   where: {formats}
+- 3D ONLY (owner, 9 Dec 2026): every line becomes a 3D scene built from REAL, CONCRETE things. Pick topics whose
+  whole story can be SHOWN with objects, animals, people, vehicles, food, money, buildings, planets and places
+  (size comparisons, what-ifs with things, how a machine/animal/body part works). Skip topics that are mostly
+  abstract or invisible ideas (atoms, electrons, frequencies, laws, statistics, feelings, history with no objects).
 - "hook": the spoken first line, max 10 words, drops the viewer into the most surprising moment or the question.
 - "hook_card": the same idea in 1-4 BIG words for the screen (readable in 1 second).
 - "angle": in one sentence, the surprising angle/twist that makes this better than a normal explainer.
