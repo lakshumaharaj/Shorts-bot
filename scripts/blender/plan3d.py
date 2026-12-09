@@ -149,7 +149,7 @@ def main() -> int:
             s = _fallback(sc["narration"])
         frames = max(24, round((d + (0.6 if i == len(durations) - 1 else 0)) * FPS))
         card = sc.get("card") or {}
-        nums = " ".join(str(x) for x in [card.get("title"), card.get("subtitle"), card.get("left"), card.get("right")] +
+        nums = " ".join(str(x) for x in [card.get("subtitle"), card.get("left"), card.get("right")] +   # the title is shown above it
                         [f"{it.get('label', '')} {it.get('value', '')}" for it in card.get("items") or []] if x)
         shots.append({"line": i, "text": sc["narration"], "template": s["template"], "params": s.get("params") or {},
                       "frames": frames, "start": round(t, 3), "end": round(t + d, 3),
