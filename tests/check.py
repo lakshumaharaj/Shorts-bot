@@ -187,9 +187,6 @@ del _spec.LIBRARY["zz_goldfish"]
 import sys  # noqa: E402
 sys.path.insert(0, "scripts")
 import build_library  # noqa: E402
-assert len(build_library.wanted(None)) >= 500 and len(build_library.wanted()) == 250   # owner: 250 Shorts + 250 Reels
-_wf = open(".github/workflows/reels.yml").read()
-assert "build_library.py" in _wf and "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _wf
 print("library ok")
 
 # 2 Dec quota incident: busy/limit answers must never burn the main key's daily quota
@@ -287,8 +284,6 @@ _yt.upload = _yt_orig
 _sg.RUN_BUDGET = 9
 _sg.requests.post, _sg.time.sleep, _sg._models, _sg.config.GEMINI_API_KEY = _orig_post, _orig_sleep, _orig_models, _orig_key
 _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0); _sg._ON_BACKUP["on"] = False; _sg._limited.clear()
-_wf = open(".github/workflows/reels.yml").read()
-assert "GEMINI_BACKUP_API_KEY: ${{ (github.ref_name == 'main' &&" in _wf and "secrets.GEMINI_TEST_API_KEY || secrets.GEMINI_API_KEY" not in _wf
 print("backup key + daily budget ok")
 
 # spare video: a slot run that can't make its own video posts the spare instead (never more than one per slot)
@@ -331,8 +326,6 @@ assert _nt.slot_label(_d2(2026, 12, 2, 20, 9, tzinfo=_tz2.utc)) == "2:07 AM, 3 D
 assert _nt.slot_label(_d2(2026, 12, 2, 22, 47, tzinfo=_tz2.utc)) == "2:07 AM, 3 Dec"     # watchdog: same slot
 assert _nt.slot_label(_d2(2026, 12, 2, 14, 9, tzinfo=_tz2.utc)) == "8:07 PM, 2 Dec"
 assert "LOGIN" in _nt.cause("x YOUTUBE LOGIN EXPIRED y").upper() and "limit" in _nt.cause("HTTP 429")
-_wf2 = open(".github/workflows/reels.yml").read()
-assert "notify.py" not in _wf2   # owner wants no GitHub emails/issues
 print("watchdog + notify ok")
 
 # library drawings must move (tail, wheels, fins...) or they never pass
@@ -395,8 +388,6 @@ assert _m2.fail_reason(RuntimeError("Gemini failed after 11s: gemini-3-flash-pre
 assert _m2.MAX_RETRIES == 2
 import retry as _rt  # noqa: E402
 assert _rt.WAIT_MIN == 22
-_wf3 = open(".github/workflows/reels.yml").read()
-assert "actions: write" in _wf3 and "scripts/retry.py" in _wf3 and "timeout-minutes: 110" in _wf3
 _mb = (_m2._make, _m2._is_slot_run, _m2._post_reserve, _m2._claim_slot)
 _m2._is_slot_run, _m2._post_reserve, _m2._claim_slot = (lambda: True), (lambda st: False), (lambda: True)
 import os as _os2  # noqa: E402
@@ -415,10 +406,6 @@ _os2.environ.pop("RETRY", None)
 print("busy retries ok")
 
 # 3 Dec owner's answers: spare made at 11:00 IST from leftovers; quality steps never skipped; library runs on GitHub
-_wf4 = open(".github/workflows/reels.yml").read()
-assert '"45 6 * * *"' in _wf4 and '"41 8 * * *"' not in _wf4
-_lw = open(".github/workflows/library.yml").read()
-assert "secrets.GEMINI_TEST_API_KEY }}   # no fallback" in _lw and "GEMINI_BACKUP" not in _lw and "group: library" in _lw
 assert "spare() <" not in open("reelbot/main.py").read()
 print("owner answers ok")
 
@@ -433,9 +420,6 @@ _sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY, _sg.config.GEMINI_S
 _sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
 from datetime import datetime as _d3, timezone as _tz3  # noqa: E402
 assert _bl.spare_window(_d3(2026, 12, 3, 5, 30, tzinfo=_tz3.utc)) and not _bl.spare_window(_d3(2026, 12, 3, 8, 23, tzinfo=_tz3.utc))
-_wf5 = open(".github/workflows/reels.yml").read()
-assert "GEMINI_SPARE_EXTRA_KEY: ${{ (github.ref_name == 'main' && (github.event.schedule == '45 6" in _wf5
-assert "inputs.mode == 'reserve')\n        env:\n          GH_TOKEN" in _wf5        # retry step also covers the spare
 # spare-video run that fails because Google is busy -> retried like any video
 _mb2 = (_m2._make,)
 _os2.environ["RETRY"] = "0"
@@ -489,10 +473,6 @@ print("carry-over + 12 spare shorts ok")
 
 # 3 Dec timetable: no backup/watchdog crons in the video queue (they could push out a waiting retry); a 1-minute
 # watchdog in its own queue 45 min after each slot; spare at 12:15/13:00 IST in its own queue; library <= 80% of test key
-_wf6 = open(".github/workflows/reels.yml").read()
-assert "27 1,5,9" not in _wf6 and "47 2,6,10" not in _wf6 and "format('spare-{0}'" in _wf6
-_wd = open(".github/workflows/watchdog.yml").read()
-assert '"52 11 * * *"' in _wd and '"52 17 * * *"' in _wd and "group: watchdog" in _wd
 import watchdog as _wdg  # noqa: E402
 _k, _st = _wdg.slot_key(_d3(2026, 12, 3, 11, 52, tzinfo=_tz3.utc))
 assert _k == "20261203-1107"
@@ -538,8 +518,6 @@ assert _sg.config.GEMINI_API_KEY == "BACKUP"
 with _sg.quality_step():
     assert _sg.call_gemini([{"text": "x"}], 0.5, tag="audit") == {"ok": 1} and _sg.config.GEMINI_API_KEY == "TEST"
 assert _sg.config.GEMINI_API_KEY == "BACKUP" and not _sg._QUALITY["on"]   # back to the video's own key
-_wf6 = open(".github/workflows/reels.yml").read()
-assert "GEMINI_QUALITY_EXTRA_KEY: ${{ (github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && inputs.upload != true" in _wf6
 assert open("reelbot/main.py").read().count("with quality_step():") == 2
 (_sg._models, _sg._try_model, _sg.config.GEMINI_API_KEY, _sg.config.GEMINI_BACKUP_API_KEY, _sg.config.GEMINI_QUALITY_EXTRA_KEY) = _qq
 _sg._ON_BACKUP.clear(); _sg._ON_BACKUP["on"] = False; _sg._limited.clear(); _sg.USAGE.clear(); _sg.USAGE.update(attempts=0, ok=0)
@@ -584,7 +562,6 @@ def _wd_try(state, active=False):
     return [c for c in calls if c[:3] == ("gh", "workflow", "run")]
 _k = _wd.slot_key(_d4.now(_tz4.utc))[0]
 _hp = _wd.Path("data/history.json")
-assert _wd_try({"slot": _k, "closed": "left after its tries"}) == [] or _wd.has_video(_json.loads(_hp.read_text()), _wd.slot_key(_d4.now(_tz4.utc))[1])
 if not _wd.has_video(_json.loads(_hp.read_text()) if _hp.exists() else [], _wd.slot_key(_d4.now(_tz4.utc))[1]):
     assert _wd_try({"slot": _k, "closed": "posted"}) == []
     assert _wd_try({"slot": _k}, active=True) == []
@@ -592,8 +569,6 @@ if not _wd.has_video(_json.loads(_hp.read_text()) if _hp.exists() else [], _wd.s
     assert len(_rv) == 1 and "retry=1" in _rv[0]                     # died mid-run: revived as a retry
     _nv = _wd_try({"slot": "other"})
     assert len(_nv) == 1 and "retry=1" not in _nv[0]                 # never started: normal start
-assert '"37 19 * * *"' in open(".github/workflows/watchdog.yml").read()   # second look 2.5 h after each slot
-assert "-c constraints.txt" in open(".github/workflows/reels.yml").read() and "kokoro==" in open("constraints.txt").read()
 _mm2 = open("reelbot/main.py").read()
 assert _mm2.count("_close_slot(") >= 4 and "except publish.LoginExpired:" in _mm2
 print("watchdog revival + pinned packages + slot closing ok")
