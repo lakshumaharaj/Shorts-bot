@@ -1,12 +1,12 @@
 {
- "updated": "20261209-130025",
+ "updated": "20261209-170723",
  "last_24h": {
   "planned": 4,
   "uploaded": 3,
   "titles": [
-   "What If You Owned Every Dollar on Earth?",
    "The Drill Hole That Swallowed a Lake",
-   "Why Titanic's Radio Operators Weren't Sailors"
+   "Why Titanic's Radio Operators Weren't Sailors",
+   "The Scale of $200 Billion"
   ]
  },
  "spare_shorts": 0,
@@ -14,5 +14,22 @@
  "open_problems": [
   "too_many: uploads in 24 h"
  ],
- "actions": []
+ "actions": [],
+ "3d": {
+  "on": false,
+  "last_runs": [
+   {
+    "at": "2026-12-09T13:07:02Z",
+    "result": "cancelled"
+   },
+   {
+    "at": "2026-12-09T12:11:28Z",
+    "result": "failure"
+   },
+   {
+    "at": "2026-12-09T09:57:09Z",
+    "result": "cancelled"
+   }
+  ]
+ }
 }
