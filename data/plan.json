@@ -2,6 +2,17 @@
   "created": "20261208-205701",
   "ideas": [
     {
+      "topic": "Wealth scale visualization",
+      "title": "What If You Spent $10,000 Every Day?",
+      "theme": "Jeff Bezos Wikipedia trend and proven 'absurd scale' success.",
+      "format": "what_if",
+      "hook": "If you spent ten thousand dollars every single day...",
+      "hook_card": "$10,000 EVERY DAY",
+      "angle": "Even after 200 years, you'd barely dent a billionaire's pile.",
+      "source": "marketing",
+      "used": "20261209-124401"
+    },
+    {
       "topic": "Early Wireless Radio",
       "title": "The Box That Saved The Titanic",
       "theme": "Rides the 'Radio' search trend with a historical hook.",
@@ -45,9 +56,11 @@
     "What If Every Car Drove Itself?",
     "The Petty Fight That Made Billions",
     "What If One Person Owned Every Dollar?",
-    "The Box That Saved The Titanic"
+    "The Box That Saved The Titanic",
+    "What If You Spent $10,000 Every Day?"
   ],
   "marketing_days": [
+    "20261209",
     "20261209"
   ]
 }

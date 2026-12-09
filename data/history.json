@@ -632,5 +632,17 @@
       "attempts": 16,
       "ok": 9
     }
+  },
+  {
+    "date": "20261209-124359",
+    "title": "The Scale of $200 Billion",
+    "topic": "Wealth scale visualization",
+    "category": "Jeff Bezos Wikipedia trend and proven 'absurd scale' success.",
+    "format": "what_if",
+    "video_id": "2FZCRinBJPk",
+    "gemini": {
+      "attempts": 24,
+      "ok": 10
+    }
   }
 ]
