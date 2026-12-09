@@ -2,6 +2,17 @@
   "created": "20261208-205701",
   "ideas": [
     {
+      "topic": "Early Wireless Radio",
+      "title": "The Box That Saved The Titanic",
+      "theme": "Rides the 'Radio' search trend with a historical hook.",
+      "format": "rare_history",
+      "hook": "In 1912, this new invention saved 700 lives.",
+      "hook_card": "712 SURVIVORS",
+      "angle": "The 'strange twist' is that the radio operators weren't even sailors.",
+      "source": "marketing",
+      "used": "20261209-031905"
+    },
+    {
       "topic": "The 1980 Lake Peigneur drilling disaster",
       "theme": "rare events that happened once in human history",
       "format": "rare_history",
@@ -33,6 +44,10 @@
   "marketing_taken": [
     "What If Every Car Drove Itself?",
     "The Petty Fight That Made Billions",
-    "What If One Person Owned Every Dollar?"
+    "What If One Person Owned Every Dollar?",
+    "The Box That Saved The Titanic"
+  ],
+  "marketing_days": [
+    "20261209"
   ]
 }

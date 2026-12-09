@@ -620,5 +620,17 @@
       "attempts": 19,
       "ok": 10
     }
+  },
+  {
+    "date": "20261209-031902",
+    "title": "Why Titanic's Radio Operators Weren't Sailors",
+    "topic": "Early Wireless Radio",
+    "category": "Rides the 'Radio' search trend with a historical hook.",
+    "format": "rare_history",
+    "video_id": "6TybNDfg-Tw",
+    "gemini": {
+      "attempts": 16,
+      "ok": 9
+    }
   }
 ]
