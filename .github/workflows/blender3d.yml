@@ -1,0 +1,232 @@
+name: 3D video (Blender)
+
+# DAILY (main): every Shorts slot is made in 3D when data/mode3d.json says {"shorts": true}. It starts 2.5 h before
+#   the slot's upload time; if it fails, the normal 2D slot run (reels.yml) makes the slot's short as usual.
+# TEST (other branches): pushing demo3d/request.json makes a video on the TEST key, copied to 'demos'; never uploaded.
+# 1) plan: the bot writes + audits the script (MAIN key for slots), the AI director picks a 3D shot per line,
+#    voice + sound   2) models: every object gets a 3D model (real scan, library, or designed + photo-checked)
+#    3) render: 1-second chunks rendered in parallel in Blender   4) compose: captions -> mp4 -> PRIVATE upload
+on:
+  schedule:
+    - cron: "37 23,5,11,17 * * *"   # 2.5 h before the 2:07, 8:07, 14:07, 20:07 UTC slot runs
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Make (and upload, private) this slot's short in 3D"
+        type: boolean
+        default: true
+  push:
+    branches-ignore: [main]
+    paths: ["demo3d/request.json"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: blender3d-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      chunks: ${{ steps.p.outputs.chunks }}
+      go: ${{ steps.p.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Use the daily bot's current ideas and history (as a real slot would)
+        if: github.ref_name != 'main'
+        run: git fetch -q origin main && git checkout origin/main -- data/plan.json data/history.json data/marketing.json 2>/dev/null || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji espeak-ng
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -c constraints.txt || pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/.cache/huggingface
+            ~/.cache/piper-voices
+          key: models-v2-${{ hashFiles('package.json') }}
+      - run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Script, 3D shot plan, voice (daily slot = MAIN key with the usual backups; test = TEST key)
+        id: p
+        env:
+          PYTHONUNBUFFERED: "1"
+          DAILY: ${{ github.ref_name == 'main' && 'true' || 'false' }}
+          GEMINI_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_API_KEY || secrets.GEMINI_TEST_API_KEY }}
+          GEMINI_KEY_NAME: ${{ github.ref_name == 'main' && 'main' || 'test' }}
+          GEMINI_BACKUP_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_TEST_API_KEY || '' }}
+          GEMINI_EXTRA_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_BACKUP_API_KEY || '' }}
+          GH_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          VOICE_ENGINE: ${{ vars.VOICE_ENGINE || 'gemini' }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Charon' }}
+          KOKORO_VOICE: ${{ vars.KOKORO_VOICE || 'am_fenrir' }}
+        run: |
+          if [ "$DAILY" = "true" ]; then
+            if ! python -c "import json,sys;sys.exit(0 if json.load(open('data/mode3d.json')).get('shorts') else 1)" 2>/dev/null; then
+              echo "3D shorts are switched off (data/mode3d.json); the normal 2D slot run makes this short"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            REQ='{"next_idea": true, "slot": true}'
+          else
+            REQ="$(python -c "import json;print(json.dumps(json.load(open('demo3d/request.json'))['idea']))")"
+          fi
+          python scripts/blender/plan3d.py out3d "$REQ" | tee plan.log
+          test -f out3d/skip || test -f out3d/plan.json
+          if [ -f out3d/skip ]; then echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+          python - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          plan = json.load(open("out3d/plan.json"))
+          chunks = []
+          for i, s in enumerate(plan["shots"]):
+              for a in range(0, s["frames"], 24):          # 24 frames (1 s) per parallel job
+                  chunks.append({"shot": i, "start": a, "end": min(s["frames"], a + 24)})
+          print("chunks=" + json.dumps(chunks))
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan3d
+          path: out3d/
+          retention-days: 3
+
+  models:
+    # every object the video names gets a real 3D model: from the 3D library, or designed + photo-checked now
+    needs: plan
+    if: needs.plan.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q bpy==5.3.1 numpy requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan3d
+          path: out3d
+      - name: 3D objects for this video (real scans first, else designed + photo-checked; daily = MAIN key)
+        env:
+          PYTHONUNBUFFERED: "1"
+          ASSET_CACHE: out3d/assets
+          GEMINI_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_API_KEY || secrets.GEMINI_TEST_API_KEY }}
+          GEMINI_KEY_NAME: ${{ github.ref_name == 'main' && 'main' || 'test' }}
+          GEMINI_BACKUP_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_TEST_API_KEY || '' }}
+          GEMINI_EXTRA_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_BACKUP_API_KEY || '' }}
+        run: |
+          python scripts/blender/library3d.py ensure out3d/plan.json
+          python scripts/blender/assets3d.py prefetch out3d/plan.json
+      - name: Keep the new 3D objects in the library
+        run: |
+          git config user.name reel-bot && git config user.email reel-bot@users.noreply.github.com
+          git add data/library3d/models.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "3D library: new objects [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 7; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan3d-final
+          path: out3d/
+          retention-days: 3
+
+  render:
+    needs: [plan, models]
+    if: needs.plan.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q bpy==5.3.1 numpy requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan3d-final
+          path: out3d
+      - name: Render shot ${{ matrix.chunk.shot }} frames ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
+        env:
+          ASSET_CACHE: out3d/assets
+        run: |
+          python scripts/blender/shots3d.py out3d/plan.json ${{ matrix.chunk.shot }} shots/s${{ matrix.chunk.shot }} \
+            --start ${{ matrix.chunk.start }} --end ${{ matrix.chunk.end }} --samples 32
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.chunk.shot }}-${{ matrix.chunk.start }}
+          path: shots/
+          retention-days: 3
+
+  compose:
+    needs: [plan, models, render]
+    if: needs.plan.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200     # waits for its slot before uploading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q requests numpy pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan3d-final
+          path: out3d
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: shots
+          merge-multiple: true
+      - run: python scripts/blender/compose3d.py out3d shots video3d.mp4
+        env:
+          CAPTION_STYLE: small      # Shorts: small, low, plain white captions
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video3d
+          path: video3d.mp4
+          retention-days: 7
+      - name: Upload it in its slot (daily only, PRIVATE)
+        if: github.ref_name == 'main'
+        env:
+          PYTHONUNBUFFERED: "1"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q -r requirements.txt -c constraints.txt || pip install -q -r requirements.txt
+          git fetch -q origin main && git checkout -q origin/main -- data/ 2>/dev/null || true
+          python scripts/blender/post3d.py video3d.mp4 out3d
+          python scripts/save_history.py
+      - name: Copy to the 'demos' branch
+        if: github.ref_name != 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/demo && cp video3d.mp4 out3d/plan.json out3d/script.json /tmp/demo/
+          cd /tmp/demo && git init -q -b demos && git add -A
+          git -c user.name=reel-bot -c user.email=reel-bot@users.noreply.github.com commit -qm "3D demo $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" demos
