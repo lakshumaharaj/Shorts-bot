@@ -67,7 +67,12 @@ def main() -> int:
         fixed_shots = {i: sc["shot3d"] for i, sc in enumerate(raw.get("scenes", [])) if sc.get("shot3d")}
         script, idea = normalize_script(raw), {"topic": raw.get("topic"), "title": raw.get("title")}
     else:
-        idea = ideation.next_idea(titles) if req.get("next_idea") else {"format": "classic", **req}
+        kept = out / "idea.json"      # a retry (Google busy) makes the SAME idea, not the next one
+        if kept.exists():
+            idea = json.loads(kept.read_text())
+        else:
+            idea = ideation.next_idea(titles) if req.get("next_idea") else {"format": "classic", **req}
+            kept.write_text(json.dumps(idea, ensure_ascii=False))
         print(f"[plan3d] idea: {idea.get('title') or idea.get('topic')}")
         idea.setdefault("hook", "")
         idea["angle"] = (str(idea.get("angle") or "") + " VISUALS: this video is fully 3D animation. Every line must "
