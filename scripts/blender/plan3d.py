@@ -72,6 +72,8 @@ def main() -> int:
             idea = json.loads(kept.read_text())
         else:
             idea = ideation.next_idea(titles) if req.get("next_idea") else {"format": "classic", **req}
+            if req.get("next_idea") and req.get("retry"):   # second try after a failed 3D run: the next idea
+                idea = ideation.next_idea(titles + [idea.get("title") or idea.get("topic")])
             kept.write_text(json.dumps(idea, ensure_ascii=False))
         print(f"[plan3d] idea: {idea.get('title') or idea.get('topic')}")
         idea.setdefault("hook", "")

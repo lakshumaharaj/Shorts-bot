@@ -1,7 +1,7 @@
 {
-  "shorts": false,
-  "note": "true = every Shorts slot is made in 3D (Blender) first; the normal 2D run is the fallback",
+  "shorts": true,
+  "note": "owner, 9 Dec 2026: every video is 3D (Blender), 3 a day after the 1:30 PM IST reset; no 2D videos at all. A failed 3D run gets one automatic second try with the next idea.",
   "since": "2026-12-09 (owner)",
-  "since_at": "2026-12-09T06:29:42Z",
-  "off_reason": "owner, 9 Dec 2026: 3D videos stopped until the visuals are fixed (black opening, half-empty frames, static cameras)"
+  "since_at": "2026-12-09T17:31:36Z",
+  "only_3d": true
 }
