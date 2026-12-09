@@ -1,14 +1,14 @@
 name: 3D video (Blender)
 
 # DAILY (main): every Shorts slot is made in 3D when data/mode3d.json says {"shorts": true}. It starts 2.5 h before
-#   the slot's upload time; if it fails, the normal 2D slot run (reels.yml) makes the slot's short as usual.
+#   the slot's upload time (3.5 h, so it never renders at the same time as the Reels bot's 3D runs); if it fails, the normal 2D slot run (reels.yml) makes the slot's short as usual.
 # TEST (other branches): pushing demo3d/request.json makes a video on the TEST key, copied to 'demos'; never uploaded.
 # 1) plan: the bot writes + audits the script (MAIN key for slots), the AI director picks a 3D shot per line,
 #    voice + sound   2) models: every object gets a 3D model (real scan, library, or designed + photo-checked)
 #    3) render: 1-second chunks rendered in parallel in Blender   4) compose: captions -> mp4 -> PRIVATE upload
 on:
   schedule:
-    - cron: "37 23,5,11,17 * * *"   # 2.5 h before the 2:07, 8:07, 14:07, 20:07 UTC slot runs
+    - cron: "37 22,4,10,16 * * *"   # 3.5 h before the 2:07, 8:07, 14:07, 20:07 UTC slots (Reels 3D renders at 0:07, 6:07, 12:07: no overlap)
   workflow_dispatch:
     inputs:
       slot:

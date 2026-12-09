@@ -99,7 +99,7 @@ def main() -> int:
     req = json.loads(sys.argv[2])
     from datetime import datetime, timedelta, timezone
     from reelbot.main import _latest_remote_history, load_history, slot_has_video
-    target = datetime.now(timezone.utc) + timedelta(hours=2, minutes=30)   # the slot this 3D run is for
+    target = datetime.now(timezone.utc) + timedelta(hours=3, minutes=30)   # the slot this 3D run is for
     if req.get("slot") and slot_has_video(_latest_remote_history(), target):
         print("[plan3d] this slot already has its video; nothing to do")
         (out / "skip").write_text("slot already has its video")
