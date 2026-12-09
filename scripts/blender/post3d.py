@@ -2,6 +2,7 @@
 
     python scripts/blender/post3d.py VIDEO.mp4 PLAN_DIR
 
+- uploads (private) as soon as it is ready, recorded under its slot, so the 2D slot run sees it and stops;
 - never uploads if the slot already has a video (another run, or the 2D slot run, got there first);
 - never uploads a topic that was already posted;
 - the bot's own quality check (file, length, sound) before uploading; a broken file is never uploaded;
@@ -12,7 +13,6 @@ Exit code 0 = uploaded or nothing to do; 1 = not uploaded (the normal 2D slot ru
 import json
 import shutil
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -29,10 +29,6 @@ def main() -> int:
     script = json.loads((plan_dir / "script.json").read_text())
     # this run started 2.5 h before its slot: the slot is the one 2.5 h after the plan was made
     start = slot_start(datetime.fromisoformat(plan["slot"])) if plan.get("slot") else slot_start(datetime.now(timezone.utc))
-    wait = (start - timedelta(minutes=2) - datetime.now(timezone.utc)).total_seconds()
-    if wait > 0:   # upload in the slot itself, so the 2D slot run sees it and does not make a second one
-        print(f"[post3d] waiting {wait / 60:.0f} min for the {start:%H:%M} UTC slot")
-        time.sleep(wait)
     remote = _latest_remote_history()
     if slot_has_video(remote, start + timedelta(minutes=10)):
         print("[post3d] this slot already has its video; not uploading")
@@ -47,7 +43,7 @@ def main() -> int:
     if not report["ok"]:
         print(f"[post3d] the 3D video failed the quality check: {report['fatal']}")
         return 1
-    stamp = max(datetime.now(timezone.utc), start - timedelta(minutes=1)).strftime("%Y%m%d-%H%M%S")
+    stamp = max(datetime.now(timezone.utc), start).strftime("%Y%m%d-%H%M%S")   # counted for its slot
     entry = {"date": stamp, "title": script["title"], "topic": topic, "category": script.get("category", ""),
              "format": script.get("format", ""), "video_id": None, "render": "3d"}
     try:

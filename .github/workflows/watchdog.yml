@@ -4,8 +4,14 @@ name: Slot watchdog
 # slot's video, start it. Own queue, ~1 minute, no installs - it can never push a waiting retry out of the video queue.
 on:
   schedule:
-    - cron: "52 2,8,14,20 * * *"
-    - cron: "37 4,10,16,22 * * *"   # second look 2.5 h after the start: revives a run that died later
+    - cron: "52 11 * * *"
+    - cron: "22 14 * * *"
+    - cron: "52 16 * * *"
+    - cron: "22 19 * * *"
+    - cron: "37 13 * * *"           # second look 2.5 h after each start: revives a run that died later
+    - cron: "7 16 * * *"
+    - cron: "37 18 * * *"
+    - cron: "7 21 * * *"
   workflow_dispatch:
 
 permissions:

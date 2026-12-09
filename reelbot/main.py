@@ -46,17 +46,24 @@ def save_history(items: list[dict]) -> None:
     config.HISTORY_FILE.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n")
 
 
-SLOT_HOURS = (2, 8, 14, 20)  # UTC; 4 shorts a day (owner, 8 Dec 2026); each run starts at HH:07 (= 7:37, 1:37 PM,
-#   7:37 PM, 1:37 AM IST) so it posts by 8:07 AM, 2:07 PM, 8:07 PM and 2:07 AM IST
+# UTC slot starts; 4 shorts a day, all after Google's 1:30 PM IST reset (owner, 9 Dec 2026):
+# 4:37 PM, 7:07 PM, 9:37 PM, 12:07 AM IST. The 3D run makes each one 3 h ahead (blender3d.yml); the 2D run at the
+# slot time is the fallback.
+SLOTS = ("11:07", "13:37", "16:07", "18:37")
 
 
 def slot_start(now: datetime) -> datetime:
-    """Start of the posting slot that `now` belongs to (a late run still belongs to its slot)."""
-    t = now - timedelta(minutes=7)
-    hrs = [h for h in SLOT_HOURS if h <= t.hour]
-    base = t.replace(hour=max(hrs), minute=0, second=0, microsecond=0) if hrs else \
-        (t - timedelta(days=1)).replace(hour=max(SLOT_HOURS), minute=0, second=0, microsecond=0)
-    return base + timedelta(minutes=7)
+    """Start of the posting slot that `now` belongs to (a late run still belongs to its slot; a run GitHub starts
+    up to 5 minutes early belongs to the slot it was meant for)."""
+    now = now + timedelta(minutes=5)
+    cands = []
+    for day in (now.date(), (now - timedelta(days=1)).date()):
+        for s in SLOTS:
+            h, m = (int(x) for x in s.split(":"))
+            t = datetime(day.year, day.month, day.day, h, m, tzinfo=timezone.utc)
+            if t <= now:
+                cands.append(t)
+    return max(cands)
 
 
 def slot_has_video(history: list[dict], now: datetime | None = None) -> bool:
@@ -68,7 +75,8 @@ def slot_has_video(history: list[dict], now: datetime | None = None) -> bool:
             t = datetime.strptime(h["date"], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
         except (KeyError, ValueError):
             continue
-        if t >= start - timedelta(minutes=5):
+        # a 3D video made ahead is recorded under its own slot's time: it counts only for that slot
+        if start - timedelta(minutes=5) <= t < start + timedelta(minutes=140):
             return True
     return False
 

@@ -11,14 +11,18 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
-SLOT_HOURS = (2, 8, 14, 20)   # UTC, same as reelbot/main.py (4 shorts a day)
+SLOTS = ("11:07", "13:37", "16:07", "18:37")   # UTC, same as reelbot/main.py (4 shorts a day)
 
 
 def slot_key(now: datetime) -> tuple[str, datetime]:
-    t = now - timedelta(minutes=7)
-    hrs = [h for h in SLOT_HOURS if h <= t.hour]
-    base = t.replace(hour=max(hrs), minute=7, second=0, microsecond=0) if hrs else \
-        (t - timedelta(days=1)).replace(hour=max(SLOT_HOURS), minute=7, second=0, microsecond=0)
+    cands = []
+    for day in (now.date(), (now - timedelta(days=1)).date()):
+        for s in SLOTS:
+            h, m = (int(x) for x in s.split(":"))
+            t = datetime(day.year, day.month, day.day, h, m, tzinfo=timezone.utc)
+            if t <= now:
+                cands.append(t)
+    base = max(cands)
     return base.strftime("%Y%m%d-%H%M"), base
 
 
@@ -28,7 +32,7 @@ def has_video(history: list, start: datetime) -> bool:
             t = datetime.strptime(h["date"], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
         except (KeyError, ValueError):
             continue
-        if h.get("video_id") and t >= start - timedelta(minutes=5):
+        if h.get("video_id") and start - timedelta(minutes=5) <= t < start + timedelta(minutes=140):
             return True
     return False
 
