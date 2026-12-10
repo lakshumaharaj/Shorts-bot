@@ -197,6 +197,9 @@ def _apply(d: dict, r: dict) -> None:
         d["title"] = str(r["title_fix"]).strip()[:90]
 
 
+# set by the 3D pipeline (plan3d): pictures are planned by the 3D director, so the audit checks only the words
+THREE_D = False
+
 def audit(d: dict) -> dict:
     """Returns {"approved": bool, "fatal": bool, "notes": [...]} and applies safe fixes in place."""
     notes = code_checks(d)
@@ -205,10 +208,17 @@ def audit(d: dict) -> dict:
                        for p in s.get("props") or [])
         eff = s.get("effect") if isinstance(s.get("effect"), str) else (s.get("effect") or {}).get("type")
         return f"[text: {screen_text(s)}] [shows: {ps or 'nothing'}; background {s.get('background')}" + (f"; effect {eff}" if eff else "") + "]"
+    if THREE_D:   # 3D videos: the director plans every picture, so only the words are checked here
+        shown = lambda s: f"[text: {screen_text(s)}]"   # noqa: E731
     cast = "; ".join(f"{k}: {v}" for k, v in (d.get("cast") or {}).items())
     lines = "\n".join(f"{i}: {s['narration']}   {shown(s)}" for i, s in enumerate(d["scenes"])) + (f"\nCast: {cast}" if cast else "")
-    r = _gemini(AUDIT_PROMPT.format(title=d["title"], lines=lines,
-                                    claims=json.dumps(d.get("claims", []), ensure_ascii=False))
+    prompt = AUDIT_PROMPT
+    if THREE_D:
+        a, b = prompt.index("5. PICTURE MATCHES"), prompt.index("Return ONLY JSON")
+        prompt = prompt[:a] + ("5. PICTURES: this video is 3D animation planned separately by a 3D director. Do NOT judge "
+                               "backgrounds, props, cards or visuals; never ask for a rewrite because of them.\n\n") + prompt[b:]
+    r = _gemini(prompt.format(title=d["title"], lines=lines,
+                              claims=json.dumps(d.get("claims", []), ensure_ascii=False))
                 + "\n\nAlso enforce these rules learned from the channel owner (a broken rule -> rewrite_needed with a note):\n"
                 + lessons(), 0.1, tag="audit")
     _apply(d, r)
