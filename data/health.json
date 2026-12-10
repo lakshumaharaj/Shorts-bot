@@ -1,5 +1,5 @@
 {
- "updated": "20261210-142641",
+ "updated": "20261210-160918",
  "last_24h": {
   "planned": 3,
   "uploaded": 0,
@@ -19,8 +19,16 @@
   "on": true,
   "last_runs": [
    {
+    "at": "2026-12-10T15:31:03Z",
+    "result": "cancelled"
+   },
+   {
+    "at": "2026-12-10T15:05:22Z",
+    "result": "failure"
+   },
+   {
     "at": "2026-12-10T14:16:08Z",
-    "result": "in_progress"
+    "result": "failure"
    },
    {
     "at": "2026-12-10T14:07:01Z",
@@ -32,14 +40,6 @@
    },
    {
     "at": "2026-12-10T13:10:47Z",
-    "result": "failure"
-   },
-   {
-    "at": "2026-12-10T12:00:23Z",
-    "result": "cancelled"
-   },
-   {
-    "at": "2026-12-10T11:59:49Z",
     "result": "failure"
    }
   ]
