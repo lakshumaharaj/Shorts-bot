@@ -1,5 +1,5 @@
 {
- "updated": "20261209-223646",
+ "updated": "20261210-003456",
  "last_24h": {
   "planned": 3,
   "uploaded": 2,
@@ -13,7 +13,9 @@
  "open_problems": [
   "too_many: uploads in 24 h"
  ],
- "actions": [],
+ "actions": [
+  "10 Dec 00:34 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it"
+ ],
  "3d": {
   "on": true,
   "last_runs": [
