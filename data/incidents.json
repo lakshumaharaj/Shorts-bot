@@ -24,7 +24,7 @@
   "first": "20261207-193602",
   "count": 2,
   "last": "20261208-163910",
-  "status": "info"
+  "status": "resolved"
  },
  {
   "kind": "too_many",
@@ -41,7 +41,7 @@
   "meaning": "the same topic was uploaded twice ('What If You Only Drank Soda?' and 'What If You Only Drank Soda?')",
   "first": "20261208-182211",
   "count": 2,
-  "last": "20261210-160918",
+  "last": "20261210-180015",
   "status": "info"
  },
  {
@@ -50,7 +50,7 @@
   "meaning": "the same topic was uploaded twice ('What If Driver Licenses Disappeared?' and 'What If Driver Licenses Vanished Tomorrow?')",
   "first": "20261208-182211",
   "count": 2,
-  "last": "20261210-160918",
+  "last": "20261210-180015",
   "status": "info"
  },
  {
@@ -59,7 +59,7 @@
   "meaning": "the same topic was uploaded twice ('The 12-Cent Spite Buy That Built an Empire' and 'How a 12-Cent Insult Built a Trillion-Dollar Empire')",
   "first": "20261208-182211",
   "count": 2,
-  "last": "20261210-160918",
+  "last": "20261210-180015",
   "status": "info"
  }
 ]
