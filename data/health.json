@@ -1,5 +1,5 @@
 {
- "updated": "20261210-071413",
+ "updated": "20261210-093848",
  "last_24h": {
   "planned": 3,
   "uploaded": 1,
@@ -19,6 +19,14 @@
  "3d": {
   "on": true,
   "last_runs": [
+   {
+    "at": "2026-12-10T09:07:28Z",
+    "result": "in_progress"
+   },
+   {
+    "at": "2026-12-10T08:07:01Z",
+    "result": "failure"
+   },
    {
     "at": "2026-12-09T13:07:02Z",
     "result": "cancelled"
