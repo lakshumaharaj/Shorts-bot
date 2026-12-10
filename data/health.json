@@ -1,11 +1,9 @@
 {
- "updated": "20261210-120508",
+ "updated": "20261210-142641",
  "last_24h": {
   "planned": 3,
-  "uploaded": 1,
-  "titles": [
-   "The Scale of $200 Billion"
-  ]
+  "uploaded": 0,
+  "titles": []
  },
  "spare_shorts": 0,
  "needs_owner": [],
@@ -14,34 +12,35 @@
  ],
  "actions": [
   "10 Dec 00:34 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it",
-  "10 Dec 03:17 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it"
+  "10 Dec 03:17 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it",
+  "10 Dec 14:26 UTC: the on-time 3D starter wasn't running (1 3D start(s) still ahead today): started it"
  ],
  "3d": {
   "on": true,
   "last_runs": [
+   {
+    "at": "2026-12-10T14:16:08Z",
+    "result": "in_progress"
+   },
+   {
+    "at": "2026-12-10T14:07:01Z",
+    "result": "failure"
+   },
+   {
+    "at": "2026-12-10T13:33:38Z",
+    "result": "failure"
+   },
+   {
+    "at": "2026-12-10T13:10:47Z",
+    "result": "failure"
+   },
    {
     "at": "2026-12-10T12:00:23Z",
     "result": "cancelled"
    },
    {
     "at": "2026-12-10T11:59:49Z",
-    "result": "in_progress"
-   },
-   {
-    "at": "2026-12-10T11:07:01Z",
     "result": "failure"
-   },
-   {
-    "at": "2026-12-10T10:25:58Z",
-    "result": "failure"
-   },
-   {
-    "at": "2026-12-10T10:05:09Z",
-    "result": "failure"
-   },
-   {
-    "at": "2026-12-10T09:07:28Z",
-    "result": "cancelled"
    }
   ]
  }
