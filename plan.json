@@ -1,0 +1,845 @@
+{
+ "fps": 24,
+ "title": "The Flight That Flew 75 Miles with No Engines",
+ "shots": [
+  {
+   "line": 0,
+   "text": "Imagine being twenty four thousand feet up and both engines die.",
+   "template": "world",
+   "params": {
+    "place": "sky",
+    "actors": [
+     {
+      "kind": "plane",
+      "name": "jet",
+      "params": {
+       "color": "white"
+      },
+      "action": "fall"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [
+     {
+      "kind": "speed_lines"
+     }
+    ],
+    "camera": "drone_rise",
+    "_index": 0
+   },
+   "frames": 97,
+   "start": 0.0,
+   "end": 4.024,
+   "card": {
+    "title": "ZERO ENGINES",
+    "value": "24,000 feet high"
+   }
+  },
+  {
+   "line": 1,
+   "text": "In 2001, a massive jet ran out of fuel over the Atlantic.",
+   "template": "world",
+   "params": {
+    "place": "sky",
+    "actors": [
+     {
+      "kind": "plane",
+      "name": "jet",
+      "params": {
+       "color": "white"
+      },
+      "action": "fly"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [],
+    "camera": "flyover",
+    "_index": 1
+   },
+   "frames": 112,
+   "start": 4.024,
+   "end": 8.703,
+   "card": null
+  },
+  {
+   "line": 2,
+   "text": "A hidden leak sprayed tons of jet fuel into the dark air.",
+   "template": "world",
+   "params": {
+    "place": "sky",
+    "actors": [
+     {
+      "kind": "plane",
+      "name": "jet",
+      "params": {
+       "color": "white"
+      },
+      "action": "fall"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [
+     {
+      "kind": "waves",
+      "from": 0,
+      "wave": "heat"
+     }
+    ],
+    "camera": "orbit",
+    "_index": 2
+   },
+   "frames": 85,
+   "start": 8.703,
+   "end": 12.232,
+   "card": null
+  },
+  {
+   "line": 3,
+   "text": "Three hundred and six passengers sat in total silence as the plane glided.",
+   "template": "world",
+   "params": {
+    "place": "room",
+    "actors": [
+     {
+      "kind": "person",
+      "name": "passenger_1",
+      "params": {
+       "skin": "light",
+       "hair": "short",
+       "outfit": "tshirt",
+       "outfit_color": "blue"
+      },
+      "action": "still"
+     },
+     {
+      "kind": "person",
+      "name": "passenger_2",
+      "params": {
+       "skin": "tan",
+       "hair": "long",
+       "outfit": "hoodie",
+       "outfit_color": "grey"
+      },
+      "action": "still"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [],
+    "camera": "close_up",
+    "_index": 3
+   },
+   "frames": 118,
+   "start": 12.232,
+   "end": 17.15,
+   "card": {
+    "title": "TOTAL SILENCE",
+    "value": "PASSENGERS 306 POWER 0%"
+   }
+  },
+  {
+   "line": 4,
+   "text": "Every cockpit screen went black as the power died.",
+   "template": "world",
+   "params": {
+    "place": "room",
+    "actors": [
+     {
+      "kind": "laptop",
+      "name": "screen_1",
+      "action": "still"
+     },
+     {
+      "kind": "laptop",
+      "name": "screen_2",
+      "action": "still"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [],
+    "camera": "push_in",
+    "_index": 4
+   },
+   "frames": 73,
+   "start": 17.15,
+   "end": 20.179,
+   "card": null
+  },
+  {
+   "line": 5,
+   "text": "A tiny emergency turbine popped out to power basic controls.",
+   "template": "world",
+   "params": {
+    "place": "room",
+    "actors": [
+     {
+      "kind": "lightbulb",
+      "name": "turbine_light",
+      "action": "drop_in"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [
+     {
+      "kind": "glow",
+      "actor": 0,
+      "wave": "heat"
+     }
+    ],
+    "camera": "reveal",
+    "_index": 5
+   },
+   "frames": 89,
+   "start": 20.179,
+   "end": 23.885,
+   "card": null
+  },
+  {
+   "line": 6,
+   "text": "The pilot had to glide the heavy jet seventy five miles to an island.",
+   "template": "world",
+   "params": {
+    "place": "sky",
+    "actors": [
+     {
+      "kind": "plane",
+      "name": "jet",
+      "params": {
+       "color": "white"
+      },
+      "action": "fly"
+     },
+     {
+      "kind": "mountain",
+      "name": "island",
+      "params": {
+       "snow": false,
+       "height": 0.5
+      },
+      "scale": 1.5,
+      "action": "still"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [],
+    "camera": "side_dolly",
+    "_index": 6
+   },
+   "frames": 94,
+   "start": 23.885,
+   "end": 27.814,
+   "card": null
+  },
+  {
+   "line": 7,
+   "text": "Drop too fast, and they crash into the dark ocean waves.",
+   "template": "world",
+   "params": {
+    "place": "underwater",
+    "actors": [
+     {
+      "kind": "plane",
+      "name": "jet",
+      "params": {
+       "color": "white"
+      },
+      "action": "crash"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [],
+    "camera": "low_hero",
+    "_index": 7
+   },
+   "frames": 85,
+   "start": 27.814,
+   "end": 31.372,
+   "card": null
+  },
+  {
+   "line": 8,
+   "text": "Glide too flat, and they fall short of the landing strip.",
+   "template": "world",
+   "params": {
+    "place": "beach",
+    "actors": [
+     {
+      "kind": "plane",
+      "name": "jet",
+      "params": {
+       "color": "white"
+      },
+      "action": "fall"
+     },
+     {
+      "kind": "road",
+      "name": "runway",
+      "params": {
+       "cracked": false
+      },
+      "action": "still"
+     }
+    ],
+    "host": {
+     "where": "none",
+     "poses": []
+    },
+    "effects": [],
+    "camera": "pull_out",
+    "_index": 8
+   },
+   "frames": 91,
+   "start": 31.372,
+   "end": 34.553,
+   "card": null
+  }
+ ],
+ "words": [
+  {
+   "word": "Imagine",
+   "start": 0.0,
+   "end": 0.4151666666666667
+  },
+  {
+   "word": "being",
+   "start": 0.4151666666666667,
+   "end": 0.7276666666666667
+  },
+  {
+   "word": "twenty",
+   "start": 0.7276666666666667,
+   "end": 1.0776666666666668
+  },
+  {
+   "word": "four",
+   "start": 1.0776666666666668,
+   "end": 1.3276666666666668
+  },
+  {
+   "word": "thousand",
+   "start": 1.3276666666666668,
+   "end": 1.7526666666666666
+  },
+  {
+   "word": "feet",
+   "start": 1.7526666666666666,
+   "end": 2.0151666666666666
+  },
+  {
+   "word": "up",
+   "start": 2.0151666666666666,
+   "end": 2.3901666666666666
+  },
+  {
+   "word": "and",
+   "start": 2.3901666666666666,
+   "end": 2.5401666666666665
+  },
+  {
+   "word": "both",
+   "start": 2.5401666666666665,
+   "end": 2.8526666666666665
+  },
+  {
+   "word": "engines",
+   "start": 2.8526666666666665,
+   "end": 3.3401666666666663
+  },
+  {
+   "word": "die.",
+   "start": 3.3401666666666663,
+   "end": 3.6439583333333334
+  },
+  {
+   "word": "In",
+   "start": 4.023958333333334,
+   "end": 4.135625
+  },
+  {
+   "word": "2001,",
+   "start": 4.135625,
+   "end": 5.260625
+  },
+  {
+   "word": "a",
+   "start": 5.373125,
+   "end": 5.498125
+  },
+  {
+   "word": "massive",
+   "start": 5.498125,
+   "end": 6.023125
+  },
+  {
+   "word": "jet",
+   "start": 6.023125,
+   "end": 6.310625
+  },
+  {
+   "word": "ran",
+   "start": 6.310625,
+   "end": 6.585625
+  },
+  {
+   "word": "out",
+   "start": 6.585625,
+   "end": 6.748125
+  },
+  {
+   "word": "of",
+   "start": 6.748125,
+   "end": 6.885625000000001
+  },
+  {
+   "word": "fuel",
+   "start": 6.885625000000001,
+   "end": 7.310625
+  },
+  {
+   "word": "over",
+   "start": 7.310625,
+   "end": 7.523125
+  },
+  {
+   "word": "the",
+   "start": 7.523125,
+   "end": 7.6606250000000005
+  },
+  {
+   "word": "Atlantic.",
+   "start": 7.6606250000000005,
+   "end": 8.243458333333333
+  },
+  {
+   "word": "A",
+   "start": 8.703458333333334,
+   "end": 8.7665
+  },
+  {
+   "word": "hidden",
+   "start": 8.7665,
+   "end": 9.041500000000001
+  },
+  {
+   "word": "leak",
+   "start": 9.041500000000001,
+   "end": 9.2665
+  },
+  {
+   "word": "sprayed",
+   "start": 9.2665,
+   "end": 9.679
+  },
+  {
+   "word": "tons",
+   "start": 9.679,
+   "end": 10.066500000000001
+  },
+  {
+   "word": "of",
+   "start": 10.066500000000001,
+   "end": 10.204
+  },
+  {
+   "word": "jet",
+   "start": 10.204,
+   "end": 10.479000000000001
+  },
+  {
+   "word": "fuel",
+   "start": 10.479000000000001,
+   "end": 10.854
+  },
+  {
+   "word": "into",
+   "start": 10.854,
+   "end": 11.029
+  },
+  {
+   "word": "the",
+   "start": 11.029,
+   "end": 11.1165
+  },
+  {
+   "word": "dark",
+   "start": 11.1165,
+   "end": 11.4165
+  },
+  {
+   "word": "air.",
+   "start": 11.4165,
+   "end": 11.751958333333334
+  },
+  {
+   "word": "Three",
+   "start": 12.231958333333335,
+   "end": 12.463625000000002
+  },
+  {
+   "word": "hundred",
+   "start": 12.463625000000002,
+   "end": 12.888625000000001
+  },
+  {
+   "word": "and",
+   "start": 12.888625000000001,
+   "end": 13.026125000000002
+  },
+  {
+   "word": "six",
+   "start": 13.026125000000002,
+   "end": 13.351125000000001
+  },
+  {
+   "word": "passengers",
+   "start": 13.351125000000001,
+   "end": 14.088625000000002
+  },
+  {
+   "word": "sat",
+   "start": 14.088625000000002,
+   "end": 14.388625000000001
+  },
+  {
+   "word": "in",
+   "start": 14.388625000000001,
+   "end": 14.551125000000003
+  },
+  {
+   "word": "total",
+   "start": 14.551125000000003,
+   "end": 14.976125000000001
+  },
+  {
+   "word": "silence",
+   "start": 14.976125000000001,
+   "end": 15.551125000000003
+  },
+  {
+   "word": "as",
+   "start": 15.551125000000003,
+   "end": 15.713625
+  },
+  {
+   "word": "the",
+   "start": 15.713625,
+   "end": 15.826125000000001
+  },
+  {
+   "word": "plane",
+   "start": 15.826125000000001,
+   "end": 16.238625000000003
+  },
+  {
+   "word": "glided.",
+   "start": 16.238625000000003,
+   "end": 16.690250000000002
+  },
+  {
+   "word": "Every",
+   "start": 17.15025,
+   "end": 17.410791666666668
+  },
+  {
+   "word": "cockpit",
+   "start": 17.410791666666668,
+   "end": 17.835791666666665
+  },
+  {
+   "word": "screen",
+   "start": 17.835791666666665,
+   "end": 18.185791666666667
+  },
+  {
+   "word": "went",
+   "start": 18.185791666666667,
+   "end": 18.360791666666668
+  },
+  {
+   "word": "black",
+   "start": 18.360791666666668,
+   "end": 18.735791666666668
+  },
+  {
+   "word": "as",
+   "start": 18.735791666666668,
+   "end": 18.873291666666667
+  },
+  {
+   "word": "the",
+   "start": 18.873291666666667,
+   "end": 18.960791666666665
+  },
+  {
+   "word": "power",
+   "start": 18.960791666666665,
+   "end": 19.310791666666667
+  },
+  {
+   "word": "died.",
+   "start": 19.310791666666667,
+   "end": 19.719041666666666
+  },
+  {
+   "word": "A",
+   "start": 20.179041666666667,
+   "end": 20.231625
+  },
+  {
+   "word": "tiny",
+   "start": 20.231625,
+   "end": 20.619125
+  },
+  {
+   "word": "emergency",
+   "start": 20.619125,
+   "end": 21.144125
+  },
+  {
+   "word": "turbine",
+   "start": 21.144125,
+   "end": 21.631625
+  },
+  {
+   "word": "popped",
+   "start": 21.631625,
+   "end": 21.931625
+  },
+  {
+   "word": "out",
+   "start": 21.931625,
+   "end": 22.094125
+  },
+  {
+   "word": "to",
+   "start": 22.094125,
+   "end": 22.219125
+  },
+  {
+   "word": "power",
+   "start": 22.219125,
+   "end": 22.544125
+  },
+  {
+   "word": "basic",
+   "start": 22.544125,
+   "end": 22.919125
+  },
+  {
+   "word": "controls.",
+   "start": 22.919125,
+   "end": 23.605375
+  },
+  {
+   "word": "The",
+   "start": 23.885375,
+   "end": 23.923583333333333
+  },
+  {
+   "word": "pilot",
+   "start": 23.923583333333333,
+   "end": 24.298583333333333
+  },
+  {
+   "word": "had",
+   "start": 24.298583333333333,
+   "end": 24.498583333333332
+  },
+  {
+   "word": "to",
+   "start": 24.498583333333332,
+   "end": 24.623583333333332
+  },
+  {
+   "word": "glide",
+   "start": 24.623583333333332,
+   "end": 24.961083333333335
+  },
+  {
+   "word": "the",
+   "start": 24.961083333333335,
+   "end": 25.048583333333333
+  },
+  {
+   "word": "heavy",
+   "start": 25.048583333333333,
+   "end": 25.386083333333332
+  },
+  {
+   "word": "jet",
+   "start": 25.386083333333332,
+   "end": 25.698583333333332
+  },
+  {
+   "word": "seventy",
+   "start": 25.698583333333332,
+   "end": 26.111083333333333
+  },
+  {
+   "word": "five",
+   "start": 26.111083333333333,
+   "end": 26.448583333333332
+  },
+  {
+   "word": "miles",
+   "start": 26.448583333333332,
+   "end": 26.873583333333332
+  },
+  {
+   "word": "to",
+   "start": 26.873583333333332,
+   "end": 26.961083333333335
+  },
+  {
+   "word": "an",
+   "start": 26.961083333333335,
+   "end": 27.048583333333333
+  },
+  {
+   "word": "island.",
+   "start": 27.048583333333333,
+   "end": 27.533833333333334
+  },
+  {
+   "word": "Drop",
+   "start": 27.813833333333335,
+   "end": 28.070500000000003
+  },
+  {
+   "word": "too",
+   "start": 28.070500000000003,
+   "end": 28.283
+  },
+  {
+   "word": "fast,",
+   "start": 28.283,
+   "end": 28.7205
+  },
+  {
+   "word": "and",
+   "start": 28.758000000000003,
+   "end": 28.858
+  },
+  {
+   "word": "they",
+   "start": 28.858,
+   "end": 29.008000000000003
+  },
+  {
+   "word": "crash",
+   "start": 29.008000000000003,
+   "end": 29.408
+  },
+  {
+   "word": "into",
+   "start": 29.408,
+   "end": 29.583000000000002
+  },
+  {
+   "word": "the",
+   "start": 29.583000000000002,
+   "end": 29.6705
+  },
+  {
+   "word": "dark",
+   "start": 29.6705,
+   "end": 29.9705
+  },
+  {
+   "word": "ocean",
+   "start": 29.9705,
+   "end": 30.3455
+  },
+  {
+   "word": "waves.",
+   "start": 30.3455,
+   "end": 30.911958333333335
+  },
+  {
+   "word": "Glide",
+   "start": 31.371958333333335,
+   "end": 31.651750000000003
+  },
+  {
+   "word": "too",
+   "start": 31.651750000000003,
+   "end": 31.87675
+  },
+  {
+   "word": "flat,",
+   "start": 31.87675,
+   "end": 32.264250000000004
+  },
+  {
+   "word": "and",
+   "start": 32.31425,
+   "end": 32.426750000000006
+  },
+  {
+   "word": "they",
+   "start": 32.426750000000006,
+   "end": 32.576750000000004
+  },
+  {
+   "word": "fall",
+   "start": 32.576750000000004,
+   "end": 32.889250000000004
+  },
+  {
+   "word": "short",
+   "start": 32.889250000000004,
+   "end": 33.15175
+  },
+  {
+   "word": "of",
+   "start": 33.15175,
+   "end": 33.22675
+  },
+  {
+   "word": "the",
+   "start": 33.22675,
+   "end": 33.31425
+  },
+  {
+   "word": "landing",
+   "start": 33.31425,
+   "end": 33.73925
+  },
+  {
+   "word": "strip.",
+   "start": 33.73925,
+   "end": 34.07333333333334
+  }
+ ],
+ "duration": 35.153,
+ "idea": {
+  "topic": "Air Transat Flight 236 (Glider)",
+  "title": "The Plane That Flew Without Engines",
+  "format": "rare_history"
+ },
+ "slot": "2026-12-10T21:26:45.098852+00:00",
+ "models": {}
+}

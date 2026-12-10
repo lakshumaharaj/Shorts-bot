@@ -1,0 +1,439 @@
+{
+ "title": "The Flight That Flew 75 Miles with No Engines",
+ "star": "airplane",
+ "scenes": [
+  {
+   "narration": "Imagine being twenty four thousand feet up and both engines die.",
+   "symbols": [
+    "exclamation"
+   ],
+   "emotion": "shocked",
+   "background": "sky",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dark",
+   "label": "THE HOOK",
+   "card": {
+    "type": "headline",
+    "title": "ZERO ENGINES",
+    "subtitle": "24,000 feet high"
+   },
+   "props": [
+    {
+     "name": "airplane",
+     "slot": "center",
+     "state": "off",
+     "count": 1,
+     "anim": "shake",
+     "size": 2.5,
+     "state_on": "stop"
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "scared",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "scared",
+    "position": "corner"
+   },
+   "popup": {
+    "text": "24,000 FEET",
+    "color": "red"
+   },
+   "effect": null,
+   "highlight": [
+    "both engines",
+    "stop"
+   ]
+  },
+  {
+   "narration": "In 2001, a massive jet ran out of fuel over the Atlantic.",
+   "symbols": [
+    "map"
+   ],
+   "emotion": "dramatic",
+   "background": "ocean",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dark",
+   "label": "MID-ATLANTIC",
+   "card": {
+    "type": "headline",
+    "title": "AUG 24, 2001",
+    "subtitle": "over the Atlantic Ocean"
+   },
+   "props": [
+    {
+     "name": "airplane",
+     "slot": "sky_center",
+     "state": "off",
+     "count": 1,
+     "anim": "float",
+     "size": 2.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "worried",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "point",
+    "position": "left"
+   },
+   "popup": {
+    "text": "OVER THE ATLANTIC"
+   },
+   "effect": null,
+   "highlight": [
+    "ran dry",
+    "ocean"
+   ]
+  },
+  {
+   "narration": "A hidden leak sprayed tons of jet fuel into the dark air.",
+   "symbols": [
+    "water_drop"
+   ],
+   "emotion": "mysterious",
+   "background": "dark",
+   "shot": "closeup",
+   "mood": "night",
+   "light": "dim",
+   "label": "THE LEAK",
+   "card": {
+    "type": "headline",
+    "title": "THE LEAK",
+    "subtitle": "fuel spraying into night air"
+   },
+   "props": [],
+   "character": {
+    "who": null,
+    "expression": "shocked",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "think",
+    "position": "center"
+   },
+   "popup": {
+    "text": "FUEL SPRAYING"
+   },
+   "effect": null,
+   "highlight": [
+    "fuel leak",
+    "dark air"
+   ]
+  },
+  {
+   "narration": "Three hundred and six passengers sat in total silence as the plane glided.",
+   "symbols": [
+    "exclamation"
+   ],
+   "emotion": "sad",
+   "background": "interior_window",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dark",
+   "label": "SILENT GLIDE",
+   "card": {
+    "type": "stat",
+    "title": "TOTAL SILENCE",
+    "items": [
+     {
+      "label": "PASSENGERS",
+      "value": "306",
+      "color": "yellow"
+     },
+     {
+      "label": "POWER",
+      "value": "0%",
+      "color": "red"
+     }
+    ]
+   },
+   "props": [
+    {
+     "name": "person",
+     "slot": "back_left",
+     "count": 3,
+     "anim": "shake",
+     "size": 1.0
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "scared",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "scared",
+    "position": "right"
+   },
+   "popup": {
+    "text": "306 PASSENGERS",
+    "color": "white"
+   },
+   "effect": null,
+   "highlight": [
+    "gliding",
+    "total silence"
+   ]
+  },
+  {
+   "narration": "Every cockpit screen went black as the power died.",
+   "symbols": [],
+   "emotion": "dramatic",
+   "background": "glow_dark",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dark",
+   "label": "BLACKOUT",
+   "card": {
+    "type": "headline",
+    "title": "BLACKOUT",
+    "subtitle": "generators offline"
+   },
+   "props": [
+    {
+     "name": "computer",
+     "slot": "center",
+     "state": "off",
+     "count": 1,
+     "anim": "pop",
+     "size": 2.0,
+     "state_on": "black"
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "shocked",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "facepalm",
+    "position": "left"
+   },
+   "popup": {
+    "text": "GENERATORS OFF"
+   },
+   "effect": null,
+   "highlight": [
+    "went black",
+    "power died"
+   ]
+  },
+  {
+   "narration": "A tiny emergency turbine popped out to power basic controls.",
+   "symbols": [
+    "lightning"
+   ],
+   "emotion": "excited",
+   "background": "dark",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dim",
+   "label": "EMERGENCY POWER",
+   "card": {
+    "type": "none"
+   },
+   "props": [],
+   "character": {
+    "who": null,
+    "expression": "thinking",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "point_up",
+    "position": "center"
+   },
+   "popup": null,
+   "effect": "light_rays",
+   "highlight": [
+    "wind turbine",
+    "basic controls"
+   ]
+  },
+  {
+   "narration": "The pilot had to glide the heavy jet seventy five miles to an island.",
+   "symbols": [
+    "arrow"
+   ],
+   "emotion": "calm",
+   "background": "ocean",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dark",
+   "label": "THE DISTANCE",
+   "card": {
+    "type": "gauge",
+    "value": 75.0,
+    "display": "75 MILES",
+    "label": "DISTANCE TO AIRSTRIP"
+   },
+   "props": [
+    {
+     "name": "airplane",
+     "slot": "sky_left",
+     "state": "off",
+     "count": 1,
+     "anim": "float",
+     "size": 1.5
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "neutral",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "present",
+    "position": "right"
+   },
+   "popup": {
+    "text": "TO LANZAROTE"
+   },
+   "effect": null,
+   "highlight": [
+    "75 miles",
+    "tiny island"
+   ]
+  },
+  {
+   "narration": "Drop too fast, and they crash into the dark ocean waves.",
+   "symbols": [
+    "exclamation"
+   ],
+   "emotion": "dramatic",
+   "background": "ocean",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dark",
+   "label": "TOO FAST",
+   "card": {
+    "type": "headline",
+    "title": "TOO FAST",
+    "subtitle": "ocean impact"
+   },
+   "props": [
+    {
+     "name": "airplane",
+     "slot": "center",
+     "state": "off",
+     "count": 1,
+     "anim": "fall",
+     "size": 2.0
+    },
+    {
+     "name": "wave",
+     "slot": "front_left",
+     "count": 2,
+     "anim": "shake",
+     "size": 1.5
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "scared",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "scared",
+    "position": "left"
+   },
+   "popup": {
+    "text": "OCEAN IMPACT"
+   },
+   "effect": "flood",
+   "highlight": [
+    "crash",
+    "ocean waves"
+   ]
+  },
+  {
+   "narration": "Glide too flat, and they fall short of the landing strip.",
+   "symbols": [
+    "question"
+   ],
+   "emotion": "mysterious",
+   "background": "ocean",
+   "shot": "wide",
+   "mood": "night",
+   "light": "dark",
+   "label": "TOO SHORT",
+   "card": {
+    "type": "headline",
+    "title": "TOO SHORT",
+    "subtitle": "falling short of runway"
+   },
+   "props": [
+    {
+     "name": "airplane",
+     "slot": "sky_right",
+     "state": "off",
+     "count": 1,
+     "anim": "fall",
+     "size": 1.8
+    }
+   ],
+   "character": {
+    "who": null,
+    "expression": "worried",
+    "action": null,
+    "state": null,
+    "hold": null,
+    "pose": "think",
+    "position": "left"
+   },
+   "popup": {
+    "text": "FALLING SHORT"
+   },
+   "effect": null,
+   "highlight": []
+  }
+ ],
+ "cast": {},
+ "objects": {},
+ "costume": "none",
+ "description": "",
+ "tags": [],
+ "music": "tense",
+ "topic": "The Flight That Flew 75 Miles with No Engines",
+ "category": "Airbus A350 trend and high-retention 'survival' format.",
+ "format": "rare_history",
+ "idea": {
+  "topic": "Air Transat Flight 236 (Glider)",
+  "title": "The Plane That Flew Without Engines",
+  "theme": "Airbus A350 trend and high-retention 'survival' format.",
+  "format": "rare_history",
+  "hook": "Imagine being 30,000 feet up and both engines stop.",
+  "hook_card": "ZERO ENGINES",
+  "angle": "A massive jet became the world's heaviest glider for 75 miles. VISUALS: this video is fully 3D animation. Every line must name concrete, visible things (objects, animals, places, actions) a 3D scene can SHOW.",
+  "source": "marketing",
+  "used": "20261210-181525"
+ },
+ "fact_check": [
+  {
+   "claim": "In 2001, a massive jet ran out of fuel over the ocean.",
+   "ok": true,
+   "note": "Refers to Air Transat Flight 236, August 24, 2001. Accurate."
+  },
+  {
+   "claim": "Three hundred and six passengers sat in total silence as the plane glided.",
+   "ok": true,
+   "note": "Flight 236 had 306 passengers and 12 crew. The cabin was indeed silent due to lack of engine noise and power. Accurate."
+  },
+  {
+   "claim": "The pilot had to glide the heavy jet seventy five miles to an island.",
+   "ok": true,
+   "note": "The plane glided approximately 75 miles (120 km) to Lanzarote. Accurate."
+  },
+  {
+   "claim": "A tiny emergency turbine popped out to power basic controls.",
+   "ok": true,
+   "note": "The Ram Air Turbine (RAT) deployed to provide hydraulic and electrical power. Accurate."
+  }
+ ]
+}

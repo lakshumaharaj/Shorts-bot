@@ -1,0 +1,58 @@
+{
+ "pass": false,
+ "technical": [],
+ "ai": [
+  "shot 3 scored 3/10: Shows a plane with abstract rings; completely fails to show a 'hidden leak' or 'sprayed fuel'.",
+  "shot 5 scored 4/10: Shows white, blank screens; does not visually convey that they have 'gone black' or lost power.",
+  "shot 6 scored 2/10: Shows a glowing lightbulb; completely unrelated to an emergency turbine or cockpit controls.",
+  "shot 8 scored 4/10: Shows a plane floating in a dark void; does not clearly show 'ocean waves' or a crash.",
+  "shot 9 scored 6/10: Shows a plane near a runway, but the plane is oddly small and the 'falling short' action is static."
+ ],
+ "scores": [
+  {
+   "shot": 1,
+   "score": 8.0,
+   "problem": ""
+  },
+  {
+   "shot": 2,
+   "score": 8.0,
+   "problem": ""
+  },
+  {
+   "shot": 3,
+   "score": 3.0,
+   "problem": "Shows a plane with abstract rings; completely fails to show a 'hidden leak' or 'sprayed fuel'."
+  },
+  {
+   "shot": 4,
+   "score": 7.0,
+   "problem": "Shows generic standing figures; lacks the context of being seated in a plane cabin."
+  },
+  {
+   "shot": 5,
+   "score": 4.0,
+   "problem": "Shows white, blank screens; does not visually convey that they have 'gone black' or lost power."
+  },
+  {
+   "shot": 6,
+   "score": 2.0,
+   "problem": "Shows a glowing lightbulb; completely unrelated to an emergency turbine or cockpit controls."
+  },
+  {
+   "shot": 7,
+   "score": 7.0,
+   "problem": "Shows a plane gliding, but lacks the 'island' destination mentioned in the line."
+  },
+  {
+   "shot": 8,
+   "score": 4.0,
+   "problem": "Shows a plane floating in a dark void; does not clearly show 'ocean waves' or a crash."
+  },
+  {
+   "shot": 9,
+   "score": 6.0,
+   "problem": "Shows a plane near a runway, but the plane is oddly small and the 'falling short' action is static."
+  }
+ ]
+}
