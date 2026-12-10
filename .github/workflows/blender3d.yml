@@ -232,6 +232,7 @@ jobs:
         id: gate
         env:
           PYTHONUNBUFFERED: "1"
+          CAPTION_STYLE: small
           GEMINI_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_API_KEY || secrets.GEMINI_TEST_API_KEY }}
           GEMINI_KEY_NAME: ${{ github.ref_name == 'main' && 'main' || 'test' }}
           GEMINI_BACKUP_API_KEY: ${{ github.ref_name == 'main' && secrets.GEMINI_TEST_API_KEY || '' }}
@@ -241,7 +242,7 @@ jobs:
           GROK_API_KEY: ${{ secrets.GROK_API_KEY || secrets.XAI_API_KEY }}
           GROK_API_KEY_2: ${{ secrets.GROK_API_KEY_2 || secrets.GROK_API_KEY2 }}
         run: |
-          if python scripts/blender/gate3d.py video3d.mp4 out3d; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          if python scripts/blender/gate3d.py video3d.mp4 out3d shots; then echo "ok=true" >> "$GITHUB_OUTPUT"
           else echo "ok=false" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/upload-artifact@v4
         with:
