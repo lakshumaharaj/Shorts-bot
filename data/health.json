@@ -1,5 +1,5 @@
 {
- "updated": "20261211-115653",
+ "updated": "20261211-141323",
  "last_24h": {
   "planned": 3,
   "uploaded": 0,
@@ -13,14 +13,15 @@
   "10 Dec 03:17 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it",
   "10 Dec 14:26 UTC: the on-time 3D starter wasn't running (1 3D start(s) still ahead today): started it",
   "11 Dec 02:14 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it",
-  "11 Dec 04:05 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it"
+  "11 Dec 04:05 UTC: the on-time 3D starter wasn't running (3 3D start(s) still ahead today): started it",
+  "11 Dec 14:13 UTC: the on-time 3D starter wasn't running (1 3D start(s) still ahead today): started it"
  ],
  "3d": {
   "on": true,
   "last_runs": [
    {
     "at": "2026-12-11T11:25:28Z",
-    "result": "in_progress"
+    "result": "failure"
    },
    {
     "at": "2026-12-11T11:07:01Z",
