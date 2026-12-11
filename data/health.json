@@ -1,5 +1,5 @@
 {
- "updated": "20261211-101205",
+ "updated": "20261211-115653",
  "last_24h": {
   "planned": 3,
   "uploaded": 0,
@@ -19,6 +19,14 @@
   "on": true,
   "last_runs": [
    {
+    "at": "2026-12-11T11:25:28Z",
+    "result": "in_progress"
+   },
+   {
+    "at": "2026-12-11T11:07:01Z",
+    "result": "failure"
+   },
+   {
     "at": "2026-12-11T08:35:23Z",
     "result": "failure"
    },
@@ -32,14 +40,6 @@
    },
    {
     "at": "2026-12-10T15:05:22Z",
-    "result": "failure"
-   },
-   {
-    "at": "2026-12-10T14:16:08Z",
-    "result": "failure"
-   },
-   {
-    "at": "2026-12-10T14:07:01Z",
     "result": "failure"
    }
   ]
