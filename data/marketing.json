@@ -1,134 +1,130 @@
 {
- "date": "20261211-100037",
+ "date": "20261212-094143",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "jelly roll (100+ searches)",
-   "and (100+ searches)",
-   "padres player joins new york yankees (100+ searches)",
-   "terence crawford (100+ searches)",
-   "weather today (1000+ searches)",
-   "singapore (1000+ searches)",
-   "punch the monkey (2000+ searches)",
-   "congress government shutdown (5000+ searches)",
-   "dafne keen (100+ searches)",
-   "ozempic (100+ searches)"
+   "stock market today (2000+ searches)",
+   "cardi b (100+ searches)",
+   "costco stock (100+ searches)",
+   "天气 (100+ searches)",
+   "jubilación (100+ searches)",
+   "napoli (100+ searches)",
+   "iren stock (100+ searches)",
+   "dortmund (100+ searches)",
+   "sabonis (100+ searches)",
+   "coinbase (100+ searches)"
   ],
   "google_in": [
-   "bigg boss episode 96 (200+ searches)",
-   "pakistan women's national cricket team vs west indies women (50000+ searches)",
-   "punch monkey (1000+ searches)",
-   "बैंक के नोट (2000+ searches)",
-   "world gold council price warning (500+ searches)",
-   "law and order (200+ searches)",
-   "ind w vs sa w test (5000+ searches)",
-   "glenn phillips (5000+ searches)",
-   "pat cummins catch (20000+ searches)",
-   "adelaide united vs macarthur (200+ searches)"
+   "josh brown (200+ searches)",
+   "करुण नायर (200+ searches)",
+   "हत्या (200+ searches)",
+   "james cameron avatar (100+ searches)",
+   "jonny bairstow (200+ searches)",
+   "hdfc bank duplicate sms alerts (1000+ searches)",
+   "ರಾಜೀನಾಮೆ (200+ searches)",
+   "melbourne victory vs newcastle jets (200+ searches)",
+   "आज का राशिफल मेष (1000+ searches)",
+   "सोने (1000+ searches)"
   ],
   "wikipedia": [
-   "Eamonn Holmes (490,657 views)",
-   "Gadi Eisenkot (263,558 views)",
-   "Don McLean (192,046 views)",
-   "Killing of Jacky Jie Cai Liang (175,043 views)",
-   "Benjamin Netanyahu (158,409 views)",
-   ".xxx (148,961 views)",
-   "Jake Dickert (140,057 views)",
-   "Killing of JonBenét Ramsey (139,972 views)",
-   "Avengers: Doomsday (112,083 views)",
-   "Ramayana (2026 film) (103,101 views)",
-   "Ruth Langsford (96,010 views)",
-   "Eetha (90,783 views)",
-   "Dune: Part Three (89,322 views)",
-   "Nicky Hilton (88,165 views)",
-   "Time Person of the Year (85,064 views)",
-   "Clear and Present Danger (83,503 views)",
-   "Louis Slotin (75,680 views)",
-   "Dario Amodei (70,818 views)",
-   "Ansel Adams (69,336 views)",
-   "Maatrubhumi: May War Rest in Peace (68,736 views)",
-   "The Game Awards 2026 (66,047 views)",
-   "Frank Miller (65,607 views)",
-   "Anthony Joshua (61,975 views)",
-   "James Rothschild (61,444 views)",
-   "Alexandria Ocasio-Cortez (61,411 views)",
-   "Mel Brooks (59,429 views)",
-   "Tyson Fury (58,046 views)",
-   "Kelsey Grammer (56,980 views)",
-   "Spaceballs: The New One (56,698 views)",
-   "Yashar (political party) (49,641 views)"
+   "The Game Awards 2026 (403,393 views)",
+   "Don McLean (393,476 views)",
+   "Gadi Eisenkot (371,420 views)",
+   "Killing of JonBenét Ramsey (226,294 views)",
+   "Benjamin Netanyahu (206,154 views)",
+   "Punch (monkey) (164,041 views)",
+   "Eamonn Holmes (160,008 views)",
+   "Manni L. Perez (155,217 views)",
+   ".xxx (139,573 views)",
+   "Jake Dickert (129,110 views)",
+   "Killing of Jacky Jie Cai Liang (125,990 views)",
+   "Avengers: Doomsday (116,995 views)",
+   "Tyson Fury (113,078 views)",
+   "Anthony Joshua (109,759 views)",
+   "Ramayana (2026 film) (108,871 views)",
+   "Grand Theft Auto VI (107,073 views)",
+   "The Game Awards (89,739 views)",
+   "Jeff Bezos (84,113 views)",
+   "Kelsey Grammer (83,558 views)",
+   "Dylan Rourke (80,749 views)",
+   "Eetha (80,271 views)",
+   "American Pie (song) (79,558 views)",
+   "Ansel Adams (76,483 views)",
+   "Zaire Wade (76,133 views)",
+   "Patsy Ramsey (72,214 views)",
+   "Yashar (political party) (69,597 views)",
+   "John Bennett Ramsey (65,056 views)",
+   "Nicky Hilton (64,395 views)",
+   "Javokhir Sindarov (63,969 views)",
+   "Dwyane Wade (63,588 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Absurd size and scale comparisons (e.g., Dog-sized spiders)",
-   "Survival-themed hypotheticals for high watch time",
-   "Multi-part hooks that suggest a sequence or series"
+   "Absurd size and scale comparisons (e.g., Dog-sized spiders) performed 10x better than other content.",
+   "Survival-themed hypotheticals (e.g., Giant Marshmallow) yield high watch time.",
+   "Multi-part series hooks have proven to increase reach and engagement on sister channels."
   ],
   "not_working": [
-   "Gross-out humor (Farting/Tears) underperforms against scale visuals",
-   "Lack of YouTube analytics visibility (need to measure CTR and 3s retention)",
-   "Niche scenarios without a clear 'visual' hook"
+   "Small-scale gross-out humor (e.g., Fart to the moon) underperforms compared to visual scale.",
+   "Need to measure CTR and Retention specifically for the 13-50 age bridge.",
+   "Abstract or text-heavy explanations are currently missing visual-first validation."
   ],
   "trend_picks": [
    {
-    "trend": "NASA Nancy Grace Roman Space Telescope",
-    "angle": "Explaining the sheer scale of what it can see compared to a human eye."
+    "trend": "Gold (सोने) and Stock Market Interest",
+    "angle": "Visualizing the physical scale of global wealth using gold bars compared to famous landmarks."
    },
    {
-    "trend": "Airbus A350",
-    "angle": "The physics of how a 300-ton metal tube stays in the sky."
+    "trend": "Punch (the monkey) / History",
+    "angle": "The bizarre historical legend of the Hartlepool monkey told through a 3D ship setting."
    },
    {
-    "trend": "Jeff Bezos / Wealth Scale",
-    "angle": "Visualizing wealth as a physical distance or object scale."
-   },
-   {
-    "trend": "Swimming",
-    "angle": "Comparing human swimming records to the fastest underwater animals."
+    "trend": "James Cameron / Deep Sea / Avatar",
+    "angle": "Comparing the extreme scale and pressure of the deep ocean using physical objects like a crushed soda can vs. a submarine."
    }
   ],
   "ideas": [
    {
-    "title": "What If You Spent $10,000 Every Day?",
-    "topic": "Wealth scale visualization",
+    "title": "If All World Gold Was One Cube",
+    "topic": "Global Gold Volume",
     "format": "what_if",
-    "hook": "If you spent ten thousand dollars every single day...",
-    "hook_card": "$10,000 EVERY DAY",
-    "angle": "Even after 200 years, you'd barely dent a billionaire's pile.",
-    "why": "Jeff Bezos Wikipedia trend and proven 'absurd scale' success."
+    "hook": "Every piece of gold ever found, in one giant block.",
+    "hook_card": "ALL WORLD GOLD",
+    "angle": "Despite its value, all the world's gold would only fit into a single 22-meter cube.",
+    "why": "Rides the high search volume for gold and stock markets."
    },
    {
-    "title": "The Plane That Flew Without Engines",
-    "topic": "Air Transat Flight 236 (Glider)",
+    "title": "The Monkey Arrested for Spying",
+    "topic": "The Hartlepool Monkey Legend",
     "format": "rare_history",
-    "hook": "Imagine being 30,000 feet up and both engines stop.",
-    "hook_card": "ZERO ENGINES",
-    "angle": "A massive jet became the world's heaviest glider for 75 miles.",
-    "why": "Airbus A350 trend and high-retention 'survival' format."
+    "hook": "In 1800, this monkey was put on trial for spying.",
+    "hook_card": "SPY MONKEY?",
+    "angle": "Townspeople had never seen a Frenchman OR a monkey, so they confused the two.",
+    "why": "Directly links to the trending Wikipedia article 'Punch (monkey)'."
    },
    {
-    "title": "How a Giant Plane Actually Stays Up",
-    "topic": "Aerodynamics of heavy jets",
+    "title": "How an ATM Knows Your Money",
+    "topic": "ATM Internal Mechanics",
     "format": "how_it_works",
-    "hook": "How does a 300-ton metal tube stay in the air?",
-    "hook_card": "WHY IT FLIES",
-    "angle": "The wing isn't just flat; it tricks the air into pushing it up.",
-    "why": "Airbus A350 trend and simple everyday physics."
+    "hook": "How does this machine never give you the wrong bill?",
+    "hook_card": "ATM SECRETS",
+    "angle": "It uses light sensors to measure bill thickness to a fraction of a millimeter.",
+    "why": "Capitalizes on banking/HDFC/Stock trends with a common object."
    },
    {
-    "title": "The Bird That Flies Underwater",
-    "topic": "Gentoo Penguin speed",
+    "title": "The Whale with a Sound Cannon",
+    "topic": "Sperm Whale Sonar",
     "format": "animal_power",
-    "hook": "This bird swims faster than an Olympic gold medalist.",
-    "hook_card": "UNDERWATER FLIGHT",
-    "angle": "Its wings work exactly like plane propellers, just in water.",
-    "why": "Swimming Google trend and animal comparison format."
+    "hook": "This whale uses sound like a literal physical weapon.",
+    "hook_card": "SOUND CANNON",
+    "angle": "Their clicks are so loud they can vibrate a human body to death.",
+    "why": "Connects to James Cameron/Avatar deep sea fascination and high-scale visuals."
    }
   ],
-  "advice": "Focus heavily on the 'Scale' aspect in the first 3 seconds; use Synaptic to stand next to giant objects to show size. Avoid any technical jargon like 'lift-to-drag ratio' or 'aerodynamics'—stick to 'the air pushes it up'."
+  "advice": "Focus heavily on the 'Size Comparison' aspect for the Gold cube and Whale videos, as scale is your biggest view driver. Ensure SYNAPTIC stands next to these objects to provide a consistent human-scale reference point for the 3D models."
  },
- "brief_date": "20261209-100836"
+ "brief_date": "20261212-094143"
 }
