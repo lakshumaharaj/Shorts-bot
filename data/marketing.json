@@ -1,130 +1,134 @@
 {
- "date": "20261212-094143",
+ "date": "20261213-095633",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "stock market today (2000+ searches)",
-   "cardi b (100+ searches)",
-   "costco stock (100+ searches)",
-   "天气 (100+ searches)",
-   "jubilación (100+ searches)",
-   "napoli (100+ searches)",
-   "iren stock (100+ searches)",
-   "dortmund (100+ searches)",
-   "sabonis (100+ searches)",
-   "coinbase (100+ searches)"
+   "vti stock (100+ searches)",
+   "los angeles dodgers (100+ searches)",
+   "coreweave stock (100+ searches)",
+   "margot robbie (1000+ searches)",
+   "rc lens (1000+ searches)",
+   "latest news (500+ searches)",
+   "ben shelton (100+ searches)",
+   "alec baldwin (200+ searches)",
+   "angelina jolie (100+ searches)",
+   "gas (100+ searches)"
   ],
   "google_in": [
-   "josh brown (200+ searches)",
-   "करुण नायर (200+ searches)",
-   "हत्या (200+ searches)",
-   "james cameron avatar (100+ searches)",
-   "jonny bairstow (200+ searches)",
-   "hdfc bank duplicate sms alerts (1000+ searches)",
-   "ರಾಜೀನಾಮೆ (200+ searches)",
-   "melbourne victory vs newcastle jets (200+ searches)",
-   "आज का राशिफल मेष (1000+ searches)",
-   "सोने (1000+ searches)"
+   "ಭಾರತ ವಿರುದ್ಧ ಶ್ರೀಲಂಕಾ (1000+ searches)",
+   "வன்னி அரசு (200+ searches)",
+   "bjp (200+ searches)",
+   "దక్షిణాఫ్రికా జాతీయ క్రికెట్ జట్టు (200+ searches)",
+   "international border tunnel samba (200+ searches)",
+   "vijay gatlewar (200+ searches)",
+   "district (2000+ searches)",
+   "ബാബ വാംഗ (500+ searches)",
+   "ind vs zim (200+ searches)",
+   "13 दिसंबर (1000+ searches)"
   ],
   "wikipedia": [
-   "The Game Awards 2026 (403,393 views)",
-   "Don McLean (393,476 views)",
-   "Gadi Eisenkot (371,420 views)",
-   "Killing of JonBenét Ramsey (226,294 views)",
-   "Benjamin Netanyahu (206,154 views)",
-   "Punch (monkey) (164,041 views)",
-   "Eamonn Holmes (160,008 views)",
-   "Manni L. Perez (155,217 views)",
-   ".xxx (139,573 views)",
-   "Jake Dickert (129,110 views)",
-   "Killing of Jacky Jie Cai Liang (125,990 views)",
-   "Avengers: Doomsday (116,995 views)",
-   "Tyson Fury (113,078 views)",
-   "Anthony Joshua (109,759 views)",
-   "Ramayana (2026 film) (108,871 views)",
-   "Grand Theft Auto VI (107,073 views)",
-   "The Game Awards (89,739 views)",
-   "Jeff Bezos (84,113 views)",
-   "Kelsey Grammer (83,558 views)",
-   "Dylan Rourke (80,749 views)",
-   "Eetha (80,271 views)",
-   "American Pie (song) (79,558 views)",
-   "Ansel Adams (76,483 views)",
-   "Zaire Wade (76,133 views)",
-   "Patsy Ramsey (72,214 views)",
-   "Yashar (political party) (69,597 views)",
-   "John Bennett Ramsey (65,056 views)",
-   "Nicky Hilton (64,395 views)",
-   "Javokhir Sindarov (63,969 views)",
-   "Dwyane Wade (63,588 views)"
+   "Anthony Joshua (440,358 views)",
+   "Tyson Fury (384,550 views)",
+   "Killing of JonBenét Ramsey (262,032 views)",
+   "Martin Bakole (231,750 views)",
+   "Deontay Wilder (215,453 views)",
+   "Wrestlepalooza (2026) (206,907 views)",
+   "Oleksandr Usyk (171,394 views)",
+   ".xxx (150,672 views)",
+   "Killing of Jacky Jie Cai Liang (120,297 views)",
+   "Avengers: Doomsday (115,046 views)",
+   "Gadi Eisenkot (113,072 views)",
+   "Ansel Adams (110,812 views)",
+   "Don McLean (101,258 views)",
+   "Ramayana (2026 film) (97,483 views)",
+   "Eetha (87,381 views)",
+   "Patsy Ramsey (86,513 views)",
+   "John Nellis (85,612 views)",
+   "John Bennett Ramsey (81,746 views)",
+   "2026 Milwaukee Islamic Dawa Center shooting (79,982 views)",
+   "Daniel Dubois (75,893 views)",
+   "Manni L. Perez (71,728 views)",
+   "Ethel Caterham (65,633 views)",
+   "George Michael (65,434 views)",
+   "Benjamin Netanyahu (65,164 views)",
+   "Jeff Bezos (63,587 views)",
+   "The Game Awards 2026 (62,376 views)",
+   "2027 PDC World Darts Championship (60,375 views)",
+   "Grand Theft Auto VI (59,809 views)",
+   "MGI All Stars 2nd Edition (58,948 views)",
+   "Elizabeth Holmes (57,992 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Absurd size and scale comparisons (e.g., Dog-sized spiders) performed 10x better than other content.",
-   "Survival-themed hypotheticals (e.g., Giant Marshmallow) yield high watch time.",
-   "Multi-part series hooks have proven to increase reach and engagement on sister channels."
+   "Absurd size and scale comparisons (e.g., Dog-sized spiders) are the 10x outlier winner.",
+   "Survival-themed hypotheticals generate the highest retention/watch time.",
+   "Wealth visualizations (Jeff Bezos) show strong interest and engagement potential."
   ],
   "not_working": [
-   "Small-scale gross-out humor (e.g., Fart to the moon) underperforms compared to visual scale.",
-   "Need to measure CTR and Retention specifically for the 13-50 age bridge.",
-   "Abstract or text-heavy explanations are currently missing visual-first validation."
+   "Bodily function humor (e.g., farting to the moon) underperforms significantly.",
+   "Niche survival scenarios without a scale element (e.g., medieval knight vs taser).",
+   "Missing YouTube data: need to measure CTR vs. retention to see if hooks or content is the bottleneck."
   ],
   "trend_picks": [
    {
-    "trend": "Gold (सोने) and Stock Market Interest",
-    "angle": "Visualizing the physical scale of global wealth using gold bars compared to famous landmarks."
+    "trend": "Jeff Bezos (Wikipedia Top Read)",
+    "angle": "Visualizing wealth as a physical object to exploit the scale-comparison success."
    },
    {
-    "trend": "Punch (the monkey) / History",
-    "angle": "The bizarre historical legend of the Hartlepool monkey told through a 3D ship setting."
+    "trend": "Tyson Fury / Anthony Joshua (Boxing)",
+    "angle": "The physical impact and 'animal' power behind a heavyweight punch."
    },
    {
-    "trend": "James Cameron / Deep Sea / Avatar",
-    "angle": "Comparing the extreme scale and pressure of the deep ocean using physical objects like a crushed soda can vs. a submarine."
+    "trend": "Ansel Adams (Photography)",
+    "angle": "How a physical lens traps light to create a 2D image."
+   },
+   {
+    "trend": "Ethel Caterham (Oldest Person)",
+    "angle": "Comparing human lifespans to the world's longest-living animals."
    }
   ],
   "ideas": [
    {
-    "title": "If All World Gold Was One Cube",
-    "topic": "Global Gold Volume",
+    "title": "If Jeff Bezos' Wealth was Cash",
+    "topic": "Visualizing 200 billion dollars as a physical pile.",
     "format": "what_if",
-    "hook": "Every piece of gold ever found, in one giant block.",
-    "hook_card": "ALL WORLD GOLD",
-    "angle": "Despite its value, all the world's gold would only fit into a single 22-meter cube.",
-    "why": "Rides the high search volume for gold and stock markets."
+    "hook": "If Jeff Bezos kept his money in physical cash...",
+    "hook_card": "CASH MOUNTAIN",
+    "angle": "The pile is so big it actually changes the local weather.",
+    "why": "Rides the Jeff Bezos trend and the proven scale-comparison format."
    },
    {
-    "title": "The Monkey Arrested for Spying",
-    "topic": "The Hartlepool Monkey Legend",
+    "title": "The Punch That Hits Like a Car",
+    "topic": "The physics of a heavyweight boxer's knockout punch.",
     "format": "rare_history",
-    "hook": "In 1800, this monkey was put on trial for spying.",
-    "hook_card": "SPY MONKEY?",
-    "angle": "Townspeople had never seen a Frenchman OR a monkey, so they confused the two.",
-    "why": "Directly links to the trending Wikipedia article 'Punch (monkey)'."
+    "hook": "One man’s fist once hit with 1,000 pounds of force.",
+    "hook_card": "HUMAN WRECKING BALL",
+    "angle": "A pro boxer's fist moves faster than a striking cobra.",
+    "why": "Rides the Joshua/Fury boxing trend with cinematic 3D impact visuals."
    },
    {
-    "title": "How an ATM Knows Your Money",
-    "topic": "ATM Internal Mechanics",
+    "title": "Inside Your Phone's Tiny Eye",
+    "topic": "How a camera lens actually captures light.",
     "format": "how_it_works",
-    "hook": "How does this machine never give you the wrong bill?",
-    "hook_card": "ATM SECRETS",
-    "angle": "It uses light sensors to measure bill thickness to a fraction of a millimeter.",
-    "why": "Capitalizes on banking/HDFC/Stock trends with a common object."
+    "hook": "Your phone camera is actually a tiny light trap.",
+    "hook_card": "CAMERA MAGIC",
+    "angle": "The image is actually upside down until your phone flips it.",
+    "why": "Rides the Ansel Adams trend by explaining the tech everyone uses."
    },
    {
-    "title": "The Whale with a Sound Cannon",
-    "topic": "Sperm Whale Sonar",
+    "title": "The Shark That Saw the Vikings",
+    "topic": "The Greenland Shark's 400-year lifespan.",
     "format": "animal_power",
-    "hook": "This whale uses sound like a literal physical weapon.",
-    "hook_card": "SOUND CANNON",
-    "angle": "Their clicks are so loud they can vibrate a human body to death.",
-    "why": "Connects to James Cameron/Avatar deep sea fascination and high-scale visuals."
+    "hook": "This shark was swimming before the Titanic even sank.",
+    "hook_card": "400 YEARS OLD",
+    "angle": "It grows only one centimeter a year and lives for centuries.",
+    "why": "Rides the Ethel Caterham longevity trend with a massive 3D animal comparison."
    }
   ],
-  "advice": "Focus heavily on the 'Size Comparison' aspect for the Gold cube and Whale videos, as scale is your biggest view driver. Ensure SYNAPTIC stands next to these objects to provide a consistent human-scale reference point for the 3D models."
+  "advice": "Focus on 'The Reveal'—always start with a small, relatable object (a penny, a hand) before zooming out to the massive 3D scale. Keep Synaptic's dialogue focused on 'look at this' rather than 'think about this' to keep the visual momentum high."
  },
- "brief_date": "20261212-094143"
+ "brief_date": "20261213-095633"
 }
