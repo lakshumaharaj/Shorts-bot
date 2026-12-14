@@ -1,134 +1,130 @@
 {
- "date": "20261213-095633",
+ "date": "20261214-103059",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "vti stock (100+ searches)",
-   "los angeles dodgers (100+ searches)",
-   "coreweave stock (100+ searches)",
-   "margot robbie (1000+ searches)",
-   "rc lens (1000+ searches)",
-   "latest news (500+ searches)",
-   "ben shelton (100+ searches)",
-   "alec baldwin (200+ searches)",
-   "angelina jolie (100+ searches)",
-   "gas (100+ searches)"
+   "weather near me (5000+ searches)",
+   "tiempo de hoy (100+ searches)",
+   "pa lottery (500+ searches)",
+   "charlotte weather (200+ searches)",
+   "walmart stock (500+ searches)",
+   "flood watch (20000+ searches)",
+   "israel protests netanyahu (1000+ searches)",
+   "new york public transport (100+ searches)",
+   "ky3 weather (500+ searches)",
+   "price of gold today (200+ searches)"
   ],
   "google_in": [
-   "ಭಾರತ ವಿರುದ್ಧ ಶ್ರೀಲಂಕಾ (1000+ searches)",
-   "வன்னி அரசு (200+ searches)",
-   "bjp (200+ searches)",
-   "దక్షిణాఫ్రికా జాతీయ క్రికెట్ జట్టు (200+ searches)",
-   "international border tunnel samba (200+ searches)",
-   "vijay gatlewar (200+ searches)",
-   "district (2000+ searches)",
-   "ബാബ വാംഗ (500+ searches)",
-   "ind vs zim (200+ searches)",
-   "13 दिसंबर (1000+ searches)"
+   "deloitte (200+ searches)",
+   "భోగాపురం (1000+ searches)",
+   "தங்கம் (10000+ searches)",
+   "करीना कपूर खान (200+ searches)",
+   "अनीत पड्डा (200+ searches)",
+   "गौरी खान (500+ searches)",
+   "खिलाड़ी (500+ searches)",
+   "विजय हजारे (1000+ searches)",
+   "rufc vs bengaluru united (200+ searches)",
+   "ஒருநாள் பன்னாட்டுத் துடுப்பாட்டம் (5000+ searches)"
   ],
   "wikipedia": [
-   "Anthony Joshua (440,358 views)",
-   "Tyson Fury (384,550 views)",
-   "Killing of JonBenét Ramsey (262,032 views)",
-   "Martin Bakole (231,750 views)",
-   "Deontay Wilder (215,453 views)",
-   "Wrestlepalooza (2026) (206,907 views)",
-   "Oleksandr Usyk (171,394 views)",
-   ".xxx (150,672 views)",
-   "Killing of Jacky Jie Cai Liang (120,297 views)",
-   "Avengers: Doomsday (115,046 views)",
-   "Gadi Eisenkot (113,072 views)",
-   "Ansel Adams (110,812 views)",
-   "Don McLean (101,258 views)",
-   "Ramayana (2026 film) (97,483 views)",
-   "Eetha (87,381 views)",
-   "Patsy Ramsey (86,513 views)",
-   "John Nellis (85,612 views)",
-   "John Bennett Ramsey (81,746 views)",
-   "2026 Milwaukee Islamic Dawa Center shooting (79,982 views)",
-   "Daniel Dubois (75,893 views)",
-   "Manni L. Perez (71,728 views)",
-   "Ethel Caterham (65,633 views)",
-   "George Michael (65,434 views)",
-   "Benjamin Netanyahu (65,164 views)",
-   "Jeff Bezos (63,587 views)",
-   "The Game Awards 2026 (62,376 views)",
-   "2027 PDC World Darts Championship (60,375 views)",
-   "Grand Theft Auto VI (59,809 views)",
-   "MGI All Stars 2nd Edition (58,948 views)",
-   "Elizabeth Holmes (57,992 views)"
+   "Lee Majors (735,726 views)",
+   "Killing of JonBenét Ramsey (305,916 views)",
+   "UFC 335 (211,554 views)",
+   ".xxx (155,161 views)",
+   "Deen Castronovo (150,053 views)",
+   "Killing of Jacky Jie Cai Liang (137,892 views)",
+   "Avengers: Doomsday (134,678 views)",
+   "Diego Lopes (fighter) (131,677 views)",
+   "Dick Van Dyke (130,299 views)",
+   "Farrah Fawcett (105,455 views)",
+   "Karen Velez (104,816 views)",
+   "Ansel Adams (101,411 views)",
+   "Ramayana (2026 film) (100,676 views)",
+   "Patsy Ramsey (100,486 views)",
+   "Jake Lang (99,408 views)",
+   "John Bennett Ramsey (95,503 views)",
+   "Slayyyter (93,621 views)",
+   "Eetha (90,067 views)",
+   "Alex Pereira (82,706 views)",
+   "Jeremiah Smith (American football) (77,831 views)",
+   "Gadi Eisenkot (75,626 views)",
+   "Virat Kohli (72,817 views)",
+   "2026 Milwaukee Islamic Dawa Center shooting (72,442 views)",
+   "Charles Oliveira (68,881 views)",
+   "2027 PDC World Darts Championship (67,886 views)",
+   "Anthony Joshua (66,513 views)",
+   "NXT TLC: Tables, Ladders & Chairs (2026) (66,396 views)",
+   "Kelsey Grammer (62,461 views)",
+   "Elizabeth Holmes (62,120 views)",
+   "Sergei Pavlovich (60,607 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Absurd size and scale comparisons (e.g., Dog-sized spiders) are the 10x outlier winner.",
-   "Survival-themed hypotheticals generate the highest retention/watch time.",
-   "Wealth visualizations (Jeff Bezos) show strong interest and engagement potential."
+   "Absurd size and scale comparisons (e.g., dog-sized spiders) are the clear breakout winners.",
+   "Survival-themed hypotheticals generate the highest retention and average watch time.",
+   "Visualizations of wealth and scale are established high-performers for this audience."
   ],
   "not_working": [
-   "Bodily function humor (e.g., farting to the moon) underperforms significantly.",
-   "Niche survival scenarios without a scale element (e.g., medieval knight vs taser).",
-   "Missing YouTube data: need to measure CTR vs. retention to see if hooks or content is the bottleneck."
+   "Low-stakes gross-out humor (farts) underperforms compared to scale-based visuals.",
+   "Niche biological hypotheticals (tears) lack the 'curiosity gap' of survival or scale.",
+   "Measure the 'Hook-to-Watch' ratio and the 10-second drop-off point to see if 3D transitions are too slow."
   ],
   "trend_picks": [
    {
-    "trend": "Jeff Bezos (Wikipedia Top Read)",
-    "angle": "Visualizing wealth as a physical object to exploit the scale-comparison success."
+    "trend": "Price of gold today (Search Trend India/US)",
+    "angle": "Visualizing the physical volume of all gold ever mined against famous landmarks."
    },
    {
-    "trend": "Tyson Fury / Anthony Joshua (Boxing)",
-    "angle": "The physical impact and 'animal' power behind a heavyweight punch."
+    "trend": "Flood watch / Weather (Search Trend US)",
+    "angle": "The physics of how a city's drainage system handles a '100-year storm' visually."
    },
    {
-    "trend": "Ansel Adams (Photography)",
-    "angle": "How a physical lens traps light to create a 2D image."
-   },
-   {
-    "trend": "Ethel Caterham (Oldest Person)",
-    "angle": "Comparing human lifespans to the world's longest-living animals."
+    "trend": "Ramayana 2026 Film (Wikipedia Trend)",
+    "angle": "The engineering of ancient stone bridges and how they stay afloat."
    }
   ],
   "ideas": [
    {
-    "title": "If Jeff Bezos' Wealth was Cash",
-    "topic": "Visualizing 200 billion dollars as a physical pile.",
+    "title": "All World Gold in One Cube",
+    "topic": "The total volume of gold ever mined",
     "format": "what_if",
-    "hook": "If Jeff Bezos kept his money in physical cash...",
-    "hook_card": "CASH MOUNTAIN",
-    "angle": "The pile is so big it actually changes the local weather.",
-    "why": "Rides the Jeff Bezos trend and the proven scale-comparison format."
+    "hook": "Every gram of gold ever found fits in this cube.",
+    "hook_card": "ALL WORLD GOLD",
+    "angle": "Comparing the world's wealth to a single 21-meter cube sitting in a driveway.",
+    "why": "Rides the high search volume for gold prices and the 'scale' winner category."
    },
    {
-    "title": "The Punch That Hits Like a Car",
-    "topic": "The physics of a heavyweight boxer's knockout punch.",
+    "title": "The Bridge That Shouldn't Exist",
+    "topic": "Ancient stone bridge engineering (Rama Setu)",
     "format": "rare_history",
-    "hook": "One man’s fist once hit with 1,000 pounds of force.",
-    "hook_card": "HUMAN WRECKING BALL",
-    "angle": "A pro boxer's fist moves faster than a striking cobra.",
-    "why": "Rides the Joshua/Fury boxing trend with cinematic 3D impact visuals."
+    "hook": "How did they build a 30-mile bridge out of floating stones?",
+    "hook_card": "FLOATING STONES",
+    "angle": "The science of pumice stones and ancient sea-level paths.",
+    "why": "Capitalizes on the Ramayana film hype and Indian search trends with a factual twist."
    },
    {
-    "title": "Inside Your Phone's Tiny Eye",
-    "topic": "How a camera lens actually captures light.",
+    "title": "How Escalators Never End",
+    "topic": "Escalator internal mechanics",
     "format": "how_it_works",
-    "hook": "Your phone camera is actually a tiny light trap.",
-    "hook_card": "CAMERA MAGIC",
-    "angle": "The image is actually upside down until your phone flips it.",
-    "why": "Rides the Ansel Adams trend by explaining the tech everyone uses."
+    "hook": "Where do the stairs go at the bottom?",
+    "hook_card": "SECRET STAIRS",
+    "angle": "The 'Aha' is seeing the stairs flatten and flip upside down underneath you.",
+    "why": "Uses everyday transport trends (NY Public Transport) to explain a common mechanical mystery."
    },
    {
-    "title": "The Shark That Saw the Vikings",
-    "topic": "The Greenland Shark's 400-year lifespan.",
+    "title": "The Shrimp With a Sniper Punch",
+    "topic": "Mantis Shrimp striking speed",
     "format": "animal_power",
-    "hook": "This shark was swimming before the Titanic even sank.",
-    "hook_card": "400 YEARS OLD",
-    "angle": "It grows only one centimeter a year and lives for centuries.",
-    "why": "Rides the Ethel Caterham longevity trend with a massive 3D animal comparison."
+    "hook": "This shrimp punches as fast as a .22 caliber bullet.",
+    "hook_card": "BULLET PUNCH",
+    "angle": "Side-by-side: a shrimp vs. a pro boxer smashing a glass tank.",
+    "why": "Leverages the 'survival' and 'animal ability' interests with high-impact 3D physics."
    }
   ],
-  "advice": "Focus on 'The Reveal'—always start with a small, relatable object (a penny, a hand) before zooming out to the massive 3D scale. Keep Synaptic's dialogue focused on 'look at this' rather than 'think about this' to keep the visual momentum high."
+  "advice": "Focus on the 'scale comparison' within the first 3 seconds; seeing SYNAPTIC stand next to a giant object is our proven retention driver. Keep the 3D textures realistic but the explanations simple enough for a 12-year-old to repeat to their parents."
  },
- "brief_date": "20261213-095633"
+ "brief_date": "20261214-103059"
 }
