@@ -1,130 +1,134 @@
 {
- "date": "20261214-103059",
+ "date": "20261215-101319",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "weather near me (5000+ searches)",
-   "tiempo de hoy (100+ searches)",
-   "pa lottery (500+ searches)",
-   "charlotte weather (200+ searches)",
-   "walmart stock (500+ searches)",
-   "flood watch (20000+ searches)",
-   "israel protests netanyahu (1000+ searches)",
-   "new york public transport (100+ searches)",
-   "ky3 weather (500+ searches)",
-   "price of gold today (200+ searches)"
+   "is school cancelled today due to weather (200+ searches)",
+   "gta 6 online (100+ searches)",
+   "jfk airport collision (2000+ searches)",
+   "5 (5000+ searches)",
+   "nieve (100+ searches)",
+   "closings and delays (100+ searches)",
+   "polina iatcenko (100+ searches)",
+   "palworld side by side (200+ searches)",
+   "nicola coughlan (100+ searches)",
+   "azure (200+ searches)"
   ],
   "google_in": [
-   "deloitte (200+ searches)",
-   "భోగాపురం (1000+ searches)",
-   "தங்கம் (10000+ searches)",
-   "करीना कपूर खान (200+ searches)",
-   "अनीत पड्डा (200+ searches)",
-   "गौरी खान (500+ searches)",
-   "खिलाड़ी (500+ searches)",
-   "विजय हजारे (1000+ searches)",
-   "rufc vs bengaluru united (200+ searches)",
-   "ஒருநாள் பன்னாட்டுத் துடுப்பாட்டம் (5000+ searches)"
+   "ભારતીય રાષ્ટ્રીય ક્રિકેટ ટીમ (200+ searches)",
+   "பொங்கல் (2000+ searches)",
+   "டி37 புலி (1000+ searches)",
+   "মিচেল মার্শ (200+ searches)",
+   "కిల్లర్ (200+ searches)",
+   "ಬೆಂಗಳೂರು (500+ searches)",
+   "केरल कांग्रेस (1000+ searches)",
+   "om (500+ searches)",
+   "സാബു സിറില് (200+ searches)",
+   "கல்வி (200+ searches)"
   ],
   "wikipedia": [
-   "Lee Majors (735,726 views)",
-   "Killing of JonBenét Ramsey (305,916 views)",
-   "UFC 335 (211,554 views)",
-   ".xxx (155,161 views)",
-   "Deen Castronovo (150,053 views)",
-   "Killing of Jacky Jie Cai Liang (137,892 views)",
-   "Avengers: Doomsday (134,678 views)",
-   "Diego Lopes (fighter) (131,677 views)",
-   "Dick Van Dyke (130,299 views)",
-   "Farrah Fawcett (105,455 views)",
-   "Karen Velez (104,816 views)",
-   "Ansel Adams (101,411 views)",
-   "Ramayana (2026 film) (100,676 views)",
-   "Patsy Ramsey (100,486 views)",
-   "Jake Lang (99,408 views)",
-   "John Bennett Ramsey (95,503 views)",
-   "Slayyyter (93,621 views)",
-   "Eetha (90,067 views)",
-   "Alex Pereira (82,706 views)",
-   "Jeremiah Smith (American football) (77,831 views)",
-   "Gadi Eisenkot (75,626 views)",
-   "Virat Kohli (72,817 views)",
-   "2026 Milwaukee Islamic Dawa Center shooting (72,442 views)",
-   "Charles Oliveira (68,881 views)",
-   "2027 PDC World Darts Championship (67,886 views)",
-   "Anthony Joshua (66,513 views)",
-   "NXT TLC: Tables, Ladders & Chairs (2026) (66,396 views)",
-   "Kelsey Grammer (62,461 views)",
-   "Elizabeth Holmes (62,120 views)",
-   "Sergei Pavlovich (60,607 views)"
+   "Lee Majors (385,034 views)",
+   "Killing of JonBenét Ramsey (275,118 views)",
+   "Avengers: Doomsday (193,043 views)",
+   ".xxx (164,874 views)",
+   "Deen Castronovo (162,964 views)",
+   "The Lord of the Rings: The Hunt for Gollum (130,078 views)",
+   "Dick Van Dyke (119,991 views)",
+   "Killing of Jacky Jie Cai Liang (119,127 views)",
+   "G20 (107,176 views)",
+   "Paul Martin (105,055 views)",
+   "Patsy Ramsey (86,761 views)",
+   "Ramayana (2026 film) (84,349 views)",
+   "John Bennett Ramsey (83,376 views)",
+   "Eetha (81,542 views)",
+   "Dario Amodei (80,885 views)",
+   "Farrah Fawcett (75,179 views)",
+   "Ansel Adams (67,748 views)",
+   "Dune: Part Three (67,225 views)",
+   "Gadi Eisenkot (67,059 views)",
+   "Eamonn Holmes (65,065 views)",
+   "Nithya Raman (60,579 views)",
+   "Jeff Bezos (59,370 views)",
+   "Karen Velez (57,776 views)",
+   "Anna's Archive (55,225 views)",
+   "2027 PDC World Darts Championship (54,763 views)",
+   "Slayyyter (53,453 views)",
+   "Justin Timberlake (51,205 views)",
+   "Grand Theft Auto VI (50,742 views)",
+   "2026 G20 Miami summit (50,405 views)",
+   ".xyz (49,559 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Absurd size and scale comparisons (e.g., dog-sized spiders) are the clear breakout winners.",
-   "Survival-themed hypotheticals generate the highest retention and average watch time.",
-   "Visualizations of wealth and scale are established high-performers for this audience."
+   "Absurd size and scale comparisons (e.g., Dog-sized spiders) are the strongest for reach.",
+   "Survival-themed 'Could You Survive' hypotheticals drive the highest retention.",
+   "Visualizing extreme wealth or quantity (e.g., Bezos' pennies) maintains steady watch time."
   ],
   "not_working": [
-   "Low-stakes gross-out humor (farts) underperforms compared to scale-based visuals.",
-   "Niche biological hypotheticals (tears) lack the 'curiosity gap' of survival or scale.",
-   "Measure the 'Hook-to-Watch' ratio and the 10-second drop-off point to see if 3D transitions are too slow."
+   "Abstract or 'gross-out' humor (e.g., farting to the moon) underperforms compared to scale/survival.",
+   "Small-scale hypotheticals (e.g., tears in a pool) lack the 'wow' factor of giant scale shifts.",
+   "No YouTube data available; must measure 'Swipe-Away Rate' to test hook effectiveness."
   ],
   "trend_picks": [
    {
-    "trend": "Price of gold today (Search Trend India/US)",
-    "angle": "Visualizing the physical volume of all gold ever mined against famous landmarks."
+    "trend": "Jeff Bezos (Wikipedia)",
+    "angle": "Visualizing wealth as physical mass compared to landmarks."
    },
    {
-    "trend": "Flood watch / Weather (Search Trend US)",
-    "angle": "The physics of how a city's drainage system handles a '100-year storm' visually."
+    "trend": "Palworld side-by-side (Google Trends)",
+    "angle": "Comparing real animal powers to fictional creature abilities."
    },
    {
-    "trend": "Ramayana 2026 Film (Wikipedia Trend)",
-    "angle": "The engineering of ancient stone bridges and how they stay afloat."
+    "trend": "JFK Airport Collision (Google Trends)",
+    "angle": "How planes see each other in the dark or fog."
+   },
+   {
+    "trend": "Snow/Closings/Delays (Google Trends)",
+    "angle": "The massive scale of machines that clear entire cities."
    }
   ],
   "ideas": [
    {
-    "title": "All World Gold in One Cube",
-    "topic": "The total volume of gold ever mined",
+    "title": "A Mountain of Jeff Bezos' Pennies",
+    "topic": "Wealth visualization of 200 billion dollars",
     "format": "what_if",
-    "hook": "Every gram of gold ever found fits in this cube.",
-    "hook_card": "ALL WORLD GOLD",
-    "angle": "Comparing the world's wealth to a single 21-meter cube sitting in a driveway.",
-    "why": "Rides the high search volume for gold prices and the 'scale' winner category."
+    "hook": "If Jeff Bezos had all his money in pennies...",
+    "hook_card": "MOUNTAIN OF CASH",
+    "angle": "The pile would be taller than the Burj Khalifa.",
+    "why": "Rides the Jeff Bezos trend and proven wealth visualization success."
    },
    {
-    "title": "The Bridge That Shouldn't Exist",
-    "topic": "Ancient stone bridge engineering (Rama Setu)",
+    "title": "The Plane That Landed Itself",
+    "topic": "The 1970 Cornfield Bomber incident",
     "format": "rare_history",
-    "hook": "How did they build a 30-mile bridge out of floating stones?",
-    "hook_card": "FLOATING STONES",
-    "angle": "The science of pumice stones and ancient sea-level paths.",
-    "why": "Capitalizes on the Ramayana film hype and Indian search trends with a factual twist."
+    "hook": "This pilot ejected, but his plane kept flying.",
+    "hook_card": "GHOST PLANE LANDING",
+    "angle": "The pilotless jet landed perfectly in a snowy field.",
+    "why": "Rides aviation interest from JFK trend and 'once in history' format."
    },
    {
-    "title": "How Escalators Never End",
-    "topic": "Escalator internal mechanics",
+    "title": "How a Snowplow Clears a Highway",
+    "topic": "The mechanics of a highway snowplow blade",
     "format": "how_it_works",
-    "hook": "Where do the stairs go at the bottom?",
-    "hook_card": "SECRET STAIRS",
-    "angle": "The 'Aha' is seeing the stairs flatten and flip upside down underneath you.",
-    "why": "Uses everyday transport trends (NY Public Transport) to explain a common mechanical mystery."
+    "hook": "One truck can move fifty tons of snow per minute.",
+    "hook_card": "SNOW MONSTER",
+    "angle": "The blade uses a 'rolling' curve to throw snow away.",
+    "why": "Rides the weather/snow trends with a simple mechanical 'aha'."
    },
    {
-    "title": "The Shrimp With a Sniper Punch",
-    "topic": "Mantis Shrimp striking speed",
+    "title": "The Shrimp With a Bullet Punch",
+    "topic": "Mantis Shrimp strike speed",
     "format": "animal_power",
-    "hook": "This shrimp punches as fast as a .22 caliber bullet.",
+    "hook": "This tiny shrimp's punch is faster than a bullet.",
     "hook_card": "BULLET PUNCH",
-    "angle": "Side-by-side: a shrimp vs. a pro boxer smashing a glass tank.",
-    "why": "Leverages the 'survival' and 'animal ability' interests with high-impact 3D physics."
+    "angle": "Its punch is so fast it literally boils the water.",
+    "why": "Rides Palworld side-by-side trend and proven 'animal superpower' format."
    }
   ],
-  "advice": "Focus on the 'scale comparison' within the first 3 seconds; seeing SYNAPTIC stand next to a giant object is our proven retention driver. Keep the 3D textures realistic but the explanations simple enough for a 12-year-old to repeat to their parents."
+  "advice": "Focus heavily on the 'Size Scale' in the first 3 seconds; show Synaptic standing next to something tiny that suddenly becomes massive. Use high-contrast colors for the 'Hook Card' text to stop the scroll."
  },
- "brief_date": "20261214-103059"
+ "brief_date": "20261215-101319"
 }
