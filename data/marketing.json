@@ -1,134 +1,130 @@
 {
- "date": "20261215-101319",
+ "date": "20261216-090951",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "is school cancelled today due to weather (200+ searches)",
-   "gta 6 online (100+ searches)",
-   "jfk airport collision (2000+ searches)",
-   "5 (5000+ searches)",
-   "nieve (100+ searches)",
-   "closings and delays (100+ searches)",
-   "polina iatcenko (100+ searches)",
-   "palworld side by side (200+ searches)",
-   "nicola coughlan (100+ searches)",
-   "azure (200+ searches)"
+   "nyt spelling bee (100+ searches)",
+   "india vs south africa (200+ searches)",
+   "week 15 defense rankings (1000+ searches)",
+   "ind vs sl (5000+ searches)",
+   "cbs (200+ searches)",
+   "jeep (100+ searches)",
+   "uday saharan (500+ searches)",
+   "shameless (100+ searches)",
+   "nvidia ceo jensen huang (5000+ searches)",
+   "hugh jackman (100+ searches)"
   ],
   "google_in": [
-   "ભારતીય રાષ્ટ્રીય ક્રિકેટ ટીમ (200+ searches)",
-   "பொங்கல் (2000+ searches)",
-   "டி37 புலி (1000+ searches)",
-   "মিচেল মার্শ (200+ searches)",
-   "కిల్లర్ (200+ searches)",
-   "ಬೆಂಗಳೂರು (500+ searches)",
-   "केरल कांग्रेस (1000+ searches)",
-   "om (500+ searches)",
-   "സാബു സിറില് (200+ searches)",
-   "கல்வி (200+ searches)"
+   "live cricket score (5000+ searches)",
+   "बिग बॉस (200+ searches)",
+   "ind vs sl 1st odi scorecard (200+ searches)",
+   "ind vs sl odi (50000+ searches)",
+   "icc (10000+ searches)",
+   "icc rankings (500+ searches)",
+   "ভারত বনাম শ্রীলঙ্কা (200+ searches)",
+   "భారత్ వర్సెస్ శ్రీలంక (200+ searches)",
+   "विकल्प तिवारी (200+ searches)",
+   "india national cricket team (5000+ searches)"
   ],
   "wikipedia": [
-   "Lee Majors (385,034 views)",
-   "Killing of JonBenét Ramsey (275,118 views)",
-   "Avengers: Doomsday (193,043 views)",
-   ".xxx (164,874 views)",
-   "Deen Castronovo (162,964 views)",
-   "The Lord of the Rings: The Hunt for Gollum (130,078 views)",
-   "Dick Van Dyke (119,991 views)",
-   "Killing of Jacky Jie Cai Liang (119,127 views)",
-   "G20 (107,176 views)",
-   "Paul Martin (105,055 views)",
-   "Patsy Ramsey (86,761 views)",
-   "Ramayana (2026 film) (84,349 views)",
-   "John Bennett Ramsey (83,376 views)",
-   "Eetha (81,542 views)",
-   "Dario Amodei (80,885 views)",
-   "Farrah Fawcett (75,179 views)",
-   "Ansel Adams (67,748 views)",
-   "Dune: Part Three (67,225 views)",
-   "Gadi Eisenkot (67,059 views)",
-   "Eamonn Holmes (65,065 views)",
-   "Nithya Raman (60,579 views)",
-   "Jeff Bezos (59,370 views)",
-   "Karen Velez (57,776 views)",
-   "Anna's Archive (55,225 views)",
-   "2027 PDC World Darts Championship (54,763 views)",
-   "Slayyyter (53,453 views)",
-   "Justin Timberlake (51,205 views)",
-   "Grand Theft Auto VI (50,742 views)",
-   "2026 G20 Miami summit (50,405 views)",
-   ".xyz (49,559 views)"
+   "Avengers: Doomsday (595,017 views)",
+   "Killing of JonBenét Ramsey (238,596 views)",
+   ".xxx (175,968 views)",
+   "The Lord of the Rings: The Hunt for Gollum (140,450 views)",
+   "Killing of Jacky Jie Cai Liang (133,012 views)",
+   "Jeff Bezos (124,754 views)",
+   "Lee Majors (121,015 views)",
+   "G20 (114,516 views)",
+   "King (2026 film) (108,216 views)",
+   "Dune: Part Three (106,709 views)",
+   "Raoni Metuktire (85,061 views)",
+   ".xyz (82,752 views)",
+   "Warren Buffett (81,524 views)",
+   "Patsy Ramsey (74,624 views)",
+   "Ramayana (2026 film) (73,536 views)",
+   "John Bennett Ramsey (70,960 views)",
+   "2027 PDC World Darts Championship (68,057 views)",
+   "Anya Taylor-Joy (66,902 views)",
+   "Ansel Adams (66,716 views)",
+   "Eetha (61,520 views)",
+   "2026 Milwaukee mosque shooting (57,969 views)",
+   "Avengers: Secret Wars (53,871 views)",
+   "2026 G20 Miami summit (53,767 views)",
+   "Dick Van Dyke (51,029 views)",
+   "Killing of Alex Pretti (49,919 views)",
+   "Deen Castronovo (49,198 views)",
+   "Justin Timberlake (47,843 views)",
+   "Bigg Boss (Hindi TV series) season 20 (46,386 views)",
+   "Jamie O'Hara (footballer) (46,044 views)",
+   "Anna's Archive (44,399 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Absurd size and scale comparisons (e.g., Dog-sized spiders) are the strongest for reach.",
-   "Survival-themed 'Could You Survive' hypotheticals drive the highest retention.",
-   "Visualizing extreme wealth or quantity (e.g., Bezos' pennies) maintains steady watch time."
+   "Absurd scale comparisons (e.g., dog-sized spiders) drive 10x more reach.",
+   "Survival-themed scenarios involving everyday objects (marshmallows) increase average watch time.",
+   "Using 'Part 2' in titles to trigger curiosity and series-looping."
   ],
   "not_working": [
-   "Abstract or 'gross-out' humor (e.g., farting to the moon) underperforms compared to scale/survival.",
-   "Small-scale hypotheticals (e.g., tears in a pool) lack the 'wow' factor of giant scale shifts.",
-   "No YouTube data available; must measure 'Swipe-Away Rate' to test hook effectiveness."
+   "Abstract or gross-out topics (farts/tears) show significantly lower engagement.",
+   "Generic 'Could you' questions without a clear visual scale or 'aha' moment.",
+   "Lack of YouTube-specific data; need to measure AVD (Average View Duration) and CTR (Click-Through Rate) immediately."
   ],
   "trend_picks": [
    {
-    "trend": "Jeff Bezos (Wikipedia)",
-    "angle": "Visualizing wealth as physical mass compared to landmarks."
+    "trend": "Jeff Bezos (124k+ views)",
+    "angle": "Visualizing extreme wealth through physical volume and spending speed."
    },
    {
-    "trend": "Palworld side-by-side (Google Trends)",
-    "angle": "Comparing real animal powers to fictional creature abilities."
+    "trend": "India vs Sri Lanka Cricket (50k+ searches)",
+    "angle": "The physical mechanics of how the ball moves in the air."
    },
    {
-    "trend": "JFK Airport Collision (Google Trends)",
-    "angle": "How planes see each other in the dark or fog."
-   },
-   {
-    "trend": "Snow/Closings/Delays (Google Trends)",
-    "angle": "The massive scale of machines that clear entire cities."
+    "trend": "Dune / Avengers (700k+ views combined)",
+    "angle": "Extreme scale of creatures and survival in impossible environments."
    }
   ],
   "ideas": [
    {
-    "title": "A Mountain of Jeff Bezos' Pennies",
-    "topic": "Wealth visualization of 200 billion dollars",
+    "title": "What If You Spent $1 Million Every Hour?",
+    "topic": "Visualizing Jeff Bezos' wealth vs time.",
     "format": "what_if",
-    "hook": "If Jeff Bezos had all his money in pennies...",
-    "hook_card": "MOUNTAIN OF CASH",
-    "angle": "The pile would be taller than the Burj Khalifa.",
-    "why": "Rides the Jeff Bezos trend and proven wealth visualization success."
+    "hook": "If you spent a million dollars every single hour...",
+    "hook_card": "BILLIONAIRE SPENDING",
+    "angle": "You would still have money left after 20 years.",
+    "why": "Rides the Jeff Bezos trend using scale-based visualization."
    },
    {
-    "title": "The Plane That Landed Itself",
-    "topic": "The 1970 Cornfield Bomber incident",
+    "title": "The Day a Boat Blocked the Whole World",
+    "topic": "The Suez Canal blockage by the Ever Given.",
     "format": "rare_history",
-    "hook": "This pilot ejected, but his plane kept flying.",
-    "hook_card": "GHOST PLANE LANDING",
-    "angle": "The pilotless jet landed perfectly in a snowy field.",
-    "why": "Rides aviation interest from JFK trend and 'once in history' format."
+    "hook": "One single boat just stopped the entire world's trade.",
+    "hook_card": "WORLD STOPS",
+    "angle": "A tiny gust of wind caused a $9 billion traffic jam.",
+    "why": "Fits G20/Logistics interest; uses 3D ships for scale."
    },
    {
-    "title": "How a Snowplow Clears a Highway",
-    "topic": "The mechanics of a highway snowplow blade",
+    "title": "How a Cricket Ball Actually Curves",
+    "topic": "The physics of swing bowling in plain words.",
     "format": "how_it_works",
-    "hook": "One truck can move fifty tons of snow per minute.",
-    "hook_card": "SNOW MONSTER",
-    "angle": "The blade uses a 'rolling' curve to throw snow away.",
-    "why": "Rides the weather/snow trends with a simple mechanical 'aha'."
+    "hook": "Ever wonder why a cricket ball zig-zags in mid-air?",
+    "hook_card": "MAGIC SWING",
+    "angle": "The rough side of the ball 'trips' the air.",
+    "why": "Directly targets the massive India vs SL search volume."
    },
    {
-    "title": "The Shrimp With a Bullet Punch",
-    "topic": "Mantis Shrimp strike speed",
+    "title": "The Beetle Stronger Than Six Buses",
+    "topic": "The strength of the Horned Dung Beetle.",
     "format": "animal_power",
-    "hook": "This tiny shrimp's punch is faster than a bullet.",
-    "hook_card": "BULLET PUNCH",
-    "angle": "Its punch is so fast it literally boils the water.",
-    "why": "Rides Palworld side-by-side trend and proven 'animal superpower' format."
+    "hook": "This tiny bug is stronger than a professional weightlifter.",
+    "hook_card": "IMPOSSIBLE STRENGTH",
+    "angle": "If humans were this strong, we could lift 6 buses.",
+    "why": "Uses the 'absurd scale' success of the dog-sized spider post."
    }
   ],
-  "advice": "Focus heavily on the 'Size Scale' in the first 3 seconds; show Synaptic standing next to something tiny that suddenly becomes massive. Use high-contrast colors for the 'Hook Card' text to stop the scroll."
+  "advice": "Focus on the physical texture of objects in 3D, like the rough leather of the cricket ball or the shine of gold bars. Use SYNAPTIC to stand next to giant objects to emphasize scale. Keep the 'aha' moment visual, not verbal."
  },
- "brief_date": "20261215-101319"
+ "brief_date": "20261216-090951"
 }
