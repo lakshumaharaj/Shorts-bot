@@ -46570,5 +46570,6562 @@
   "score": 5.0,
   "tries": 3,
   "note": "Disconnected floating parts; lacks octopus anatomy."
+ },
+ "microwave_oven": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "cube",
+     "size": [
+      0.52,
+      0.38,
+      0.31
+     ],
+     "at": [
+      0,
+      0,
+      0.165
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#f2f2f0",
+     "bevel": 0.015,
+     "finish": "gloss"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.03,
+      0.03,
+      0.015
+     ],
+     "at": [
+      -0.22,
+      -0.15,
+      0.0075
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1a1a1a",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.03,
+      0.03,
+      0.015
+     ],
+     "at": [
+      0.22,
+      -0.15,
+      0.0075
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1a1a1a",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.03,
+      0.03,
+      0.015
+     ],
+     "at": [
+      -0.22,
+      0.15,
+      0.0075
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1a1a1a",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.03,
+      0.03,
+      0.015
+     ],
+     "at": [
+      0.22,
+      0.15,
+      0.0075
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1a1a1a",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.35,
+      0.02,
+      0.28
+     ],
+     "at": [
+      -0.07,
+      -0.195,
+      0.165
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#e8e8e6",
+     "bevel": 0.008,
+     "finish": "gloss"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.27,
+      0.005,
+      0.2
+     ],
+     "at": [
+      -0.075,
+      -0.206,
+      0.165
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111417",
+     "bevel": 0.005,
+     "finish": "glass"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.24,
+      0.17,
+      0
+     ],
+     "at": [
+      -0.075,
+      -0.207,
+      0.165
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#202428",
+     "finish": "matte"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.018,
+      0.018,
+      0.22
+     ],
+     "at": [
+      0.078,
+      -0.22,
+      0.165
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#cccccc",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.015,
+      0.02,
+      0.015
+     ],
+     "at": [
+      0.078,
+      -0.208,
+      0.26
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#e0e0e0",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.015,
+      0.02,
+      0.015
+     ],
+     "at": [
+      0.078,
+      -0.208,
+      0.07
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#e0e0e0",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.12,
+      0.015,
+      0.28
+     ],
+     "at": [
+      0.18,
+      -0.193,
+      0.165
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#e6e6e4",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.09,
+      0.005,
+      0.04
+     ],
+     "at": [
+      0.18,
+      -0.202,
+      0.265
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#0d140e",
+     "bevel": 0.002,
+     "finish": "glass"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.06,
+      0.02,
+      0
+     ],
+     "at": [
+      0.18,
+      -0.206,
+      0.265
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#33ff55",
+     "glow": 8,
+     "finish": "glow",
+     "anim": "pulse"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.148,
+      -0.202,
+      0.22
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.18,
+      -0.202,
+      0.22
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.212,
+      -0.202,
+      0.22
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.148,
+      -0.202,
+      0.195
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.18,
+      -0.202,
+      0.195
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.212,
+      -0.202,
+      0.195
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.148,
+      -0.202,
+      0.17
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.18,
+      -0.202,
+      0.17
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.022,
+      0.004,
+      0.014
+     ],
+     "at": [
+      0.212,
+      -0.202,
+      0.17
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3a3d40",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.038,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.155,
+      -0.202,
+      0.135
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#c93b3b",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.038,
+      0.004,
+      0.016
+     ],
+     "at": [
+      0.205,
+      -0.202,
+      0.135
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#3b8fc9",
+     "finish": "matte"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.045,
+      0.045,
+      0.012
+     ],
+     "at": [
+      0.18,
+      -0.204,
+      0.08
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#dddddd",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.008,
+      0.12,
+      0.003
+     ],
+     "at": [
+      0.245,
+      0.0,
+      0.24
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#999999",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.008,
+      0.12,
+      0.003
+     ],
+     "at": [
+      0.245,
+      0.0,
+      0.22
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#999999",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.008,
+      0.12,
+      0.003
+     ],
+     "at": [
+      0.245,
+      0.0,
+      0.2
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#999999",
+     "finish": "metal"
+    }
+   ]
+  },
+  "desc": "White rectangular appliance with a glass door, control panel with buttons, about 12 inches tall",
+  "score": 7.0,
+  "tries": 3,
+  "note": "Replace the corrugated exterior texture with smooth casing."
+ },
+ "solar_panel": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "cube",
+     "size": [
+      0.7,
+      0.08,
+      0.04
+     ],
+     "at": [
+      0,
+      -0.3,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4b535d",
+     "finish": "tex:concrete",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.7,
+      0.08,
+      0.04
+     ],
+     "at": [
+      0,
+      0.25,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4b535d",
+     "finish": "tex:concrete",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.04,
+      0.04,
+      0.52
+     ],
+     "at": [
+      -0.28,
+      0.16,
+      0.28
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#8c96a0",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.04,
+      0.04,
+      0.52
+     ],
+     "at": [
+      0.28,
+      0.16,
+      0.28
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#8c96a0",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.04,
+      0.04,
+      0.22
+     ],
+     "at": [
+      -0.28,
+      -0.26,
+      0.13
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#8c96a0",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.04,
+      0.04,
+      0.22
+     ],
+     "at": [
+      0.28,
+      -0.26,
+      0.13
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#8c96a0",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.035,
+      0.65,
+      0.035
+     ],
+     "at": [
+      -0.28,
+      -0.05,
+      0.38
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#a8b1b8",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.035,
+      0.65,
+      0.035
+     ],
+     "at": [
+      0.28,
+      -0.05,
+      0.38
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#a8b1b8",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.65,
+      1.25,
+      0.035
+     ],
+     "at": [
+      0,
+      -0.04,
+      0.45
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#d2d8de",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.61,
+      1.21,
+      0
+     ],
+     "at": [
+      0,
+      -0.03,
+      0.468
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#0d1b2a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.59,
+      1.19,
+      0.003
+     ],
+     "at": [
+      0,
+      -0.029,
+      0.47
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#162b4c",
+     "finish": "tex:metal_plate"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.58,
+      0.003,
+      0
+     ],
+     "at": [
+      0,
+      -0.32,
+      0.325
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#c4d1db",
+     "finish": "metal"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.58,
+      0.003,
+      0
+     ],
+     "at": [
+      0,
+      -0.17,
+      0.412
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#c4d1db",
+     "finish": "metal"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.58,
+      0.003,
+      0
+     ],
+     "at": [
+      0,
+      -0.02,
+      0.498
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#c4d1db",
+     "finish": "metal"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.58,
+      0.003,
+      0
+     ],
+     "at": [
+      0,
+      0.13,
+      0.585
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#c4d1db",
+     "finish": "metal"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.58,
+      0.003,
+      0
+     ],
+     "at": [
+      0,
+      0.28,
+      0.671
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#c4d1db",
+     "finish": "metal"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.004,
+      1.18,
+      0
+     ],
+     "at": [
+      -0.19,
+      -0.028,
+      0.472
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#dce6ef",
+     "finish": "metal"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.004,
+      1.18,
+      0
+     ],
+     "at": [
+      0,
+      -0.028,
+      0.472
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#dce6ef",
+     "finish": "metal"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.004,
+      1.18,
+      0
+     ],
+     "at": [
+      0.19,
+      -0.028,
+      0.472
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#dce6ef",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.6,
+      1.2,
+      0.004
+     ],
+     "at": [
+      0,
+      -0.027,
+      0.474
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#7fa5c4",
+     "finish": "glass"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.12,
+      0.1,
+      0.05
+     ],
+     "at": [
+      0,
+      -0.04,
+      0.41
+     ],
+     "rot": [
+      30,
+      0,
+      0
+     ],
+     "color": "#1b1e22",
+     "finish": "plastic"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.015,
+      0.015,
+      0.015
+     ],
+     "at": [
+      0.03,
+      -0.015,
+      0.38
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#00ff66",
+     "finish": "glow",
+     "glow": 10,
+     "anim": "pulse"
+    }
+   ]
+  },
+  "desc": "Flat rectangular panel with dark blue cells, metal frame, typically 4x2 feet",
+  "score": 6.0,
+  "tries": 3,
+  "note": "Add standard rectangular photovoltaic cell grid textures."
+ },
+ "cactus": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.9,
+      0.9,
+      0.04
+     ],
+     "at": [
+      0.0,
+      0.0,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#c49a6c",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.4
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.28,
+      0.28,
+      1.7
+     ],
+     "at": [
+      0.0,
+      0.0,
+      0.85
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#2d5a27",
+     "finish": "matte",
+     "bumpy": 0.15
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      0.05,
+      1.6
+     ],
+     "at": [
+      0.14,
+      0.0,
+      0.85
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#386b31",
+     "finish": "matte"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      0.05,
+      1.6
+     ],
+     "at": [
+      -0.14,
+      0.0,
+      0.85
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#386b31",
+     "finish": "matte"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      0.05,
+      1.6
+     ],
+     "at": [
+      0.0,
+      0.14,
+      0.85
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#386b31",
+     "finish": "matte"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.05,
+      0.05,
+      1.6
+     ],
+     "at": [
+      0.0,
+      -0.14,
+      0.85
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#386b31",
+     "finish": "matte"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.16,
+      0.16,
+      0.32
+     ],
+     "at": [
+      0.2,
+      0.02,
+      0.95
+     ],
+     "rot": [
+      0,
+      80,
+      5
+     ],
+     "color": "#2d5a27",
+     "finish": "matte"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.16,
+      0.16,
+      0.65
+     ],
+     "at": [
+      0.35,
+      0.03,
+      1.25
+     ],
+     "rot": [
+      0,
+      0,
+      2
+     ],
+     "color": "#33662d",
+     "finish": "matte"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.15,
+      0.15,
+      0.3
+     ],
+     "at": [
+      -0.18,
+      -0.02,
+      0.7
+     ],
+     "rot": [
+      0,
+      -80,
+      -5
+     ],
+     "color": "#2d5a27",
+     "finish": "matte"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.15,
+      0.15,
+      0.55
+     ],
+     "at": [
+      -0.32,
+      -0.03,
+      0.95
+     ],
+     "rot": [
+      0,
+      0,
+      -2
+     ],
+     "color": "#33662d",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      0.15,
+      0.0,
+      0.55
+     ],
+     "rot": [
+      0,
+      75,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      0.15,
+      0.0,
+      1.15
+     ],
+     "rot": [
+      0,
+      75,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      -0.15,
+      0.0,
+      0.4
+     ],
+     "rot": [
+      0,
+      -75,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      -0.15,
+      0.0,
+      1.35
+     ],
+     "rot": [
+      0,
+      -75,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      0.0,
+      -0.15,
+      0.8
+     ],
+     "rot": [
+      75,
+      0,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      0.0,
+      -0.15,
+      1.3
+     ],
+     "rot": [
+      75,
+      0,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      0.0,
+      0.15,
+      0.7
+     ],
+     "rot": [
+      -75,
+      0,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      0.43,
+      0.03,
+      1.25
+     ],
+     "rot": [
+      0,
+      80,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.02,
+      0.07
+     ],
+     "at": [
+      -0.39,
+      -0.03,
+      0.95
+     ],
+     "rot": [
+      0,
+      -80,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.14,
+      0.14,
+      0.08
+     ],
+     "at": [
+      0.0,
+      0.0,
+      1.72
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#fb7185",
+     "finish": "matte",
+     "anim": "sway"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.07,
+      0.07,
+      0.07
+     ],
+     "at": [
+      0.0,
+      0.0,
+      1.76
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#fde047",
+     "finish": "matte",
+     "glow": 2
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.09,
+      0.09,
+      0.05
+     ],
+     "at": [
+      0.35,
+      0.03,
+      1.58
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#fb7185",
+     "finish": "matte"
+    }
+   ]
+  },
+  "desc": "Tall green succulent with multiple arms, spines covering surface, up to 6 feet tall",
+  "score": 7.0,
+  "tries": 3,
+  "note": "Smooth the segmented pipe-like arm joints for an organic look."
+ },
+ "water_cooler": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.32,
+      0.32,
+      0.03
+     ],
+     "at": [
+      0,
+      0,
+      0.015
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1c1d1f",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.3,
+      0.3,
+      0.32
+     ],
+     "at": [
+      0,
+      0,
+      0.19
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#d8dcde",
+     "finish": "tex:metal_plate"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.305,
+      0.305,
+      0.015
+     ],
+     "at": [
+      0,
+      0,
+      0.05
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#9ca3a8",
+     "finish": "metal"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.305,
+      0.305,
+      0.015
+     ],
+     "at": [
+      0,
+      0,
+      0.34
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#9ca3a8",
+     "finish": "metal"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.07,
+      0.07,
+      0.012
+     ],
+     "at": [
+      -0.155,
+      0,
+      0.25
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "color": "#4a4e52",
+     "finish": "metal"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.07,
+      0.07,
+      0.012
+     ],
+     "at": [
+      0.155,
+      0,
+      0.25
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "color": "#4a4e52",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.09,
+      0.06,
+      0.015
+     ],
+     "at": [
+      0,
+      -0.16,
+      0.04
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "matte"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.035,
+      0.035,
+      0.02
+     ],
+     "at": [
+      0,
+      -0.15,
+      0.12
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#cbd0d4",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.018,
+      0.018,
+      0.05
+     ],
+     "at": [
+      0,
+      -0.18,
+      0.12
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#e0e3e6",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.014,
+      0.014,
+      0.035
+     ],
+     "at": [
+      0,
+      -0.195,
+      0.095
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#c4c8cc",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.014,
+      0.04,
+      0.03
+     ],
+     "at": [
+      0,
+      -0.185,
+      0.145
+     ],
+     "rot": [
+      15,
+      0,
+      0
+     ],
+     "color": "#0d6efd",
+     "finish": "gloss"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.008,
+      0.008,
+      0.012
+     ],
+     "at": [
+      0,
+      -0.195,
+      0.065
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#a8d8ea",
+     "finish": "water",
+     "anim": "drip"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.22,
+      0.22,
+      0.035
+     ],
+     "at": [
+      0,
+      0,
+      0.365
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#f8f9fa",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.07,
+      0.07,
+      0.05
+     ],
+     "at": [
+      0,
+      0,
+      0.4
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#7ec8e3",
+     "finish": "glass"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.22,
+      0.22,
+      0.07
+     ],
+     "at": [
+      0,
+      0,
+      0.44
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#5dade2",
+     "finish": "glass"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.22,
+      0.22,
+      0.22
+     ],
+     "at": [
+      0,
+      0,
+      0.575
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#67b7dc",
+     "finish": "glass"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.225,
+      0.225,
+      0.012
+     ],
+     "at": [
+      0,
+      0,
+      0.53
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4da2ca",
+     "finish": "glass"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.225,
+      0.225,
+      0.012
+     ],
+     "at": [
+      0,
+      0,
+      0.61
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#4da2ca",
+     "finish": "glass"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.22,
+      0.22,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0.68
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#67b7dc",
+     "finish": "glass"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.022,
+      0.022,
+      0.022
+     ],
+     "at": [
+      0.02,
+      0.02,
+      0.58
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffffff",
+     "finish": "water",
+     "anim": "bob"
+    }
+   ]
+  },
+  "desc": "Stainless steel cylindrical container with a spigot, about 2 feet tall, often with a small bottle on top",
+  "score": 8.0,
+  "tries": 1,
+  "note": ""
+ },
+ "fire_extinguisher": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.142,
+      0.142,
+      0.03
+     ],
+     "at": [
+      0,
+      0,
+      0.015
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.138,
+      0.138,
+      0.32
+     ],
+     "at": [
+      0,
+      0,
+      0.18
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#c41212",
+     "finish": "gloss"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.138,
+      0.138,
+      0.07
+     ],
+     "at": [
+      0,
+      0,
+      0.34
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#c41212",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.09,
+      0.005,
+      0.18
+     ],
+     "at": [
+      0,
+      -0.07,
+      0.18
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#f2f2f2",
+     "finish": "matte"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.04,
+      0.04,
+      0.035
+     ],
+     "at": [
+      0,
+      0,
+      0.38
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#c59a3f",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.035,
+      0.045,
+      0.035
+     ],
+     "at": [
+      0,
+      0,
+      0.405
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1a1a1a",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.024,
+      0.11,
+      0.012
+     ],
+     "at": [
+      0,
+      0.045,
+      0.405
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1a1a1a",
+     "finish": "metal"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.024,
+      0.12,
+      0.01
+     ],
+     "at": [
+      0,
+      0.045,
+      0.435
+     ],
+     "rot": [
+      -16,
+      0,
+      0
+     ],
+     "color": "#1a1a1a",
+     "finish": "metal"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.032,
+      0.032,
+      0.004
+     ],
+     "at": [
+      -0.025,
+      0.01,
+      0.42
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "color": "#e0a526",
+     "finish": "metal",
+     "anim": "sway"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.004,
+      0.004,
+      0.04
+     ],
+     "at": [
+      0,
+      0.01,
+      0.42
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "color": "#e0a526",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.01,
+      0.01,
+      0.015
+     ],
+     "at": [
+      -0.02,
+      -0.015,
+      0.405
+     ],
+     "rot": [
+      0,
+      -45,
+      0
+     ],
+     "color": "#c59a3f",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.026,
+      0.026,
+      0.012
+     ],
+     "at": [
+      -0.035,
+      -0.025,
+      0.415
+     ],
+     "rot": [
+      30,
+      -45,
+      0
+     ],
+     "color": "#dddddd",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.022,
+      0.022,
+      0.002
+     ],
+     "at": [
+      -0.038,
+      -0.028,
+      0.418
+     ],
+     "rot": [
+      30,
+      -45,
+      0
+     ],
+     "color": "#27ae60",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.018,
+      0.018,
+      0.015
+     ],
+     "at": [
+      0.022,
+      -0.01,
+      0.4
+     ],
+     "rot": [
+      0,
+      60,
+      0
+     ],
+     "color": "#c59a3f",
+     "finish": "metal"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.09,
+      0.09,
+      0.014
+     ],
+     "at": [
+      0.055,
+      -0.02,
+      0.36
+     ],
+     "rot": [
+      75,
+      20,
+      0
+     ],
+     "color": "#1e1e1e",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.014,
+      0.014,
+      0.22
+     ],
+     "at": [
+      0.075,
+      -0.04,
+      0.21
+     ],
+     "rot": [
+      2,
+      0,
+      0
+     ],
+     "color": "#1e1e1e",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.032,
+      0.032,
+      0.07
+     ],
+     "at": [
+      0.075,
+      -0.04,
+      0.08
+     ],
+     "rot": [
+      180,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "matte"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.02,
+      0.025,
+      0.015
+     ],
+     "at": [
+      0.072,
+      -0.025,
+      0.16
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#222222",
+     "finish": "matte"
+    }
+   ]
+  },
+  "desc": "Red cylindrical canister with a pressure gauge, handle, and nozzle, about 1.5 feet tall",
+  "score": 9.0,
+  "tries": 1,
+  "note": ""
+ },
+ "telescope": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.08,
+      0.08,
+      0.12
+     ],
+     "at": [
+      0,
+      0,
+      0.72
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1a1a1c",
+     "finish": "metal",
+     "bevel": 0.02
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.032,
+      0.032,
+      0.78
+     ],
+     "at": [
+      0,
+      0.22,
+      0.36
+     ],
+     "rot": [
+      16,
+      0,
+      0
+     ],
+     "color": "#2c2c30",
+     "finish": "metal",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.032,
+      0.032,
+      0.78
+     ],
+     "at": [
+      -0.19,
+      -0.11,
+      0.36
+     ],
+     "rot": [
+      -8,
+      14,
+      -30
+     ],
+     "color": "#2c2c30",
+     "finish": "metal",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.032,
+      0.032,
+      0.78
+     ],
+     "at": [
+      0.19,
+      -0.11,
+      0.36
+     ],
+     "rot": [
+      -8,
+      -14,
+      30
+     ],
+     "color": "#2c2c30",
+     "finish": "metal",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.024,
+      0.024,
+      0.05
+     ],
+     "at": [
+      0,
+      0.32,
+      0.02
+     ],
+     "rot": [
+      16,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.024,
+      0.024,
+      0.05
+     ],
+     "at": [
+      -0.28,
+      -0.16,
+      0.02
+     ],
+     "rot": [
+      -8,
+      14,
+      -30
+     ],
+     "color": "#111111",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.024,
+      0.024,
+      0.05
+     ],
+     "at": [
+      0.28,
+      -0.16,
+      0.02
+     ],
+     "rot": [
+      -8,
+      -14,
+      30
+     ],
+     "color": "#111111",
+     "finish": "rubber"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.24,
+      0.24,
+      0.015
+     ],
+     "at": [
+      0,
+      0,
+      0.42
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#1f1f22",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.06,
+      0.06,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0.8
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#d0d4d9",
+     "finish": "metal",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.07,
+      0.09,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0.86
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#18181c",
+     "finish": "metal",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.09,
+      0.09,
+      0.05
+     ],
+     "at": [
+      0.045,
+      0,
+      0.86
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "color": "#c8a458",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.018,
+      0.018,
+      0.12
+     ],
+     "at": [
+      -0.05,
+      0,
+      0.86
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "color": "#888888",
+     "finish": "metal",
+     "anim": "spin"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.12,
+      0.12,
+      0.03
+     ],
+     "at": [
+      0,
+      0.02,
+      0.92
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#18181c",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.11,
+      0.11,
+      0.72
+     ],
+     "at": [
+      0,
+      -0.06,
+      0.94
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#1b2a4a",
+     "finish": "metal",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.122,
+      0.122,
+      0.14
+     ],
+     "at": [
+      0,
+      -0.38,
+      1.06
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#0d172a",
+     "finish": "gloss",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.106,
+      0.106,
+      0.01
+     ],
+     "at": [
+      0,
+      -0.44,
+      1.08
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#5b8bb8",
+     "finish": "glass",
+     "glow": 2
+    },
+    {
+     "shape": "torus",
+     "size": [
+      0.124,
+      0.124,
+      0.015
+     ],
+     "at": [
+      0,
+      -0.45,
+      1.085
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#c8a458",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.065,
+      0.065,
+      0.14
+     ],
+     "at": [
+      0,
+      0.3,
+      0.81
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#c8a458",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.028,
+      0.028,
+      0.04
+     ],
+     "at": [
+      0.04,
+      0.28,
+      0.81
+     ],
+     "rot": [
+      70,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "at": [
+      0,
+      0.38,
+      0.78
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#18181c",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.038,
+      0.038,
+      0.07
+     ],
+     "at": [
+      0,
+      0.39,
+      0.84
+     ],
+     "rot": [
+      50,
+      0,
+      0
+     ],
+     "color": "#2c2c30",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.046,
+      0.046,
+      0.018
+     ],
+     "at": [
+      0,
+      0.41,
+      0.87
+     ],
+     "rot": [
+      50,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "rubber",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.024,
+      0.024,
+      0.005
+     ],
+     "at": [
+      0,
+      0.415,
+      0.875
+     ],
+     "rot": [
+      50,
+      0,
+      0
+     ],
+     "color": "#4466aa",
+     "finish": "glass",
+     "glow": 1
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.012,
+      0.012,
+      0.05
+     ],
+     "at": [
+      0.045,
+      -0.05,
+      1.01
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#222225",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.012,
+      0.012,
+      0.05
+     ],
+     "at": [
+      0.045,
+      -0.19,
+      1.06
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#222225",
+     "finish": "metal"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.032,
+      0.032,
+      0.22
+     ],
+     "at": [
+      0.045,
+      -0.12,
+      1.05
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#18181c",
+     "finish": "metal",
+     "bevel": 0.005
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.038,
+      0.038,
+      0.03
+     ],
+     "at": [
+      0.045,
+      -0.23,
+      1.09
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#c8a458",
+     "finish": "metal",
+     "bevel": 0.005
+    }
+   ]
+  },
+  "desc": "Long tube with a large circular eyepiece, metallic body, tripod mount, about 3 feet tall",
+  "score": 4.0,
+  "tries": 3,
+  "note": "Attach the floating side components securely to the main tube."
+ },
+ "rocky_outcrop": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "sphere",
+     "size": [
+      9.5,
+      8.8,
+      3.2
+     ],
+     "at": [
+      0.0,
+      0.0,
+      1.2
+     ],
+     "rot": [
+      8,
+      -12,
+      25
+     ],
+     "color": "#63584c",
+     "finish": "tex:rock_wall_08",
+     "bumpy": 0.85,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      5.2,
+      4.6,
+      4.1
+     ],
+     "at": [
+      -1.5,
+      0.5,
+      2.5
+     ],
+     "rot": [
+      14,
+      9,
+      -35
+     ],
+     "color": "#756758",
+     "finish": "tex:rock_wall_08",
+     "bumpy": 0.9,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      4.0,
+      3.8,
+      4.8
+     ],
+     "at": [
+      1.1,
+      -0.6,
+      2.8
+     ],
+     "rot": [
+      -12,
+      -18,
+      45
+     ],
+     "color": "#5c5043",
+     "finish": "tex:rock_wall_08",
+     "bumpy": 0.95,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      2.6,
+      2.4,
+      3.8
+     ],
+     "at": [
+      0.2,
+      0.9,
+      3.6
+     ],
+     "rot": [
+      6,
+      15,
+      -70
+     ],
+     "color": "#6e6052",
+     "finish": "tex:rock_wall_08",
+     "bumpy": 0.8,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      4.8,
+      3.5,
+      2.2
+     ],
+     "at": [
+      2.8,
+      1.6,
+      1.1
+     ],
+     "rot": [
+      -20,
+      30,
+      10
+     ],
+     "color": "#564c40",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.7,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      4.2,
+      3.6,
+      1.9
+     ],
+     "at": [
+      -3.1,
+      -1.8,
+      0.95
+     ],
+     "rot": [
+      15,
+      -25,
+      -40
+     ],
+     "color": "#695d50",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.75,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      2.1,
+      1.9,
+      2.9
+     ],
+     "at": [
+      -0.6,
+      -1.9,
+      1.4
+     ],
+     "rot": [
+      28,
+      -8,
+      55
+     ],
+     "color": "#786a5a",
+     "finish": "tex:rock_wall_08",
+     "bumpy": 0.85,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      1.8,
+      1.5,
+      1.0
+     ],
+     "at": [
+      -3.6,
+      1.2,
+      0.5
+     ],
+     "rot": [
+      5,
+      12,
+      10
+     ],
+     "color": "#4a4237",
+     "finish": "tex:rock_wall_08",
+     "bumpy": 0.6,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      2.2,
+      1.6,
+      0.8
+     ],
+     "at": [
+      3.4,
+      -1.5,
+      0.4
+     ],
+     "rot": [
+      -10,
+      -15,
+      60
+     ],
+     "color": "#50473a",
+     "finish": "tex:rock_wall_08",
+     "bumpy": 0.65,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      6.5,
+      5.5,
+      0.6
+     ],
+     "at": [
+      0.3,
+      0.2,
+      0.3
+     ],
+     "rot": [
+      3,
+      2,
+      -15
+     ],
+     "color": "#4d5b36",
+     "finish": "tex:aerial_grass_rock",
+     "bumpy": 0.5,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.6,
+      0.6,
+      0.9
+     ],
+     "at": [
+      0.8,
+      -1.2,
+      2.2
+     ],
+     "rot": [
+      -5,
+      8,
+      15
+     ],
+     "color": "#2d3e23",
+     "finish": "fur",
+     "bumpy": 0.4,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.45,
+      0.45,
+      0.7
+     ],
+     "at": [
+      -1.8,
+      1.1,
+      1.8
+     ],
+     "rot": [
+      12,
+      -4,
+      30
+     ],
+     "color": "#344525",
+     "finish": "fur",
+     "bumpy": 0.4,
+     "bevel": 0.0,
+     "anim": "sway"
+    }
+   ]
+  },
+  "desc": "Jagged natural stone formation, irregular shapes, earthy colors, size of a small hill",
+  "score": 5.0,
+  "tries": 3,
+  "note": "Make rock formations less rounded and repetitive."
+ },
+ "squid": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "capsule",
+     "size": [
+      0.26,
+      0.24,
+      0.72
+     ],
+     "at": [
+      0.0,
+      0.38,
+      0.55
+     ],
+     "rot": [
+      90,
+      0,
+      0
+     ],
+     "color": "#f2798e",
+     "finish": "gloss",
+     "bumpy": 0.08,
+     "bevel": 0.0,
+     "anim": "bob"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.27,
+      0.03,
+      0.36
+     ],
+     "at": [
+      -0.17,
+      0.58,
+      0.55
+     ],
+     "rot": [
+      0,
+      -75,
+      40
+     ],
+     "color": "#e86780",
+     "finish": "gloss",
+     "bumpy": 0.02,
+     "bevel": 0.0,
+     "anim": "wobble"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.27,
+      0.03,
+      0.36
+     ],
+     "at": [
+      0.17,
+      0.58,
+      0.55
+     ],
+     "rot": [
+      0,
+      75,
+      -40
+     ],
+     "color": "#e86780",
+     "finish": "gloss",
+     "bumpy": 0.02,
+     "bevel": 0.0,
+     "anim": "wobble"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.22,
+      0.21,
+      0.2
+     ],
+     "at": [
+      0.0,
+      0.0,
+      0.55
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#f792a4",
+     "finish": "gloss",
+     "bumpy": 0.04,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.075,
+      0.075,
+      0.075
+     ],
+     "at": [
+      -0.1,
+      0.01,
+      0.57
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#fcedba",
+     "finish": "gloss",
+     "bumpy": 0.0,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "at": [
+      -0.12,
+      -0.01,
+      0.57
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111118",
+     "finish": "gloss",
+     "bumpy": 0.0,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.075,
+      0.075,
+      0.075
+     ],
+     "at": [
+      0.1,
+      0.01,
+      0.57
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#fcedba",
+     "finish": "gloss",
+     "bumpy": 0.0,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "at": [
+      0.12,
+      -0.01,
+      0.57
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111118",
+     "finish": "gloss",
+     "bumpy": 0.0,
+     "bevel": 0.0,
+     "anim": "none"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.42
+     ],
+     "at": [
+      -0.07,
+      -0.22,
+      0.58
+     ],
+     "rot": [
+      -84,
+      10,
+      -5
+     ],
+     "color": "#fa9cb0",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.42
+     ],
+     "at": [
+      -0.03,
+      -0.23,
+      0.61
+     ],
+     "rot": [
+      -88,
+      3,
+      -2
+     ],
+     "color": "#fa9cb0",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.42
+     ],
+     "at": [
+      0.03,
+      -0.23,
+      0.61
+     ],
+     "rot": [
+      -88,
+      -3,
+      2
+     ],
+     "color": "#fa9cb0",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.42
+     ],
+     "at": [
+      0.07,
+      -0.22,
+      0.58
+     ],
+     "rot": [
+      -84,
+      -10,
+      5
+     ],
+     "color": "#fa9cb0",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.4
+     ],
+     "at": [
+      -0.07,
+      -0.21,
+      0.52
+     ],
+     "rot": [
+      -96,
+      12,
+      3
+     ],
+     "color": "#f48c9f",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.4
+     ],
+     "at": [
+      -0.03,
+      -0.22,
+      0.49
+     ],
+     "rot": [
+      -92,
+      4,
+      1
+     ],
+     "color": "#f48c9f",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.4
+     ],
+     "at": [
+      0.03,
+      -0.22,
+      0.49
+     ],
+     "rot": [
+      -92,
+      -4,
+      -1
+     ],
+     "color": "#f48c9f",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.038,
+      0.038,
+      0.4
+     ],
+     "at": [
+      0.07,
+      -0.21,
+      0.52
+     ],
+     "rot": [
+      -96,
+      -12,
+      -3
+     ],
+     "color": "#f48c9f",
+     "finish": "gloss",
+     "bumpy": 0.05,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.032,
+      0.032,
+      0.72
+     ],
+     "at": [
+      -0.04,
+      -0.38,
+      0.53
+     ],
+     "rot": [
+      -86,
+      6,
+      -4
+     ],
+     "color": "#f0728c",
+     "finish": "gloss",
+     "bumpy": 0.04,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.058,
+      0.038,
+      0.16
+     ],
+     "at": [
+      -0.065,
+      -0.74,
+      0.53
+     ],
+     "rot": [
+      -86,
+      12,
+      10
+     ],
+     "color": "#e05874",
+     "finish": "gloss",
+     "bumpy": 0.12,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.032,
+      0.032,
+      0.72
+     ],
+     "at": [
+      0.04,
+      -0.38,
+      0.53
+     ],
+     "rot": [
+      -86,
+      -6,
+      4
+     ],
+     "color": "#f0728c",
+     "finish": "gloss",
+     "bumpy": 0.04,
+     "bevel": 0.0,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.058,
+      0.038,
+      0.16
+     ],
+     "at": [
+      0.065,
+      -0.74,
+      0.53
+     ],
+     "rot": [
+      -86,
+      -12,
+      -10
+     ],
+     "color": "#e05874",
+     "finish": "gloss",
+     "bumpy": 0.12,
+     "bevel": 0.0,
+     "anim": "sway"
+    }
+   ]
+  },
+  "desc": "long pink squid with 10 arms and two fins",
+  "score": 7.0,
+  "tries": 3,
+  "note": "Add more natural curvature to the mantle and tentacles."
+ },
+ "jellyfish": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "sphere",
+     "size": [
+      1.2,
+      1.2,
+      0.65
+     ],
+     "at": [
+      0,
+      0,
+      2.5
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#f077d0",
+     "finish": "glass",
+     "glow": 5,
+     "bevel": 0.1,
+     "anim": "bob"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.95,
+      0.95,
+      0.5
+     ],
+     "at": [
+      0,
+      0,
+      2.45
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#44ffff",
+     "finish": "glow",
+     "glow": 12,
+     "anim": "pulse"
+    },
+    {
+     "shape": "torus",
+     "size": [
+      1.22,
+      1.22,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      2.22
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ff99ee",
+     "finish": "glass",
+     "glow": 6,
+     "anim": "bob"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.18,
+      0.18,
+      0.6
+     ],
+     "at": [
+      0.12,
+      0.1,
+      1.9
+     ],
+     "rot": [
+      12,
+      -8,
+      15
+     ],
+     "color": "#e055cc",
+     "finish": "glass",
+     "glow": 8,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.16,
+      0.16,
+      0.65
+     ],
+     "at": [
+      -0.1,
+      -0.12,
+      1.88
+     ],
+     "rot": [
+      -10,
+      14,
+      -20
+     ],
+     "color": "#ff77dd",
+     "finish": "glass",
+     "glow": 8,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.15,
+      0.15,
+      0.55
+     ],
+     "at": [
+      -0.14,
+      0.1,
+      1.92
+     ],
+     "rot": [
+      8,
+      10,
+      -10
+     ],
+     "color": "#d044ee",
+     "finish": "glass",
+     "glow": 7,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.17,
+      0.17,
+      0.58
+     ],
+     "at": [
+      0.1,
+      -0.15,
+      1.89
+     ],
+     "rot": [
+      -15,
+      -6,
+      25
+     ],
+     "color": "#ff88ee",
+     "finish": "glass",
+     "glow": 7,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.03,
+      0.03,
+      0.45
+     ],
+     "at": [
+      0.45,
+      0.25,
+      2.0
+     ],
+     "rot": [
+      15,
+      10,
+      0
+     ],
+     "color": "#00ffff",
+     "finish": "glow",
+     "glow": 10,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.025,
+      0.025,
+      0.45
+     ],
+     "at": [
+      0.52,
+      0.3,
+      1.6
+     ],
+     "rot": [
+      -12,
+      18,
+      15
+     ],
+     "color": "#00ffff",
+     "finish": "glow",
+     "glow": 9,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.02,
+      0.5
+     ],
+     "at": [
+      0.48,
+      0.38,
+      1.2
+     ],
+     "rot": [
+      20,
+      -15,
+      -10
+     ],
+     "color": "#66ffff",
+     "finish": "glow",
+     "glow": 7,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.015,
+      0.45
+     ],
+     "at": [
+      0.42,
+      0.32,
+      0.75
+     ],
+     "rot": [
+      -10,
+      8,
+      25
+     ],
+     "color": "#aaffff",
+     "finish": "glow",
+     "glow": 5,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.03,
+      0.03,
+      0.45
+     ],
+     "at": [
+      -0.42,
+      0.28,
+      2.0
+     ],
+     "rot": [
+      -18,
+      -12,
+      5
+     ],
+     "color": "#00ffff",
+     "finish": "glow",
+     "glow": 10,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.025,
+      0.025,
+      0.45
+     ],
+     "at": [
+      -0.5,
+      0.33,
+      1.6
+     ],
+     "rot": [
+      14,
+      -20,
+      -15
+     ],
+     "color": "#00ffff",
+     "finish": "glow",
+     "glow": 9,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.02,
+      0.5
+     ],
+     "at": [
+      -0.45,
+      0.4,
+      1.2
+     ],
+     "rot": [
+      -15,
+      12,
+      18
+     ],
+     "color": "#66ffff",
+     "finish": "glow",
+     "glow": 7,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.015,
+      0.45
+     ],
+     "at": [
+      -0.38,
+      0.35,
+      0.75
+     ],
+     "rot": [
+      12,
+      -10,
+      -20
+     ],
+     "color": "#aaffff",
+     "finish": "glow",
+     "glow": 5,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.03,
+      0.03,
+      0.45
+     ],
+     "at": [
+      -0.3,
+      -0.4,
+      2.0
+     ],
+     "rot": [
+      10,
+      -15,
+      -10
+     ],
+     "color": "#ff66ff",
+     "finish": "glow",
+     "glow": 10,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.025,
+      0.025,
+      0.45
+     ],
+     "at": [
+      -0.35,
+      -0.48,
+      1.6
+     ],
+     "rot": [
+      -16,
+      10,
+      20
+     ],
+     "color": "#ff66ff",
+     "finish": "glow",
+     "glow": 9,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.02,
+      0.5
+     ],
+     "at": [
+      -0.32,
+      -0.52,
+      1.2
+     ],
+     "rot": [
+      22,
+      -18,
+      -12
+     ],
+     "color": "#ff99ff",
+     "finish": "glow",
+     "glow": 7,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.015,
+      0.45
+     ],
+     "at": [
+      -0.25,
+      -0.45,
+      0.75
+     ],
+     "rot": [
+      -8,
+      14,
+      15
+     ],
+     "color": "#ffccff",
+     "finish": "glow",
+     "glow": 5,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.03,
+      0.03,
+      0.45
+     ],
+     "at": [
+      0.35,
+      -0.38,
+      2.0
+     ],
+     "rot": [
+      -12,
+      15,
+      12
+     ],
+     "color": "#ff66ff",
+     "finish": "glow",
+     "glow": 10,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.025,
+      0.025,
+      0.45
+     ],
+     "at": [
+      0.4,
+      -0.45,
+      1.6
+     ],
+     "rot": [
+      18,
+      -12,
+      -18
+     ],
+     "color": "#ff66ff",
+     "finish": "glow",
+     "glow": 9,
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.02,
+      0.5
+     ],
+     "at": [
+      0.36,
+      -0.5,
+      1.2
+     ],
+     "rot": [
+      -18,
+      20,
+      10
+     ],
+     "color": "#ff99ff",
+     "finish": "glow",
+     "glow": 7,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.015,
+      0.45
+     ],
+     "at": [
+      0.3,
+      -0.42,
+      0.75
+     ],
+     "rot": [
+      10,
+      -12,
+      -15
+     ],
+     "color": "#ffccff",
+     "finish": "glow",
+     "glow": 5,
+     "anim": "sway"
+    }
+   ]
+  },
+  "desc": "glowing translucent jellyfish with bell and long trailing tentacles",
+  "score": 6.0,
+  "tries": 3,
+  "note": "Replace rigid stick-like legs with fluid, organic tentacles."
+ },
+ "crab": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "capsule",
+     "size": [
+      0.24,
+      0.17,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      0.08
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#b82e14",
+     "finish": "leather_red_03",
+     "bumpy": 0.3,
+     "bevel": 0.04
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.19,
+      0.14,
+      0.05
+     ],
+     "at": [
+      0,
+      0.01,
+      0.05
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#e3b888",
+     "finish": "matte",
+     "bevel": 0.02
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.012,
+      0.012,
+      0.035
+     ],
+     "at": [
+      -0.035,
+      -0.075,
+      0.1
+     ],
+     "rot": [
+      -20,
+      -15,
+      0
+     ],
+     "color": "#a12610",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "at": [
+      -0.042,
+      -0.088,
+      0.112
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.012,
+      0.012,
+      0.035
+     ],
+     "at": [
+      0.035,
+      -0.075,
+      0.1
+     ],
+     "rot": [
+      -20,
+      15,
+      0
+     ],
+     "color": "#a12610",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.018,
+      0.018,
+      0.018
+     ],
+     "at": [
+      0.042,
+      -0.088,
+      0.112
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05,
+      0.04,
+      0.04
+     ],
+     "at": [
+      -0.1,
+      -0.04,
+      0.07
+     ],
+     "rot": [
+      0,
+      -20,
+      -30
+     ],
+     "color": "#b82e14",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.06,
+      0.045,
+      0.04
+     ],
+     "at": [
+      -0.135,
+      -0.08,
+      0.08
+     ],
+     "rot": [
+      0,
+      -10,
+      -55
+     ],
+     "color": "#b82e14",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.07,
+      0.09,
+      0.05
+     ],
+     "at": [
+      -0.165,
+      -0.13,
+      0.095
+     ],
+     "rot": [
+      10,
+      -20,
+      -40
+     ],
+     "color": "#d43717",
+     "finish": "leather_red_03",
+     "bumpy": 0.2,
+     "anim": "wobble"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.025,
+      0.07,
+      0.03
+     ],
+     "at": [
+      -0.165,
+      -0.18,
+      0.085
+     ],
+     "rot": [
+      100,
+      -35,
+      -40
+     ],
+     "color": "#e65100",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.06,
+      0.025
+     ],
+     "at": [
+      -0.185,
+      -0.17,
+      0.105
+     ],
+     "rot": [
+      100,
+      -10,
+      -40
+     ],
+     "color": "#e65100",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05,
+      0.04,
+      0.04
+     ],
+     "at": [
+      0.1,
+      -0.04,
+      0.07
+     ],
+     "rot": [
+      0,
+      20,
+      30
+     ],
+     "color": "#b82e14",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.06,
+      0.045,
+      0.04
+     ],
+     "at": [
+      0.135,
+      -0.08,
+      0.08
+     ],
+     "rot": [
+      0,
+      10,
+      55
+     ],
+     "color": "#b82e14",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.08,
+      0.1,
+      0.055
+     ],
+     "at": [
+      0.17,
+      -0.13,
+      0.1
+     ],
+     "rot": [
+      10,
+      20,
+      40
+     ],
+     "color": "#d43717",
+     "finish": "leather_red_03",
+     "bumpy": 0.2,
+     "anim": "wobble"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.028,
+      0.08,
+      0.03
+     ],
+     "at": [
+      0.17,
+      -0.19,
+      0.09
+     ],
+     "rot": [
+      100,
+      35,
+      40
+     ],
+     "color": "#e65100",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.022,
+      0.07,
+      0.025
+     ],
+     "at": [
+      0.19,
+      -0.18,
+      0.11
+     ],
+     "rot": [
+      100,
+      10,
+      40
+     ],
+     "color": "#e65100",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.08,
+      0.022,
+      0.022
+     ],
+     "at": [
+      -0.1,
+      -0.01,
+      0.06
+     ],
+     "rot": [
+      10,
+      -30,
+      -20
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.07,
+      0.02
+     ],
+     "at": [
+      -0.155,
+      -0.02,
+      0.025
+     ],
+     "rot": [
+      -10,
+      10,
+      150
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.09,
+      0.022,
+      0.022
+     ],
+     "at": [
+      -0.105,
+      0.02,
+      0.06
+     ],
+     "rot": [
+      0,
+      -35,
+      -10
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.08,
+      0.02
+     ],
+     "at": [
+      -0.165,
+      0.02,
+      0.025
+     ],
+     "rot": [
+      0,
+      10,
+      155
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.09,
+      0.022,
+      0.022
+     ],
+     "at": [
+      -0.1,
+      0.05,
+      0.06
+     ],
+     "rot": [
+      -10,
+      -35,
+      10
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.08,
+      0.02
+     ],
+     "at": [
+      -0.155,
+      0.06,
+      0.025
+     ],
+     "rot": [
+      10,
+      10,
+      160
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.08,
+      0.022,
+      0.022
+     ],
+     "at": [
+      -0.08,
+      0.08,
+      0.06
+     ],
+     "rot": [
+      -20,
+      -35,
+      30
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.07,
+      0.02
+     ],
+     "at": [
+      -0.135,
+      0.1,
+      0.025
+     ],
+     "rot": [
+      20,
+      10,
+      165
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.08,
+      0.022,
+      0.022
+     ],
+     "at": [
+      0.1,
+      -0.01,
+      0.06
+     ],
+     "rot": [
+      10,
+      30,
+      20
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.07,
+      0.02
+     ],
+     "at": [
+      0.155,
+      -0.02,
+      0.025
+     ],
+     "rot": [
+      -10,
+      -10,
+      -150
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.09,
+      0.022,
+      0.022
+     ],
+     "at": [
+      0.105,
+      0.02,
+      0.06
+     ],
+     "rot": [
+      0,
+      35,
+      10
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.08,
+      0.02
+     ],
+     "at": [
+      0.165,
+      0.02,
+      0.025
+     ],
+     "rot": [
+      0,
+      -10,
+      -155
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.09,
+      0.022,
+      0.022
+     ],
+     "at": [
+      0.1,
+      0.05,
+      0.06
+     ],
+     "rot": [
+      -10,
+      35,
+      -10
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.08,
+      0.02
+     ],
+     "at": [
+      0.155,
+      0.06,
+      0.025
+     ],
+     "rot": [
+      10,
+      -10,
+      -160
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.08,
+      0.022,
+      0.022
+     ],
+     "at": [
+      0.08,
+      0.08,
+      0.06
+     ],
+     "rot": [
+      -20,
+      35,
+      -30
+     ],
+     "color": "#b82e14"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.07,
+      0.02
+     ],
+     "at": [
+      0.135,
+      0.1,
+      0.025
+     ],
+     "rot": [
+      20,
+      -10,
+      -165
+     ],
+     "color": "#b82e14"
+    }
+   ]
+  },
+  "desc": "red crab with two big claws and eight legs",
+  "score": 6.0,
+  "tries": 3,
+  "note": "Carapace is overly cylindrical and blocky; refine shell curvature and leg placement."
+ },
+ "lobster": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "capsule",
+     "size": [
+      0.11,
+      0.19,
+      0.09
+     ],
+     "at": [
+      0,
+      -0.05,
+      0.11
+     ],
+     "rot": [
+      5,
+      0,
+      0
+     ],
+     "color": "#4a150e",
+     "finish": "leather_red_03",
+     "bumpy": 0.4
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.02,
+      0.06,
+      0.02
+     ],
+     "at": [
+      0,
+      -0.15,
+      0.125
+     ],
+     "rot": [
+      -80,
+      0,
+      0
+     ],
+     "color": "#7a2116",
+     "finish": "gloss"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.016,
+      0.016,
+      0.016
+     ],
+     "at": [
+      -0.038,
+      -0.13,
+      0.12
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#0d0d0d",
+     "finish": "gloss"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.016,
+      0.016,
+      0.016
+     ],
+     "at": [
+      0.038,
+      -0.13,
+      0.12
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#0d0d0d",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.006,
+      0.35,
+      0.006
+     ],
+     "at": [
+      -0.05,
+      -0.31,
+      0.17
+     ],
+     "rot": [
+      15,
+      -15,
+      -10
+     ],
+     "color": "#9e2a18",
+     "finish": "gloss",
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.006,
+      0.35,
+      0.006
+     ],
+     "at": [
+      0.05,
+      -0.31,
+      0.17
+     ],
+     "rot": [
+      15,
+      15,
+      10
+     ],
+     "color": "#9e2a18",
+     "finish": "gloss",
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.045,
+      0.08,
+      0.045
+     ],
+     "at": [
+      -0.075,
+      -0.12,
+      0.09
+     ],
+     "rot": [
+      10,
+      -20,
+      -15
+     ],
+     "color": "#4a150e",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05,
+      0.11,
+      0.05
+     ],
+     "at": [
+      -0.105,
+      -0.2,
+      0.1
+     ],
+     "rot": [
+      5,
+      -10,
+      -10
+     ],
+     "color": "#5c1911",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.08,
+      0.17,
+      0.06
+     ],
+     "at": [
+      -0.13,
+      -0.32,
+      0.1
+     ],
+     "rot": [
+      0,
+      -10,
+      -5
+     ],
+     "color": "#3d110b",
+     "finish": "leather_red_03",
+     "bumpy": 0.4
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.03,
+      0.1,
+      0.03
+     ],
+     "at": [
+      -0.11,
+      -0.41,
+      0.1
+     ],
+     "rot": [
+      -90,
+      20,
+      0
+     ],
+     "color": "#a82b18",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.045,
+      0.08,
+      0.045
+     ],
+     "at": [
+      0.075,
+      -0.12,
+      0.09
+     ],
+     "rot": [
+      10,
+      20,
+      15
+     ],
+     "color": "#4a150e",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.05,
+      0.11,
+      0.05
+     ],
+     "at": [
+      0.105,
+      -0.2,
+      0.1
+     ],
+     "rot": [
+      5,
+      10,
+      10
+     ],
+     "color": "#5c1911",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.07,
+      0.18,
+      0.055
+     ],
+     "at": [
+      0.13,
+      -0.32,
+      0.1
+     ],
+     "rot": [
+      0,
+      10,
+      5
+     ],
+     "color": "#3d110b",
+     "finish": "leather_red_03",
+     "bumpy": 0.4
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.025,
+      0.1,
+      0.025
+     ],
+     "at": [
+      0.11,
+      -0.41,
+      0.1
+     ],
+     "rot": [
+      -90,
+      -20,
+      0
+     ],
+     "color": "#a82b18",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.095,
+      0.055,
+      0.075
+     ],
+     "at": [
+      0,
+      0.04,
+      0.1
+     ],
+     "rot": [
+      -3,
+      0,
+      0
+     ],
+     "color": "#5c1911",
+     "bevel": 0.01
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.09,
+      0.055,
+      0.07
+     ],
+     "at": [
+      0,
+      0.085,
+      0.092
+     ],
+     "rot": [
+      -6,
+      0,
+      0
+     ],
+     "color": "#4a150e",
+     "bevel": 0.01
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.085,
+      0.055,
+      0.065
+     ],
+     "at": [
+      0,
+      0.13,
+      0.082
+     ],
+     "rot": [
+      -9,
+      0,
+      0
+     ],
+     "color": "#5c1911",
+     "bevel": 0.01
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.08,
+      0.055,
+      0.06
+     ],
+     "at": [
+      0,
+      0.175,
+      0.07
+     ],
+     "rot": [
+      -12,
+      0,
+      0
+     ],
+     "color": "#4a150e",
+     "bevel": 0.01
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.075,
+      0.055,
+      0.055
+     ],
+     "at": [
+      0,
+      0.22,
+      0.057
+     ],
+     "rot": [
+      -15,
+      0,
+      0
+     ],
+     "color": "#5c1911",
+     "bevel": 0.01
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.07,
+      0.055,
+      0.05
+     ],
+     "at": [
+      0,
+      0.265,
+      0.043
+     ],
+     "rot": [
+      -18,
+      0,
+      0
+     ],
+     "color": "#4a150e",
+     "bevel": 0.01
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.05,
+      0.07,
+      0.01
+     ],
+     "at": [
+      0,
+      0.31,
+      0.03
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#9e2a18",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.04,
+      0.07,
+      0.01
+     ],
+     "at": [
+      -0.04,
+      0.305,
+      0.03
+     ],
+     "rot": [
+      -20,
+      -25,
+      -15
+     ],
+     "color": "#7a2116",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "plane",
+     "size": [
+      0.04,
+      0.07,
+      0.01
+     ],
+     "at": [
+      0.04,
+      0.305,
+      0.03
+     ],
+     "rot": [
+      -20,
+      25,
+      15
+     ],
+     "color": "#7a2116",
+     "finish": "leather_red_03"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.1,
+      0.015
+     ],
+     "at": [
+      -0.05,
+      -0.06,
+      0.04
+     ],
+     "rot": [
+      20,
+      -30,
+      -50
+     ],
+     "color": "#5c1911"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.1,
+      0.015
+     ],
+     "at": [
+      -0.05,
+      -0.02,
+      0.04
+     ],
+     "rot": [
+      10,
+      -30,
+      -50
+     ],
+     "color": "#5c1911"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.1,
+      0.015
+     ],
+     "at": [
+      0.05,
+      -0.06,
+      0.04
+     ],
+     "rot": [
+      20,
+      30,
+      50
+     ],
+     "color": "#5c1911"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.1,
+      0.015
+     ],
+     "at": [
+      0.05,
+      -0.02,
+      0.04
+     ],
+     "rot": [
+      10,
+      30,
+      50
+     ],
+     "color": "#5c1911"
+    }
+   ]
+  },
+  "desc": "dark red lobster with big claws and long antennae",
+  "score": 7.0,
+  "tries": 3,
+  "note": "Recognizable shape, but proportions are quite small and walking legs are missing."
+ },
+ "shrimp": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "capsule",
+     "size": [
+      0.026,
+      0.042,
+      0.028
+     ],
+     "at": [
+      0,
+      -0.02,
+      0.045
+     ],
+     "rot": [
+      -15,
+      0,
+      0
+     ],
+     "color": "#ff7e67",
+     "finish": "gloss",
+     "bevel": 0.05
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.006,
+      0.03,
+      0.006
+     ],
+     "at": [
+      0,
+      -0.045,
+      0.058
+     ],
+     "rot": [
+      -75,
+      0,
+      0
+     ],
+     "color": "#ff5544",
+     "finish": "gloss"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.005,
+      0.005,
+      0.005
+     ],
+     "at": [
+      -0.01,
+      -0.038,
+      0.054
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "gloss"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.005,
+      0.005,
+      0.005
+     ],
+     "at": [
+      0.01,
+      -0.038,
+      0.054
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.001,
+      0.045,
+      0.001
+     ],
+     "at": [
+      -0.01,
+      -0.05,
+      0.065
+     ],
+     "rot": [
+      -20,
+      20,
+      -15
+     ],
+     "color": "#ff9988",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.0008,
+      0.075,
+      0.0008
+     ],
+     "at": [
+      -0.022,
+      -0.04,
+      0.095
+     ],
+     "rot": [
+      -55,
+      30,
+      -25
+     ],
+     "color": "#ffb3a6",
+     "finish": "gloss",
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.001,
+      0.045,
+      0.001
+     ],
+     "at": [
+      0.01,
+      -0.05,
+      0.065
+     ],
+     "rot": [
+      -20,
+      -20,
+      15
+     ],
+     "color": "#ff9988",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.0008,
+      0.075,
+      0.0008
+     ],
+     "at": [
+      0.022,
+      -0.04,
+      0.095
+     ],
+     "rot": [
+      -55,
+      -30,
+      25
+     ],
+     "color": "#ffb3a6",
+     "finish": "gloss",
+     "anim": "sway"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.024,
+      0.022,
+      0.024
+     ],
+     "at": [
+      0,
+      0.002,
+      0.048
+     ],
+     "rot": [
+      5,
+      0,
+      0
+     ],
+     "color": "#ff8873",
+     "finish": "gloss",
+     "bevel": 0.04
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.022,
+      0.02,
+      0.022
+     ],
+     "at": [
+      0,
+      0.018,
+      0.044
+     ],
+     "rot": [
+      25,
+      0,
+      0
+     ],
+     "color": "#ff7760",
+     "finish": "gloss",
+     "bevel": 0.04
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.019,
+      0.018,
+      0.019
+     ],
+     "at": [
+      0,
+      0.031,
+      0.035
+     ],
+     "rot": [
+      50,
+      0,
+      0
+     ],
+     "color": "#ff8873",
+     "finish": "gloss",
+     "bevel": 0.04
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.016,
+      0.016,
+      0.016
+     ],
+     "at": [
+      0,
+      0.039,
+      0.022
+     ],
+     "rot": [
+      75,
+      0,
+      0
+     ],
+     "color": "#ff7760",
+     "finish": "gloss",
+     "bevel": 0.04
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.013,
+      0.015,
+      0.013
+     ],
+     "at": [
+      0,
+      0.041,
+      0.009
+     ],
+     "rot": [
+      100,
+      0,
+      0
+     ],
+     "color": "#ff8873",
+     "finish": "gloss",
+     "bevel": 0.03
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.007,
+      0.022,
+      0.002
+     ],
+     "at": [
+      0,
+      0.042,
+      0.001
+     ],
+     "rot": [
+      110,
+      0,
+      0
+     ],
+     "color": "#ff5544",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.01,
+      0.024,
+      0.002
+     ],
+     "at": [
+      -0.007,
+      0.044,
+      0.002
+     ],
+     "rot": [
+      110,
+      -25,
+      0
+     ],
+     "color": "#ff6655",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.01,
+      0.024,
+      0.002
+     ],
+     "at": [
+      0.007,
+      0.044,
+      0.002
+     ],
+     "rot": [
+      110,
+      25,
+      0
+     ],
+     "color": "#ff6655",
+     "finish": "gloss"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.002,
+      0.018,
+      0.002
+     ],
+     "at": [
+      -0.008,
+      -0.02,
+      0.022
+     ],
+     "rot": [
+      30,
+      0,
+      -20
+     ],
+     "color": "#ffa090",
+     "finish": "gloss",
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.002,
+      0.018,
+      0.002
+     ],
+     "at": [
+      0.008,
+      -0.02,
+      0.022
+     ],
+     "rot": [
+      30,
+      0,
+      20
+     ],
+     "color": "#ffa090",
+     "finish": "gloss",
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.002,
+      0.016,
+      0.002
+     ],
+     "at": [
+      -0.007,
+      0.005,
+      0.025
+     ],
+     "rot": [
+      35,
+      0,
+      -20
+     ],
+     "color": "#ffa090",
+     "finish": "gloss",
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.002,
+      0.016,
+      0.002
+     ],
+     "at": [
+      0.007,
+      0.005,
+      0.025
+     ],
+     "rot": [
+      35,
+      0,
+      20
+     ],
+     "color": "#ffa090",
+     "finish": "gloss",
+     "anim": "wobble"
+    }
+   ]
+  },
+  "desc": "pink curled shrimp with long antennae",
+  "score": 5.0,
+  "tries": 2,
+  "note": "Blocky geometric shapes make it resemble a grasshopper or insect rather than a natural shrimp."
+ },
+ "starfish": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "cylinder",
+     "size": [
+      0.052,
+      0.052,
+      0.022
+     ],
+     "at": [
+      0,
+      0,
+      0.011
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ee5511",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.7,
+     "bevel": 0.08
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.032,
+      0.045,
+      0.018
+     ],
+     "at": [
+      0,
+      -0.036,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ee5511",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.7
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.045,
+      0.012
+     ],
+     "at": [
+      0,
+      -0.072,
+      0.012
+     ],
+     "rot": [
+      -6,
+      0,
+      0
+     ],
+     "color": "#ff6611",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.8,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.032,
+      0.045,
+      0.018
+     ],
+     "at": [
+      -0.034,
+      -0.011,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      72
+     ],
+     "color": "#ee5511",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.7
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.045,
+      0.012
+     ],
+     "at": [
+      -0.068,
+      -0.022,
+      0.012
+     ],
+     "rot": [
+      4,
+      -4,
+      72
+     ],
+     "color": "#ff6611",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.8,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.032,
+      0.045,
+      0.018
+     ],
+     "at": [
+      -0.021,
+      0.029,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      144
+     ],
+     "color": "#ee5511",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.7
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.045,
+      0.012
+     ],
+     "at": [
+      -0.042,
+      0.058,
+      0.012
+     ],
+     "rot": [
+      5,
+      3,
+      144
+     ],
+     "color": "#ff6611",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.8,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.032,
+      0.045,
+      0.018
+     ],
+     "at": [
+      0.021,
+      0.029,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      216
+     ],
+     "color": "#ee5511",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.7
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.045,
+      0.012
+     ],
+     "at": [
+      0.042,
+      0.058,
+      0.012
+     ],
+     "rot": [
+      -4,
+      4,
+      216
+     ],
+     "color": "#ff6611",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.8,
+     "anim": "wobble"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.032,
+      0.045,
+      0.018
+     ],
+     "at": [
+      0.034,
+      -0.011,
+      0.01
+     ],
+     "rot": [
+      0,
+      0,
+      288
+     ],
+     "color": "#ee5511",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.7
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.045,
+      0.012
+     ],
+     "at": [
+      0.068,
+      -0.022,
+      0.012
+     ],
+     "rot": [
+      -5,
+      -3,
+      288
+     ],
+     "color": "#ff6611",
+     "finish": "tex:red_mud_stones",
+     "bumpy": 0.8,
+     "anim": "wobble"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.006,
+      0.006,
+      0.006
+     ],
+     "at": [
+      0,
+      0,
+      0.023
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      0,
+      -0.035,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      0,
+      -0.065,
+      0.018
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      -0.033,
+      -0.011,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      -0.062,
+      -0.02,
+      0.018
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      -0.02,
+      0.028,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      -0.038,
+      0.053,
+      0.018
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      0.02,
+      0.028,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      0.038,
+      0.053,
+      0.018
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      0.033,
+      -0.011,
+      0.02
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      0.062,
+      -0.02,
+      0.018
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ffccaa",
+     "finish": "matte"
+    }
+   ]
+  },
+  "desc": "orange five-armed starfish with bumpy texture",
+  "score": 3.0,
+  "tries": 1,
+  "note": "Made of brown flat discs that look like cookies arranged in a turtle pattern instead of a star shape."
+ },
+ "seahorse": {
+  "spec": {
+   "parts": [
+    {
+     "shape": "sphere",
+     "size": [
+      0.008,
+      0.008,
+      0.008
+     ],
+     "at": [
+      0,
+      0.008,
+      0.014
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte"
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.01,
+      0.016,
+      0.01
+     ],
+     "at": [
+      0,
+      0.005,
+      0.022
+     ],
+     "rot": [
+      45,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte",
+     "bumpy": 0.4
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.012,
+      0.018,
+      0.012
+     ],
+     "at": [
+      0,
+      -0.004,
+      0.033
+     ],
+     "rot": [
+      -20,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte",
+     "bumpy": 0.4
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.015,
+      0.022,
+      0.015
+     ],
+     "at": [
+      0,
+      -0.01,
+      0.046
+     ],
+     "rot": [
+      -40,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte",
+     "bumpy": 0.5
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.022,
+      0.028,
+      0.024
+     ],
+     "at": [
+      0,
+      -0.006,
+      0.062
+     ],
+     "rot": [
+      -10,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte",
+     "bumpy": 0.5,
+     "bevel": 0.04
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.018,
+      0.018,
+      0.026
+     ],
+     "at": [
+      0,
+      -0.015,
+      0.068
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#facc15",
+     "finish": "matte",
+     "bumpy": 0.3
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.02,
+      0.024,
+      0.024
+     ],
+     "at": [
+      0,
+      -0.002,
+      0.082
+     ],
+     "rot": [
+      20,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte",
+     "bumpy": 0.5
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.016,
+      0.018,
+      0.022
+     ],
+     "at": [
+      0,
+      0.006,
+      0.098
+     ],
+     "rot": [
+      -25,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte",
+     "bumpy": 0.4
+    },
+    {
+     "shape": "capsule",
+     "size": [
+      0.018,
+      0.026,
+      0.018
+     ],
+     "at": [
+      0,
+      -0.006,
+      0.114
+     ],
+     "rot": [
+      35,
+      0,
+      0
+     ],
+     "color": "#eab308",
+     "finish": "matte",
+     "bumpy": 0.3
+    },
+    {
+     "shape": "cylinder",
+     "size": [
+      0.007,
+      0.024,
+      0.007
+     ],
+     "at": [
+      0,
+      -0.024,
+      0.105
+     ],
+     "rot": [
+      80,
+      0,
+      0
+     ],
+     "color": "#d97706",
+     "finish": "matte",
+     "bevel": 0.01
+    },
+    {
+     "shape": "cone",
+     "size": [
+      0.01,
+      0.012,
+      0.014
+     ],
+     "at": [
+      0,
+      0.002,
+      0.126
+     ],
+     "rot": [
+      -25,
+      0,
+      0
+     ],
+     "color": "#d97706",
+     "finish": "matte",
+     "bumpy": 0.6
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      -0.008,
+      -0.012,
+      0.116
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "gloss"
+    },
+    {
+     "shape": "sphere",
+     "size": [
+      0.004,
+      0.004,
+      0.004
+     ],
+     "at": [
+      0.008,
+      -0.012,
+      0.116
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "color": "#111111",
+     "finish": "gloss"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.001,
+      0.014,
+      0.026
+     ],
+     "at": [
+      0,
+      0.011,
+      0.072
+     ],
+     "rot": [
+      -10,
+      0,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "glass",
+     "anim": "flap"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.001,
+      0.006,
+      0.008
+     ],
+     "at": [
+      -0.009,
+      0.001,
+      0.108
+     ],
+     "rot": [
+      0,
+      -30,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "glass",
+     "anim": "flap"
+    },
+    {
+     "shape": "cube",
+     "size": [
+      0.001,
+      0.006,
+      0.008
+     ],
+     "at": [
+      0.009,
+      0.001,
+      0.108
+     ],
+     "rot": [
+      0,
+      30,
+      0
+     ],
+     "color": "#fef08a",
+     "finish": "glass",
+     "anim": "flap"
+    }
+   ]
+  },
+  "desc": "yellow seahorse with curled tail and long snout",
+  "score": 3.0,
+  "tries": 1,
+  "note": "Floats above the floor with a front perspective that completely hides its iconic curved silhouette."
  }
 }
