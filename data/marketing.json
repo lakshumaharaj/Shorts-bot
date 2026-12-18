@@ -1,134 +1,134 @@
 {
- "date": "20261217-090247",
+ "date": "20261218-090105",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "india national cricket team vs sri lanka national cricket team (5000+ searches)",
-   "sam altman (1000+ searches)",
-   "keke palmer (100+ searches)",
-   "chipotle (1000+ searches)",
-   "mexican (100+ searches)",
-   "荣梓杉 (100+ searches)",
-   "tobey maguire doomsday (100+ searches)",
-   "spectrum outage (500+ searches)",
-   "prince (2000+ searches)",
-   "black panther (200+ searches)"
+   "olivia munn (200+ searches)",
+   "xqc (100+ searches)",
+   "andrew garfield (100+ searches)",
+   "owen wilson (200+ searches)",
+   "cillian murphy (100+ searches)",
+   "hugh jackman (100+ searches)",
+   "11 (100+ searches)",
+   "florence pugh (1000+ searches)",
+   "sicario (100+ searches)",
+   "guardians of the galaxy (200+ searches)"
   ],
   "google_in": [
-   "jpmorgan 8th pay commission estimate (1000+ searches)",
-   "फसल बीमा (2000+ searches)",
-   "ഓവര്-ദ-ടോപ്പ് മീഡിയ സര്വ്വീസ് (200+ searches)",
-   "पेट्रोल (2000+ searches)",
-   "ailet 2027 (500+ searches)",
-   "spencer johnson (200+ searches)",
-   "wpl (1000+ searches)",
-   "लॉरेंस बिश्नोई (1000+ searches)",
-   "tim david (200+ searches)",
-   "eng बनाम sa (500+ searches)"
+   "aiden markram (500+ searches)",
+   "షోయబ్ అక్తర్ (200+ searches)",
+   "sydney fc vs perth glory (200+ searches)",
+   "श्रीलंका राष्ट्रीय क्रिकेट संघ (200+ searches)",
+   "কর্মকর্তা (200+ searches)",
+   "hang seng index (2000+ searches)",
+   "matt short (500+ searches)",
+   "lottery sangbad (5000+ searches)",
+   "સમાચાર (200+ searches)",
+   "brn vs mdv (1000+ searches)"
   ],
   "wikipedia": [
-   "Avengers: Doomsday (1,499,071 views)",
-   "Ah Meng (383,741 views)",
-   ".xxx (221,697 views)",
-   "Killing of JonBenét Ramsey (210,496 views)",
-   "Dune: Part Three (188,172 views)",
-   "Anna's Archive (174,912 views)",
-   "Avengers: Secret Wars (163,040 views)",
-   "Bucky Irving (160,013 views)",
-   "Jeff Bezos (97,143 views)",
-   ".xyz (89,637 views)",
-   "Robert Downey Jr. (83,047 views)",
-   "Ramayana (2026 film) (76,048 views)",
-   "2027 PDC World Darts Championship (71,720 views)",
-   "Killing of Jacky Jie Cai Liang (71,228 views)",
-   "Ansel Adams (69,571 views)",
-   "Killing of Alex Pretti (66,010 views)",
-   "Patsy Ramsey (65,310 views)",
-   "King (2026 film) (63,332 views)",
-   "John Bennett Ramsey (61,881 views)",
-   "Anna Anderson (61,643 views)",
-   "Eetha (57,017 views)",
-   "G20 (56,430 views)",
-   "James McConnell (footballer, born 2004) (54,212 views)",
-   "Dune (2021 film) (51,344 views)",
-   "Anya Taylor-Joy (50,459 views)",
-   "Magneto (film character) (48,920 views)",
-   "The Lord of the Rings: The Hunt for Gollum (48,350 views)",
-   "MacKenzie Scott (46,738 views)",
-   "Florence Pugh (46,715 views)",
-   "Sylvester Stallone (45,227 views)"
+   "Avengers: Doomsday (1,370,914 views)",
+   ".xxx (261,224 views)",
+   "Avengers: Secret Wars (231,356 views)",
+   "Anna's Archive (229,018 views)",
+   "Killing of JonBenét Ramsey (199,747 views)",
+   "Dune: Part Three (199,139 views)",
+   "Ah Meng (171,958 views)",
+   "Howard Lutnick (153,606 views)",
+   "Library Genesis (116,417 views)",
+   "Harvest now, decrypt later (110,187 views)",
+   "Ramayana (2026 film) (99,511 views)",
+   "Jeff Bezos (94,883 views)",
+   "Survivor 51 (92,633 views)",
+   "Sara Duterte (86,664 views)",
+   "2027 PDC World Darts Championship (72,202 views)",
+   "Ansel Adams (71,607 views)",
+   ".xyz (70,721 views)",
+   "Bucky Irving (70,462 views)",
+   "Robert Downey Jr. (68,708 views)",
+   "Tommy Tuberville (65,371 views)",
+   "Asa Tribe (63,176 views)",
+   "Patsy Ramsey (58,482 views)",
+   "House of Lords (58,481 views)",
+   "Impeachment trial of Sara Duterte (57,299 views)",
+   "Dune (2021 film) (56,614 views)",
+   "Florence Pugh (56,302 views)",
+   "Z-Library (56,264 views)",
+   "John Bennett Ramsey (55,572 views)",
+   "Anya Taylor-Joy (54,087 views)",
+   "Secret Wars (53,232 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
    "Absurd size and scale comparisons (e.g., Spiders vs Dogs)",
-   "Survival scenarios involving everyday food items",
-   "Physical visualizations of massive wealth and numbers"
+   "Survival scenarios involving physical environments",
+   "Visualizing extreme wealth and physical currency"
   ],
   "not_working": [
-   "Abstract physics without clear scale (e.g., farting to the moon)",
-   "Lack of visual 'hook' in the first 3 seconds",
-   "Topics without a concrete physical object to anchor the story"
+   "Abstract body functions (e.g., farts/tears) which lack visual scale",
+   "Topics without a clear 'aha' moment or physical comparison",
+   "Currently missing data on CTR and AVD for the YouTube login"
   ],
   "trend_picks": [
    {
     "trend": "Jeff Bezos",
-    "angle": "Visualizing extreme wealth through physical objects and distance."
+    "angle": "Physical visualization of extreme net worth using everyday objects"
    },
    {
     "trend": "Ansel Adams",
-    "angle": "Explaining the mechanical 'aha' moment of how light becomes a picture."
+    "angle": "The mechanical magic inside a camera lens"
    },
    {
-    "trend": "Black Panther",
-    "angle": "Comparing the physical power of a real melanistic jaguar to human limits."
+    "trend": "Dune / Desert Survival",
+    "angle": "Real-world animals that survive extreme heat without water"
    },
    {
-    "trend": "Spectrum Outage",
-    "angle": "Using a rare solar event to explain why our tech suddenly stops."
+    "trend": "Guardians of the Galaxy",
+    "angle": "Comparing human tools to animal biology"
    }
   ],
   "ideas": [
    {
-    "title": "If Jeff Bezos' Wealth Was a Road",
-    "topic": "Visualizing billions as a physical path of dollar bills.",
+    "title": "Bezos' Wealth in Rice Grains",
+    "topic": "Visualizing $200 Billion",
     "format": "what_if",
-    "hook": "What if Jeff Bezos' money was a literal road?",
-    "hook_card": "MONEY ROAD",
-    "angle": "The road doesn't just cross Earth; it reaches the moon.",
-    "why": "Jeff Bezos trend and high retention of wealth-to-object conversions."
+    "hook": "What if one grain of rice was $100,000?",
+    "hook_card": "RICE = MONEY",
+    "angle": "One grain is a house; Bezos has a mountain.",
+    "why": "Rides the Jeff Bezos trend and the proven success of wealth visualization."
    },
    {
-    "title": "The Night the Sky Caught Fire",
-    "topic": "The 1859 Carrington Event solar storm.",
+    "title": "The Day the River Ran Backwards",
+    "topic": "The 1812 New Madrid Earthquake",
     "format": "rare_history",
-    "hook": "In 1859, the sky turned blood red at midnight.",
-    "hook_card": "SOLAR ATTACK",
-    "angle": "Telegraph machines worked even after being unplugged.",
-    "why": "Spectrum outage trend and historical story-telling format."
+    "hook": "In 1812, the Mississippi River actually started flowing backwards.",
+    "hook_card": "BACKWARDS RIVER",
+    "angle": "A massive earthquake created a temporary waterfall facing upstream.",
+    "why": "Fits the 'Rare History' format and offers a high-impact 3D visual of a river reversing."
    },
    {
-    "title": "How Your Camera Actually Sees",
-    "topic": "The mechanics of a camera lens and sensor.",
+    "title": "Inside Your Camera Shutter",
+    "topic": "How a camera captures a moment",
     "format": "how_it_works",
-    "hook": "Your camera doesn't take photos; it catches light.",
-    "hook_card": "LIGHT TRAP",
-    "angle": "The sensor is just millions of tiny buckets for light.",
-    "why": "Ansel Adams trend and the 'aha' mechanical explanation."
+    "hook": "How does a camera freeze time in a split second?",
+    "hook_card": "CAMERA MAGIC",
+    "angle": "The 'aha' is the mechanical 'curtain' that moves faster than a blink.",
+    "why": "Rides the Ansel Adams trend while explaining a common object simply."
    },
    {
-    "title": "The Real Strength of a Panther",
-    "topic": "The bite force and climbing power of the Jaguar.",
+    "title": "The Archerfish: Nature's Sniper",
+    "topic": "The Archerfish's water jet ability",
     "format": "animal_power",
-    "hook": "A Black Panther can carry a cow up a tree.",
-    "hook_card": "CAT POWER",
-    "angle": "Its bite is stronger than a Great White Shark's.",
-    "why": "Black Panther trend and direct side-by-side human comparison."
+    "hook": "This fish can shoot a bug from 10 feet away.",
+    "hook_card": "WATER SNIPER",
+    "angle": "The fish uses its tongue like a gun barrel to fire water bullets.",
+    "why": "Rides the 'Guardians of the Galaxy' animal-interest trend with a side-by-side comparison to a sniper rifle."
    }
   ],
-  "advice": "Focus on extreme scale differences that make the viewer feel small or the object feel huge. Always start the 3D visual with a recognizable object like a soda can or a human hand before zooming out to the main subject."
+  "advice": "Focus heavily on the 'Scale' aspect in the 3D renders, as comparisons between small and huge objects drive the highest reach. Ensure SYNAPTIC is always standing next to the objects to provide a consistent human reference point for size."
  },
- "brief_date": "20261217-090247"
+ "brief_date": "20261218-090105"
 }
