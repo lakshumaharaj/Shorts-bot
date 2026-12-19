@@ -1,134 +1,136 @@
 {
- "date": "20261218-090105",
+ "date": "20261219-085236",
  "stats": [],
  "stats_note": "no views: the YouTube login can only upload (re-run scripts/get_youtube_token.py with the youtube.readonly scope to let the marketing manager read them) [<HttpError 403 when requesting https://youtube.googleapis.com/youtube/v3/videos?]",
  "trends": {
   "google_us": [
-   "olivia munn (200+ searches)",
-   "xqc (100+ searches)",
-   "andrew garfield (100+ searches)",
-   "owen wilson (200+ searches)",
-   "cillian murphy (100+ searches)",
-   "hugh jackman (100+ searches)",
-   "11 (100+ searches)",
-   "florence pugh (1000+ searches)",
-   "sicario (100+ searches)",
-   "guardians of the galaxy (200+ searches)"
+   "invincible (100+ searches)",
+   "ind vs sl (5000+ searches)",
+   "snow storm weather forecast (1000+ searches)",
+   "pedro pascal (200+ searches)",
+   "moon phase today (100+ searches)",
+   "snowfall (2000+ searches)",
+   "hila klein (100+ searches)",
+   "brisbane bullets (100+ searches)",
+   "play house movie (100+ searches)",
+   "jjk season 4 release date (500+ searches)"
   ],
   "google_in": [
-   "aiden markram (500+ searches)",
-   "షోయబ్ అక్తర్ (200+ searches)",
-   "sydney fc vs perth glory (200+ searches)",
-   "श्रीलंका राष्ट्रीय क्रिकेट संघ (200+ searches)",
-   "কর্মকর্তা (200+ searches)",
-   "hang seng index (2000+ searches)",
-   "matt short (500+ searches)",
-   "lottery sangbad (5000+ searches)",
-   "સમાચાર (200+ searches)",
-   "brn vs mdv (1000+ searches)"
+   "india national cricket team (5000+ searches)",
+   "sri lanka national cricket team vs india national cricket team stats (200+ searches)",
+   "బ్యాంక్ నోట్ (500+ searches)",
+   "இலங்கை தேசிய கிரிக்கெட் அணி - இந்தியா தேசிய கிரிக்கெட் அணி போட்டியின் ஸ்கோர்கார்டு (2000+ searches)",
+   "हाथी (200+ searches)",
+   "navdeep saini (200+ searches)",
+   "श्रीलंका क्रिकेट टीम बनाम भारतीय क्रिकेट टीम के मैच का स्कोरकार्ड (20000+ searches)",
+   "മുഖ്യമന്ത്രി (500+ searches)",
+   "manav suthar (500+ searches)",
+   "mohammed shami (200+ searches)"
   ],
   "wikipedia": [
-   "Avengers: Doomsday (1,370,914 views)",
-   ".xxx (261,224 views)",
-   "Avengers: Secret Wars (231,356 views)",
-   "Anna's Archive (229,018 views)",
-   "Killing of JonBenét Ramsey (199,747 views)",
-   "Dune: Part Three (199,139 views)",
-   "Ah Meng (171,958 views)",
-   "Howard Lutnick (153,606 views)",
-   "Library Genesis (116,417 views)",
-   "Harvest now, decrypt later (110,187 views)",
-   "Ramayana (2026 film) (99,511 views)",
-   "Jeff Bezos (94,883 views)",
-   "Survivor 51 (92,633 views)",
-   "Sara Duterte (86,664 views)",
-   "2027 PDC World Darts Championship (72,202 views)",
-   "Ansel Adams (71,607 views)",
-   ".xyz (70,721 views)",
-   "Bucky Irving (70,462 views)",
-   "Robert Downey Jr. (68,708 views)",
-   "Tommy Tuberville (65,371 views)",
-   "Asa Tribe (63,176 views)",
-   "Patsy Ramsey (58,482 views)",
-   "House of Lords (58,481 views)",
-   "Impeachment trial of Sara Duterte (57,299 views)",
-   "Dune (2021 film) (56,614 views)",
-   "Florence Pugh (56,302 views)",
-   "Z-Library (56,264 views)",
-   "John Bennett Ramsey (55,572 views)",
-   "Anya Taylor-Joy (54,087 views)",
-   "Secret Wars (53,232 views)"
+   "Avengers: Doomsday (1,372,452 views)",
+   ".xxx (314,966 views)",
+   "Dune: Part Three (294,002 views)",
+   "Avengers: Secret Wars (262,411 views)",
+   "Killing of JonBenét Ramsey (182,134 views)",
+   "Harvest now, decrypt later (126,206 views)",
+   "Jeff Bezos (118,402 views)",
+   "Luigi Mangione (115,920 views)",
+   "Anna's Archive (106,505 views)",
+   "TamilRockers (98,131 views)",
+   "Ah Meng (97,362 views)",
+   "Howard Lutnick (86,841 views)",
+   "Ramayana (2026 film) (82,770 views)",
+   "2027 PDC World Darts Championship (82,442 views)",
+   "Ansel Adams (79,359 views)",
+   "Anya Taylor-Joy (78,060 views)",
+   "Dune (2021 film) (76,574 views)",
+   "Secret Wars (70,652 views)",
+   "Dune: Part Two (62,783 views)",
+   "Elizabeth Holmes (61,919 views)",
+   "Florence Pugh (59,887 views)",
+   "Tommy Tuberville (59,831 views)",
+   "Doctor Doom (59,316 views)",
+   "Justin Timberlake (58,963 views)",
+   "Robert Downey Jr. (56,091 views)",
+   "Lucille Ball (52,684 views)",
+   "Patsy Ramsey (52,461 views)",
+   "Marvel Cinematic Universe: Phase Six (52,205 views)",
+   "Killing of Jacky Liang (52,085 views)",
+   "Ray Gunn (51,096 views)"
   ],
   "reddit": []
  },
  "brief": {
   "working": [
-   "Absurd size and scale comparisons (e.g., Spiders vs Dogs)",
-   "Survival scenarios involving physical environments",
-   "Visualizing extreme wealth and physical currency"
+   "Absurd scale comparisons (e.g., Spiders vs Dogs) generate 10x more views",
+   "Survival-themed content drives the highest average watch time",
+   "Multi-part series (Part 1/Part 2) increase reach and engagement",
+   "3D visual storytelling of hypothetical scenarios"
   ],
   "not_working": [
-   "Abstract body functions (e.g., farts/tears) which lack visual scale",
-   "Topics without a clear 'aha' moment or physical comparison",
-   "Currently missing data on CTR and AVD for the YouTube login"
+   "Standalone 'classic' formats without a narrative hook",
+   "Abstract science terms that don't relate to everyday objects",
+   "Lack of 'Aha' moments in simple explanations",
+   "Topics without a clear visual scale or survival element"
   ],
   "trend_picks": [
    {
-    "trend": "Jeff Bezos",
-    "angle": "Physical visualization of extreme net worth using everyday objects"
+    "trend": "Snowfall / Snow storm weather",
+    "angle": "Visualizing extreme weather survival and the physics of weight"
    },
    {
-    "trend": "Ansel Adams",
-    "angle": "The mechanical magic inside a camera lens"
+    "trend": "Elephant (हाथी)",
+    "angle": "Comparing the incredible dexterity and power of animal muscles to human machines"
    },
    {
-    "trend": "Dune / Desert Survival",
-    "angle": "Real-world animals that survive extreme heat without water"
+    "trend": "Moon phase today",
+    "angle": "A physical, 3D room walkthrough of how light and shadows work in space"
    },
    {
-    "trend": "Guardians of the Galaxy",
-    "angle": "Comparing human tools to animal biology"
+    "trend": "Avengers / Doctor Doom",
+    "angle": "Using the 'Doomsday' theme to explain real-world global survival events"
    }
   ],
   "ideas": [
    {
-    "title": "Bezos' Wealth in Rice Grains",
-    "topic": "Visualizing $200 Billion",
+    "title": "What If It Never Stopped Snowing?",
+    "topic": "Extreme weather and weight",
     "format": "what_if",
-    "hook": "What if one grain of rice was $100,000?",
-    "hook_card": "RICE = MONEY",
-    "angle": "One grain is a house; Bezos has a mountain.",
-    "why": "Rides the Jeff Bezos trend and the proven success of wealth visualization."
+    "hook": "What if the snow just never stopped falling?",
+    "hook_card": "ENDLESS SNOW",
+    "angle": "By Day 30, you're exiting your house through the chimney.",
+    "why": "Rides the massive 'snowfall' search trend with a survival twist."
    },
    {
-    "title": "The Day the River Ran Backwards",
-    "topic": "The 1812 New Madrid Earthquake",
+    "title": "The War Against the Emus",
+    "topic": "The Great Emu War",
     "format": "rare_history",
-    "hook": "In 1812, the Mississippi River actually started flowing backwards.",
-    "hook_card": "BACKWARDS RIVER",
-    "angle": "A massive earthquake created a temporary waterfall facing upstream.",
-    "why": "Fits the 'Rare History' format and offers a high-impact 3D visual of a river reversing."
+    "hook": "Did a modern army once lose to big birds?",
+    "hook_card": "SOLDIERS VS BIRDS",
+    "angle": "The birds actually learned how to dodge bullets like ninjas.",
+    "why": "Fits the 'strange twist' requirement and resonates with Ah Meng/Animal trends."
    },
    {
-    "title": "Inside Your Camera Shutter",
-    "topic": "How a camera captures a moment",
+    "title": "Why the Moon Changes Shape",
+    "topic": "Moon phases and light",
     "format": "how_it_works",
-    "hook": "How does a camera freeze time in a split second?",
-    "hook_card": "CAMERA MAGIC",
-    "angle": "The 'aha' is the mechanical 'curtain' that moves faster than a blink.",
-    "why": "Rides the Ansel Adams trend while explaining a common object simply."
+    "hook": "The moon isn't actually changing shape. Here's why.",
+    "hook_card": "MOON TRICK",
+    "angle": "It's just a giant ball in a dark room with one lamp.",
+    "why": "Directly targets 'moon phase today' searches with a 12-year-old's clarity."
    },
    {
-    "title": "The Archerfish: Nature's Sniper",
-    "topic": "The Archerfish's water jet ability",
+    "title": "The Living Multi-Tool Trunk",
+    "topic": "Elephant trunk mechanics",
     "format": "animal_power",
-    "hook": "This fish can shoot a bug from 10 feet away.",
-    "hook_card": "WATER SNIPER",
-    "angle": "The fish uses its tongue like a gun barrel to fire water bullets.",
-    "why": "Rides the 'Guardians of the Galaxy' animal-interest trend with a side-by-side comparison to a sniper rifle."
+    "hook": "This animal has 40,000 muscles in just one limb.",
+    "hook_card": "40,000 MUSCLES",
+    "angle": "An elephant can crush a car but also pick up a needle.",
+    "why": "Taps into the 'Elephant' trend in India and uses scale comparison."
    }
   ],
-  "advice": "Focus heavily on the 'Scale' aspect in the 3D renders, as comparisons between small and huge objects drive the highest reach. Ensure SYNAPTIC is always standing next to the objects to provide a consistent human reference point for size."
+  "advice": "Focus on extreme scale; make Synaptic stand next to objects that are 100x larger or smaller than him. Always end the first 3 seconds with a 'visual promise' of a survival situation to keep the watch time high."
  },
- "brief_date": "20261218-090105"
+ "brief_date": "20261219-085236"
 }
